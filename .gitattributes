@@ -1,0 +1,2 @@
+# the logs are kept byte for byte: their line ends are what is tested
+tests/corpus/logs/** -text
