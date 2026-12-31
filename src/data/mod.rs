@@ -1,5 +1,5 @@
-//! Данные: `open` открывает вход, `load` разбирает его потоками и следит за ним, `store` складывает записи и счётчики
-//! в главном потоке, `view` отбирает и считает по условиям.
+//! The data: `open` opens the input, `load` parses it in threads and follows it, `store` puts records and counters
+//! together in the main thread, `view` selects and counts by conditions.
 
 pub mod batch;
 pub mod chunks;
@@ -22,7 +22,8 @@ pub fn threads() -> usize {
     std::thread::available_parallelism().map_or(4, |n| n.get())
 }
 
-/// Делит работу между потоками: каждый берёт следующий номер, как только закончит прежний. Один номер обходится без потоков.
+/// Divides work between threads: each takes the next number as soon as it finishes the previous one. A single number
+/// needs no threads.
 pub fn parallel<T: Send>(
     tasks: usize,
     work: impl Fn(&mut dyn Iterator<Item = usize>) -> T + Sync,
@@ -50,7 +51,7 @@ pub fn parallel<T: Send>(
     }
 }
 
-/// Части приходят от потоков в любом порядке, а отдаются по номерам.
+/// Parts come from the threads in any order and are given out by number.
 pub struct InOrder<T> {
     next: u64,
     waiting: BTreeMap<u64, T>,

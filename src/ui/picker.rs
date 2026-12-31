@@ -1,4 +1,4 @@
-//! Выбор файла и настроек, когда программа запущена без файла.
+//! Choosing a file and settings when the program is started without a file.
 
 use super::draw::hints;
 use super::input::{Clicks, edit, walk};
@@ -30,7 +30,7 @@ struct Entry {
     dir: bool,
     size: u64,
     modified: i64,
-    /// Узнаётся в свободное время, по одному файлу.
+    /// Found out in free time, one file at a time.
     format: Option<String>,
 }
 
@@ -73,7 +73,7 @@ struct Preview {
     path: PathBuf,
     preset: Option<String>,
     title: String,
-    /// Плохо: ни одна строка не подошла или настройка неверна.
+    /// Bad: not a single line fitted or a setting is wrong.
     bad: bool,
     lines: Vec<Vec<Cell>>,
 }
@@ -113,7 +113,7 @@ impl Picker {
             chosen,
             dir: PathBuf::new(),
             entries: Vec::new(),
-            // порядка у этих списков нет
+            // these lists have no order
             files: List {
                 sort: Sort::Duration,
                 ..List::default()
@@ -152,7 +152,7 @@ impl Picker {
             .flatten()
             .filter_map(|entry| {
                 let path = entry.path();
-                // ссылка показывается как то, на что она указывает
+                // a link is shown as what it points at
                 let meta = std::fs::metadata(&path).ok()?;
                 let modified = meta
                     .modified()
@@ -184,7 +184,7 @@ impl Picker {
             );
         }
         self.files.reset();
-        // после выхода вверх выделен каталог, из которого вышли; иначе первый файл
+        // after going up the folder that was left is selected; otherwise the first file
         let at = entries
             .iter()
             .position(|e| e.path == self.dir)
@@ -204,7 +204,7 @@ impl Picker {
         FIELDS[self.settings.at.min(FIELDS.len() - 1)].0
     }
 
-    /// Небольшая порция работы в свободное время. Ответ: нужно ли перерисовать.
+    /// A small portion of work in free time. Returns whether to redraw.
     pub fn work(&mut self) -> bool {
         if self
             .warning
@@ -238,7 +238,7 @@ impl Picker {
             Ok(head) if is_binary(&head) => "binary".into(),
             Ok(head) => {
                 let mut clock = Clock::new(self.zone.clone(), entry.modified.max(0));
-                // для списка хватает начала образца
+                // the beginning of a sample is enough for the list
                 let part = &head[..head.len().min(16 << 10)];
                 let part = &part[..memchr::memrchr(b'\n', part).map_or(part.len(), |at| at + 1)];
                 detect(part, &[], &self.chosen.config, None, &mut clock).name()
@@ -285,7 +285,7 @@ impl Picker {
         preview.bad = good * 2 < all;
         let mut scratch = Scratch::default();
         if good < all && preview.preset.is_some() {
-            // выбранному формату сказано, где он не подошёл
+            // the chosen format is told where it did not fit
             let bad = head.split(|c| *c == b'\n').enumerate().find(|(_, line)| {
                 matches!(
                     reader.read(line, &mut Scratch::default(), &mut clock),
@@ -519,7 +519,7 @@ impl Picker {
         if files.area.contains((x, y).into()) {
             self.editing = None;
             self.on_settings = false;
-            // второй щелчок двойного попадает уже в открытый каталог: он ничего не открывает
+            // the second click of a double one gets into the opened folder already: it opens nothing
             let before = self.files.at;
             if files.click(&mut self.files, x, y) {
                 match self.entries.get(self.files.at) {
@@ -550,10 +550,14 @@ impl Picker {
                 area.x + 1,
                 head.y,
                 area.right(),
-                &[("logutil", accent), ("  choose a log", theme.dim)],
+                &[
+                    ("logutil", accent),
+                    ("  choose a log   ", theme.dim),
+                    (&self.chosen.config.used(), theme.dim),
+                ],
             );
         }
-        // на узком экране файлы и настройки стоят друг под другом, а на низком видно то, что выбрано
+        // on a narrow screen files and settings stand one under another, and on a low one what is chosen is visible
         let narrow = body.width < 60;
         let upper = if narrow && body.height < 30 {
             body.height
@@ -638,7 +642,7 @@ impl Picker {
             );
             let value = match editing {
                 Some(text) if line == at => {
-                    // виден конец набранного
+                    // the end of what is typed is visible
                     let skip = text
                         .chars()
                         .count()
@@ -683,7 +687,7 @@ impl Picker {
                 .map_or(("Preview", false, &empty), |p| {
                     (p.title.as_str(), p.bad, &p.lines)
                 });
-            // по строкам образца не ходят: выделения у него нет
+            // nobody moves along the lines of the sample: it has no selection
             let mut list = List {
                 len: lines.len(),
                 at: usize::MAX,
@@ -771,7 +775,7 @@ impl Picker {
     }
 }
 
-/// В журнале почти нет управляющих знаков, в архиве или программе их много.
+/// A log has almost no control characters, an archive or a program has many.
 fn is_binary(head: &[u8]) -> bool {
     head.iter()
         .filter(|c| **c < 32 && !matches!(**c, b'\t' | b'\n' | b'\r' | 0x1b))
@@ -780,7 +784,7 @@ fn is_binary(head: &[u8]) -> bool {
         > head.len()
 }
 
-/// Значение поля для правки.
+/// The value of a field for editing.
 fn value(settings: &Settings, field: Field) -> String {
     match field {
         Field::Count => match settings.count {

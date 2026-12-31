@@ -1,56 +1,57 @@
-//! Что делать с растущим файлом. Здесь только решения по фактам о нём: ни файла, ни пауз, поэтому все случаи
-//! проверяются тестом.
+//! What to do with a growing file. Here are only decisions by the facts about it: no file, no pauses, so a test
+//! checks all cases.
 
 use std::time::{Duration, Instant};
 
-/// Через сколько строка без перевода считается законченной.
+/// After how long a line without a line feed is considered finished.
 pub const SETTLED: Duration = Duration::from_secs(1);
 
-/// Последняя строка файла.
+/// The last line of the file.
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Tail {
-    /// Недописанного нет.
+    /// Nothing is unfinished.
     Whole,
-    /// Дописывается: где кончалась и с какого времени не растёт.
+    /// Being written: where it ended and since when it has not grown.
     Growing { len: u64, since: Instant },
-    /// Не дописана, но уже показана: вот её начало.
+    /// Unfinished but already shown: this is its beginning.
     Shown { from: u64 },
 }
 
 pub struct Facts {
     pub len: u64,
-    /// Конец последней целой строки и последней законченной записи, не раньше начала неразобранного.
+    /// The end of the last whole line and of the last finished record, not before the beginning of what is not
+    /// parsed.
     pub line: u64,
     pub record: u64,
     pub now: Instant,
-    /// Прочитанные байты стали другими.
+    /// The bytes that were read have become different.
     pub rewritten: bool,
-    /// Больше сюда ничего не допишут.
+    /// Nothing more will be written here.
     pub last: bool,
-    /// На месте файла уже другой.
+    /// There is already another file at this place.
     pub replaced: bool,
 }
 
 #[derive(PartialEq, Debug)]
 pub enum Step {
     Wait,
-    /// Разобрать этот кусок.
+    /// Parse this chunk.
     Read {
         from: u64,
         to: u64,
     },
-    /// Убрать показанное с этого места: сейчас оно придёт целиком.
+    /// Remove what is shown from this place: now it will come whole.
     Retract {
         from: u64,
     },
-    /// Начать сначала. `truncated`: файл тот же, но прежних строк в нём нет.
+    /// Start over. `truncated`: the file is the same but the previous lines are no longer in it.
     Restart {
         truncated: bool,
     },
 }
 
 pub struct Follow {
-    /// До этого места всё разобрано.
+    /// Everything up to this place is parsed.
     pub at: u64,
     pub tail: Tail,
 }
@@ -63,7 +64,7 @@ impl Follow {
         }
     }
 
-    /// Откуда искать конец строки: показанная строка читается ещё раз.
+    /// Where to look for the end of the line from: a shown line is read once more.
     pub fn start(&self) -> u64 {
         if let Tail::Shown { from } = self.tail {
             from
@@ -131,7 +132,7 @@ mod tests {
     }
 
     impl Log {
-        /// `line` и `record` считаются от начала файла, `after` это секунды с прошлого раза.
+        /// `line` and `record` are counted from the beginning of the file, `after` is seconds since the last time.
         fn step(
             &mut self,
             after: f32,
@@ -167,14 +168,14 @@ mod tests {
             Step::Read { from: 0, to: 100 }
         );
         assert_eq!(log.step(0.1, 100, 100, 100, same), Step::Wait);
-        // половина строки ждёт, растёт, потом приходит целиком
+        // half of a line waits, grows, then comes whole
         assert_eq!(log.step(0.1, 120, 100, 100, same), Step::Wait);
         assert_eq!(log.step(0.9, 130, 100, 100, same), Step::Wait);
         assert_eq!(
             log.step(0.9, 150, 150, 150, same),
             Step::Read { from: 100, to: 150 }
         );
-        // не дописана за секунду: показана, а когда дописали, заменена целой
+        // not finished within a second: shown, and once finished replaced by the whole one
         assert_eq!(log.step(0.1, 170, 150, 150, same), Step::Wait);
         assert_eq!(
             log.step(1.1, 170, 150, 150, same),
@@ -190,7 +191,7 @@ mod tests {
             log.step(0.0, 190, 190, 190, same),
             Step::Read { from: 150, to: 190 }
         );
-        // запись из нескольких строк ещё не закончилась, хотя строки целые
+        // a record of several lines has not ended yet, though its lines are whole
         assert_eq!(log.step(0.1, 250, 250, 190, same), Step::Wait);
         assert_eq!(
             log.step(1.1, 250, 250, 190, same),
@@ -201,7 +202,7 @@ mod tests {
             Step::Retract { from: 190 }
         );
         assert_eq!(log.step(0.0, 260, 260, 190, same), Step::Wait);
-        // файл заменили: прежний сначала дочитывается
+        // the file was replaced: the previous one is read to the end first
         assert_eq!(
             log.step(0.1, 260, 260, 190, |f| f.replaced = true),
             Step::Read { from: 190, to: 260 }
@@ -210,7 +211,7 @@ mod tests {
             log.step(0.0, 260, 260, 260, |f| f.replaced = true),
             Step::Restart { truncated: false }
         );
-        // усечён; переписан на месте до той же длины
+        // truncated; rewritten in place to the same length
         assert_eq!(
             log.step(0.1, 10, 10, 10, same),
             Step::Restart { truncated: true }
@@ -219,7 +220,7 @@ mod tests {
             log.step(0.1, 260, 260, 260, |f| f.rewritten = true),
             Step::Restart { truncated: true }
         );
-        // конец потока: ждать нечего
+        // the end of the stream: nothing to wait for
         let mut log = Log {
             follow: Follow::new(0),
             now: log.now,

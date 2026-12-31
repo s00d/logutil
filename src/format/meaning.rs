@@ -1,11 +1,12 @@
-//! Смысл значений: какое поле что означает, числа, длительности, адреса, уровни. Только здесь из имени и текста
-//! получается часть записи.
+//! The meaning of values: which field means what, numbers, durations, addresses, levels. Only here a name and a text
+//! become a part of a record.
 
 use super::is_none;
 use super::time::Clock;
 use crate::config::{Names, Words};
 use anyhow::{Context, Result};
 use hashbrown::HashMap;
+use indexmap::IndexMap;
 use serde::Deserialize;
 use std::borrow::Cow;
 
@@ -14,8 +15,8 @@ pub const NO_SIZE: u64 = u64::MAX;
 pub const NO_DURATION: u32 = u32::MAX;
 const MILLIS: u32 = 1 << 31;
 
-/// Длительность, как она хранится: до 35 минут это микросекунды, дальше миллисекунды со старшим битом.
-/// Большее время это всегда большее число, поэтому сравнивать можно не раскрывая.
+/// A duration as it is stored: microseconds up to 35 minutes, milliseconds with the high bit further on. A longer
+/// time is always a larger number, so they can be compared without unpacking.
 pub fn pack(micros: u64) -> u32 {
     if micros < MILLIS as u64 {
         micros as u32
@@ -49,14 +50,14 @@ pub enum Unit {
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Role {
-    /// Своё поле: в записи для него места нет.
+    /// The user's own field: a record has no place for it.
     #[serde(skip)]
     Own,
     Time,
     Day,
     Clock,
     Client,
-    /// `GET /path HTTP/1.1` одним полем.
+    /// `GET /path HTTP/1.1` as one field.
     Request,
     Method,
     Url,
@@ -73,7 +74,7 @@ pub enum Role {
 }
 
 impl Role {
-    /// Как это поле зовут в подробностях, фильтре и `--show`.
+    /// What this field is called in the details, the filter and `--show`.
     pub fn name(self) -> &'static str {
         match self {
             Role::Own => "",
@@ -111,7 +112,7 @@ pub enum Level {
     Fatal,
 }
 
-/// По порядку номеров.
+/// In the order of the numbers.
 pub const LEVELS: [(Level, &str); 8] = [
     (Level::None, ""),
     (Level::Trace, "trace"),
@@ -129,13 +130,13 @@ impl Level {
     }
 }
 
-/// Разобранная строка. Поля ссылаются на неё; копируется только то, что было экранировано.
+/// A parsed line. The fields refer to it; only what was escaped is copied.
 #[derive(Clone, Debug)]
 pub struct Record<'a> {
     pub time: i64,
     pub client: Text<'a>,
     pub method: Text<'a>,
-    /// Как в журнале: путь или полный адрес, с запросом после `?`.
+    /// As in the log: a path or a full address, with the query after `?`.
     pub target: Text<'a>,
     pub query: Text<'a>,
     pub host: Text<'a>,
@@ -147,20 +148,21 @@ pub struct Record<'a> {
     pub size: u64,
     pub duration: u32,
     pub level: Level,
-    /// Строка запроса была, но это не HTTP (мусор, TLS в открытый порт).
+    /// There was a request line, but it is not HTTP (garbage, TLS to an open port).
     pub bad_request: bool,
-    /// Формат сам говорит, что это запрос, даже без метода и статуса.
+    /// The format itself says that this is a request, even without a method and a status.
     pub request: bool,
-    /// Строка совпала с форматом до последнего знака.
+    /// The line matched the format to the last character.
     pub exact: bool,
-    /// Промежутки между столбцами читались как один разделитель, см. `Template::parse`.
+    /// Gaps between the columns were read as one separator, see `Template::parse`.
     pub wide: bool,
-    /// Строка без обёрток и номер прочитавшего её формата: отсюда берутся остальные поля, см. `Reader::fields`.
+    /// The line without envelopes and the number of the format that read it: the other fields are taken from here,
+    /// see `Reader::fields`.
     pub inner: &'a [u8],
-    /// Строка вместе с обёртками.
+    /// The line together with its envelopes.
     pub outer: &'a [u8],
     pub format: u8,
-    /// Дата и время, пока они лежат в разных полях, см. `settle`.
+    /// The date and the time while they are in different fields, see `settle`.
     pub day: Text<'a>,
     pub clock: Text<'a>,
 }
@@ -203,7 +205,8 @@ impl<'a> Record<'a> {
                 && (self.request || self.status != 0 || !self.method.is_empty()))
     }
 
-    /// Сколько полезных полей найдено: по этому числу выбирается формат. Порт на месте статуса и слово на месте адреса не считаются.
+    /// How many useful fields are found: the format is chosen by this number. A port at the place of the status and a
+    /// word at the place of the address do not count.
     pub fn richness(&self) -> u32 {
         let texts = [&self.host, &self.source, &self.message];
         texts.iter().filter(|t| !t.is_empty()).count() as u32
@@ -220,7 +223,7 @@ impl<'a> Record<'a> {
             + self.bad_request as u32
     }
 
-    /// Кладёт значение в поле по его роли. `false`: значение не может быть таким полем.
+    /// Puts a value into the field by its role. `false`: the value cannot be such a field.
     pub fn set(&mut self, role: Role, unit: Unit, value: Text<'a>, clock: &mut Clock) -> bool {
         let v = value.as_ref();
         let absent = is_none(v);
@@ -256,7 +259,7 @@ impl<'a> Record<'a> {
             Role::Url => self.target = value,
             Role::Query => self.query = value,
             Role::Size => self.size = number(v).unwrap_or(NO_SIZE),
-            // микро- и наносекунды без единицы бывают только целыми: по этому отличаются `%D` и `$request_time`
+            // microseconds and nanoseconds without a unit are always whole: this tells `%D` from `$request_time`
             Role::Duration
                 if matches!(unit, Unit::Micros | Unit::Nanos)
                     && v.contains(&b'.')
@@ -275,7 +278,7 @@ impl<'a> Record<'a> {
         true
     }
 
-    /// `GET /path HTTP/1.1`, без протокола тоже годится.
+    /// `GET /path HTTP/1.1`, without a protocol is fine too.
     fn set_request(&mut self, value: Text<'a>) -> bool {
         let v = value.as_ref();
         let method = memchr::memchr(b' ', v).unwrap_or(0);
@@ -301,14 +304,14 @@ impl<'a> Record<'a> {
         true
     }
 
-    /// Запроса и сообщения в строке не нашлось: показывается она вся.
+    /// There is neither a request nor a message in the line: all of it is shown.
     pub fn or_line(&mut self, line: &'a [u8]) {
         if !self.is_request() && self.message.is_empty() {
             self.message = Cow::Borrowed(line);
         }
     }
 
-    /// Статус и клиент без адреса и сообщения: сервер не смог прочитать запрос.
+    /// A status and a client without an address and a message: the server could not read the request.
     pub fn settle(&mut self) {
         self.bad_request |= self.target.is_empty()
             && self.message.is_empty()
@@ -316,7 +319,8 @@ impl<'a> Record<'a> {
             && !self.client.is_empty();
     }
 
-    /// `https://shop.example:443/a`: имя сервера уходит в своё поле; у всех строк одинаковое (`site`) убирается из адреса.
+    /// `https://shop.example:443/a`: the name of the server goes to its own field; the one that all lines share
+    /// (`site`) is removed from the address.
     pub fn split_site(&mut self, site: Option<&[u8]>) {
         let Some((name, path)) = authority(&self.target) else {
             return;
@@ -346,7 +350,7 @@ impl<'a> Record<'a> {
     }
 }
 
-/// Имя сервера в полном адресе и где начинается путь (`usize::MAX`: пути нет).
+/// The name of the server in a full address and where the path begins (`usize::MAX`: there is no path).
 pub fn authority(target: &[u8]) -> Option<(&[u8], usize)> {
     let start = if target.starts_with(b"http://") {
         7
@@ -365,7 +369,7 @@ pub fn authority(target: &[u8]) -> Option<(&[u8], usize)> {
     ))
 }
 
-/// Методы HTTP и WebDAV; номер в этой таблице хранится в записи, 0 это «нет» или незнакомый.
+/// Methods of HTTP and WebDAV; a record keeps the number in this table, 0 is "none" or an unknown one.
 pub const METHODS: [&str; 30] = [
     "",
     "GET",
@@ -399,7 +403,7 @@ pub const METHODS: [&str; 30] = [
     "QUERY",
 ];
 
-/// Номер `POST`: так отправляют пароль.
+/// The number of `POST`: this is how a password is sent.
 pub const POST: u8 = 2;
 
 pub fn method_id(method: &[u8]) -> u8 {
@@ -409,12 +413,12 @@ pub fn method_id(method: &[u8]) -> u8 {
         .unwrap_or(0) as u8
 }
 
-/// Похоже на метод: заглавные латинские буквы. Незнакомые тоже бывают.
+/// Looks like a method: capital Latin letters. There are unknown ones too.
 pub fn is_method(v: &[u8]) -> bool {
     (3..=16).contains(&v.len()) && v.iter().all(|c| c.is_ascii_uppercase() || *c == b'-')
 }
 
-/// Статус, который серверы действительно отдают: порт 443 на месте статуса это не статус.
+/// A status that servers really return: port 443 at the place of the status is not a status.
 pub fn is_status(status: u16) -> bool {
     matches!(status, 100..=103 | 200..=208 | 218 | 226 | 300..=308 | 400..=431 | 440 | 444 | 449..=451 | 456 | 460..=464 | 494..=499 | 500..=511 | 520..=530 | 561 | 598 | 599)
 }
@@ -427,7 +431,7 @@ pub fn number(v: &[u8]) -> Option<u64> {
     let mut value = 0u64;
     for &c in v {
         if !c.is_ascii_digit() {
-            // размеры вида 12.0 встречаются в JSON
+            // sizes like 12.0 occur in JSON
             return std::str::from_utf8(v)
                 .ok()?
                 .parse::<f64>()
@@ -440,19 +444,20 @@ pub fn number(v: &[u8]) -> Option<u64> {
     Some(value)
 }
 
-/// Единица, как её пишут рядом с числом.
+/// A unit as it is written beside a number.
 pub fn unit(text: &[u8]) -> Option<Unit> {
     match text {
         b"s" | b"sec" => Some(Unit::Seconds),
         b"ms" => Some(Unit::Millis),
-        // два разных знака «микро»
+        // two different signs for "micro"
         b"us" | b"\xc2\xb5s" | b"\xce\xbcs" => Some(Unit::Micros),
         b"ns" => Some(Unit::Nanos),
         _ => None,
     }
 }
 
-/// Длительность для `Row`, см. `pack`. Единица, написанная рядом с числом (`5ms`, `1m2.5s`), важнее единицы формата.
+/// A duration for `Row`, see `pack`. A unit written beside the number (`5ms`, `1m2.5s`) matters more than the unit of
+/// the format.
 pub fn duration(v: &[u8], unit: Unit) -> Option<u32> {
     let mut total = 0.0;
     let mut at = 0;
@@ -518,7 +523,8 @@ fn decimal(v: &[u8]) -> Option<f64> {
     std::str::from_utf8(v).ok()?.parse().ok()
 }
 
-/// Адрес без порта и без записи IPv4 внутри IPv6. Из списка X-Forwarded-For берётся первый.
+/// An address without the port and without the notation of IPv4 inside IPv6. The first one is taken from a list of
+/// X-Forwarded-For.
 pub fn client(value: Text<'_>) -> Text<'_> {
     let (from, to) = client_range(&value);
     match value {
@@ -552,7 +558,7 @@ fn client_range(v: &[u8]) -> (usize, usize) {
     (from, to)
 }
 
-/// Похоже на IPv4 или IPv6 (возможно, с портом).
+/// Looks like IPv4 or IPv6 (maybe with a port).
 pub fn is_ip(v: &[u8]) -> bool {
     let (from, to) = client_range(v);
     std::str::from_utf8(&v[from..to]).is_ok_and(|s| s.parse::<std::net::IpAddr>().is_ok())
@@ -570,11 +576,12 @@ pub fn level(v: &[u8]) -> Option<Level> {
         b"trace" | b"trc" | b"trce" | b"verbose" | b"vrb" | b"finest" | b"finer" | b"silly"
         | b"5" | b"10" => Level::Trace,
         b"debug" | b"dbg" | b"dbug" | b"fine" | b"debug1" | b"debug2" | b"debug3" | b"7"
-        | b"20" => Level::Debug,
+        | b"20" | b"." => Level::Debug,
         b"info" | b"inf" | b"information" | b"log" | b"note" | b"config" | b"system" | b"6"
         | b"30" => Level::Info,
-        b"notice" | b"ntc" => Level::Notice,
-        b"warn" | b"warning" | b"wrn" | b"4" | b"40" => Level::Warn,
+        // `*`, `#`, `.` are the levels of Redis
+        b"notice" | b"ntc" | b"*" => Level::Notice,
+        b"warn" | b"warning" | b"wrn" | b"4" | b"40" | b"#" => Level::Warn,
         b"error" | b"err" | b"eror" | b"severe" | b"fail" | b"e" | b"3" | b"50" => Level::Error,
         b"fatal" | b"ftl" | b"crit" | b"critical" | b"crt" | b"alert" | b"emerg" | b"emergency"
         | b"panic" | b"dpanic" | b"0" | b"1" | b"2" | b"60" => Level::Fatal,
@@ -586,21 +593,26 @@ pub fn level(v: &[u8]) -> Option<Level> {
     })
 }
 
-/// Что означает имя поля. Из нескольких подходящих полей записи берётся то, у которого меньше ранг.
+/// Rank of a field named in the format itself: it wins over the dictionary, however deep it is.
+const CHOSEN: u8 = u8::MAX;
+
+/// What the name of a field means. Of several fitting fields of a record the one with the lower rank is taken.
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub struct Alias {
     pub role: Role,
     pub rank: u8,
-    /// Единица длительности; `None`: дробь это секунды, целое миллисекунды.
+    /// The unit of a duration; `None`: a fraction is seconds, a whole number is milliseconds.
     pub unit: Option<Unit>,
-    /// Только на верхнем уровне JSON: внутри вложенных объектов слово значит другое.
+    /// Only on the top level of JSON: inside nested objects the word means something else.
     pub top: bool,
-    /// Второй смысл того же слова, если значение не подходит первому.
+    /// The second meaning of the same word, if the value does not fit the first one.
     pub other: Option<Role>,
+    /// Number of the field in `fields` of the format.
+    pub own: Option<u8>,
 }
 
 impl Alias {
-    /// Единица этого значения; `unit`: известная для всего формата.
+    /// The unit of this value; `unit`: known for the whole format.
     pub fn unit(&self, value: &[u8], unit: Option<Unit>) -> Unit {
         self.unit.or(unit).unwrap_or(if value.contains(&b'.') {
             Unit::Seconds
@@ -610,7 +622,7 @@ impl Alias {
     }
 }
 
-/// `Http-User_Agent` и `httpUserAgent` это одно и то же имя.
+/// `Http-User_Agent` and `httpUserAgent` are one and the same name.
 pub fn normalize<'b>(name: &[u8], buffer: &'b mut [u8; 64]) -> &'b [u8] {
     let mut len = 0;
     for &c in name {
@@ -622,12 +634,12 @@ pub fn normalize<'b>(name: &[u8], buffer: &'b mut [u8; 64]) -> &'b [u8] {
     &buffer[..len]
 }
 
-/// Имена из `fields.toml`.
-#[derive(Default)]
+/// Names from `fields.toml`.
+#[derive(Default, Clone)]
 pub struct Dictionary(HashMap<Box<[u8]>, Alias, foldhash::fast::FixedState>);
 
 impl Dictionary {
-    /// Добавляет имена; уже известное получает новый смысл.
+    /// Adds names; a known one gets the new meaning.
     pub fn extend(&mut self, words: &Words) -> Result<()> {
         let mut new: HashMap<Box<[u8]>, Alias, foldhash::fast::FixedState> = HashMap::default();
         for (&role, names) in words {
@@ -645,6 +657,7 @@ impl Dictionary {
                     unit: None,
                     top: false,
                     other: None,
+                    own: None,
                 };
                 for word in key.split(' ') {
                     match word {
@@ -672,6 +685,49 @@ impl Dictionary {
         Ok(())
     }
 
+    /// The dictionary of a format that says itself what its fields are: `client = "ClientHost"`. The names on the left are
+    /// those allowed in `line` (`variables`); any other name there is the user's own field.
+    pub fn with(
+        &self,
+        fields: &IndexMap<String, String>,
+        variables: &Dictionary,
+        unit: Option<Unit>,
+    ) -> Dictionary {
+        let mut all = self.clone();
+        for (number, (name, field)) in fields.iter().enumerate() {
+            let known = variables.find(name.as_bytes());
+            let usual = self.find(field.as_bytes());
+            let mut alias = match (known, usual) {
+                (Some(known), _) => Alias {
+                    role: known.role,
+                    rank: CHOSEN,
+                    unit: if name == "duration" {
+                        unit.or(usual.and_then(|a| a.unit))
+                    } else {
+                        known.unit
+                    },
+                    top: false,
+                    other: None,
+                    own: None,
+                },
+                // the user's own name does not take away what the field means by itself
+                (None, Some(usual)) => usual,
+                (None, None) => Alias {
+                    role: Role::Own,
+                    rank: 0,
+                    unit: None,
+                    top: false,
+                    other: None,
+                    own: None,
+                },
+            };
+            alias.own = Some(number as u8);
+            all.0
+                .insert(normalize(field.as_bytes(), &mut [0; 64]).into(), alias);
+        }
+        all
+    }
+
     pub fn get(&self, normal: &[u8]) -> Option<Alias> {
         self.0.get(normal).copied()
     }
@@ -681,7 +737,7 @@ impl Dictionary {
     }
 }
 
-/// Собирает запись из названных значений: из нескольких подходящих полей остаётся лучшее.
+/// Builds a record from named values: of several fitting fields the best one stays.
 pub struct Builder<'a> {
     pub record: Record<'a>,
     best: [u8; ROLES],
@@ -689,7 +745,7 @@ pub struct Builder<'a> {
 }
 
 impl<'a> Builder<'a> {
-    /// `unit`: чем измеряется длительность, название которой этого не говорит.
+    /// `unit`: what a duration is measured in when its name does not tell it.
     pub fn new(unit: Option<Unit>) -> Self {
         Builder {
             record: Record::default(),
@@ -698,7 +754,7 @@ impl<'a> Builder<'a> {
         }
     }
 
-    /// `depth`: чем глубже поле, тем меньше ему веры.
+    /// `depth`: the deeper a field, the less it is trusted.
     pub fn offer(&mut self, alias: Alias, depth: u8, value: Text<'a>, clock: &mut Clock) {
         let v = value.as_ref();
         if is_none(v) {
@@ -707,7 +763,7 @@ impl<'a> Builder<'a> {
         let digit = v[0].is_ascii_digit();
         let (mut role, mut unit) = (alias.role, alias.unit(v, self.unit));
         match role {
-            // роутер Heroku зовёт так время ответа: `service=12ms`
+            // the Heroku router calls the response time this: `service=12ms`
             Role::Source if digit && v.ends_with(b"ms") => {
                 (role, unit) = (Role::Duration, Unit::Millis)
             }
@@ -718,18 +774,21 @@ impl<'a> Builder<'a> {
                 }
             }
             Role::Request if !is_method(&v[..memchr::memchr(b' ', v).unwrap_or(0)]) => return,
-            // Monolog пишет и число 200, и слово INFO
+            // Monolog writes both the number 200 and the word INFO
             Role::Level if level(v).is_none() => return,
             Role::Status if !digit || v.len() != 3 => return,
             _ => {}
         }
-        let rank = alias.rank + depth * 4;
+        let rank = match alias.rank {
+            CHOSEN => 0,
+            rank => 1 + rank + depth * 4,
+        };
         if rank < self.best[role as usize] && self.record.set(role, unit, value, clock) {
             self.best[role as usize] = rank;
         }
     }
 
-    /// Готовая запись. Без адреса и без сообщения показывается вся строка.
+    /// A finished record. Without an address and a message the whole line is shown.
     pub fn finish(mut self, line: &'a [u8]) -> Record<'a> {
         self.record.settle();
         self.record.or_line(line);

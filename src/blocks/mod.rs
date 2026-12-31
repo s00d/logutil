@@ -1,6 +1,6 @@
-//! Из чего сложен экран. Вкладки описаны в `config/screens.toml` и `.logutil.toml`; здесь это описание, ответы на
-//! вопросы блоков (`answers`), страница с выбранным на ней (`page`) и ячейки таблиц (`table`). Рисует их `ui`,
-//! печатает `console`: одни и те же данные в двух видах.
+//! What the screen is made of. Tabs are described in `config/screens.toml` and `.logutil.toml`; here are that
+//! description, the answers to the questions of blocks (`answers`), a page with what is selected on it (`page`) and
+//! the cells of tables (`table`). `ui` draws them, `console` prints them: the same data in two views.
 
 pub mod answers;
 pub mod facts;
@@ -18,7 +18,7 @@ use table::Field;
 #[derive(Deserialize, Clone)]
 pub struct Tab {
     pub name: String,
-    /// Для экрана в 80 столбцов.
+    /// For a screen of 80 columns.
     #[serde(default)]
     pub short: String,
     pub layout: Layout,
@@ -26,7 +26,7 @@ pub struct Tab {
     pub blocks: IndexMap<String, Block>,
 }
 
-/// Блок или несколько: друг под другом, внутри рядом, и так далее.
+/// One block or several: one under another, inside side by side, and so on.
 #[derive(Deserialize, Clone)]
 #[serde(untagged)]
 pub enum Layout {
@@ -72,7 +72,7 @@ pub struct Block {
     pub regroup: bool,
 }
 
-/// Одно слово или несколько.
+/// One word or several.
 #[derive(Deserialize, Clone)]
 #[serde(untagged)]
 enum Words {
@@ -100,24 +100,24 @@ impl Block {
         self.show.unwrap_or(Show::Table)
     }
 
-    /// Поля таблицы: берётся первое, которое есть.
+    /// Fields of the table: the first one that exists is taken.
     pub fn fields(&self) -> &[String] {
         words(&self.table)
     }
 
-    /// Блоки, за выбором в которых следит этот.
+    /// Blocks whose selection this one follows.
     pub fn of(&self) -> &[String] {
         words(&self.of)
     }
 
-    /// По блоку можно ходить.
+    /// The keys can move in this block.
     pub fn is_active(&self) -> bool {
         matches!(self.show(), Show::Table | Show::Records | Show::Heatmap)
     }
 }
 
 impl Tab {
-    /// Вкладка из одного блока.
+    /// A tab of one block.
     pub fn single(block: Block) -> Tab {
         Tab {
             name: String::new(),
@@ -166,7 +166,7 @@ impl Tab {
         Ok(())
     }
 
-    /// Вкладку зовут так, как она подписана в журнале любого вида.
+    /// A tab is called as it is labelled in a log of any kind.
     pub fn is_named(&self, name: &str) -> bool {
         [false, true]
             .iter()
@@ -178,7 +178,7 @@ impl Tab {
     }
 }
 
-/// Подставляет в название то, что есть в журнале: `Top {who}` -> `Top clients` или `Top sources`.
+/// Puts into a title what the log has: `Top {who}` -> `Top clients` or `Top sources`.
 pub fn fill(text: &str, messages: bool, more: &[(&str, &str)]) -> String {
     let own = if messages {
         ["sources", "messages", "records", "levels"]

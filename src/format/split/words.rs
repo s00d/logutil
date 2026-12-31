@@ -1,12 +1,12 @@
-//! Строка незнакомого вида по словам: слова, значения в кавычках и скобках, пары `имя=значение`, столбцы.
-//! Значение без имени получает номер: `field 7`.
+//! A line of an unknown kind by words: words, values in quotes and brackets, `name=value` pairs, columns. A value
+//! without a name gets a number: `field 7`.
 
 use crate::format::{Each, unescape};
 
-/// Дальше слова не различаются: их места запоминаются битами.
+/// Words are not told apart any further: their places are remembered as bits.
 pub const WORDS: usize = 64;
 
-/// Слово, значение в кавычках или скобках, столбец между `|` или табуляциями.
+/// A word, a value in quotes or brackets, a column between `|` or tabs.
 #[derive(Clone, Copy)]
 pub struct Word<'a> {
     pub text: &'a [u8],
@@ -20,7 +20,7 @@ fn in_name(c: u8) -> bool {
     c.is_ascii_alphanumeric() || matches!(c, b'_' | b'-' | b'.')
 }
 
-/// Закрывающая кавычка: за ней разделитель. Если такой нет рядом, то первая не экранированная.
+/// The closing quote: a separator follows it. If there is none nearby, then the first one not escaped.
 fn closing(line: &[u8], from: usize) -> Option<usize> {
     let escaped = |at: usize| {
         line[from..at]
@@ -117,7 +117,7 @@ pub fn split(line: &[u8]) -> Vec<Word<'_>> {
                 .is_some_and(|c| c.is_ascii_digit() || matches!(c, b'-' | b'u'))
         };
         let mut end = word_end(from);
-        // список соседних серверов: `10.0.0.1:80, 10.0.0.2:80 : 10.0.0.3:80`
+        // a list of upstreams: `10.0.0.1:80, 10.0.0.2:80 : 10.0.0.3:80`
         while in_list(from) {
             let next = if line[end..].starts_with(b" : ") {
                 end + 3
@@ -151,7 +151,7 @@ pub fn split(line: &[u8]) -> Vec<Word<'_>> {
     found
 }
 
-/// Обычное слово: значит, рядом текст, а не столбцы.
+/// An ordinary word: so there is text beside it, not columns.
 pub fn is_prose(word: &Word) -> bool {
     word.bare
         && word
@@ -176,7 +176,7 @@ pub fn is_agent(text: &[u8]) -> bool {
         && !text[..slash].contains(&b'=')
 }
 
-/// То же для хвоста строки после `from`: известный формат кончился, а строка нет.
+/// The same for the tail of a line after `from`: the known format has ended and the line has not.
 pub fn tail(line: &[u8], from: usize, each: &mut Each) {
     rest(&split(line), |_, word| word.at < from, each);
 }
@@ -198,7 +198,7 @@ pub fn rest(words: &[Word], known: impl Fn(usize, &Word) -> bool, each: &mut Eac
     }
 }
 
-/// Хвост начинается с целого числа: тогда и число перед ним ничем не отличается от соседнего.
+/// The tail begins with a whole number: then the number before it differs in nothing from its neighbour.
 pub fn starts_with_integer(rest: &[u8]) -> bool {
     is_integer(
         rest.trim_ascii_start()

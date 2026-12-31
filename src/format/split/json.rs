@@ -1,19 +1,25 @@
-//! JSON за один проход без построения дерева.
+//! JSON in one pass, without building a tree.
 
 use crate::format::meaning::{Alias, Builder, Dictionary, Record, Role, Unit, normalize};
 use crate::format::{Each, time::Clock, unescape};
+use anyhow::{Result, ensure};
+use indexmap::IndexMap;
 use memchr::memmem::Finder;
 use std::borrow::Cow;
 use std::sync::Arc;
 
 pub struct Json {
-    /// Подстроки, по которым узнаётся программа. Пусто: подходит любой JSON.
-    marks: Vec<Finder<'static>>,
+    /// The first of `fields`: most lines of other programs are rejected by it at once.
+    first: Option<Finder<'static>>,
+    /// A bit for each of `fields`: a line of this program has them all. Zero: any JSON fits.
+    all: u64,
+    /// The user's own names of fields: the path in JSON and the name.
+    names: Arc<[(String, String)]>,
     unit: Option<Unit>,
     dictionary: Arc<Dictionary>,
 }
 
-/// Имя поля вместе с именами объектов, внутри которых оно стоит; всё, как записано в строке.
+/// The name of a field together with the names of the objects it stands in; everything as it is written in the line.
 struct Path<'a, 'p> {
     name: &'a [u8],
     outer: Option<&'p Path<'a, 'p>>,
@@ -21,9 +27,9 @@ struct Path<'a, 'p> {
 }
 
 enum Value<'a> {
-    /// Без кавычек, ещё экранированное.
+    /// Without quotes, still escaped.
     Text(&'a [u8]),
-    /// Число, true, null, список или объект целиком.
+    /// A number, true, null, a list or an object as a whole.
     Raw(&'a [u8]),
 }
 
@@ -51,7 +57,7 @@ impl<'a> Cursor<'a> {
         (self.peek()? == c).then(|| self.at += 1)
     }
 
-    /// Строка без кавычек, ещё экранированная.
+    /// A string without quotes, still escaped.
     fn string(&mut self) -> Option<&'a [u8]> {
         self.eat(b'"')?;
         let from = self.at;
@@ -65,7 +71,7 @@ impl<'a> Cursor<'a> {
         }
     }
 
-    /// Пропускает значение любой вложенности без рекурсии.
+    /// Skips a value of any depth without recursion.
     fn skip(&mut self) -> Option<()> {
         let mut open = 0usize;
         loop {
@@ -106,8 +112,8 @@ impl<'a> Cursor<'a> {
     }
 }
 
-/// Делит объект на поля. `enter`: входить ли в этот вложенный объект, или отдать его одним куском.
-/// `None`: JSON оборван или испорчен, поля до этого места уже отданы.
+/// Divides an object into fields. `enter`: whether to go into this nested object or give it out in one piece. `None`:
+/// the JSON is broken off or spoilt, the fields up to that place have been given out.
 fn split<'a>(
     line: &'a [u8],
     mut enter: impl FnMut(&Path<'a, '_>) -> bool,
@@ -154,27 +160,42 @@ fn object<'a>(
     }
 }
 
-/// Первая строка списка `["значение", ...]` и единственная ли она: так Caddy пишет заголовки.
+/// The first string of a list `["value", ...]` and whether it is the only one: this is how Caddy writes headers.
 fn first(list: &[u8]) -> Option<(&[u8], bool)> {
     let mut cursor = Cursor::new(list.strip_prefix(b"[")?);
     let text = cursor.string()?;
     Some((text, cursor.peek() == Some(b']')))
 }
 
-/// Глубже полезных для записи полей не бывает.
+/// Fields useful for a record are never deeper.
 const DEPTH: u8 = 3;
 
-/// Смысл уже встреченных полей. Программа пишет их почти в одном порядке, поэтому следующее обычно и стоит следующим.
+/// The meaning of the fields met before. A program writes them in almost one order, so the next one is usually the
+/// next here too.
 #[derive(Default)]
 pub struct Keys {
     known: Vec<(Tag, Vec<u8>, Option<Alias>)>,
     next: usize,
+    /// Whose meanings these are: formats have different dictionaries.
+    of: Option<Arc<Dictionary>>,
 }
 
-/// Глубина, длина, первая и последняя буквы имени: разные имена почти всегда различаются уже этим.
+/// Depth, length, first and last letters of a name: this alone almost always tells different names apart.
 type Tag = [u8; 4];
 
 impl Keys {
+    fn start(&mut self, dictionary: &Arc<Dictionary>) {
+        self.next = 0;
+        if !self
+            .of
+            .as_ref()
+            .is_some_and(|of| Arc::ptr_eq(of, dictionary))
+        {
+            self.known.clear();
+            self.of = Some(dictionary.clone());
+        }
+    }
+
     #[inline]
     fn alias(&mut self, path: &Path, dictionary: &Dictionary) -> Option<Alias> {
         let tag = [
@@ -187,7 +208,7 @@ impl Keys {
         let found = Some(self.next)
             .filter(|at| self.known.get(*at).is_some_and(is))
             .or_else(|| self.known.iter().position(is));
-        // в строках с большим числом разных полей помнить все незачем
+        // in lines with a great number of different fields there is no point in remembering all
         let at = match found {
             Some(at) => at,
             None if self.known.len() < 256 => {
@@ -207,7 +228,7 @@ impl Path<'_, '_> {
         std::iter::successors(Some(self), |path| path.outer).map(|path| path.name)
     }
 
-    /// Имена от внутреннего к внешнему через кавычку: внутри имени она всегда экранирована.
+    /// Names from the inner to the outer one through a quote: inside a name it is always escaped.
     fn joined(&self) -> Vec<u8> {
         self.outer().collect::<Vec<_>>().join(&b'"')
     }
@@ -238,10 +259,12 @@ impl Path<'_, '_> {
         names.reverse();
         let outer = names.concat();
         let full = dictionary.get(&[&outer, name].concat());
-        // в заголовках запроса остальные слова значат другое
+        // in the headers of a request the other words mean something else
         let headers = outer.ends_with(b"headers");
         let short = dictionary.get(name).filter(|a| {
-            !a.top
+            // `status` of the format is not `upstream.status`
+            a.own.is_none()
+                && !a.top
                 && name != b"name"
                 && (!headers
                     || matches!(
@@ -249,31 +272,76 @@ impl Path<'_, '_> {
                         Role::Agent | Role::Referer | Role::Host | Role::Size
                     ))
         });
-        // `req.headers.content-length` это размер запроса, а не ответа
+        // `req.headers.content-length` is the size of the request, not of the response
         let sent = outer.starts_with(b"req") || outer.ends_with(b"request");
         let alias = full
             .or(short)
-            .filter(|a| !(sent && a.role == Role::Size && a.rank > 0))?;
+            .filter(|a| !(sent && a.role == Role::Size && a.rank > 0 && a.own.is_none()))?;
         Some(alias)
     }
 }
 
 impl Json {
-    pub fn new(marks: &[String], unit: Option<Unit>, dictionary: Arc<Dictionary>) -> Self {
+    /// Any JSON.
+    pub fn any(unit: Option<Unit>, dictionary: Arc<Dictionary>) -> Self {
         Json {
-            marks: marks.iter().map(|m| Finder::new(m).into_owned()).collect(),
+            first: None,
+            all: 0,
+            names: Arc::new([]),
             unit,
             dictionary,
         }
     }
 
-    /// То же без примет программы: для строк, записанных чуть иначе.
+    /// JSON of one program; `fields`: what is taken from where, `client = "ClientHost"`.
+    pub fn new(
+        fields: &IndexMap<String, String>,
+        variables: &Dictionary,
+        unit: Option<Unit>,
+        dictionary: &Dictionary,
+    ) -> Result<Self> {
+        ensure!(fields.len() < 64, "there may be at most 63 fields");
+        let dictionary = dictionary.with(fields, variables, unit);
+        let own = |(name, path): &(&String, &String)| {
+            variables.find(name.as_bytes()).is_none() && name != path
+        };
+        Ok(Json {
+            // `log.level` is a name with a dot or a field inside `log`: both end the same way
+            first: fields.values().next().map(|path| {
+                let last = path.rsplit('.').next().unwrap_or_default();
+                Finder::new(&format!("{last}\"")).into_owned()
+            }),
+            all: (1 << fields.len()) - 1,
+            names: fields
+                .iter()
+                .filter(own)
+                .map(|(name, path)| (path.clone(), name.clone()))
+                .collect(),
+            unit,
+            dictionary: Arc::new(dictionary),
+        })
+    }
+
+    /// The same for lines of the program that lack some of the fields.
     pub fn general(&self) -> Json {
-        Json::new(&[], self.unit, self.dictionary.clone())
+        Json {
+            first: None,
+            all: 0,
+            names: self.names.clone(),
+            unit: self.unit,
+            dictionary: self.dictionary.clone(),
+        }
     }
 
     pub fn is_general(&self) -> bool {
-        self.marks.is_empty()
+        self.all == 0
+    }
+
+    pub fn fields(&self, line: &[u8], each: &mut Each) {
+        fields(line, &mut |path, value| {
+            let own = self.names.iter().find(|(known, _)| known == path);
+            each(own.map_or(path, |(_, name)| name), value)
+        });
     }
 
     pub fn parse<'a>(
@@ -282,12 +350,15 @@ impl Json {
         keys: &mut Keys,
         clock: &mut Clock,
     ) -> Option<Record<'a>> {
-        if line.first() != Some(&b'{') || self.marks.iter().any(|mark| mark.find(line).is_none()) {
+        if line.first() != Some(&b'{')
+            || self.first.as_ref().is_some_and(|f| f.find(line).is_none())
+        {
             return None;
         }
         let mut builder = Builder::new(self.unit);
-        keys.next = 0;
-        // заголовки ответа (resp_headers) только путают: там свои Date и Server
+        keys.start(&self.dictionary);
+        let mut seen = 0u64;
+        // the headers of the response (resp_headers) only confuse: they have a Date and a Server of their own
         let enter = |path: &Path| {
             path.depth < DEPTH && {
                 let start = path.name.get(..4).unwrap_or_default();
@@ -298,6 +369,12 @@ impl Json {
             let Some(alias) = keys.alias(path, &self.dictionary) else {
                 return;
             };
+            if let Some(number) = alias.own {
+                seen |= 1 << number;
+            }
+            if alias.role == Role::Own {
+                return;
+            }
             let value = match value {
                 Value::Text(text) => unescape(text),
                 Value::Raw(raw) if raw[0].is_ascii_digit() => Cow::Borrowed(raw),
@@ -308,14 +385,15 @@ impl Json {
             };
             builder.offer(alias, path.depth, value, clock);
         })?;
-        Some(builder.finish(line))
+        (seen & self.all == self.all).then(|| builder.finish(line))
     }
 }
 
-/// Глубже поля показываются одним куском JSON: рекурсия должна где-то кончиться.
+/// Deeper fields are shown as one piece of JSON: recursion must end somewhere.
 const DEEPEST: u8 = 64;
 
-/// Все поля по порядку: `request.method` -> `GET`. У обрезанного JSON видны поля до обрыва; ответ: дочитан ли он.
+/// All fields in order: `request.method` -> `GET`. A cut JSON shows the fields before the cut; returns whether it was
+/// read to the end.
 pub fn fields(line: &[u8], each: &mut Each) -> bool {
     split(
         line,
@@ -340,7 +418,7 @@ pub fn fields(line: &[u8], each: &mut Each) -> bool {
     .is_some()
 }
 
-/// С отступами, по строке на значение. `None`: это не целый JSON.
+/// With indents, one line for a value. `None`: this is not a whole JSON.
 pub fn pretty(text: &[u8]) -> Option<String> {
     let mut cursor = Cursor::new(text);
     if !matches!(cursor.peek()?, b'{' | b'[') || cursor.skip().is_none() || cursor.peek().is_some()
@@ -350,7 +428,7 @@ pub fn pretty(text: &[u8]) -> Option<String> {
     let mut cursor = Cursor::new(text);
     let mut out = Vec::with_capacity(text.len() * 2);
     let mut depth = 0usize;
-    // очень глубокая вложенность не должна съесть память отступами
+    // a very deep nesting must not eat the memory with indents
     let line = |out: &mut Vec<u8>, depth: usize| {
         out.push(b'\n');
         out.resize(out.len() + depth.min(20) * 2, b' ');
@@ -360,7 +438,7 @@ pub fn pretty(text: &[u8]) -> Option<String> {
         match c {
             b'"' => {
                 let value = unescape(cursor.string()?);
-                // значение с кавычками внутри остаётся экранированным, остальное читается как текст
+                // a value with quotes inside stays escaped, the others are read as text
                 if value
                     .iter()
                     .any(|c| matches!(c, b'"' | b'\\') || c.is_ascii_control())
@@ -405,12 +483,12 @@ pub fn pretty(text: &[u8]) -> Option<String> {
 mod tests {
     use super::*;
     use crate::config::Config;
-    use crate::format::time::Zone;
+    use crate::format::{Rule, time::Zone};
 
-    /// Наш проход и serde_json видят одни и те же строки: ключи, экранирование, вложенность.
+    /// Our pass and serde_json see the same strings: keys, escaping, nesting.
     #[test]
     fn agrees_with_serde_json() {
-        // маленький генератор случайных чисел: одинаковый при каждом запуске
+        // a small generator of random numbers: the same at every run
         let mut seed = 0x1234_5678_9abc_def0u64;
         let mut next = move |n: u64| {
             seed ^= seed << 13;
@@ -458,7 +536,7 @@ mod tests {
                     serde_json::Value::String(text) => {
                         out.push((format!("{prefix}{name}"), text.clone()))
                     }
-                    // заголовок в Caddy: список из одной строки показан как строка
+                    // a header in Caddy: a list of one string is shown as a string
                     serde_json::Value::Array(list) if list.len() == 1 && list[0].is_string() => out
                         .push((
                             format!("{prefix}{name}"),
@@ -482,7 +560,7 @@ mod tests {
                 "{text}"
             );
             assert_eq!(got, want, "{text}");
-            // обрезанный JSON не принимается
+            // a cut JSON is not accepted
             assert!(
                 !fields(&text.as_bytes()[..text.len() - 1], &mut |_, _| {}),
                 "{text}"
@@ -491,7 +569,7 @@ mod tests {
                 pretty(&text.as_bytes()[..text.len() - 1]).is_none(),
                 "{text}"
             );
-            // с отступами это тот же самый JSON
+            // with indents it is the very same JSON
             assert_eq!(
                 serde_json::from_str::<serde_json::Value>(&pretty(text.as_bytes()).unwrap())
                     .unwrap(),
@@ -505,13 +583,15 @@ mod tests {
     fn the_owner_example() {
         let line = br#"{"ClientAddr":"203.0.113.7:55036","ClientHost":"203.0.113.7","DownstreamContentSize":19,"DownstreamStatus":404,"Duration":30898,"OriginStatus":0,"RequestHost":"192.0.2.1","RequestMethod":"GET","RequestPath":"/","StartUTC":"2026-12-30T12:48:52.210977528Z","level":"info","msg":"","time":"2026-12-30T12:48:52Z"}"#;
         let mut clock = Clock::new(Zone::new(jiff::tz::TimeZone::UTC), 0);
-        let record = Json::new(
-            &["\"DownstreamStatus\"".to_string()],
-            Some(Unit::Nanos),
-            Config::built_in().dictionary,
-        )
-        .parse(line, &mut Keys::default(), &mut clock)
-        .unwrap();
+        let config = Config::built_in();
+        let format = config
+            .formats
+            .iter()
+            .find(|f| f.name == "traefik" && matches!(f.rule, Rule::Json(_)))
+            .unwrap();
+        let record = format
+            .parse(line, &mut Keys::default(), &mut clock)
+            .unwrap();
         assert!(record.is_request());
         assert_eq!(
             (

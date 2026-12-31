@@ -1,4 +1,5 @@
-//! Скорость разбора каждого журнала корпуса: `cargo bench`. Строки файла повторяются до 20 МБ, разбирает один поток.
+//! Speed of parsing each log of the corpus: `cargo bench`. The lines of a file are repeated up to 20 MB, one thread
+//! parses.
 
 use logutil::config::Config;
 use logutil::data::batch::Parser;
@@ -10,7 +11,7 @@ use std::time::Instant;
 const CHUNK: usize = 4 << 20;
 
 fn main() {
-    // второй параметр: сколько мегабайт разбирать, для профиля
+    // the second argument: how many megabytes to parse, for a profile
     let size = std::env::args()
         .nth(2)
         .and_then(|n| n.parse().ok())

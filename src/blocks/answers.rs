@@ -1,5 +1,5 @@
-//! Данные и всё, что о них спрашивают блоки. Готовые счётчики отвечают сразу, остальное считается в фоне: кто
-//! спрашивает, разницы не видит.
+//! The data and everything the blocks ask about it. Ready counters answer at once, the rest is counted in the
+//! background: the one who asks sees no difference.
 
 use crate::config::Config;
 use crate::data::load::Event;
@@ -15,15 +15,15 @@ pub struct Answers {
     pub config: Arc<Config>,
     pub zone: Zone,
     pub scratch: Scratch,
-    /// Длина таблиц, если она задана.
+    /// Length of the tables, if it is given.
     pub top: Option<usize>,
-    /// Ответы в фоне и нужен ли ещё каждый из них.
+    /// Answers in the background and whether each of them is still needed.
     views: Vec<(View, bool)>,
-    /// Пока ответа нет.
+    /// While there is no answer.
     nothing: Stats,
 }
 
-/// Список записей, от новых к старым.
+/// List of records, from new to old.
 #[derive(Clone, Copy)]
 pub enum Rows<'a> {
     All(u32),
@@ -59,7 +59,7 @@ impl Rows<'_> {
     }
 }
 
-/// Отвечают счётчики всего журнала.
+/// The counters of the whole log answer.
 fn is_whole(query: &Query) -> bool {
     query.conditions.is_empty()
         && query.text.is_empty()
@@ -83,7 +83,7 @@ impl Answers {
         let retract = matches!(event, Event::Retract(_));
         let rest = self.store.accept(event);
         if retract {
-            // записи убраны: отобранное считается заново
+            // records were removed: the selection is counted again
             self.views
                 .iter_mut()
                 .for_each(|(view, _)| view.restart(&self.store));
@@ -91,7 +91,7 @@ impl Answers {
         rest
     }
 
-    /// Начинает считать, если ещё не начато. Ответ: есть ли что показать.
+    /// Starts counting if it has not started yet. Returns whether there is anything to show.
     pub fn ask(&mut self, query: &Query) -> bool {
         if is_whole(query) {
             return true;
@@ -110,7 +110,7 @@ impl Answers {
     }
 
     fn find(&self, query: &Query) -> Option<usize> {
-        // ответ со счётчиками содержит и список
+        // an answer with counters contains the list too
         let suits = |own: &Query| {
             own.want == query.want || query.want == Want::List && own.want == Want::Stats
         };
@@ -145,7 +145,7 @@ impl Answers {
         &self.nothing
     }
 
-    /// Растёт с каждым изменением ответа.
+    /// Grows with every change of the answer.
     pub fn version(&self, query: &Query) -> u64 {
         if is_whole(query) {
             self.store.version
@@ -162,7 +162,7 @@ impl Answers {
         self.views.iter().any(|(view, _)| view.busy())
     }
 
-    /// Забирает готовое. Ответ: изменилось ли что-нибудь.
+    /// Takes what is ready. Returns whether anything changed.
     pub fn update(&mut self) -> bool {
         let mut changed = false;
         self.views
@@ -171,14 +171,14 @@ impl Answers {
         changed
     }
 
-    /// Ждёт всех ответов: для печати.
+    /// Waits for all answers: for printing.
     pub fn wait(&mut self) {
         self.views
             .iter_mut()
             .for_each(|(view, _)| view.wait(&self.store));
     }
 
-    /// Забывает ответы, о которых больше не спрашивают.
+    /// Forgets the answers nobody asks for any more.
     pub fn sweep(&mut self) {
         self.views.retain_mut(|(_, used)| std::mem::take(used));
     }

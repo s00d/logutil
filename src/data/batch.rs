@@ -1,4 +1,4 @@
-//! Кусок файла -> записи со своими номерами строк и своими счётчиками. Выполняется в рабочих потоках.
+//! A chunk of the file -> records with their own numbers of strings and their own counters. Runs in worker threads.
 
 use super::names::Names;
 use super::row::{Column, Kind, Row};
@@ -10,12 +10,12 @@ use std::sync::Arc;
 
 #[derive(Default)]
 pub struct Batch {
-    /// Строки в самом начале, которые могут продолжать запись из предыдущей пачки.
+    /// Lines at the very beginning that may continue a record of the previous batch.
     pub orphans: Vec<Row>,
     pub rows: Vec<Row>,
     pub names: Names,
     pub stats: Stats,
-    /// Сколько байт файла здесь прочитано.
+    /// How many bytes of the file are read here.
     pub bytes: u64,
 }
 
@@ -40,7 +40,7 @@ impl Parser {
         }
     }
 
-    /// `data` это целые строки, `base` это смещение первой из них.
+    /// `data` is whole lines, `base` is the offset of the first one.
     pub fn parse(&mut self, data: &[u8], base: u64) -> Batch {
         let mut batch = Batch {
             bytes: data.len() as u64,
@@ -49,7 +49,7 @@ impl Parser {
         let mut known = Known::default();
         let mut at = 0;
         let long = self.reader.is_long();
-        // в начале файла, пока не было ни одной записи со временем
+        // at the beginning of the file, while there has been no record with a time
         let mut early = base == 0;
         while at < data.len() {
             let from = at;
@@ -66,10 +66,10 @@ impl Parser {
             } else {
                 line.into()
             };
-            // BOM не бывает нигде, кроме начала файла
+            // BOM is found only at the beginning of a file
             let line = whole.strip_prefix(b"\xef\xbb\xbf").unwrap_or(&whole);
             match self.reader.read(line, &mut self.scratch, &mut self.clock) {
-                // `INFO: ...` среди записей со временем это вторая строка такой записи
+                // `INFO: ...` among records with a time is the second line of such a record
                 Parsed::Record(record) if early || Some(record.format) != self.reader.starting => {
                     early &= Some(record.format) == self.reader.starting;
                     let mut row = Row::new(offset, len, Kind::Message);
@@ -99,11 +99,11 @@ impl Parser {
     }
 }
 
-/// Что уже известно об адресах и агентах этой пачки.
+/// What is already known about the addresses and agents of this batch.
 #[derive(Default)]
 struct Known {
     urls: Vec<u16>,
-    /// Бот и признаки атаки.
+    /// The bot and the signs of an attack.
     agents: Vec<(u16, u16)>,
 }
 
@@ -149,7 +149,7 @@ impl Known {
                     .push(checks.attacks.target(path, decoded) | checks.attacks.login(path));
             }
             row.flags |= self.urls[id - 1];
-            // признак бывает и на стыке пути и запроса
+            // a sign may also lie across the path and the query
             if !record.query.is_empty() {
                 row.flags |= checks
                     .attacks
@@ -159,7 +159,7 @@ impl Known {
             }
         } else {
             row.verb = record.level as u8;
-            // адрес клиента важнее имени модуля только там, где модуля нет
+            // the client's address matters more than the name of the module only where there is no module
             row.who = names[Column::Source].intern(if record.source.is_empty() {
                 &record.client
             } else {
@@ -173,7 +173,7 @@ impl Known {
 
 pub const BAD_REQUEST: &[u8] = b"(bad request)";
 
-/// Сообщение без хвоста `key=value key=value`: данные не должны делать одинаковые события разными.
+/// The message without its tail `key=value key=value`: data must not make equal events different.
 fn without_pairs(message: &[u8]) -> &[u8] {
     let message = &message[..message.len().min(TEMPLATE * 2)];
     for equals in memchr::memchr_iter(b'=', message).take(3) {
@@ -185,10 +185,10 @@ fn without_pairs(message: &[u8]) -> &[u8] {
     message
 }
 
-/// Длиннее этого сообщения уже не различаются.
+/// Longer messages are not told apart any more.
 const TEMPLATE: usize = 200;
 
-/// Шаблон сообщения: числа, идентификаторы и значения в кавычках заменяются, чтобы одинаковые события сложились.
+/// The template of a message: numbers, identifiers and quoted values are replaced so that equal events add up.
 pub fn collapse(message: &[u8], out: &mut Vec<u8>) {
     out.clear();
     let message = &message[..memchr::memchr(b'\n', message).unwrap_or(message.len())];
@@ -212,7 +212,7 @@ pub fn collapse(message: &[u8], out: &mut Vec<u8>) {
             let digits = word.iter().any(u8::is_ascii_digit);
             let hex = len >= 8 && digits && word.iter().all(u8::is_ascii_hexdigit);
             if hex || word[0].is_ascii_digit() {
-                // `10.0.0.1:80`, `2026-12-31` и `1,234` это одно число
+                // `10.0.0.1:80`, `2026-12-31` and `1,234` are one number
                 if !matches!(out[..], [.., b'#', b'.' | b':' | b'-' | b',']) {
                     out.push(b'#');
                 } else {
@@ -239,7 +239,7 @@ pub fn collapse(message: &[u8], out: &mut Vec<u8>) {
     while out.last().is_some_and(u8::is_ascii_whitespace) {
         out.pop();
     }
-    // не резать букву пополам
+    // do not cut a letter in half
     while std::str::from_utf8(out).is_err_and(|e| e.error_len().is_none()) {
         out.pop();
     }

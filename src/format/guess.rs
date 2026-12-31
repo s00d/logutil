@@ -1,5 +1,5 @@
-//! Строки незнакомого вида: время ищется по форме, уровень и источник по положению, HTTP-запрос по методу.
-//! Так читается любой журнал приложения, остаток строки становится сообщением.
+//! Lines of an unknown kind: the time is found by its look, the level and the source by their place, an HTTP request
+//! by its method. Any application log is read this way, the rest of the line becomes the message.
 
 use super::columns::{self, Layout};
 use super::meaning::{self, Dictionary, Level, NO_DURATION, NO_TIME, Record};
@@ -13,26 +13,26 @@ use std::sync::Arc;
 
 pub const NAME: &str = "app log";
 
-/// С чего начинается запись; остальные строки продолжают предыдущую.
+/// What a record begins with; the other lines continue the previous one.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Anchor {
     Time,
     Level,
-    /// Каждая строка сама по себе: текст без времени или строка из обёртки.
+    /// Each line is on its own: text without a time or a line from an envelope.
     Any,
 }
 
 pub struct Guess {
     anchor: Anchor,
-    /// Столбцы журнала запросов, найденные по образцу файла.
+    /// Columns of a request log found by a sample of the file.
     layout: Option<Layout>,
     json: Json,
     dictionary: Arc<Dictionary>,
-    /// Тексты внутри сообщений, рядом с которыми стоит известное значение.
+    /// Texts inside messages beside which a known value stands.
     inside: Arc<Vec<Template>>,
 }
 
-/// Где в строке может стоять время: дальше это уже текст сообщения.
+/// Where in a line the time may stand: further on it is the text of the message.
 const TIME_WITHIN: usize = 72;
 
 fn boundary(c: u8) -> bool {
@@ -42,9 +42,9 @@ fn boundary(c: u8) -> bool {
     )
 }
 
-/// Время в начале строки: позиция, длина, значение.
+/// The time at the beginning of a line: position, length, value.
 pub fn locate(line: &[u8], clock: &mut Clock) -> Option<(usize, usize, i64)> {
-    // отступ бывает у продолжений; у записи не больше двух пробелов
+    // continuations have an indent; a record has no more than two spaces
     if line.starts_with(b"\t") || line.starts_with(b"   ") {
         return None;
     }
@@ -71,7 +71,7 @@ pub fn locate(line: &[u8], clock: &mut Clock) -> Option<(usize, usize, i64)> {
             continue;
         }
         if let Some((time, len)) = clock.parse_at(&line[at..]) {
-            // голое число это время, только если с него начинается строка
+            // a bare number is a time only if the line begins with it
             let number = line[at..at + len]
                 .iter()
                 .all(|c| c.is_ascii_digit() || *c == b'.');
@@ -106,7 +106,7 @@ pub fn starts_with_level(line: &[u8]) -> bool {
             || line[..len].iter().all(u8::is_ascii_uppercase))
 }
 
-/// Уровень, названный в тексте: `ERROR`, `[warn]`, `error:`.
+/// A level named in the text: `ERROR`, `[warn]`, `error:`.
 pub fn level_in(text: &[u8]) -> Level {
     let text = &text[..text.len().min(100)];
     let mut at = 0;
@@ -167,7 +167,12 @@ fn numeric(word: &[u8]) -> bool {
             .all(|c| c.is_ascii_digit() || matches!(c, b'#' | b':' | b'.' | b'*'))
 }
 
-/// Код сообщения: `MY-010116`.
+/// `1#1:` of nginx, process and thread.
+fn connection(word: &[u8]) -> bool {
+    word.ends_with(b":") && word.contains(&b'#') && numeric(word)
+}
+
+/// The code of a message: `MY-010116`.
 fn is_code(word: &[u8]) -> bool {
     let dash = memchr::memchr(b'-', word).unwrap_or(0);
     dash > 1
@@ -176,14 +181,13 @@ fn is_code(word: &[u8]) -> bool {
         && word[dash + 1..].iter().all(u8::is_ascii_digit)
 }
 
-/// Между временем и сообщением стоят уровень, поток, номер процесса, имя модуля в любом порядке.
-/// Ответ: где начинается сообщение.
-fn header<'a>(text: &'a [u8], record: &mut Record<'a>) -> usize {
+/// Between the time and the message stand the level, the thread, the process number and the module name in any order.
+/// Returns where the message begins. `named`: the module is known already.
+fn header<'a>(text: &'a [u8], mut named: bool, record: &mut Record<'a>) -> usize {
     let mut at = 0;
-    let mut named = false;
     let mut dashed = false;
     for _ in 0..10 {
-        // `--initialize` это уже слово сообщения
+        // `--initialize` is already a word of the message
         let option = |i: usize| {
             text[i..].starts_with(b"--") && text.get(i + 2).is_some_and(u8::is_ascii_alphabetic)
         };
@@ -230,7 +234,7 @@ fn header<'a>(text: &'a [u8], record: &mut Record<'a>) -> usize {
                 record.level = meaning::level(&inside[colon + 1..]).unwrap_or(Level::None);
                 record.source = Cow::Borrowed(&inside[..colon]);
             } else if first == b'[' && is_code(inside) {
-                // MySQL: `[MY-010116]`, имя подсистемы стоит дальше
+                // MySQL: `[MY-010116]`, the name of the subsystem stands further on
             } else if first == b'{' && !inside.is_empty() && !identifier(inside) {
                 return at;
             } else if record.source.is_empty()
@@ -258,7 +262,7 @@ fn header<'a>(text: &'a [u8], record: &mut Record<'a>) -> usize {
             && let Some(level) =
                 meaning::level(bare).filter(|_| bare.len() > 2 || word.len() == bare.len())
         {
-            // `Error: something` после имени модуля это уже текст
+            // `Error: something` after the module name is already text
             if bare.len() > 1 || bare[0].is_ascii_uppercase() {
                 record.level = level;
                 at += len;
@@ -314,12 +318,8 @@ fn header<'a>(text: &'a [u8], record: &mut Record<'a>) -> usize {
             at += len;
             continue;
         }
-        // nginx: после `1#1:` всегда сообщение
-        if record.level != Level::None
-            && word.ends_with(b":")
-            && word.contains(&b'#')
-            && numeric(bare)
-        {
+        // nginx: after `1#1:` always comes the message
+        if record.level != Level::None && connection(word) {
             return at + len;
         }
         if let Some(len) =
@@ -358,7 +358,8 @@ fn header<'a>(text: &'a [u8], record: &mut Record<'a>) -> usize {
             && (titled || separated || next_level)
             && !word.contains(&b'=')
         {
-            // слово с двоеточием без уровня рядом может быть началом сообщения: в нём оно тоже остаётся понятным источником
+            // a word with a colon and no level beside it may be the beginning of the message: there it stays a clear
+            // source too
             if record.source.is_empty() || !titled {
                 record.source = Cow::Borrowed(
                     bare.strip_suffix(b"]")
@@ -376,7 +377,8 @@ fn header<'a>(text: &'a [u8], record: &mut Record<'a>) -> usize {
     at
 }
 
-/// Имя с пояснением в скобках: `Access(user directories): `, `default.t (d214) (SelectExecutor): `. Ответ: его длина.
+/// A name with an explanation in brackets: `Access(user directories): `, `default.t (d214) (SelectExecutor): `.
+/// Returns its length.
 fn explained(rest: &[u8]) -> Option<usize> {
     let mut at = rest
         .iter()
@@ -394,7 +396,8 @@ fn explained(rest: &[u8]) -> Option<usize> {
     (groups > 0 && rest[at..].starts_with(b": ")).then_some(at)
 }
 
-/// Kafka пишет класс в конце: `Starting controller (kafka.server.ControllerServer)`. Ответ: где кончается сообщение, и класс.
+/// Kafka writes the class at the end: `Starting controller (kafka.server.ControllerServer)`. Returns where the
+/// message ends, and the class.
 fn trailing_class(message: &[u8]) -> Option<(usize, &[u8])> {
     let inside = message.strip_suffix(b")")?;
     let open = memmem::rfind(inside, b" (")?;
@@ -418,7 +421,7 @@ impl Guess {
         Guess {
             anchor,
             layout,
-            json: Json::new(&[], None, dictionary.clone()),
+            json: Json::any(None, dictionary.clone()),
             dictionary,
             inside,
         }
@@ -436,20 +439,20 @@ impl Guess {
     ) -> Option<Record<'a>> {
         let mut record = Record::default();
         let mut text = line;
-        // имя до времени (`[Nest]`) хуже имени после него
+        // a name before the time (`[Nest]`) is worse than a name after it
         let mut early = Cow::Borrowed(&line[..0]);
         if self.anchor == Anchor::Level && !starts_with_level(line) {
             return None;
         }
         if let Some((at, len, time)) = locate(line, clock) {
             record.time = time;
-            // уровень и источник могут стоять и до времени; у klog уровень это сама первая буква
-            header(&line[..at], &mut record);
+            // the level and the source may stand before the time too; for klog the level is the first letter itself
+            header(&line[..at], false, &mut record);
             early = std::mem::take(&mut record.source);
             let klog = at == 1 && line[0].is_ascii_uppercase();
             text = &line[at + len..];
             if klog {
-                // номер потока
+                // the number of the thread
                 text = text.trim_ascii_start();
                 text = &text[text.iter().take_while(|c| c.is_ascii_digit()).count()..];
             }
@@ -458,7 +461,7 @@ impl Guess {
         }
         if columns::is_possible(line, self.layout.as_ref()) {
             let mut probe = Record::default();
-            header(text, &mut probe);
+            header(text, false, &mut probe);
             let leveled = record.level != Level::None || probe.level != Level::None;
             if let Some(found) =
                 columns::parse(line, self.layout.as_ref(), &self.dictionary, leveled)
@@ -470,11 +473,44 @@ impl Guess {
                 });
             }
         }
-        let at = if self.anchor == Anchor::Any && record.time == NO_TIME {
-            0
+        let named = self.anchor != Anchor::Any || record.time != NO_TIME;
+        let at = if named {
+            header(text, false, &mut record)
         } else {
-            header(text, &mut record)
+            0
         };
+        self.message(text, at, early, &mut record, keys, clock);
+        Some(record)
+    }
+
+    /// A line of a ready format: what it does not name is found in the message.
+    pub fn complete<'a>(
+        &self,
+        line: &'a [u8],
+        record: &mut Record<'a>,
+        keys: &mut Keys,
+        clock: &mut Clock,
+    ) {
+        if let Cow::Borrowed(text) = record.message {
+            let before = line[..line.len() - text.len().min(line.len())].trim_ascii_end();
+            let own = before.rsplit(|c| *c == b' ').next().is_some_and(connection);
+            // after `1#1:` of nginx come the words of the message; a module that is named already is not looked for again
+            let named = record.level != Level::None && !record.source.is_empty();
+            let at = if own { 0 } else { header(text, named, record) };
+            self.message(text, at, Cow::Borrowed(b""), record, keys, clock);
+        }
+    }
+
+    /// The message, that begins at `at`, and the fields inside it.
+    fn message<'a>(
+        &self,
+        text: &'a [u8],
+        at: usize,
+        early: Cow<'a, [u8]>,
+        record: &mut Record<'a>,
+        keys: &mut Keys,
+        clock: &mut Clock,
+    ) {
         if record.level == Level::None {
             record.level = level_in(&text[at..]);
         }
@@ -491,7 +527,7 @@ impl Guess {
         } else {
             message
         });
-        self.tail(message, &mut record, keys, clock);
+        self.tail(message, record, keys, clock);
         for known in self.inside.iter() {
             let mut found = Record::default();
             if let Some(at) = known.lead.find(message)
@@ -508,10 +544,9 @@ impl Guess {
                 }
             }
         }
-        Some(record)
     }
 
-    /// JSON или пары `ключ=значение` в хвосте сообщения (Caddy console, winston, Laravel, межсетевые экраны).
+    /// JSON or `key=value` pairs in the tail of a message (Caddy console, winston, Laravel, firewalls).
     fn tail<'a>(
         &self,
         message: &'a [u8],
@@ -552,13 +587,13 @@ impl Guess {
         if record.level == Level::None {
             record.level = extra.level;
         }
-        // одинаковые сообщения с разными данными должны попасть в одну группу
+        // equal messages with different data must get into one group
         if let Some(at) = cut.filter(|at| *at > 0) {
             record.message = Cow::Borrowed(message[..at].trim_ascii_end());
         }
     }
 
-    /// Поля, которым в записи нет места, каждое под своим именем.
+    /// Fields that have no place in a record, each under its own name.
     pub fn fields(&self, record: &Record, clock: &mut Clock, each: &mut Each) {
         let line = record.inner;
         if record.request {
@@ -569,8 +604,8 @@ impl Guess {
     }
 }
 
-/// JSON или пары `ключ=значение` из любого места строки.
-fn inner_fields(line: &[u8], each: &mut Each) {
+/// JSON or `key=value` pairs from any place of the line.
+pub fn inner_fields(line: &[u8], each: &mut Each) {
     match memmem::find(line, b"{\"").filter(|_| line.trim_ascii_end().ends_with(b"}")) {
         Some(at) => {
             json::fields(&line[at..], each);
@@ -599,7 +634,8 @@ mod tests {
             .unwrap_or_else(|| panic!("{line}"))
     }
 
-    /// Строка с уровнем это запись приложения, даже если в ней есть метод и адрес: статус в ней не выдумывается.
+    /// A line with a level is a record of an application, even if it has a method and an address: no status is made
+    /// up for it.
     #[test]
     fn a_level_makes_it_a_message() {
         for line in [
@@ -616,7 +652,7 @@ mod tests {
         }
     }
 
-    /// Время, уровень, источник и сообщение в журналах десятка разных программ.
+    /// Time, level, source and message in logs of a dozen different programs.
     #[test]
     fn application_logs() {
         for (line, level, source, message) in [

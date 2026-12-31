@@ -1,5 +1,5 @@
-//! Всё, что программа знает о форматах, полях, ботах и атаках. Встроенные списки лежат в `config/*.toml`, свои
-//! пользователь пишет в один файл `.logutil.toml`; читаются они одинаково и складываются здесь.
+//! Everything the program knows about formats, fields, bots and attacks. The built-in lists are in `config/*.toml`,
+//! users write their own into one file `.logutil.toml`; they are read the same way and put together here.
 
 use crate::blocks::Tab;
 use crate::checks::attacks::{self, Attacks};
@@ -12,7 +12,7 @@ use crate::format::{Format, Layout, Origin, Rule, servers};
 use anyhow::{Result, bail, ensure};
 use indexmap::IndexMap;
 use serde::Deserialize;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use toml::Spanned;
 
@@ -24,10 +24,10 @@ const BUILT_IN: [(&str, &str); 5] = [
     ("screens.toml", include_str!("../config/screens.toml")),
 ];
 
-/// Как называется файл пользователя.
+/// The name of the user's file.
 pub const FILE: &str = ".logutil.toml";
 
-/// Один файл: в нём может быть любая часть настроек.
+/// One file: it may have any part of the settings.
 #[derive(Deserialize, Default)]
 #[serde(default, deny_unknown_fields)]
 struct File {
@@ -47,7 +47,7 @@ struct File {
     stream: Vec<String>,
 }
 
-/// Страницы входа: где подозрительна сама отправка формы, где только отказ, и что не считается.
+/// Login pages: where sending the form is suspicious by itself, where only a refusal is, and what does not count.
 #[derive(Deserialize, Default)]
 #[serde(default, deny_unknown_fields)]
 pub struct Logins {
@@ -59,7 +59,7 @@ pub struct Logins {
 #[derive(Deserialize)]
 #[serde(default)]
 struct Section<K: std::hash::Hash + Eq, V> {
-    /// Встроенный список не нужен.
+    /// The built-in list is not needed.
     replace: bool,
     #[serde(flatten)]
     parts: IndexMap<K, V>,
@@ -76,7 +76,7 @@ impl<K: std::hash::Hash + Eq, V> Default for Section<K, V> {
 
 pub type Words = IndexMap<Role, Names>;
 
-/// Имена поля: просто список или списки по важности.
+/// Names of a field: just a list or lists by importance.
 #[derive(Deserialize)]
 #[serde(untagged)]
 pub enum Names {
@@ -84,7 +84,7 @@ pub enum Names {
     Ranks(IndexMap<String, Vec<String>>),
 }
 
-/// Бот: имя, оно же примета, или имя с другими приметами.
+/// A bot: a name that is also its sign, or a name with other signs.
 #[derive(Deserialize, Clone)]
 #[serde(untagged)]
 pub enum Bot {
@@ -116,27 +116,45 @@ struct Entry {
     line: Option<String>,
     before: Option<String>,
     lines: Option<Vec<String>>,
-    json: Option<Vec<String>>,
+    json: bool,
+    /// What is taken from where in JSON.
+    fields: IndexMap<String, String>,
     from: Option<PathBuf>,
     logfmt: bool,
-    text: bool,
     duration: Option<Unit>,
     time: Option<String>,
 }
 
-/// Откуда читать настройки. В тестах это всегда свои файлы, а не те, что лежат у разработчика.
+/// Where to read the settings from. In tests these are always their own files, not the ones the developer has.
 pub struct Places {
-    /// Файлы пользователя, важный последним.
+    /// The user's files, the important one last.
     pub files: Vec<PathBuf>,
-    /// Настройки серверов.
+    /// Settings of the servers.
     pub servers: Vec<PathBuf>,
 }
 
 impl Places {
-    pub fn usual() -> Self {
-        let home = std::env::home_dir().map(|home| home.join(FILE));
-        let here = std::env::current_dir().map(|here| here.join(FILE)).ok();
-        let mut files: Vec<PathBuf> = home.into_iter().chain(here).collect();
+    /// The home file and the project file: the nearest one up from the current folder, and if there is none, up from
+    /// the log.
+    pub fn usual(log: Option<&Path>) -> Self {
+        let home = std::env::home_dir();
+        let here = std::env::current_dir().ok();
+        // a project is never above the home folder, and the file of the home folder is read anyway
+        let up = |from: &Path| {
+            from.ancestors()
+                .take_while(|dir| Some(*dir) != home.as_deref())
+                .map(|dir| dir.join(FILE))
+                .find(|file| file.is_file())
+        };
+        let project = here.as_deref().and_then(up).or_else(|| {
+            let log = log?;
+            let dir = if log.is_dir() { log } else { log.parent()? };
+            // `a.log` without a folder is in the current one, which has been looked through already
+            up(&dir.canonicalize().ok()?)
+        });
+        let project = project.or_else(|| here.map(|here| here.join(FILE)));
+        let mut files: Vec<PathBuf> = home.map(|home| home.join(FILE)).into_iter().collect();
+        files.extend(project);
         files.dedup();
         Places {
             files,
@@ -146,38 +164,38 @@ impl Places {
 }
 
 pub struct Config {
-    /// Важные раньше: свои, из настроек серверов, встроенные.
+    /// Important ones first: the user's own, from server settings, built-in.
     pub formats: Vec<Arc<Format>>,
     pub dictionary: Arc<Dictionary>,
     pub inside: Arc<Vec<Template>>,
     pub checks: Arc<Checks>,
-    /// Слова, которыми спрашивают о полях: `ip` это `client`.
+    /// Words people ask about fields with: `ip` is `client`.
     asked: Dictionary,
-    /// Вкладки по порядку и окно подробностей.
+    /// Tabs in order and the details window.
     pub tabs: Vec<Arc<Tab>>,
     pub details: Arc<Tab>,
-    /// Что значат коды ответов.
+    /// What response codes mean.
     codes: IndexMap<String, String>,
-    /// Какие ещё поля показывает `-f` в каждой строке.
+    /// Which other fields `-f` shows in each line.
     pub stream: Vec<String>,
-    /// Параметры запуска из файлов пользователя и где они записаны, важные последними.
+    /// Launch options from the user's files and where they are written, important ones last.
     pub options: Vec<(String, Options)>,
-    /// Что не так в файлах пользователя: файл, строка и причина.
+    /// What is wrong in the user's files: file, line and reason.
     pub problems: Vec<String>,
-    /// Файлы пользователя, которые прочитаны, и все места, где они искались.
+    /// The user's files that were read and all places where they were looked for.
     pub read: Vec<PathBuf>,
     pub searched: Vec<PathBuf>,
 }
 
-/// Формат, каким он записан, и откуда он.
+/// A format as it is written and where it is from.
 struct Written {
     entry: Entry,
     origin: Origin,
-    /// `файл:строка`
+    /// `file:line`
     place: String,
 }
 
-/// То, из чего складываются настройки, пока файлы читаются один за другим.
+/// What the settings are put together from while the files are read one after another.
 #[derive(Default)]
 struct Parts {
     base: IndexMap<String, String>,
@@ -186,7 +204,7 @@ struct Parts {
     fields: Dictionary,
     variables: Dictionary,
     asked: Dictionary,
-    /// Вид и сам бот; верхние важнее.
+    /// The kind and the bot itself; the upper ones matter more.
     bots: Vec<(String, Bot)>,
     attacks: IndexMap<String, Vec<String>>,
     logins: Logins,
@@ -198,7 +216,7 @@ struct Parts {
 }
 
 impl Parts {
-    /// Добавляет файл: его записи важнее прежних.
+    /// Adds a file: its entries matter more than the previous ones.
     fn add(&mut self, text: &str, place: &str, origin: Origin) -> Result<(), String> {
         let line = |at: usize| {
             format!(
@@ -265,10 +283,18 @@ impl Parts {
         self.logins.except.extend(file.logins.except);
         self.codes.extend(file.codes);
         self.stream.extend(file.stream);
-        self.options.extend(
-            file.options
-                .map(|options| (line(options.span().start), options.into_inner())),
-        );
+        if let Some(options) = file.options {
+            let place = line(options.span().start);
+            let mut options = options.into_inner();
+            // the path of the log is counted from the file it is written in, wherever the program is started
+            if let (Some(log), Origin::User(path)) = (&mut options.file, &origin)
+                && log.as_os_str() != "-"
+                && let Some(dir) = path.parent()
+            {
+                *log = dir.join(&*log);
+            }
+            self.options.push((place, options));
+        }
         for tab in file.tab {
             let place = line(tab.span().start);
             let tab = tab.into_inner();
@@ -292,10 +318,10 @@ impl Parts {
         Ok(())
     }
 
-    /// `{combined} $request_time` -> полный текст.
+    /// `{combined} $request_time` -> the full text.
     fn expand(&self, line: &str) -> String {
         let mut line = line.to_string();
-        // основа может ссылаться на основу, но не бесконечно
+        // a base may refer to a base, but not endlessly
         for _ in 0..8 {
             for (name, text) in &self.base {
                 line = line.replace(&format!("{{{name}}}"), text);
@@ -322,14 +348,17 @@ impl Parts {
         let wanted = [
             entry.line.is_some(),
             entry.lines.is_some(),
-            entry.json.is_some(),
+            entry.json,
             entry.from.is_some(),
             entry.logfmt,
-            entry.text,
         ];
         ensure!(
             wanted.into_iter().filter(|w| *w).count() == 1,
-            "a format needs exactly one of: line, lines, json, from, logfmt, text"
+            "a format needs exactly one of: line, lines, json, from, logfmt"
+        );
+        ensure!(
+            entry.json || entry.fields.is_empty(),
+            "`fields` is for `json = true`; in a line the names stand in the line itself"
         );
         let format = |name: &str, rule| Format {
             name: name.into(),
@@ -349,7 +378,15 @@ impl Parts {
                     &name
                 };
                 ensure!(!name.is_empty(), "the format has no name");
-                formats.push(format(name, Rule::Line(template(&text)?)));
+                let line = template(&text)?;
+                // in the user's format the message is what the user calls the message
+                let rule =
+                    if !given && line.has_role(Role::Message) && !line.has_role(Role::Request) {
+                        Rule::Message(Box::new((line, shape())))
+                    } else {
+                        Rule::Line(line)
+                    };
+                formats.push(format(name, rule));
             }
             Ok(formats)
         };
@@ -378,19 +415,34 @@ impl Parts {
                     .filter_map(|l| one(l).transpose())
                     .collect::<Result<_>>()?,
             )?))
-        } else if let Some(marks) = &entry.json {
-            Rule::Json(Json::new(marks, entry.duration, dictionary.clone()))
-        } else if entry.logfmt {
-            Rule::Pairs(dictionary.clone())
+        } else if entry.json && entry.fields.is_empty() {
+            Rule::Json(Json::any(entry.duration, dictionary.clone()))
+        } else if entry.json {
+            Rule::Json(Json::new(
+                &entry.fields,
+                &self.variables,
+                entry.duration,
+                dictionary,
+            )?)
         } else {
-            Rule::Text(shape())
+            Rule::Pairs(dictionary.clone())
         };
         Ok(vec![format(&entry.name, rule)])
     }
 }
 
 impl Config {
-    /// Только встроенное.
+    /// The user's files that were read, for showing: `~/.logutil.toml, ~/shop/.logutil.toml`.
+    pub fn used(&self) -> String {
+        let home = std::env::home_dir();
+        let short = |path: &PathBuf| match home.as_ref().and_then(|h| path.strip_prefix(h).ok()) {
+            Some(rest) => Path::new("~").join(rest).display().to_string(),
+            None => path.display().to_string(),
+        };
+        self.read.iter().map(short).collect::<Vec<_>>().join(", ")
+    }
+
+    /// Only the built-in part.
     pub fn built_in() -> Self {
         Config::load(&Places {
             files: Vec::new(),
@@ -406,7 +458,7 @@ impl Config {
                 .unwrap_or_else(|e| panic!("config/{e}"));
         }
         let (mut problems, mut read) = (Vec::new(), Vec::new());
-        // форматы серверов важнее встроенных, но не своих
+        // formats of the servers matter more than the built-in ones but less than the user's own
         let servers = servers::found(&places.servers)
             .into_iter()
             .map(|f| Written {
@@ -420,7 +472,7 @@ impl Config {
             });
         parts.formats.splice(0..0, servers.collect::<Vec<_>>());
         for path in &places.files {
-            // файла нет: это обычное дело
+            // there is no file: this is quite usual
             let Ok(bytes) = std::fs::read(path) else {
                 continue;
             };
@@ -443,6 +495,7 @@ impl Config {
                 .filter_map(|line| Template::new(line, &parts.variables, false).ok())
                 .collect::<Vec<_>>(),
         );
+        let shape = || Guess::new(Anchor::Time, None, dictionary.clone(), inside.clone());
         let mut formats: Vec<Arc<Format>> = Vec::new();
         for Written {
             entry,
@@ -450,7 +503,7 @@ impl Config {
             place,
         } in &parts.formats
         {
-            // своё имя заменяет все менее важные форматы с таким же
+            // the user's name replaces all less important formats with the same name
             let replaced = |f: &Arc<Format>| {
                 matches!(f.origin, Origin::User(_))
                     && f.origin != *origin
@@ -459,22 +512,29 @@ impl Config {
             if formats.iter().any(replaced) {
                 continue;
             }
-            match parts.build(entry, origin, &dictionary, || {
-                Guess::new(Anchor::Time, None, dictionary.clone(), inside.clone())
-            }) {
+            match parts.build(entry, origin, &dictionary, shape) {
                 Ok(new) => formats.extend(new.into_iter().map(Arc::new)),
-                // в настройках сервера бывает и то, что разобрать нельзя: это не ошибка пользователя
+                // server settings may have things that cannot be parsed: this is not the user's mistake
                 Err(_) if matches!(origin, Origin::Server(_)) => {}
                 Err(e) => problems.push(format!("{place}: {e:#}")),
             }
         }
+        // everything the formats above do not read is read by its look; the name is for `--preset`
+        formats.push(Arc::new(Format {
+            name: "text".into(),
+            programs: Vec::new(),
+            about: "any other log: time, level, source and message are found by their looks".into(),
+            origin: Origin::BuiltIn,
+            time: None,
+            rule: Rule::Text(shape()),
+        }));
         let checks = Arc::new(Checks {
             bots: Bots::new(&parts.bots),
             attacks: Attacks::new(&parts.attacks, parts.logins),
         });
         let details = parts
             .details
-            .expect("окно подробностей есть во встроенном файле");
+            .expect("the built-in file has the details window");
         Config {
             formats,
             dictionary,
@@ -492,12 +552,13 @@ impl Config {
         }
     }
 
-    /// Разбор по форме: для строк, у которых нет своего формата.
+    /// Parsing by the look: for lines that have no format of their own.
     pub fn guess(&self, anchor: Anchor, layout: Option<Layout>) -> Guess {
         Guess::new(anchor, layout, self.dictionary.clone(), self.inside.clone())
     }
 
-    /// Есть ли такой формат. Ошибка называет похожие имена и места, где искались свои.
+    /// Whether there is such a format. The error names similar ones and the places where the user's own were looked
+    /// for.
     pub fn check_preset(&self, name: &str) -> Result<()> {
         if self.formats.iter().any(|f| f.is_named(name)) {
             return Ok(());
@@ -543,14 +604,14 @@ impl Config {
             .map_or(if status < 400 { "" } else { usual }, String::as_str)
     }
 
-    /// Имя поля так, как его зовёт программа.
+    /// The name of a field as the program calls it.
     pub fn field<'n>(&self, name: &'n str) -> &'n str {
         self.asked
             .find(name.as_bytes())
             .map_or(name, |alias| alias.role.name())
     }
 
-    /// Для `--list-presets`.
+    /// For `--list-presets`.
     pub fn list(&self) -> String {
         let mut out =
             String::from("Formats are detected automatically; --preset=NAME forces one.\n\n");
@@ -592,7 +653,7 @@ impl Config {
     }
 }
 
-/// Похожие слова: в чём человек мог ошибиться.
+/// Similar words: what a person may have mistyped.
 pub fn close<'a>(word: &str, known: impl Iterator<Item = &'a str>) -> Vec<&'a str> {
     let word = word.to_lowercase();
     let mut found: Vec<(usize, &str)> = known
@@ -603,7 +664,7 @@ pub fn close<'a>(word: &str, known: impl Iterator<Item = &'a str>) -> Vec<&'a st
     found.into_iter().take(4).map(|(_, k)| k).collect()
 }
 
-/// Сколько букв нужно вставить, убрать или заменить.
+/// How many letters must be inserted, removed or replaced.
 fn distance(a: &str, b: &str) -> usize {
     let b: Vec<char> = b.chars().collect();
     let mut row: Vec<usize> = (0..=b.len()).collect();

@@ -1,4 +1,4 @@
-//! Состояние экрана и всё управление. Рисование в `draw`.
+//! The state of the screen and all the control. Drawing is in `draw`.
 
 use super::input::{self, Action, Clicks, KEYS};
 use super::theme::Theme;
@@ -29,7 +29,7 @@ use std::cmp::Reverse;
 use std::collections::VecDeque;
 use std::time::{Duration, Instant};
 
-/// Буфер обмена: в тестах подменяется. Ответ: что произошло, для сообщения на экране.
+/// The clipboard: tests replace it. Returns what happened, for a message on the screen.
 pub type Clipboard = Box<dyn FnMut(&str) -> Result<&'static str, String>>;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -44,32 +44,32 @@ pub struct Progress {
     pub total: u64,
     pub read: u64,
     pub started: Instant,
-    /// Сколько записей пришло за последние секунды: (когда, сколько всего было).
+    /// How many records came in the last seconds: (when, how many there were in all).
     pace: VecDeque<(Instant, u64)>,
-    /// В прошлый раз скорость была не нулевой.
+    /// Last time the speed was not zero.
     moving: bool,
 }
 
-/// Куда попадают буквы.
+/// Where letters go.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Typing {
     Find,
-    /// Условие словами: `apikey = X`.
+    /// A condition in words: `apikey = X`.
     Filter,
 }
 
-/// Что выбирают в окне поверх экрана.
+/// What is chosen in a window over the screen.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Choosing {
     Format,
-    /// По какому полю сложить таблицу.
+    /// By which field to group the table.
     Field,
     Help,
 }
 
 pub enum Window {
     Record(Record),
-    /// Всё о выбранном: клиенте, адресе, коде, отрезке времени.
+    /// Everything about the selection: a client, an address, a code, a span of time.
     Page(Page),
 }
 
@@ -80,11 +80,11 @@ pub enum Hit {
     Record,
 }
 
-/// Сколько времени подряд складываются пачки, прежде чем снова посмотреть на клавиши.
+/// How long batches are added in a row before looking at the keys again.
 const MERGE: Duration = Duration::from_millis(8);
 const TOAST: Duration = Duration::from_secs(2);
 
-/// Какая страница видна: номер вкладки и сколько над ней окон.
+/// Which page is visible: the number of the tab and how many windows are over it.
 type Shown = (usize, usize);
 
 pub struct App {
@@ -98,28 +98,28 @@ pub struct App {
     pub tabs: Vec<Page>,
     pub tab: usize,
     pub windows: Vec<Window>,
-    /// Какие блоки сейчас на экране: остальным считать незачем.
+    /// Which blocks are on the screen now: the others need no counting.
     pub visible: (Shown, Vec<usize>),
-    /// Место под блоки: ширина и высота.
+    /// Space for the blocks: width and height.
     pub room: (u16, u16),
     pub filter: Vec<Condition>,
-    /// Счётчики всего отобранного фильтром: для шапки.
+    /// Counters of everything the filter selected: for the header.
     pub whole: Asked,
-    /// Меняется, когда экран должен обновиться не дожидаясь срока.
+    /// Changes when the screen must be updated without waiting for its time.
     pub generation: u64,
-    /// Готовые пачки ещё ждут: на них не хватило времени.
+    /// Ready batches are still waiting: there was no time for them.
     pub behind: bool,
     pub typing: Option<Typing>,
-    /// Набранное условие фильтра.
+    /// The typed condition of the filter.
     pub entry: String,
     pub chooser: Option<(Choosing, Chooser)>,
-    /// Какие поля есть в журнале: считается, пока открыт их список.
+    /// Which fields the log has: counted while their list is open.
     names: Asked,
-    /// Прочитано не всё.
+    /// Not everything is read.
     pub warning: Option<String>,
     pub paused: bool,
     pub toast: Option<(String, bool, Instant)>,
-    /// Сколько места для текста в окне записи.
+    /// How much space there is for text in the window of a record.
     pub text_width: usize,
     pub hits: Vec<(Place, Hit)>,
     clipboard: Clipboard,
@@ -128,7 +128,7 @@ pub struct App {
     quit: bool,
 }
 
-/// Страница, которая видна или лежит под окном записи.
+/// The page that is visible or lies under the window of a record.
 pub fn top_page<'a>(windows: &'a mut [Window], tab: &'a mut Page) -> &'a mut Page {
     windows
         .iter_mut()
@@ -147,6 +147,10 @@ impl App {
     pub fn open(settings: Settings, zone: Zone, theme: Theme, clipboard: Clipboard) -> Result<App> {
         let loading = load::start(settings.options(Count::New, true)?, zone.clone())?;
         let config = settings.config.clone();
+        // on a narrow screen the header has no space for it
+        let used = config.used();
+        let toast =
+            (!used.is_empty()).then(|| (format!("Settings from {used}"), false, Instant::now()));
         Ok(App {
             answers: Answers::new(config.clone(), zone, settings.top),
             loading,
@@ -181,7 +185,7 @@ impl App {
             names: Asked::default(),
             warning: None,
             paused: false,
-            toast: None,
+            toast,
             text_width: 80,
             hits: Vec::new(),
             clipboard,
@@ -203,9 +207,9 @@ impl App {
         self.whole.stats(&self.answers)
     }
 
-    // ---- данные ----
+    // ---- data ----
 
-    /// Принимает загруженное. Ответ: изменилось ли то, что видно.
+    /// Accepts what is loaded. Returns whether anything visible has changed.
     pub fn pull(&mut self) -> bool {
         let mut changed = false;
         let started = Instant::now();
@@ -228,7 +232,7 @@ impl App {
             while pace.len() > 12 {
                 pace.pop_front();
             }
-            // скорость на экране должна упасть и тогда, когда новых строк нет
+            // the speed on the screen must fall also when there are no new lines
             let moving = pace.front().map(|p| p.1) != pace.back().map(|p| p.1);
             changed |= moving || self.progress.moving;
             self.progress.moving = moving;
@@ -249,7 +253,7 @@ impl App {
         match &event {
             Event::Reader(reader) => self.format = reader.name(),
             Event::Batch(batch) => {
-                // первое на экране появляется сразу, дальше не чаще REFRESH
+                // the first data appears on the screen at once, later not more often than REFRESH
                 self.generation += self.answers.store.data.is_empty() as u64;
                 self.progress.read += batch.bytes;
             }
@@ -262,7 +266,7 @@ impl App {
             Some(Event::Failed(text)) => self.failed = Some(text),
             Some(Event::Loaded) => {
                 self.progress.stage = Stage::Live;
-                // скорость загрузки это не скорость появления строк
+                // the speed of loading is not the speed at which lines appear
                 self.progress.pace.clear();
                 self.generation += 1;
             }
@@ -277,7 +281,7 @@ impl App {
             self.windows
                 .retain(|window| !matches!(window, Window::Record(record) if record.index >= len));
         }
-        // какие поля есть, известно только вместе с форматом
+        // which fields there are is known only together with the format
         if self.answers.store.reader().is_some() {
             for text in std::mem::take(&mut self.settings.filters) {
                 match parse(&text, &mut self.answers.store, &self.answers.config) {
@@ -288,7 +292,7 @@ impl App {
         }
     }
 
-    /// Новых записей в секунду за последние три секунды.
+    /// New records per second over the last three seconds.
     pub fn rate(&self) -> f64 {
         match (self.progress.pace.front(), self.progress.pace.back()) {
             (Some((from, before)), Some((to, after))) if to > from => {
@@ -298,7 +302,7 @@ impl App {
         }
     }
 
-    /// Готовит всё к рисованию: таблицы, выделение, вопросы.
+    /// Prepares everything for drawing: tables, selection, questions.
     pub fn prepare(&mut self) {
         self.whole.set(
             Query {
@@ -308,7 +312,7 @@ impl App {
             },
             &mut self.answers,
         );
-        // страницу сменили, а нарисована она ещё не была: готовится всё
+        // the page was changed and has not been drawn yet: all of it is prepared
         let blocks = if self.visible.0 == self.shown() {
             self.visible.1.clone()
         } else {
@@ -364,9 +368,9 @@ impl App {
         self.visible = (self.shown(), blocks);
     }
 
-    // ---- выбор ----
+    // ---- selection ----
 
-    /// Страница, которая видна или лежит под окном записи.
+    /// The page that is visible or lies under the window of a record.
     pub fn page(&self) -> &Page {
         self.windows
             .iter()
@@ -416,7 +420,7 @@ impl App {
         }
     }
 
-    /// Текст выделенного целиком: для строки внизу и для копирования.
+    /// The whole text of the selection: for the line at the bottom and for copying.
     pub fn selected_text(&self, limit: usize) -> Option<String> {
         if let Some(record) = self.record() {
             return record
@@ -445,7 +449,7 @@ impl App {
                     size(value.bytes)
                 ))
             }
-            // адрес копируется как в журнале, а не раскодированным
+            // an address is copied as in the log, not decoded
             Item::Group(Condition::Value(column, _, id)) => {
                 Some(clean(store.names[column].get(id)))
             }
@@ -456,7 +460,7 @@ impl App {
                     &self.answers.config,
                     &mut self.answers.zone.clone(),
                 );
-                // у признака («unrecognised») значения нет, есть только он сам
+                // a flag ("unrecognised") has no value, there is only the flag itself
                 Some(if value == YES { field } else { value })
             }
             Item::Line(_) => None,
@@ -497,7 +501,7 @@ impl App {
     fn enter(&mut self) {
         match self.selected() {
             Some(Item::Row(index)) => self.windows.push(Window::Record(Record::new(index))),
-            // окно из окна уточняет его
+            // a window opened from a window narrows it
             Some(Item::Group(condition)) => self.open_page(
                 self.page()
                     .conditions
@@ -516,7 +520,7 @@ impl App {
         }
     }
 
-    /// Следующая или предыдущая запись, не закрывая окна.
+    /// The next or the previous record, without closing the window.
     fn neighbour(&mut self, by: isize) {
         let Some(Window::Record(old)) = self.windows.pop() else {
             return;
@@ -527,7 +531,7 @@ impl App {
             return self.windows.push(Window::Record(old));
         };
         let mut next = Record::new(index);
-        // строка окна остаётся той же
+        // the line of the window stays the same
         (next.list.at, next.list.touched, next.list.offset) = (old.list.at, true, old.list.offset);
         next.list.selected = Some(Item::Line(old.list.at));
         self.windows.push(Window::Record(next));
@@ -573,7 +577,7 @@ impl App {
             .for_each(|state| state.list.reset());
     }
 
-    /// Условие, набранное словами.
+    /// A condition typed in words.
     fn typed_filter(&mut self) -> Result<()> {
         anyhow::ensure!(!self.entry.trim().is_empty(), HOW);
         let condition = parse(&self.entry, &mut self.answers.store, &self.answers.config)?;
@@ -583,9 +587,9 @@ impl App {
         Ok(())
     }
 
-    // ---- окна выбора ----
+    // ---- windows for choosing ----
 
-    /// Поля журнала для выбора: свои, потом `arg.` и `body.`, частые раньше.
+    /// Fields of the log for choosing: the log's own, then `arg.` and `body.`, frequent ones first.
     fn fields(&self) -> Vec<Choice> {
         let row = |name: String, note| Choice {
             name,
@@ -624,7 +628,7 @@ impl App {
             .collect()
     }
 
-    /// Блок, который можно сложить по другому полю: на этой вкладке или на первой, где он есть.
+    /// A block that can be grouped by another field: on this tab or on the first one that has it.
     fn regrouped(&self) -> Option<(usize, usize)> {
         let tabs = std::iter::once(self.tab).chain(0..self.tabs.len());
         tabs.filter_map(|tab| {
@@ -727,7 +731,7 @@ impl App {
         }
     }
 
-    /// Читает журнал заново другим форматом.
+    /// Reads the log anew with another format.
     fn read_as(&mut self, preset: Option<String>) {
         if self.settings.input == Some(Input::Stdin) {
             return self.say(
@@ -754,7 +758,7 @@ impl App {
         }
     }
 
-    /// Один шаг назад: окно, набранный текст, последнее условие фильтра.
+    /// One step back: a window, the typed text, the last condition of the filter.
     fn back(&mut self) {
         if self.windows.pop().is_some() {
         } else if !self.list().find.is_empty() {
@@ -765,7 +769,7 @@ impl App {
         }
     }
 
-    // ---- управление ----
+    // ---- control ----
 
     pub fn select_tab(&mut self, tab: usize) {
         if tab < self.tabs.len() {
@@ -795,7 +799,7 @@ impl App {
         }
     }
 
-    /// Блоки страницы, которым на этом экране есть место.
+    /// Blocks of the page that have space on this screen.
     pub fn blocks(&self) -> Vec<usize> {
         let page = self.page();
         let suits = |at: &usize| {
@@ -807,7 +811,7 @@ impl App {
             .collect()
     }
 
-    /// Блоки, по которым можно ходить. На низком экране видны не все, но выбранный покажут.
+    /// Blocks the keys can move in. A low screen does not show all, but the chosen one will be shown.
     pub fn active(&self) -> Vec<usize> {
         self.blocks()
             .into_iter()
@@ -815,7 +819,7 @@ impl App {
             .collect()
     }
 
-    /// Как действие названо внизу экрана; `None`: сейчас оно ничего не делает.
+    /// What the action is called at the bottom of the screen; `None`: it does nothing now.
     pub fn hint(&self, action: Action) -> Option<&'static str> {
         let (selected, record, tab) = (
             self.selected().is_some(),
@@ -883,7 +887,7 @@ impl App {
         .collect()
     }
 
-    /// На странице есть таблица времени, шаг которой можно менять.
+    /// The page has a table of time whose step can be changed.
     fn is_zoomed(&self) -> bool {
         self.page()
             .states
@@ -892,7 +896,7 @@ impl App {
     }
 
     pub fn key(&mut self, key: KeyEvent) {
-        // Windows сообщает и об отпускании
+        // Windows reports releases too
         if key.kind == KeyEventKind::Release {
             return;
         }
@@ -902,10 +906,10 @@ impl App {
             self.quit = true;
             return;
         }
-        // сообщение прочитано: на его месте показывается и набираемый фильтр
+        // the message has been read: the filter being typed is shown at its place too
         self.toast = None;
         if let Some((choosing, chooser)) = &mut self.chooser {
-            // в справке нечего ни искать, ни выбирать
+            // in the help there is nothing to look for or to choose
             let moves = matches!(
                 key.code,
                 KeyCode::Up
@@ -982,7 +986,7 @@ impl App {
         }
     }
 
-    /// Клавиша в поле ввода. `false`: поле её не взяло.
+    /// A key in an input field. `false`: the field did not take it.
     fn typed(&mut self, key: &KeyEvent) -> bool {
         let filter = self.typing == Some(Typing::Filter);
         match key.code {
@@ -1105,7 +1109,7 @@ impl App {
         }
     }
 
-    /// Место для окна поверх экрана осталось прежним, а размеры страницы под ним новые.
+    /// The place for a window over the screen is the same as before, and the sizes of the page under it are new.
     pub fn resize(&mut self, body: Rect) {
         self.text_width = body.width.saturating_sub(4) as usize;
     }

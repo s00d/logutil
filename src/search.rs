@@ -1,18 +1,18 @@
-//! Поиск текста без учёта регистра и так, как его показывает экран: в файле он бывает закодирован
-//! (`%D1%87`, `\xD1\x87`, `\u0447`, `\"`). Все виды записи ищутся за один проход.
-//! ponytail: закодированная без нужды латиница (`%53ELECT`) не ищется, такое находит список атак.
+//! Text search with letter case ignored and in the way the screen shows it: in the file it may be encoded (`%D1%87`,
+//! `\xD1\x87`, `\u0447`, `\"`). All kinds of notation are looked for in one pass. ponytail: Latin letters encoded
+//! without need (`%53ELECT`) are not looked for, the list of attacks finds those.
 
 use aho_corasick::{AhoCorasick, MatchKind, Span, packed};
 
-/// Кто записал значение в журнал и как он его закодировал.
+/// Who wrote the value to the log and how it was encoded.
 #[derive(Clone, Copy, PartialEq)]
 enum Way {
     Plain,
-    /// Адрес целиком: `/`, `=` и `&` остаются.
+    /// The whole address: `/`, `=` and `&` stay.
     Address,
-    /// Значение внутри адреса.
+    /// A value inside an address.
     Component,
-    /// Значение формы: пробел это `+`.
+    /// A value of a form: a space is `+`.
     Form,
     Nginx,
     Json,
@@ -71,7 +71,8 @@ impl Way {
     }
 }
 
-/// Буква и она же в другом регистре. У конечной сигмы, заглавной эсцет, знака кельвина и длинной s обратного преобразования нет.
+/// A letter and the same one in the other case. The final sigma, the capital sharp s, the kelvin sign and the long s
+/// have no way back.
 fn cases(c: char) -> Vec<char> {
     let mut all = vec![c];
     let alone =
@@ -104,19 +105,20 @@ fn cases(c: char) -> Vec<char> {
     all
 }
 
-/// Искомое в одном виде записи: для каждой буквы все её варианты. Латиница сравнивается без учёта регистра.
+/// What is looked for in one kind of notation: all variants of each letter. Latin letters are compared with their
+/// case ignored.
 type Form = Vec<Vec<Vec<u8>>>;
 
-/// Самый редкий кусочек искомого: по нему ищется место, остальное сверяется рядом.
+/// The rarest piece of what is looked for: the place is found by it, the rest is compared around it.
 struct Piece {
     bytes: Vec<u8>,
     form: usize,
-    /// С какой буквы и с какого её байта он начинается.
+    /// Which letter and which byte of it the piece begins with.
     letter: usize,
     skip: usize,
 }
 
-/// Поиск сразу нескольких байт умеет не всякий процессор; автомат медленнее, но работает везде.
+/// Not every processor can look for several bytes at once; the automaton is slower but works everywhere.
 enum Engine {
     Packed(packed::Searcher),
     Automaton(AhoCorasick),
@@ -128,11 +130,11 @@ pub struct Finder {
     forms: Vec<Form>,
 }
 
-/// Столько байт смотрит быстрый поиск за раз: в более длинном кусочке нет пользы.
+/// The fast search looks at this many bytes at once: a longer piece is of no use.
 const PIECE: usize = 3;
 
-/// Чем чаще байт встречается в журналах, тем больше число. В письменностях кроме латиницы первый байт буквы почти
-/// всегда один и тот же, поэтому полезны только следующие.
+/// The more often a byte occurs in logs, the larger the number. In scripts other than Latin the first byte of a
+/// letter is almost always the same, so only the next ones are useful.
 fn frequency(byte: u8) -> usize {
     const COMMON: &[u8] = b" e/taoinsr0123456789-._lcdhupmg\"%=";
     match byte {
@@ -145,7 +147,7 @@ fn frequency(byte: u8) -> usize {
     }
 }
 
-/// Кусочки по три байта с байта `skip` буквы `letter`, для всех вариантов букв.
+/// Pieces of three bytes from byte `skip` of the letter `letter`, for all variants of the letters.
 fn pieces(form: &Form, letter: usize, skip: usize) -> Vec<(Vec<u8>, usize)> {
     let mut found: Vec<(Vec<u8>, usize)> = form[letter]
         .iter()
@@ -171,7 +173,7 @@ fn pieces(form: &Form, letter: usize, skip: usize) -> Vec<(Vec<u8>, usize)> {
     let mut all: Vec<(Vec<u8>, usize)> = Vec::new();
     for (mut bytes, skip) in found {
         bytes.truncate(PIECE);
-        // все сочетания регистра
+        // all combinations of the case
         for bits in 0..1usize << bytes.len() {
             let cased = bytes
                 .iter()
@@ -193,7 +195,7 @@ fn pieces(form: &Form, letter: usize, skip: usize) -> Vec<(Vec<u8>, usize)> {
 }
 
 impl Finder {
-    /// `None`: искать нечего.
+    /// `None`: there is nothing to look for.
     pub fn new(text: &str) -> Option<Self> {
         Self::build(text, true)
     }
@@ -256,7 +258,7 @@ impl Finder {
         })
     }
 
-    /// Первое найденное, которое начинается не раньше `from`: начало и конец.
+    /// The first match that begins not before `from`: its start and end.
     pub fn find_at(&self, text: &[u8], from: usize) -> Option<(usize, usize)> {
         let mut at = from;
         while at < text.len() {
@@ -267,7 +269,7 @@ impl Finder {
                 }
             };
             let rest = &text[hit.start()..];
-            // одинаковый кусочек бывает у нескольких видов записи
+            // several kinds of notation may share the same piece
             let found = self
                 .pieces
                 .iter()
@@ -283,7 +285,7 @@ impl Finder {
         None
     }
 
-    /// Сверяет буквы до кусочка и после него.
+    /// Compares the letters before the piece and after it.
     fn around(&self, piece: &Piece, text: &[u8], hit: usize) -> Option<(usize, usize)> {
         let form = &self.forms[piece.form];
         let mut end = hit.checked_sub(piece.skip)?;
@@ -312,7 +314,7 @@ impl Finder {
         self.find_at(text, 0).is_some()
     }
 
-    /// Все найденные места без наложений.
+    /// All matches without overlaps.
     pub fn all<'a>(&'a self, text: &'a [u8]) -> impl Iterator<Item = (usize, usize)> + 'a {
         let mut at = 0;
         std::iter::from_fn(move || {
@@ -327,12 +329,12 @@ impl Finder {
 mod tests {
     use super::*;
 
-    /// Быстрый поиск и автомат: оба должны находить одно и то же.
+    /// The fast search and the automaton: both must find the same.
     fn both(needle: &str) -> [Finder; 2] {
         [true, false].map(|fast| Finder::build(needle, fast).unwrap())
     }
 
-    /// Все письменности и все способы их закодировать.
+    /// All scripts and all ways to encode them.
     #[test]
     fn every_language_and_encoding() {
         let percent = |t: &str| {
@@ -395,7 +397,7 @@ mod tests {
                 }
             }
         }
-        // простое приведение регистра: ß это не SS, а турецкие ı и İ это не i
+        // simple case folding: ß is not SS, and the Turkish ı and İ are not i
         assert!(!Finder::new("straße").unwrap().is_match(b"STRASSE"));
         assert!(!Finder::new("i").unwrap().is_match("ıİ".as_bytes()));
         for (needle, text) in [
@@ -415,7 +417,7 @@ mod tests {
         assert!(!Finder::new("a.b").unwrap().is_match(b"axb") && Finder::new("").is_none());
     }
 
-    /// Края: один знак, искомое длиннее строки, оборванная буква рядом, наложения.
+    /// Edges: one character, a needle longer than the line, a broken letter nearby, overlaps.
     #[test]
     fn edges() {
         for (needle, text, want) in [

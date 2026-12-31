@@ -1,4 +1,4 @@
-//! Блоки из отдельных чисел: сводка о группе записей и время ответа.
+//! Blocks of separate numbers: a summary of a group of records and the response time.
 
 use super::series::Series;
 use super::table::{Cell, Tone};
@@ -8,7 +8,7 @@ use crate::format::meaning::{LEVELS, NO_TIME};
 use crate::format::time::Zone;
 use crate::text::{count, date_time, duration, number, percent, short_time, size};
 
-/// О журнале одной строкой: на экране это шапка, при печати её заголовок.
+/// The log in one line: the header on the screen and the title when printing.
 pub fn head(stats: &Stats, messages: bool) -> Vec<Cell> {
     let mut facts = vec![Cell::new(
         if messages {
@@ -43,7 +43,7 @@ pub fn head(stats: &Stats, messages: bool) -> Vec<Cell> {
     facts
 }
 
-/// Три строки о группе записей: сколько, когда, с каким исходом.
+/// Three lines about a group of records: how many, when, with what outcome.
 pub fn summary(stats: &Stats, zone: &mut Zone) -> Vec<Vec<Cell>> {
     let whole = stats.records();
     if whole == 0 {
@@ -107,7 +107,7 @@ pub fn summary(stats: &Stats, zone: &mut Zone) -> Vec<Vec<Cell>> {
     lines
 }
 
-/// Время ответа и нагрузка: название и значение. Чего в журнале нет, то названо, а не показано нулём.
+/// Response time and load: a name and a value. What the log does not have is named, not shown as zero.
 pub fn numbers(stats: &Stats, series: &Series) -> Vec<(&'static str, Cell)> {
     let times = &stats.durations;
     let known = |value: Option<u32>, tone| Cell::new(value.map_or("—".to_string(), duration), tone);

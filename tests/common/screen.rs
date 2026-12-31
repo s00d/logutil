@@ -1,4 +1,4 @@
-//! Экран без терминала: настоящая загрузка, настоящие клавиши, рисование в память.
+//! A screen without a terminal: real loading, real keys, drawing into memory.
 
 use super::{settings, utc};
 use crossterm::event::{KeyCode, KeyEvent, KeyModifiers, MouseButton, MouseEvent, MouseEventKind};
@@ -61,7 +61,7 @@ pub fn text(buffer: &Buffer) -> String {
         let mut line = String::new();
         let mut skip = 0;
         for x in 0..buffer.area.width {
-            // широкий знак занимает две клетки
+            // a wide character takes two cells
             if skip > 0 {
                 skip -= 1;
                 continue;
@@ -76,7 +76,7 @@ pub fn text(buffer: &Buffer) -> String {
     out
 }
 
-/// Где на экране стоит текст.
+/// Where on the screen the text stands.
 pub fn find(buffer: &Buffer, what: &str) -> Option<(u16, u16)> {
     text(buffer).lines().enumerate().find_map(|(y, line)| {
         line.find(what)
@@ -107,7 +107,7 @@ impl Screen {
         screen
     }
 
-    /// Файл целиком, загрузка закончена.
+    /// The whole file, loading is finished.
     pub fn whole(path: &Path) -> Screen {
         Screen::ready(settings(path))
     }
@@ -123,12 +123,12 @@ impl Screen {
         &self.app.answers.store
     }
 
-    /// Счётчики всего журнала, без фильтра.
+    /// Counters of the whole log, without a filter.
     pub fn all(&self) -> &Stats {
         &self.store().stats
     }
 
-    /// Список, который слушается клавиш.
+    /// The list that obeys the keys.
     pub fn list(&self) -> &List {
         match self.app.windows.last() {
             Some(Window::Record(record)) => &record.list,
@@ -136,7 +136,7 @@ impl Screen {
         }
     }
 
-    /// Записи в списке, который слушается клавиш.
+    /// The records in the list that obeys the keys.
     pub fn rows(&self) -> Rows<'_> {
         let page = self.app.page();
         page.states[page.focus].asked.rows(&self.app.answers)
@@ -198,7 +198,7 @@ impl Screen {
             .unwrap_or_else(|| panic!("«{what}» is not on the screen:\n{}", self.text()))
     }
 
-    /// Досчитывает всё, что считается в фоне.
+    /// Finishes everything that is counted in the background.
     pub fn settle(&mut self) {
         self.wait("background work is over", |s| {
             let answers = &s.app.answers;
@@ -208,7 +208,7 @@ impl Screen {
         });
     }
 
-    /// Ждёт состояния экрана, а не времени.
+    /// Waits for a state of the screen, not for a time.
     pub fn wait(&mut self, what: &str, ready: impl Fn(&Screen) -> bool) {
         let started = Instant::now();
         loop {
@@ -250,7 +250,7 @@ impl Screen {
         );
     }
 
-    /// Строка экрана, в которой есть этот текст.
+    /// The line of the screen that has this text.
     #[track_caller]
     pub fn line(&self, what: &str) -> String {
         self.text()

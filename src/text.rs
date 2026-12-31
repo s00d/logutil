@@ -1,4 +1,4 @@
-//! Тексты для экрана и консоли: числа, размеры, время, обрезка по ширине.
+//! Texts for the screen and the console: numbers, sizes, times, cutting by width.
 
 use crate::format::meaning::{NO_DURATION, NO_SIZE, NO_TIME, micros};
 use crate::format::time::{Zone, date};
@@ -28,7 +28,7 @@ pub fn count(value: u64, word: &str) -> String {
     )
 }
 
-/// Коротко, для подписей осей: `12.3K`.
+/// Short, for labels of axes: `12.3K`.
 pub fn short(value: u64) -> String {
     let scaled = |by: f64, unit: &str| {
         let v = value as f64 / by;
@@ -64,7 +64,7 @@ pub fn size(bytes: u64) -> String {
     }
 }
 
-/// Длительность из `Row` -> `850 us`, `12.3 ms`, `1.24 s`, `2h 05m 07s`.
+/// A duration from `Row` -> `850 us`, `12.3 ms`, `1.24 s`, `2h 05m 07s`.
 pub fn duration(packed: u32) -> String {
     if packed == NO_DURATION {
         return String::new();
@@ -100,7 +100,7 @@ pub fn percent(part: u64, whole: u64) -> String {
     }
 }
 
-/// Промежуток в секундах: `45 s`, `12 min`, `5 h 20 min`, `12 d 4 h`.
+/// A span in seconds: `45 s`, `12 min`, `5 h 20 min`, `12 d 4 h`.
 pub fn span(seconds: f64) -> String {
     let s = seconds.round() as u64;
     match s {
@@ -111,7 +111,7 @@ pub fn span(seconds: f64) -> String {
     }
 }
 
-/// Местные дата и время для миллисекунд UTC.
+/// Local date and time for milliseconds UTC.
 pub struct Moment {
     pub year: i64,
     pub month: i64,
@@ -148,12 +148,12 @@ pub fn date_time(ms: i64, zone: &mut Zone) -> String {
     )
 }
 
-/// Без года: он почти всегда один и тот же.
+/// Without the year: it is almost always the same.
 pub fn short_time(ms: i64, zone: &mut Zone) -> String {
     date_time(ms, zone).get(5..).unwrap_or_default().to_string()
 }
 
-/// Байты журнала -> то, что можно показать в одной строке терминала.
+/// Bytes of a log -> what can be shown in one line of a terminal.
 pub fn clean(value: &[u8]) -> String {
     let text = String::from_utf8_lossy(value);
     if text.chars().any(|c| c.is_control() || is_invisible(c)) {
@@ -170,17 +170,17 @@ pub fn clean(value: &[u8]) -> String {
     }
 }
 
-/// Знаки, меняющие направление письма, ломают соседние столбцы.
+/// Characters that change the direction of writing break the neighbour columns.
 fn is_invisible(c: char) -> bool {
     matches!(c, '\u{200b}'..='\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2060}'..='\u{2069}' | '\u{feff}')
 }
 
-/// Адрес для чтения: `%D1%87` -> `ч`, если это правильный UTF-8.
+/// An address for reading: `%D1%87` -> `ч`, if it is correct UTF-8.
 pub fn url(value: &[u8]) -> String {
     if memchr::memchr(b'%', value).is_some() {
         let mut out = Vec::with_capacity(value.len());
         crate::format::percent_decode(value, &mut out);
-        // пробелы и управляющие знаки остаются закодированными: иначе адрес читается неверно
+        // spaces and control characters stay encoded: otherwise the address is read wrongly
         if std::str::from_utf8(&out).is_ok_and(|t| !t.chars().any(|c| c.is_control() || c == ' ')) {
             return clean(&out);
         }
@@ -196,7 +196,7 @@ pub fn width(text: &str) -> usize {
     }
 }
 
-/// Начало текста не шире `limit`.
+/// The beginning of a text not wider than `limit`.
 pub fn cut_end(text: &str, limit: usize) -> Cow<'_, str> {
     if width(text) <= limit {
         return Cow::Borrowed(text);
@@ -207,7 +207,7 @@ pub fn cut_end(text: &str, limit: usize) -> Cow<'_, str> {
     Cow::Owned(format!("{}…", prefix(text, limit - 1)))
 }
 
-/// Начало и конец текста: у адресов важны оба.
+/// The beginning and the end of a text: both matter in addresses.
 pub fn cut_middle(text: &str, limit: usize) -> Cow<'_, str> {
     if width(text) <= limit {
         return Cow::Borrowed(text);
@@ -240,21 +240,21 @@ fn prefix(text: &str, limit: usize) -> &str {
     text
 }
 
-/// Делит длинную строку на строки экрана, по пробелам, если они есть недалеко.
+/// Divides a long line into lines of the screen, at spaces if there are any nearby.
 pub fn wrap(text: &str, limit: usize) -> Vec<String> {
     let mut out = Vec::new();
     let limit = limit.max(1);
     for line in text.lines() {
         let mut rest = line;
         loop {
-            // ширина всего остатка не нужна: строка бывает на мегабайты
+            // the width of the whole rest is not needed: a line may take megabytes
             let mut head = prefix(rest, limit);
             if head.len() == rest.len() {
                 out.push(rest.to_string());
                 break;
             }
             if head.is_empty() {
-                // знак шире строки
+                // a character is wider than the line
                 head = rest.graphemes(true).next().unwrap_or(rest);
             }
             let end = head
@@ -303,7 +303,7 @@ mod tests {
         );
     }
 
-    /// Обрезка никогда не даёт текст шире, чем просили, и не режет букву.
+    /// Cutting never gives a text wider than asked and never cuts a letter.
     #[test]
     fn cutting() {
         for text in [

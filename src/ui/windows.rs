@@ -1,4 +1,5 @@
-//! Окна поверх экрана: одна запись со всеми полями и выбор одного из многого (поле, формат, справка).
+//! Windows over the screen: one record with all its fields and the choice of one out of many (a field, a format, the
+//! help).
 
 use super::input::{edit, walk};
 use super::theme::Theme;
@@ -22,20 +23,20 @@ use ratatui::style::Modifier;
 use std::cmp::Reverse;
 use std::rc::Rc;
 
-/// Строка окна записи.
+/// A line of the window of a record.
 pub struct Line {
-    /// Пусто у продолжения предыдущей.
+    /// Empty for the continuation of the previous one.
     pub name: String,
     pub text: String,
-    /// Что попадёт в буфер обмена: всё значение, а не эта строка.
+    /// What gets into the clipboard: the whole value, not this line.
     pub copy: Rc<str>,
-    /// Чем это поле может отфильтровать.
+    /// What this field can filter by.
     pub condition: Option<Condition>,
-    /// Текст записи как в файле, во всю ширину.
+    /// The text of the record as in the file, over the whole width.
     pub raw: bool,
 }
 
-/// Одна запись целиком.
+/// One whole record.
 #[derive(Default)]
 pub struct Record {
     pub index: u32,
@@ -44,9 +45,9 @@ pub struct Record {
     width: usize,
 }
 
-/// Ширина столбца с названиями полей.
+/// The width of the column with the names of fields.
 const NAME: usize = 11;
-/// Больше из одной записи не читается: трассировка на гигабайт на экране не нужна.
+/// No more is read of one record: a stack trace of a gigabyte is not needed on the screen.
 const LONGEST: usize = 16 << 20;
 
 impl Record {
@@ -61,7 +62,7 @@ impl Record {
         self.lines.get(self.list.at)
     }
 
-    /// Перечитывает запись, когда меняется ширина окна.
+    /// Reads the record again when the width of the window changes.
     pub fn fill(&mut self, width: usize, answers: &mut Answers) {
         if self.width != width || self.lines.is_empty() {
             self.lines = lines(self.index, width, answers);
@@ -155,7 +156,7 @@ impl Record {
     }
 }
 
-/// Как поле подписано в окне; остальные подписаны своими именами.
+/// How the field is labelled in the window; the others are labelled with their own names.
 fn label(name: &str) -> String {
     match name {
         "url" => "URL".into(),
@@ -164,7 +165,7 @@ fn label(name: &str) -> String {
     }
 }
 
-/// Все поля записи: ни одно не скрыто и не обрезано.
+/// All fields of the record: none is hidden or cut.
 pub fn lines(index: u32, width: usize, answers: &mut Answers) -> Vec<Line> {
     let mut zone = answers.zone.clone();
     let (store, config) = (&mut answers.store, answers.config.clone());
@@ -190,7 +191,7 @@ pub fn lines(index: u32, width: usize, answers: &mut Answers) -> Vec<Line> {
         },
     );
     if read.is_none() || found.is_empty() && row.kind != Kind::Unparsed {
-        // текста больше нет: остаётся то, что запомнено
+        // the text is no longer there: what is remembered stays
         let status = if row.status == 0 {
             String::new()
         } else {
@@ -226,7 +227,7 @@ pub fn lines(index: u32, width: usize, answers: &mut Answers) -> Vec<Line> {
             Some(Condition::Time(from, from + 60_000)),
         ));
     }
-    // размер, время ответа и найденное программой стоят за общими полями
+    // the size, the response time and what the program found stand after the common fields
     let mut numbers = Vec::new();
     if row.size != NO_SIZE {
         numbers.push((
@@ -373,7 +374,7 @@ pub fn lines(index: u32, width: usize, answers: &mut Answers) -> Vec<Line> {
     out
 }
 
-/// Делит на строки экрана; табуляции в трассировках важны.
+/// Divides into lines of the screen; tabs matter in stack traces.
 fn split(text: &str, width: usize) -> Vec<String> {
     let mut out: Vec<String> = text
         .split('\n')
@@ -391,14 +392,14 @@ pub struct Choice {
     pub about: String,
 }
 
-/// Список, в котором буквы отбирают строки по названию.
+/// A list where letters select lines by name.
 pub struct Chooser {
     title: String,
-    /// Сколько места названию и пояснению; 0 всё свободное.
+    /// How much space the name and the explanation get; 0 is all free space.
     widths: [u16; 2],
     rows: Vec<Choice>,
     list: List,
-    /// Какие строки подходят под набранное.
+    /// Which lines fit what is typed.
     shown: Vec<usize>,
     place: Place,
 }
@@ -411,7 +412,7 @@ pub enum Answer {
 
 impl Chooser {
     pub fn new(title: &str, widths: [u16; 2], rows: Vec<Choice>, chosen: &str) -> Self {
-        // своего порядка у этого списка нет, поэтому и стрелки у названий тоже
+        // this list has no order of its own, so the headings have no arrow either
         let list = List {
             sort: Sort::Duration,
             ..List::default()
@@ -429,7 +430,7 @@ impl Chooser {
         new
     }
 
-    /// Новые строки: выбранная остаётся выбранной.
+    /// New lines: the chosen one stays chosen.
     pub fn set(&mut self, rows: Vec<Choice>) {
         let chosen = self.chosen().filter(|_| self.list.touched);
         self.rows = rows;
@@ -552,8 +553,8 @@ impl Chooser {
     }
 }
 
-/// Форматы для выбора: сначала «сам», потом выбранный, потом те, что понимают больше строк и полей. Все, кто читает
-/// строку как простой текст, понимают любую, поэтому стоят одной строкой.
+/// Formats for choosing: first "by itself", then the chosen one, then those that understand more lines and fields.
+/// All that read a line as plain text understand any line, so they are one line.
 pub fn formats(
     head: &[u8],
     config: &Config,
@@ -568,7 +569,7 @@ pub fn formats(
         texts += m.format.is_text() as usize;
         !m.format.is_text() || texts == 1 || is_chosen(m)
     });
-    // одинаково прочитали журнал: хватит первого, остальные ничего не добавят
+    // they read the log the same way: the first one is enough, the others add nothing
     let mut seen = Vec::new();
     found.retain(|m| {
         let result = (m.lines, m.fields);

@@ -1,4 +1,4 @@
-//! Строки с разделителем, где столбцы названы в заголовке файла: CSV, TSV, W3C (IIS, CloudFront).
+//! Lines with a separator where the header of the file names the columns: CSV, TSV, W3C (IIS, CloudFront).
 
 use crate::format::meaning::{Dictionary, Record, Role, Text, Unit};
 use crate::format::{Each, Need, percent_decode, time::Clock, unescape};
@@ -6,22 +6,22 @@ use std::borrow::Cow;
 
 pub struct Table {
     separator: u8,
-    /// Заголовок, каким он стоит в файле. У W3C его нет: там служебные строки начинаются с `#`.
+    /// The header as it stands in the file. W3C has none: its service lines begin with `#`.
     header: Option<Vec<u8>>,
     columns: Vec<Column>,
 }
 
 struct Column {
     name: String,
-    /// `None`: в записи для него места нет.
+    /// `None`: a record has no place for it.
     role: Option<(Role, Unit)>,
 }
 
-/// Начало заголовка W3C.
+/// The beginning of a W3C header.
 const FIELDS: &[u8] = b"#Fields:";
 
 impl Table {
-    /// Таблица, если в начале файла стоят названия столбцов.
+    /// A table, if the file begins with the names of columns.
     pub fn of(sample: &[Vec<u8>], dictionary: &Dictionary, clock: &mut Clock) -> Option<Table> {
         if let Some(fields) = sample
             .iter()
@@ -59,7 +59,8 @@ impl Table {
                 return None;
             }
             let table = Table::new(separator, Some(first.to_vec()), &names, dictionary);
-            // столбцы не про запросы и не про журналы: это всё равно таблица, если их поровну во всех строках
+            // the columns are neither about requests nor about logs: it is still a table if all lines have equally
+            // many
             let known = table.known() > 1
                 && sample
                     .get(1)
@@ -86,9 +87,9 @@ impl Table {
                 .iter()
                 .position(|n| n.eq_ignore_ascii_case(name.as_bytes()))
         };
-        // день и часы в разных столбцах
+        // the day and the time are in different columns
         let apart = place("date").zip(place("time"));
-        // `time-taken`: IIS пишет миллисекунды, а CloudFront, где столбцы делит табуляция, секунды
+        // `time-taken`: IIS writes milliseconds, and CloudFront, where a tab divides the columns, seconds
         let seconds = header.is_none() && separator == b'\t';
         let mut best: Vec<(u8, usize, Role, Unit)> = names
             .iter()
@@ -127,7 +128,7 @@ impl Table {
         }
     }
 
-    /// Заголовок или комментарий.
+    /// A header or a comment.
     pub fn is_service(&self, line: &[u8]) -> bool {
         match &self.header {
             Some(header) => header == line,
@@ -135,7 +136,7 @@ impl Table {
         }
     }
 
-    /// Есть ли столбец с таким именем.
+    /// Whether there is a column with this name.
     pub fn has(&self, name: &str) -> bool {
         self.columns
             .iter()
@@ -151,12 +152,12 @@ impl Table {
         }
     }
 
-    /// У скольких столбцов есть место в записи.
+    /// How many columns have a place in a record.
     fn known(&self) -> usize {
         self.columns.iter().filter(|c| c.role.is_some()).count()
     }
 
-    /// Названия это разные короткие слова, и во всех строках столбцов поровну.
+    /// Names are different short words, and all lines have equally many columns.
     fn is_regular(&self, lines: &[Vec<u8>]) -> bool {
         let word = |name: &str| {
             name.len() <= 40
@@ -175,7 +176,7 @@ impl Table {
         distinct && lines.iter().filter(|l| same(l)).count() * 10 >= lines.len() * 9
     }
 
-    /// Столбцы, у которых нет своего места в записи.
+    /// Columns that have no place of their own in a record.
     pub fn fields(&self, line: &[u8], need: &Need, each: &mut Each) {
         let mut at = 0;
         split(line, self.separator, self.header.is_some(), |value| {
@@ -184,7 +185,7 @@ impl Table {
                     each(&column.name, value.trim_ascii())
                 }
                 Some(_) => {}
-                // столбцов больше, чем в заголовке
+                // there are more columns than in the header
                 None => {
                     let name = format!("column_{}", at + 1);
                     if need(&name) {
@@ -219,11 +220,11 @@ impl Table {
             }
             at += 1;
         });
-        // хвост может отличаться на пару столбцов, но не вдвое
+        // the tail may differ by a couple of columns, but not twofold
         if !good || at < 2 || at + 2 < self.columns.len() || at > self.columns.len() + 3 {
             return None;
         }
-        // часы W3C всегда UTC
+        // the clock of W3C is always UTC
         record.join_time(clock, w3c);
         record.settle();
         record.or_line(line);
@@ -231,14 +232,14 @@ impl Table {
     }
 }
 
-/// В W3C пробелы заменены на `+`, в CloudFront на `%20`.
+/// In W3C spaces are replaced with `+`, in CloudFront with `%20`.
 fn decode(value: Text<'_>) -> Text<'_> {
     if !value.contains(&b'+') && !value.contains(&b'%') {
         return value;
     }
     let mut out = Vec::with_capacity(value.len());
     percent_decode(&value, &mut out);
-    // `+` это пробел, только если настоящих пробелов нет
+    // `+` is a space only if there are no real spaces
     if !value.contains(&b'%') {
         out.iter_mut()
             .filter(|c| **c == b'+')
@@ -247,7 +248,7 @@ fn decode(value: Text<'_>) -> Text<'_> {
     Cow::Owned(out)
 }
 
-/// Делит строку по разделителю; в кавычках разделитель ничего не значит, `""` внутри них это кавычка.
+/// Divides a line by the separator; inside quotes the separator means nothing, `""` inside them is a quote.
 pub fn split<'a>(line: &'a [u8], separator: u8, quoted: bool, mut each: impl FnMut(Text<'a>)) {
     let mut at = 0;
     loop {
@@ -293,7 +294,7 @@ pub fn split<'a>(line: &'a [u8], separator: u8, quoted: bool, mut each: impl FnM
             at = end;
         }
         if line.get(at) != Some(&separator) {
-            // мусор после закрывающей кавычки
+            // garbage after the closing quote
             match memchr::memchr(separator, &line[at..]) {
                 Some(len) => at += len,
                 None => return,

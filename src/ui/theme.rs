@@ -1,4 +1,4 @@
-//! Цвета. Кроме одного акцентного цвета, они всегда что-то значат.
+//! Colours. Except for one accent colour, they always mean something.
 
 use crate::blocks::table::Tone;
 use ratatui::style::{Color, Modifier, Style};
@@ -9,7 +9,7 @@ pub struct Theme {
     pub dim: Style,
     pub border: Style,
     pub accent: Style,
-    /// Выделенная строка в активном списке и в неактивном.
+    /// The selected line in an active list and in an inactive one.
     pub selected: Style,
     pub parked: Style,
     pub good: Style,
@@ -17,7 +17,7 @@ pub struct Theme {
     pub warn: Style,
     pub bad: Style,
     pub mark: Style,
-    /// Пять ступеней яркости тепловой карты.
+    /// Five steps of brightness of the heatmap.
     pub heat: [Style; 5],
     pub colours: bool,
 }
@@ -109,7 +109,7 @@ impl Theme {
         }
     }
 
-    /// Цвет значения. Чем оно ближе к наибольшему, тем теплее.
+    /// The colour of a value. The nearer it is to the largest, the warmer.
     pub fn tone(&self, tone: Tone) -> Style {
         match tone {
             Tone::Text => self.text,
@@ -123,7 +123,7 @@ impl Theme {
         }
     }
 
-    /// Клетка тепловой карты. Любое ненулевое значение видно.
+    /// A cell of the heatmap. Any value other than zero is visible.
     pub fn heat(&self, value: u64, max: u64) -> (char, Style) {
         if value == 0 {
             return ('·', self.dim);

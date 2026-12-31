@@ -1,5 +1,6 @@
-//! Экран: `app` хранит состояние и принимает клавиши, `draw` рисует страницу по её описанию, `widget` рамки и списки,
-//! `windows` запись целиком и окна выбора, `picker` выбор файла. Здесь терминал и главный цикл.
+//! The screen: `app` keeps the state and takes keys, `draw` draws a page by its description, `widget` frames and
+//! lists, `windows` a whole record and the windows for choosing, `picker` the choice of a file. Here are the terminal
+//! and the main loop.
 
 pub mod app;
 pub mod draw;
@@ -34,12 +35,12 @@ use theme::Theme;
 
 type Screen = Terminal<CrosstermBackend<Stdout>>;
 
-/// Занимает терминал и возвращает его при любом выходе.
+/// Takes the terminal and gives it back at any exit.
 struct Guard;
 
 impl Guard {
     fn new() -> Result<Guard> {
-        // при панике программа завершается сразу, деструкторы не работают
+        // at a panic the program ends at once, destructors do not run
         let previous = std::panic::take_hook();
         std::panic::set_hook(Box::new(move |info| {
             restore();
@@ -74,7 +75,8 @@ fn restore() {
     );
 }
 
-/// Программу просят завершиться: закрыли окно терминала, `kill`. Терминал нужно вернуть и в этом случае.
+/// The program is asked to end: the terminal window was closed, `kill`. The terminal must be given back in this case
+/// too.
 #[derive(Clone, Default)]
 struct Signal(Arc<AtomicUsize>);
 
@@ -96,7 +98,7 @@ impl Signal {
         self.0.load(Ordering::Relaxed) != 0
     }
 
-    /// Завершается так, как если бы сигнал никто не ловил: тот, кто его послал, видит это.
+    /// Ends as if nobody had caught the signal: the one who sent it sees this.
     fn obey(&self) {
         #[cfg(unix)]
         if self.came() {
@@ -107,10 +109,10 @@ impl Signal {
     }
 }
 
-/// Кадры чаще этого не видны.
+/// Frames more frequent than this are not visible.
 const FRAME: Duration = Duration::from_millis(33);
 
-/// Ответ `Some`: в окне выбора попросили печать в консоль.
+/// `Some`: printing to the console was asked for in the window for choosing.
 pub fn run(mut settings: Settings) -> Result<Option<Mode>> {
     if !stdout().is_terminal() {
         bail!(
@@ -119,7 +121,7 @@ pub fn run(mut settings: Settings) -> Result<Option<Mode>> {
     }
     let start =
         |settings: Settings| App::open(settings, Zone::system(), Theme::detect(), clipboard());
-    // вместо файла назван каталог: выбор начинается в нём, даже если файл записан в настройках
+    // a folder is named instead of a file: choosing begins in it, even if the settings name a file
     let mut folder = None;
     if let Some(Input::Path(path)) = &settings.input
         && path.is_dir()
@@ -127,7 +129,7 @@ pub fn run(mut settings: Settings) -> Result<Option<Mode>> {
         folder = Some(path.canonicalize()?);
         settings.input = None;
     }
-    // ошибки в файле и настройках видны до того, как занят экран
+    // errors in the file and the settings are visible before the screen is taken
     let mut opened = if settings.input.is_some() {
         Some(start(settings.clone())?)
     } else {
@@ -180,7 +182,7 @@ fn pick(screen: &mut Screen, picker: &mut Picker, signal: &Signal) -> Result<Opt
             screen.draw(|frame| picker.screen(frame.buffer_mut()))?;
         }
         dirty = false;
-        // предпросмотр считается, пока нет клавиш
+        // the preview is counted while there are no keys
         let idle = !event::poll(Duration::ZERO)?;
         if idle && picker.work() {
             dirty = true;
@@ -212,12 +214,12 @@ fn watch(screen: &mut Screen, app: &mut App, signal: &Signal) -> Result<()> {
     let mut generation = 0;
     loop {
         dirty |= app.pull();
-        // первые данные и конец загрузки кадра не ждут
+        // the first data and the end of loading do not wait for a frame
         touched |= std::mem::replace(&mut generation, app.generation) != app.generation;
         if app.is_done() || signal.came() {
             return Ok(());
         }
-        // на клавишу экран отвечает сразу, на данные не чаще кадров
+        // the screen answers a key at once, and data not more often than frames
         if touched || dirty && drawn.elapsed() >= FRAME {
             screen.draw(|frame| draw::screen(app, frame.buffer_mut()))?;
             drawn = Instant::now();
@@ -231,7 +233,7 @@ fn watch(screen: &mut Screen, app: &mut App, signal: &Signal) -> Result<()> {
         } else {
             20
         }))? {
-            // накопившиеся нажатия обрабатываются до перерисовки
+            // keys that have piled up are handled before redrawing
             while event::poll(Duration::ZERO)? {
                 match event::read()? {
                     Event::Key(key) => app.key(key),
@@ -246,10 +248,10 @@ fn watch(screen: &mut Screen, app: &mut App, signal: &Signal) -> Result<()> {
     }
 }
 
-/// Системный буфер, а по SSH и там, где его нет, буфер терминала (OSC 52).
+/// The system clipboard, and over SSH and where there is none, the clipboard of the terminal (OSC 52).
 fn clipboard() -> Clipboard {
     let remote = std::env::var_os("SSH_TTY").is_some();
-    // в Linux содержимое живёт, пока жив владелец
+    // on Linux the contents live as long as their owner
     let mut board: Option<arboard::Clipboard> = None;
     Box::new(move |text| {
         if !remote {

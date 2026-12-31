@@ -1,5 +1,6 @@
-//! Ничего не пропущено: каждая строка и каждый байт файла учтены, каждое поле строки доступно, у каждого значения
-//! есть независимое ожидание. Всё, с чем сравнивается программа, посчитано здесь по самому файлу.
+//! Nothing is missed: every line and every byte of a file is accounted for, every field of a line is available, every
+//! value has an independent expectation. Everything the program is compared with is computed here from the file
+//! itself.
 
 mod common;
 
@@ -18,7 +19,7 @@ use logutil::ui::windows::lines;
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 
-/// Все журналы корпуса, вместе со странными.
+/// All logs of the corpus, the strange ones included.
 fn all() -> Vec<PathBuf> {
     let mut files: Vec<PathBuf> = manifest().iter().map(|e| log(&e.file)).collect();
     files.extend(
@@ -30,7 +31,7 @@ fn all() -> Vec<PathBuf> {
     files
 }
 
-/// То, что программа читала на самом деле: для архивов и UTF-16 это распакованный текст.
+/// What the program really read: for archives and UTF-16 this is the unpacked text.
 fn content(store: &Store) -> Vec<u8> {
     let source = store.data.sources.last().unwrap();
     let mut text = vec![0; source.file.metadata().unwrap().len() as usize];
@@ -49,7 +50,7 @@ struct Lines {
     service: usize,
 }
 
-/// Проходит файл байт за байтом: записи не пересекаются, а между ними только пустые строки и заголовки.
+/// Goes through the file byte by byte: records do not overlap, and only empty lines and headers stand between them.
 fn account(name: &str, store: &Store) -> Lines {
     let text = content(store);
     let base = store.data.sources[0].base;
@@ -65,7 +66,7 @@ fn account(name: &str, store: &Store) -> Lines {
             if bare.iter().all(|c| c.is_ascii_whitespace() || *c == 0) {
                 lines.blank += (!line.is_empty()) as usize;
             } else {
-                // названия столбцов, `#Fields`, общая для нескольких записей строка времени MariaDB
+                // names of columns, `#Fields`, the line of MariaDB with a time common to several records
                 let header = from == 0
                     && line.iter().all(|c| !c.is_ascii_digit() || line.len() < 400)
                     || line.starts_with(b"#");
@@ -85,7 +86,7 @@ fn account(name: &str, store: &Store) -> Lines {
             from >= at,
             "{name}: record {index} starts at {from}, inside the one before it, which ends at {at}"
         );
-        // перед записью могут стоять нули и метка порядка байт
+        // zeros and a byte order mark may stand before a record
         let skipped = text[at..from]
             .iter()
             .rposition(|c| *c == b'\n')
@@ -104,7 +105,7 @@ fn account(name: &str, store: &Store) -> Lines {
             lines.first += 1
         }
         lines.continued += inside;
-        // запись кончается вместе со строкой
+        // a record ends together with the line
         at = to;
         while at < text.len() && text[at] == b'\r' {
             at += 1;
@@ -125,7 +126,7 @@ fn account(name: &str, store: &Store) -> Lines {
     lines
 }
 
-/// Каждая строка файла учтена один раз, и байты записей покрывают его целиком.
+/// Every line of the file is counted once, and the bytes of the records cover all of it.
 #[test]
 fn every_line_and_byte() {
     println!(
@@ -148,7 +149,7 @@ fn every_line_and_byte() {
             "{name:<32} {:>7} {:>7} {:>7} {:>6} {:>6} {:>6}",
             lines.all, lines.first, lines.continued, lines.unrecognised, lines.blank, lines.service
         );
-        // с --count то же самое верно для прочитанной части
+        // with --count the same is true for the part that was read
         let (tail, _) = load(Options {
             count: Count::Last(7),
             ..options(&path)
@@ -177,7 +178,7 @@ fn every_line_and_byte() {
     }
 }
 
-/// Литералы шаблона, разрезанного по переменным; соседние переменные без литерала между ними это одно поле.
+/// Literals of a template cut at its variables; neighbour variables without a literal between them are one field.
 fn literals(format: &str) -> Vec<String> {
     let mut out = vec![String::new()];
     let mut rest = format;
@@ -194,7 +195,7 @@ fn literals(format: &str) -> Vec<String> {
     out
 }
 
-/// Все записи формата с таким названием, как они стоят в `config/formats.toml`, с подставленной основой.
+/// All entries of the format with this name as they stand in `config/formats.toml`, with the base put in.
 fn written(name: &str) -> Vec<String> {
     let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/config/formats.toml"))
         .unwrap();
@@ -230,7 +231,7 @@ fn squeezed(text: &str) -> String {
     out
 }
 
-/// Что не сошлось и сколько проверено.
+/// What did not match and how much was checked.
 #[derive(Default)]
 struct Compared {
     fields: usize,
@@ -246,10 +247,12 @@ impl Compared {
     }
 }
 
-/// Литералы и значения, взятые вместе, дают исходную строку.
+/// Literals and values taken together give the original line.
 fn template(formats: &[String], reader: &Reader, index: usize, line: &[u8], done: &mut Compared) {
-    let Rule::Line(template) = &reader.formats[index].rule else {
-        panic!()
+    let template = match &reader.formats[index].rule {
+        Rule::Line(template) => template,
+        Rule::Message(rule) => &rule.0,
+        _ => panic!(),
     };
     let mut clock = Clock::new(common::utc(), 0);
     let (values, tail) = template.pieces(line, &mut clock).unwrap();
@@ -262,7 +265,7 @@ fn template(formats: &[String], reader: &Reader, index: usize, line: &[u8], done
             at = place(value) + value.len();
             squeezed(&between) == squeezed(literal)
         }) && {
-            // после последнего значения: закрывающий литерал и хвост
+            // after the last value: the closing literal and the tail
             let rest = String::from_utf8_lossy(&line[at..place(tail)]).into_owned();
             tail.is_empty() && at == line.len()
                 || squeezed(&rest).trim()
@@ -284,7 +287,7 @@ fn leaves(prefix: &str, value: &serde_json::Value, out: &mut Vec<(String, serde_
         for (name, value) in map {
             match value {
                 serde_json::Value::Object(_) => leaves(&format!("{prefix}{name}."), value, out),
-                // список из одной строки (заголовок Caddy) показан как эта строка
+                // a list of one string (a header of Caddy) is shown as this string
                 serde_json::Value::Array(list) if list.len() == 1 && list[0].is_string() => {
                     out.push((format!("{prefix}{name}"), list[0].clone()))
                 }
@@ -296,13 +299,13 @@ fn leaves(prefix: &str, value: &serde_json::Value, out: &mut Vec<(String, serde_
 
 fn same(want: &serde_json::Value, got: &str) -> bool {
     match want {
-        // уровень приведён к одному написанию
+        // the level is brought to one spelling
         serde_json::Value::String(text) => text == got || text.to_lowercase() == got,
         other => serde_json::from_str::<serde_json::Value>(got).is_ok_and(|v| v == *other),
     }
 }
 
-/// Пары `имя=значение`: свой разбор по одному знаку.
+/// `name=value` pairs: a parser of its own, character by character.
 fn pairs(line: &str) -> Vec<(String, String)> {
     let mut out = Vec::new();
     let mut chars = line.chars().peekable();
@@ -344,7 +347,7 @@ fn pairs(line: &str) -> Vec<(String, String)> {
     out
 }
 
-/// Столбцы таблицы: свой разбор, кавычки удваиваются.
+/// Columns of a table: a parser of its own, quotes are doubled.
 fn columns(line: &str, separator: char, quoted: bool) -> Vec<String> {
     let mut out = vec![String::new()];
     let mut inside = false;
@@ -363,7 +366,7 @@ fn columns(line: &str, separator: char, quoted: bool) -> Vec<String> {
     out
 }
 
-/// Каждое поле каждой строки корпуса доступно по имени и не искажено.
+/// Every field of every line of the corpus is available by name and not distorted.
 #[test]
 fn every_field() {
     let mut wrong = Vec::new();
@@ -392,7 +395,7 @@ fn every_field() {
                 got.iter()
                     .any(|(n, v)| n.eq_ignore_ascii_case(name) && good(v))
             };
-            // значение могло уйти в общее поле под другим именем
+            // the value may have gone to a common field under another name
             let whole = format!(
                 "{}?{}",
                 common::value(&got, "url"),
@@ -426,7 +429,7 @@ fn every_field() {
             };
             let text = String::from_utf8_lossy(record.inner).into_owned();
             match &format.rule {
-                Rule::Line(_) => {
+                Rule::Line(_) | Rule::Message(_) => {
                     template(
                         &written(&format.name),
                         &reader,
@@ -442,14 +445,14 @@ fn every_field() {
                     let mut want = Vec::new();
                     leaves("", &value, &mut want);
                     for (name, value) in &want {
-                        // пустое общее поле не повторяется
+                        // an empty common field is not repeated
                         let skip = COMMON.contains(&name.to_ascii_lowercase().as_str())
                             && value.as_str().is_some_and(|v| v.is_empty() || v == "-");
                         done.check(skip || has(name, &|v| same(value, v)), || {
                             format!("{name} = {value}")
                         });
                     }
-                    // и ничего лишнего
+                    // and nothing extra
                     let known: BTreeSet<&str> =
                         want.iter().map(|(n, _)| n.as_str()).chain(COMMON).collect();
                     let extra: Vec<_> = got
@@ -541,7 +544,7 @@ fn every_field() {
     assert!(wrong.is_empty(), "\n{}", wrong.join("\n"));
 }
 
-/// Имена того, что написано на обёртке.
+/// Names of what is written on the envelope.
 fn outer(name: &str) -> bool {
     matches!(
         name,
@@ -549,7 +552,7 @@ fn outer(name: &str) -> bool {
     ) || name.starts_with("attrs")
 }
 
-/// `\xNN` и `\\`, которыми nginx и ClickHouse прячут кавычки.
+/// `\xNN` and `\\`, with which nginx and ClickHouse hide quotes.
 fn unescaped(text: &str) -> String {
     let (name, value) = pairs(&format!("v=\"{}\"", text.replace('"', "\\\""))).remove(0);
     assert_eq!(name, "v");
@@ -562,7 +565,7 @@ fn percent(text: &str) -> String {
     String::from_utf8_lossy(&out).into_owned()
 }
 
-/// Подробности показывают каждое из этих полей целиком, а исходная строка стоит под ними.
+/// The details show each of these fields whole, and the original line stands under them.
 #[test]
 fn details_show_all_of_them() {
     let mut compared = 0;
@@ -602,7 +605,8 @@ fn details_show_all_of_them() {
     assert!(compared > 3000, "{compared}");
 }
 
-/// Непонятые строки названы числом на экране и в консоли, их можно открыть и увидеть, где формат остановился.
+/// Unrecognised lines are given as a number on the screen and in the console, they can be opened to see where the
+/// format stopped.
 #[test]
 fn unrecognised_lines_are_never_silent() {
     let dir = temp();
@@ -647,7 +651,8 @@ fn unrecognised_lines_are_never_silent() {
     assert!(String::from_utf8_lossy(&out.stdout).contains("total unique: 9"));
 }
 
-/// Размер ответа в журналах программ: где он стоит, сказано здесь для каждой, а не взято из программы.
+/// The size of the response in logs of programs: where it stands is told here for each one, not taken from the
+/// program.
 fn sizes(name: &str, line: &str) -> Option<Option<u64>> {
     let json = |keys: &[&str]| {
         let mut value: serde_json::Value = serde_json::from_str(line).ok()?;
@@ -663,7 +668,7 @@ fn sizes(name: &str, line: &str) -> Option<Option<u64>> {
     let number = |word: Option<&&str>| {
         word.and_then(|w| w.trim_matches(|c| c == '"' || c == ',').parse().ok())
     };
-    // первое число после закрытой кавычками строки запроса и статуса
+    // the first number after the request line closed with a quote and the status
     let clf = || {
         let request = line.find("HTTP/")?;
         let after = line[request..].split_once('"')?.1;
@@ -728,7 +733,7 @@ fn response_sizes() {
             let row = store.data.row(index);
             let raw =
                 String::from_utf8_lossy(&store.data.text(&row, usize::MAX).unwrap()).into_owned();
-            // запроса без HTTP/ в конце правило не знает
+            // the rule does not know a request without HTTP/ at the end
             let Some(want) =
                 sizes(&entry.file, &raw).filter(|w| w.is_some() || !raw.contains("HTTP/"))
             else {
@@ -757,7 +762,7 @@ fn response_sizes() {
     );
 }
 
-/// Общие поля журналов приложений: каждая строка составлена здесь из известных частей.
+/// Common fields of application logs: each line is put together here from known parts.
 #[test]
 fn application_roles() {
     let dir = temp();

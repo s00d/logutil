@@ -1,4 +1,4 @@
-//! Слежение за файлом: новые строки, недописанные строки, ротация, усечение, количество строк при открытии.
+//! Following a file: new lines, unfinished lines, rotation, truncation, the number of lines at opening.
 
 mod common;
 
@@ -38,7 +38,7 @@ fn new_lines_appear_on_every_tab() {
     screen.keys("2");
     append(&path, line(2, "/new"));
     screen.wait_text("/new");
-    // тысяча строк сразу
+    // a thousand lines at once
     append(
         &path,
         (0..1000)
@@ -47,14 +47,14 @@ fn new_lines_appear_on_every_tab() {
     );
     requests(&mut screen, 1002);
     screen.wait_text("/many/999");
-    // половина строки не запись, пока её не дописали
+    // half of a line is not a record until it is finished
     let whole = line(4, "/half");
     append(&path, &whole[..30]);
     append(&path, &whole[30..]);
     requests(&mut screen, 1003);
     screen.wait_text("/half");
     assert_eq!(screen.all().unparsed, 0);
-    // не UTF-8 не останавливает слежение
+    // text other than UTF-8 does not stop following
     append(&path, b"192.0.2.5 - - [31/Dec/2026:10:00:01 +0000] \"GET /\xff\xfe HTTP/1.1\" 200 5 \"-\" \"\xe0\"\n");
     append(&path, line(6, "/after"));
     requests(&mut screen, 1005);
@@ -63,7 +63,7 @@ fn new_lines_appear_on_every_tab() {
     screen.wait_text("SQL injection");
 }
 
-/// Строка без перевода показана, а когда её дописали, заменена, а не посчитана дважды.
+/// A line without a line feed is shown, and when it is finished it is replaced, not counted twice.
 #[test]
 fn an_unfinished_line_is_replaced() {
     let dir = temp();
@@ -102,7 +102,7 @@ fn selection_stays_on_its_line() {
     requests(&mut screen, 60);
     screen.keys("y");
     assert!(screen.copied().contains("GET /47 "));
-    // Home снова следует за новыми
+    // Home follows new ones again
     screen.keys("Home");
     append(&path, line(1, "/last"));
     requests(&mut screen, 61);
@@ -132,31 +132,31 @@ fn rotation_truncation_and_return() {
     let path = dir.path().join("a.log");
     std::fs::write(&path, line(1, "/one")).unwrap();
     let mut screen = Screen::whole(&path);
-    // переименование: последние строки старого файла тоже видны
+    // renaming: the last lines of the old file are visible too
     let moved = dir.path().join("a.log.1");
     std::fs::rename(&path, &moved).unwrap();
     append(&moved, line(2, "/tail"));
     std::fs::write(&path, line(3, "/two")).unwrap();
     requests(&mut screen, 3);
-    // усечение на месте
+    // truncation in place
     let file = OpenOptions::new().write(true).open(&path).unwrap();
     file.set_len(0).unwrap();
     append(&path, line(4, "/3"));
     requests(&mut screen, 4);
-    // удалён и появился снова
+    // removed and appeared again
     std::fs::remove_file(&path).unwrap();
     screen.keys("2");
     let mut file = File::create(&path).unwrap();
     file.write_all(line(5, "/four").as_bytes()).unwrap();
     requests(&mut screen, 5);
     screen.wait_text("/four");
-    // строка нового файла разобрана, а не показана целиком: она целиком только в строке снизу
+    // the line of the new file is parsed, not shown whole: it is whole only in the line at the bottom
     assert!(
         screen.text().matches("HTTP/1.1").count() <= 1,
         "{}",
         screen.text()
     );
-    // текст из старого файла всё ещё читается
+    // text from the old file can still be read
     screen.keys("End y");
     assert_eq!(screen.copied(), line(1, "/one").trim_end());
 }
@@ -189,7 +189,7 @@ fn how_many_lines_to_read() {
             assert!(screen.copied().contains("GET /99 "));
         }
     }
-    // «только новые» действительно видит новые
+    // "only new ones" really sees new ones
     let mut screen = Screen::open(Settings {
         count: Some(Count::New),
         ..settings(&path)
@@ -199,7 +199,7 @@ fn how_many_lines_to_read() {
     requests(&mut screen, 1);
 }
 
-/// Формат меняется после ротации вместе с файлом.
+/// The format changes together with the file after a rotation.
 #[test]
 fn a_file_that_starts_empty_gets_its_format() {
     let dir = temp();
@@ -216,7 +216,8 @@ fn a_file_that_starts_empty_gets_its_format() {
     screen.has("error");
 }
 
-/// Файл переписан: короче и сразу длиннее прежнего или ровно той же длины. Старое остаётся, новое читается с начала.
+/// The file is rewritten: shorter, at once longer than the previous one or of exactly the same length. The old
+/// records stay, the new ones are read from the beginning.
 #[test]
 fn rewritten_in_place() {
     let dir = temp();
@@ -235,7 +236,8 @@ fn rewritten_in_place() {
             });
             let old = if count == Count::All { before } else { 0 };
             assert_eq!(screen.all().requests as usize, old);
-            // тот же файл (ветка с новым идёт через ротацию); время изменения отличается и на грубых часах
+            // the same file (the branch with a new one goes through a rotation); the modification time differs on a
+            // coarse clock too
             let file = OpenOptions::new()
                 .write(true)
                 .truncate(true)
@@ -252,7 +254,7 @@ fn rewritten_in_place() {
     }
 }
 
-/// На месте файла каталог: это не ошибка, а ожидание возвращения.
+/// A folder at the place of the file: this is not an error but waiting for its return.
 #[test]
 fn a_directory_for_a_moment() {
     let dir = temp();
@@ -261,7 +263,7 @@ fn a_directory_for_a_moment() {
     let mut screen = Screen::whole(&path);
     std::fs::remove_file(&path).unwrap();
     std::fs::create_dir(&path).unwrap();
-    // за это время файл проверен несколько раз; `wait` сам падает, если загрузка кончилась ошибкой
+    // during this time the file is checked several times; `wait` itself fails if loading ended with an error
     let since = std::time::Instant::now();
     screen.wait("a few checks", |_| since.elapsed().as_millis() > 400);
     std::fs::remove_dir(&path).unwrap();

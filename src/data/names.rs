@@ -1,4 +1,5 @@
-//! Строки без повторов: общий буфер байт и номер вместо каждой строки. Своя таблица у каждого столбца записи.
+//! Strings without repeats: a common buffer of bytes and a number instead of each string. Every column of a record
+//! has its own table.
 
 use super::chunks::Chunks;
 use super::row::{Column, Row};
@@ -6,12 +7,13 @@ use foldhash::fast::FixedState;
 use hashbrown::HashTable;
 use std::hash::BuildHasher;
 
-/// Один и тот же хеш во всех потоках: при слиянии пачек он не считается заново.
+/// One and the same hash in all threads: when batches are merged it is not computed again.
 const HASHER: FixedState = FixedState::with_seed(0x006c_6f67_7574_696c);
 
-/// Кусок текста. Более длинная строка занимает свой.
+/// A piece of text. A longer string takes a piece of its own.
 const TEXT: usize = 1 << 20;
-/// Когда строк больше, таблица делится: рост одной таблицы на миллионы строк останавливал бы экран.
+/// When there are more strings the table is divided: growing one table of millions of strings would freeze the
+/// screen.
 const LARGE: usize = 1 << 16;
 const TABLES: usize = 256;
 
@@ -29,7 +31,7 @@ impl Entry {
     }
 }
 
-/// Номер 0 всегда означает «значения нет».
+/// Number 0 always means "no value".
 #[derive(Clone)]
 pub struct Interner {
     texts: Vec<Vec<u8>>,
@@ -51,7 +53,7 @@ impl Default for Interner {
     }
 }
 
-/// Таблице нужны все 64 бита.
+/// The table needs all 64 bits.
 fn wide(hash: u32) -> u64 {
     (hash as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15)
 }
@@ -105,7 +107,7 @@ impl Interner {
 
     #[inline]
     fn table(&self, wide: u64) -> usize {
-        // таблиц всегда степень двойки
+        // the number of tables is always a power of two
         (wide >> 48) as usize & (self.tables.len() - 1)
     }
 
@@ -128,7 +130,7 @@ impl Interner {
         self.tables[self.table(wide)].find(wide, same).copied()
     }
 
-    /// Переносит все строки `other` сюда; ответ: новый номер для каждого старого.
+    /// Moves all strings of `other` here; returns the new number for each old one.
     pub fn absorb(&mut self, other: &Interner) -> Vec<u32> {
         let entries = other.entries.parts().flat_map(|(_, part)| part);
         entries
@@ -146,26 +148,26 @@ impl Interner {
             .map_or(b"", |entry| entry.text(&self.texts))
     }
 
-    /// Сколько байт занимает текст.
+    /// How many bytes the text takes.
     pub fn size(&self) -> usize {
         self.size
     }
 
-    /// Вместе с пустой строкой, номер 0.
+    /// Including the empty string, number 0.
     #[allow(clippy::len_without_is_empty)]
     pub fn len(&self) -> usize {
         self.entries.len()
     }
 }
 
-/// Все повторяющиеся тексты записей.
+/// All repeated texts of the records.
 #[derive(Default)]
 pub struct Names([Interner; Column::COUNT]);
 
-/// Новые номера строк пачки, по столбцам.
+/// New numbers of the strings of a batch, by column.
 pub type IdMap = [Vec<u32>; Column::COUNT];
 
-/// Больше разных ботов не различается: имя себе они выбирают сами.
+/// More different bots are not told apart: they choose their names themselves.
 const BOTS: usize = 4096;
 const OTHER_BOTS: &[u8] = b"Other bots";
 
@@ -184,7 +186,7 @@ impl std::ops::IndexMut<Column> for Names {
 }
 
 impl Names {
-    /// Сколько всего разных строк.
+    /// How many different strings in all.
     pub fn count(&self) -> usize {
         self.0.iter().map(Interner::len).sum()
     }
@@ -214,7 +216,7 @@ impl Names {
     }
 }
 
-/// Номера строк пачки меняются на общие.
+/// The numbers of the strings of a batch are changed to the common ones.
 pub fn renumber(row: &mut Row, map: &IdMap) {
     let [who, what] = row.kind.columns();
     row.who = map[who as usize][row.who as usize];

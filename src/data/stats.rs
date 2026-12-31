@@ -1,5 +1,5 @@
-//! Все счётчики программы. Единственное место, где записи превращаются в числа: им пользуются и загрузка (по пачке
-//! в каждом потоке), и отбор (по уже загруженным строкам).
+//! All counters of the program. The only place where records turn into numbers: both loading (a batch in each thread)
+//! and selection (over the loaded lines) use it.
 
 use super::keys::Keys;
 use super::names::IdMap;
@@ -9,12 +9,12 @@ use hashbrown::HashMap;
 use std::cmp::Reverse;
 use std::collections::BinaryHeap;
 
-/// Сколько самых медленных запросов помнить.
+/// How many of the slowest requests to remember.
 pub const SLOWEST: usize = 200;
-/// «Медленный» запрос, как и раньше: дольше секунды.
+/// A "slow" request, as before: longer than a second.
 pub const SLOW_US: u32 = 1_000_000;
 
-/// Гистограмма длительностей с логарифмической шкалой: 128 делений на каждую степень двойки, ошибка меньше 1%.
+/// A histogram of durations with a logarithmic scale: 128 divisions for each power of two, the error is below 1%.
 #[derive(Clone)]
 pub struct Histogram {
     buckets: Vec<u64>,
@@ -25,7 +25,7 @@ pub struct Histogram {
     pub slow: u64,
 }
 
-/// Самое большое, что бывает после `pack`, меньше 2^41 микросекунд.
+/// The largest value after `pack` is below 2^41 microseconds.
 const BUCKETS: usize = 128 + 34 * 128;
 
 impl Default for Histogram {
@@ -74,7 +74,7 @@ impl Histogram {
         self.slow += other.slow;
     }
 
-    /// Значение, не больше которого `share` всех длительностей.
+    /// The value that `share` of all durations do not exceed.
     pub fn percentile(&self, share: f64) -> Option<u32> {
         let rank = ((self.count as f64 * share).ceil() as u64).max(1);
         let mut seen = 0;
@@ -85,7 +85,7 @@ impl Histogram {
                     index as u64
                 } else {
                     let (power, step) = ((index - 128) / 128, ((index - 128) % 128) as u64);
-                    // середина деления
+                    // the middle of the division
                     ((128 + step) << power) + ((1u64 << power) >> 1)
                 };
                 return Some(pack(value).clamp(self.min, self.max));
@@ -99,7 +99,7 @@ impl Histogram {
     }
 }
 
-/// Одна секунда времени.
+/// One second of time.
 #[derive(Clone, Copy, Default, Debug)]
 pub struct Second {
     pub count: u64,
@@ -124,10 +124,10 @@ pub struct Stats {
     pub statuses: Vec<u64>,
     pub methods: [u64; 256],
     pub levels: [u64; 8],
-    /// По битам `Row::flags`.
+    /// By the bits of `Row::flags`.
     pub attacks: [u64; 16],
     pub bytes: u64,
-    /// У скольких записей известен размер и у скольких статус: чтобы не выдавать «нет данных» за ноль.
+    /// How many records have a known size and how many a status: not to pass "no data" off as zero.
     pub sizes: u64,
     pub with_status: u64,
     pub durations: Histogram,
@@ -168,11 +168,11 @@ impl std::ops::Index<Column> for Stats {
     }
 }
 
-/// Разных строк больше: в отборе счётчики хранятся только для тех, что встретились.
+/// There are more different strings: a selection keeps counters only for those that occurred.
 const WIDE: usize = 1 << 16;
 
 impl Stats {
-    /// Счётчики для отбора из записей, где столько разных строк.
+    /// Counters for a selection from records with this many different strings.
     pub fn for_query(names: usize) -> Stats {
         let keys = std::array::from_fn(|_| {
             if names > WIDE {
@@ -187,9 +187,10 @@ impl Stats {
         }
     }
 
-    /// Считает серию записей. Номер это номер записи в `Store` (или в пачке, тогда его поправит `merge`).
+    /// Counts a run of records. The number is the number of the record in `Store` (or in the batch, then `merge`
+    /// corrects it).
     pub fn count<'r>(&mut self, rows: impl IntoIterator<Item = (u32, &'r Row)>) {
-        // соседние записи почти всегда из одной секунды, поэтому она копится отдельно
+        // neighbour records are almost always of one second, so it is collected apart
         let mut current = (NO_TIME, Second::default());
         for (index, row) in rows {
             let error = row.is_error();
@@ -214,7 +215,7 @@ impl Stats {
         }
     }
 
-    /// Ответ: секунда записи, если время известно.
+    /// Returns the second of the record, if its time is known.
     #[inline]
     fn add(&mut self, index: u32, row: &Row, error: bool) -> Option<i64> {
         match row.kind {
@@ -269,7 +270,8 @@ impl Stats {
         }
     }
 
-    /// `map`: новые номера строк; без него номера уже общие, так складываются части одного запроса.
+    /// `map`: new numbers of the strings; without it the numbers are common already, this is how parts of one request
+    /// are added up.
     pub fn merge(&mut self, other: &Stats, map: Option<&IdMap>, base: u32) {
         self.requests += other.requests;
         self.messages += other.messages;
@@ -300,19 +302,19 @@ impl Stats {
         self.requests + self.messages
     }
 
-    /// Номера самых медленных записей, от самой медленной.
+    /// Numbers of the slowest records, from the slowest one.
     pub fn slowest(&self) -> Vec<u32> {
         let mut rows: Vec<_> = self.slowest.iter().map(|r| r.0).collect();
         rows.sort_unstable_by(|a, b| b.cmp(a));
         rows.into_iter().map(|(_, index)| index).collect()
     }
 
-    /// Сколько секунд прошло от первой записи до последней, не меньше одной.
+    /// How many seconds passed from the first record to the last, at least one.
     pub fn span_seconds(&self) -> Option<f64> {
         (self.last != NO_TIME).then(|| ((self.last - self.first) as f64 / 1000.0).max(1.0))
     }
 
-    /// Ответы с ошибкой и сообщения об ошибках.
+    /// Responses with an error and messages about errors.
     pub fn errors(&self) -> u64 {
         self.statuses[400..].iter().sum::<u64>()
             + self.levels[Level::Error as usize..].iter().sum::<u64>()
@@ -327,7 +329,7 @@ impl Stats {
 mod tests {
     use super::*;
 
-    /// Запрос может длиться и часы: порядок и значения сохраняются.
+    /// A request may last for hours: the order and the values are kept.
     #[test]
     fn long_durations() {
         let hour = 3_600_000_000u64;

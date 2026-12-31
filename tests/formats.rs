@@ -1,6 +1,6 @@
-//! Свои форматы nginx: журнал получен подстановкой значений из плана запросов, ответы известны заранее.
-//! Каждый читается всеми способами: вписан в `.logutil.toml` как есть и без обёртки, взят оттуда по пути к
-//! настройкам, найден в настройках сервера, не указан вовсе.
+//! Own formats of nginx: the log is made by putting in values from the plan of requests, the answers are known
+//! beforehand. Each is read in all ways: written into `.logutil.toml` as it is and without its wrapping, taken from
+//! there by the path to the settings, found in the settings of the server, not given at all.
 
 mod common;
 
@@ -15,9 +15,9 @@ use std::sync::Arc;
 
 struct Own {
     name: &'static str,
-    /// Часть директивы после имени, как её пишут в настройках.
+    /// The part of the directive after the name, as it is written in settings.
     directive: &'static str,
-    /// Что видно и без настроек, по одной форме строки.
+    /// What is visible without settings, by the look of the line alone.
     alone: &'static [&'static str],
 }
 
@@ -26,14 +26,14 @@ const ALL: &[&str] = &[
     "time",
 ];
 
-/// Для форматов владельца есть готовые, поэтому и без настроек видно всё.
+/// The owner's formats have ready ones, so everything is visible without settings too.
 const EVERY: &[&str] = &[
     "client", "method", "url", "query", "status", "agent", "referer", "host", "size", "duration",
     "time", "upstream", "apikey", "user_id", "body",
 ];
 
 const FORMATS: &[Own] = &[
-    // три формата владельца
+    // three formats of the owner
     Own {
         name: "main",
         directive: r#"'$remote_addr - $remote_user [$time_local] "$host"  to: "$upstream_addr" "$request" '
@@ -102,7 +102,7 @@ const FORMATS: &[Own] = &[
     },
 ];
 
-/// Значения одного запроса. Имена как в nginx.
+/// Values of one request. Names as in nginx.
 struct Request {
     row: Vec<String>,
     index: usize,
@@ -231,7 +231,7 @@ impl Request {
     }
 }
 
-/// Литералы и переменные директивы, склеенные из кавычек.
+/// Literals and variables of the directive joined from the quotes.
 fn body(directive: &str) -> String {
     directive
         .split('\'')
@@ -253,7 +253,8 @@ fn requests() -> Vec<Request> {
 fn write(path: &Path, own: &Own) -> Vec<Request> {
     let all = requests();
     let format = body(own.directive);
-    // три переменные тела стоят вплотную, пустые из них nginx пишет как `-`; здесь тело целиком в первой
+    // three variables of the body stand with nothing between them, nginx writes the empty ones as `-`; here the whole
+    // body is in the first one
     let format = format.replace("$req_body_pwd$req_body_end", "");
     let text: String = all
         .iter()
@@ -267,7 +268,7 @@ fn write(path: &Path, own: &Own) -> Vec<Request> {
     all
 }
 
-/// Настройки, в которых один свой формат.
+/// Settings with one own format.
 fn with(dir: &tempfile::TempDir, line: &str) -> Arc<Config> {
     own(
         dir,
@@ -282,7 +283,7 @@ fn found(conf: &Path) -> Arc<Config> {
     }))
 }
 
-/// Поля, которые этот формат вообще пишет.
+/// Fields that this format writes at all.
 fn present(own: &Own) -> Vec<&'static str> {
     let has = |any: &[&str]| any.iter().any(|v| own.directive.contains(&format!("${v}")));
     let vars: [(&str, &[&str]); 15] = [
@@ -308,7 +309,7 @@ fn present(own: &Own) -> Vec<&'static str> {
         .collect()
 }
 
-/// Сколько значений каждого поля не совпало.
+/// How many values of each field did not match.
 fn wrong(
     path: &Path,
     config: Arc<Config>,
@@ -410,7 +411,7 @@ fn every_format_every_way() {
                 bad.into_iter()
                     .map(|b| format!("{} by {way} ({name}): {b}", own.name)),
             );
-            // выбран именно этот формат, а не похожий
+            // exactly this format is chosen, not a similar one
             if way == "path" || way == "the server's own config" {
                 assert!(
                     name == own.name || own.name == "elk_json" || own.name == "pairs",
@@ -423,7 +424,8 @@ fn every_format_every_way() {
     assert!(problems.is_empty(), "\n{}", problems.join("\n"));
 }
 
-/// Чужие форматы без единой подсказки: значение либо под своим именем, либо под номером столбца, но не под чужим.
+/// Foreign formats without a single hint: a value is either under its own name or under the number of its column, but
+/// not under a wrong name.
 #[test]
 fn a_doubtful_column_stays_unnamed() {
     const COMBINED: &str = r#"$remote_addr - $remote_user [$time_local] "$request" $status $body_bytes_sent "$http_referer" "$http_user_agent""#;
@@ -462,7 +464,7 @@ fn a_doubtful_column_stays_unnamed() {
         r#"$time_iso8601 client=$remote_addr request="$request" status=$status bytes=$bytes_sent took=$request_time"#,
         r#"$remote_addr $remote_port $time_iso8601 $status $body_bytes_sent $request_time "$request""#,
     ];
-    // всё это должно быть видно хотя бы под номером
+    // all this must be visible at least under a number
     const OTHER: [&str; 12] = [
         "connection",
         "request_id",
@@ -477,7 +479,7 @@ fn a_doubtful_column_stays_unnamed() {
         "request_body",
         "inner_body",
     ];
-    // у nginx всегда есть пустые ответы, и он пишет их нулём
+    // nginx always has empty responses, and it writes them as a zero
     let get = |r: &Request, name: &str| {
         if name == "body_bytes_sent" && r.index.is_multiple_of(10) {
             "0".into()
@@ -561,7 +563,7 @@ fn a_doubtful_column_stays_unnamed() {
     assert!(problems.is_empty(), "\n{}", problems.join("\n"));
 }
 
-/// Настоящий nginx.conf полон того, на чём спотыкается простой разбор.
+/// A real nginx.conf is full of what a simple parser stumbles over.
 #[test]
 fn a_real_config() {
     let dir = temp();
@@ -630,14 +632,14 @@ http {
         &present(own),
     );
     assert_eq!((name.as_str(), bad), ("custom", Vec::new()));
-    // чего нет, о том не говорится; чего не найдено в названном файле, о том говорится
+    // nothing is said about what is not there; what was not found in a named file is told
     assert!(servers::read(&dir.path().join("absent.conf")).is_empty());
     let empty = file(&dir, "empty.conf", "user www-data;");
     let error = problem(&dir, &format!("from = '{}'", empty.display()));
     assert!(error.contains("no log_format or LogFormat"), "{error}");
 }
 
-/// Apache: `LogFormat` из файла, вместе с `ServerRoot` и `IncludeOptional`.
+/// Apache: `LogFormat` from a file, together with `ServerRoot` and `IncludeOptional`.
 #[test]
 fn apache_config() {
     let dir = temp();
@@ -699,7 +701,8 @@ fn apache_config() {
     }
 }
 
-/// Своё приложение: короткие имена, свои поля, единицы длительности, хвост, время с пробелом последним, выровненные столбцы.
+/// An application of one's own: short names, own fields, units of a duration, a tail, a time with a space at the end,
+/// aligned columns.
 #[test]
 fn own_application() {
     let dir = temp();
@@ -751,7 +754,7 @@ fn own_application() {
             "192.0.2.1 skipped GET /a?b=1 200 1500 77 and more\n".repeat(30),
         );
         let (row, got) = (store.data.row(3), fields(&store, 3));
-        // длительность хранится с точностью 0,1%
+        // a duration is stored with a precision of 0.1%
         assert!(
             micros(row.duration).abs_diff(want) * 500 <= want,
             "{unit}: {}",
@@ -768,7 +771,7 @@ fn own_application() {
         );
         assert!(got.iter().all(|(name, _)| name != "_"));
     }
-    // V13: время с пробелом последним; V02: своё время
+    // V13: a time with a space at the end; V02: a time of its own
     let store = read(
         "last.log",
         "$ip|$status|$url|$time",
@@ -795,7 +798,8 @@ fn own_application() {
     );
 }
 
-/// Имя сервера перед чертой похоже на вывод docker compose, но написанный формат важнее догадки.
+/// The name of a server before a bar looks like the output of docker compose, but a written format matters more than
+/// a guess.
 #[test]
 fn a_written_format_beats_the_wrapping() {
     let dir = temp();
@@ -822,7 +826,7 @@ fn a_written_format_beats_the_wrapping() {
     }
 }
 
-/// Что программа говорит о неверном формате; остальное при этом работает.
+/// What the program says about a wrong format; the rest works meanwhile.
 fn problem(dir: &tempfile::TempDir, format: &str) -> String {
     let path = file(
         dir,
@@ -837,7 +841,7 @@ fn problem(dir: &tempfile::TempDir, format: &str) -> String {
     config.problems.concat()
 }
 
-/// Ошибки называют файл, строку и причину.
+/// Errors name the file, the line and the reason.
 #[test]
 fn mistakes_name_the_place() {
     let dir = temp();
@@ -847,6 +851,7 @@ fn mistakes_name_the_place() {
         ("line = 'nothing here'", "no fields"),
         ("lime = '$ip'", "lime"),
         ("about = 'nothing to read by'", "exactly one of"),
+        ("line = '$ip'\nfields = { client = \"a\" }", "json = true"),
         ("line = '$ip", "string"),
     ] {
         let error = problem(&dir, format);
@@ -854,5 +859,51 @@ fn mistakes_name_the_place() {
             error.contains(sign) && error.contains(".logutil.toml:"),
             "{format}: {error}"
         );
+    }
+}
+
+/// Logs of applications have formats of their own, and these formats do not take lines of other programs.
+#[test]
+fn application_logs_are_named() {
+    for (name, format, field) in [
+        ("nginx.error", "nginx", "pid"),
+        ("apache.error", "apache", "process"),
+        ("mysql.error", "mysql", "code"),
+        ("mariadb.error", "mysql", "thread"),
+        ("postgres", "postgres", "pid"),
+        ("redis", "redis", "role"),
+        ("clickhouse", "clickhouse", "query_id"),
+        ("rabbitmq", "rabbitmq", "process"),
+    ] {
+        let (store, reader) = common::read(&common::log(&format!("{name}.log")));
+        assert!(reader.name().contains(format), "{name}: {}", reader.name());
+        let has = (0..store.data.len()).any(|i| {
+            common::fields(&store, i)
+                .iter()
+                .any(|(n, v)| n == field && !v.is_empty())
+        });
+        assert!(has, "{name}: {field}");
+    }
+    for name in [
+        "envoy.runtime",
+        "etcd",
+        "laravel",
+        "symfony",
+        "gunicorn.error",
+        "opensearch",
+    ] {
+        let (_, reader) = common::read(&common::log(&format!("{name}.log")));
+        let got = reader.name();
+        for format in [
+            "mysql",
+            "postgres",
+            "redis",
+            "clickhouse",
+            "rabbitmq",
+            "php-fpm",
+            "nginx",
+        ] {
+            assert!(!got.contains(format), "{name}: {got}");
+        }
     }
 }

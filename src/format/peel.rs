@@ -1,4 +1,4 @@
-//! Обёртки, которые Docker, Kubernetes и syslog надевают на чужие строки.
+//! Envelopes that Docker, Kubernetes and syslog put on other programs' lines.
 
 use super::meaning::{Level, NO_TIME, level, number};
 use super::time::Clock;
@@ -7,13 +7,13 @@ use super::time::Clock;
 pub enum Wrap {
     /// `{"log":"...\n","stream":"stdout","time":"..."}`
     DockerJson,
-    /// `docker logs -t`: время с девятью знаками и пробел.
+    /// `docker logs -t`: a time with nine digits and a space.
     DockerTime,
     /// `web-1  | ...`
     Compose,
-    /// containerd: `<время> stdout F ...`
+    /// containerd: `<time> stdout F ...`
     Kubernetes,
-    /// RFC 3164, RFC 5424, журналы rsyslog и journalctl, роутер Heroku.
+    /// RFC 3164, RFC 5424, logs of rsyslog and journalctl, the Heroku router.
     Syslog,
 }
 
@@ -22,7 +22,7 @@ pub struct Outer<'a> {
     pub time: i64,
     pub source: &'a [u8],
     pub level: Level,
-    /// Остальное, что написано на обёртке: поток вывода, машина, номер процесса.
+    /// The rest of what is written on the envelope: output stream, machine, process number.
     pub more: [(&'static str, &'a [u8]); 4],
 }
 
@@ -80,7 +80,7 @@ impl Wrap {
                 while matches!(buffer.last(), Some(b'\n' | b'\r')) {
                     buffer.pop();
                 }
-                // остальные поля это обычный JSON, см. `Reader::fields`
+                // the other fields are ordinary JSON, see `Reader::fields`
                 plain(buffer, clock.parse_at(&tail[from..to])?.0, b"", none)
             }
             Wrap::DockerTime => {
@@ -133,12 +133,12 @@ impl Wrap {
         }
     }
 
-    /// Режет ли эта обёртка длинные строки на куски.
+    /// Whether this envelope cuts long lines into pieces.
     pub fn cuts(self) -> bool {
         matches!(self, Wrap::DockerJson | Wrap::Kubernetes)
     }
 
-    /// Docker режет длинные строки по 16 КБ: у всех кусков, кроме последнего, нет перевода строки.
+    /// Docker cuts long lines by 16 KB: all pieces but the last have no line feed.
     pub fn is_partial(self, line: &[u8]) -> bool {
         match self {
             Wrap::DockerJson => {
@@ -152,7 +152,8 @@ impl Wrap {
         }
     }
 
-    /// Дописывает к куску записи следующий. `from` это ответ прошлого вызова (сначала 0): прочитанное не смотрится заново.
+    /// Adds the next piece of a record to this one. `from` is the answer of the previous call (0 at first): what was
+    /// read is not looked at again.
     pub fn join(self, whole: &mut Vec<u8>, line: &[u8], from: usize) -> usize {
         match self {
             Wrap::DockerJson => {
@@ -171,7 +172,7 @@ impl Wrap {
     }
 }
 
-/// Где кончается значение `log`; раньше `from` его конца точно нет.
+/// Where the value of `log` ends; before `from` its end is certainly not there.
 fn docker_end(line: &[u8], from: usize) -> Option<usize> {
     let from = from.max(LOG.len());
     if !line.starts_with(LOG) {
@@ -199,7 +200,7 @@ fn nanos(line: &[u8]) -> Option<&[u8]> {
     .then_some(stamp)
 }
 
-/// Важность из `<число>`: младшие три бита.
+/// The severity from `<number>`: the lower three bits.
 fn severity(priority: u64) -> Level {
     match priority & 7 {
         0..=2 => Level::Fatal,
@@ -228,7 +229,7 @@ fn syslog<'a>(line: &'a [u8], clock: &mut Clock) -> Option<Outer<'a>> {
     }
     let started = rest;
     let Some((time, len)) = clock.parse_at(rest) else {
-        // systemd: только важность и текст
+        // systemd: only the severity and the text
         return (level != Level::None).then_some(Outer {
             text: rest,
             time: NO_TIME,
@@ -239,7 +240,7 @@ fn syslog<'a>(line: &'a [u8], clock: &mut Clock) -> Option<Outer<'a>> {
     };
     let rest = rest.get(len..)?.strip_prefix(b" ")?;
     let first = word(rest);
-    // без имени машины: `app[router]:`, `dnsmasq[7]:`
+    // without the name of the machine: `app[router]:`, `dnsmasq[7]:`
     let (host, tag, text) = if first.ends_with(b"]:") && first[0] != b'[' {
         (&first[..0], first, &rest[first.len()..])
     } else {
@@ -253,7 +254,7 @@ fn syslog<'a>(line: &'a [u8], clock: &mut Clock) -> Option<Outer<'a>> {
         }
         let rest = rest.get(first.len() + 1..)?;
         let tag = word(rest);
-        // `CRON[12]:`, `kernel:`, пустое имя `:`; тело может стоять вплотную
+        // `CRON[12]:`, `kernel:`, an empty name `:`; the body may follow at once
         if !tag.ends_with(b":") || tag.len() > 80 || tag[0] == b'[' {
             return None;
         }
@@ -280,7 +281,7 @@ fn syslog<'a>(line: &'a [u8], clock: &mut Clock) -> Option<Outer<'a>> {
     })
 }
 
-/// `<pri>1 время машина программа pid msgid [данные] текст`
+/// `<pri>1 time machine program pid msgid [data] text`
 fn rfc5424<'a>(line: &'a [u8], level: Level, clock: &mut Clock) -> Option<Outer<'a>> {
     let mut at = 0;
     let mut parts = [&line[..0]; 5];
@@ -292,7 +293,7 @@ fn rfc5424<'a>(line: &'a [u8], level: Level, clock: &mut Clock) -> Option<Outer<
     let mut rest = line.get(at..)?;
     let (from, whole) = (at, line);
     if rest.first() == Some(&b'[') {
-        // структурированные данные: `[id a="b\"]"][id2 ...]`
+        // structured data: `[id a="b\"]"][id2 ...]`
         let (mut quoted, mut end) = (false, 0);
         while let Some(&c) = rest.get(end) {
             match c {
@@ -309,7 +310,7 @@ fn rfc5424<'a>(line: &'a [u8], level: Level, clock: &mut Clock) -> Option<Outer<
     }
     let data = &whole[from..whole.len() - rest.len()];
     let rest = rest.strip_prefix(b" ").unwrap_or(rest);
-    // rsyslog оставляет пробел, стоявший после имени программы
+    // rsyslog leaves the space that stood after the name of the program
     let rest = rest.strip_prefix(b" ").unwrap_or(rest);
     let rest = rest.strip_prefix(b"\xef\xbb\xbf").unwrap_or(rest);
     let source = if parts[2] == b"-" {
@@ -331,7 +332,7 @@ fn rfc5424<'a>(line: &'a [u8], level: Level, clock: &mut Clock) -> Option<Outer<
     })
 }
 
-/// Убирает управляющие последовательности `ESC [ ... буква`.
+/// Removes control sequences `ESC [ ... letter`.
 pub fn strip_ansi<'a>(line: &[u8], buffer: &'a mut Vec<u8>) -> &'a [u8] {
     buffer.clear();
     let mut at = 0;

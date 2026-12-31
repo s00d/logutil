@@ -1,4 +1,4 @@
-//! `ключ=значение ключ="значение в кавычках"`. Перед парами может стоять текст (роутер Heroku, межсетевой экран).
+//! `key=value key="value in quotes"`. Text may stand before the pairs (the Heroku router, a firewall).
 
 use crate::format::meaning::{Builder, Dictionary, Record, Text};
 use crate::format::{Each, time::Clock, unescape};
@@ -8,7 +8,7 @@ fn is_key(c: u8) -> bool {
     c.is_ascii_alphanumeric() || matches!(c, b'_' | b'-' | b'.' | b'/' | b'@' | b'$')
 }
 
-/// Перебирает пары; ответ: сколько их и сколько байт в словах без `=`.
+/// Goes through the pairs; returns how many there are and how many bytes are in words without `=`.
 pub fn split<'a>(line: &'a [u8], mut each: impl FnMut(&'a [u8], Text<'a>)) -> (usize, usize) {
     let (mut at, mut found, mut loose) = (0, 0, 0);
     while at < line.len() {
@@ -48,12 +48,12 @@ pub fn split<'a>(line: &'a [u8], mut each: impl FnMut(&'a [u8], Text<'a>)) -> (u
     (found, loose)
 }
 
-/// Состоит ли текст только из пар.
+/// Whether the text consists only of pairs.
 pub fn is_pairs(text: &[u8]) -> bool {
     split(text, |_, _| {}).1 == 0
 }
 
-/// Строка, которая начинается с пары: иначе это текст, в котором просто встретилось `=`.
+/// A line that begins with a pair: otherwise it is a text that just has a `=` in it.
 pub fn parse<'a>(line: &'a [u8], dictionary: &Dictionary, clock: &mut Clock) -> Option<Record<'a>> {
     let start = line.iter().take_while(|c| is_key(**c)).count();
     if start == 0 || line.get(start) != Some(&b'=') {
@@ -62,7 +62,7 @@ pub fn parse<'a>(line: &'a [u8], dictionary: &Dictionary, clock: &mut Clock) -> 
     Some(find(line, dictionary, clock, 2)?.finish(line))
 }
 
-/// Поля из любого места строки, если пар не меньше `least`.
+/// Fields from any place of the line, if there are at least `least` pairs.
 pub fn find<'a>(
     line: &'a [u8],
     dictionary: &Dictionary,

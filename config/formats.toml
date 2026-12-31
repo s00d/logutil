@@ -14,11 +14,14 @@
 #           ${name:number} is a field of digits only, ${name:word} of letters and spaces, {base} inserts a text from [base]
 # lines     a record of several lines: the first one begins it, the others are looked for in any order inside it
 # before    a line that may stand before the first one and belongs to the same record
-# json      texts by which JSON of this program is recognised
+# json      JSON lines, one record in a line
+# fields    for JSON: what is taken from where, `client = "ClientHost"`, inside an object `client = "request.remote_ip"`.
+#           The order in the line does not matter. On the left are the same names as in `line` or any name of your own.
+#           The format is recognised by these fields: a line has them all, so write here only those that are always present.
+#           Other fields are read too, by the dictionary in fields.toml
 # logfmt    key=value pairs
-# text      any application log
 # from      a server config: all formats from it
-# duration  unit of the field called just `duration`: s, ms, us, ns
+# duration  unit of times in JSON whose name does not tell it: s, ms, us, ns; for one field write duration_ns = "Duration"
 # time      how the time is written (strftime), when it is not understood by itself
 
 # Meaning is also taken from inside messages of application logs, wherever such a text stands.
@@ -223,79 +226,88 @@ line = '${version:number} $account $interface $client $destination ${source_port
 [[format]]
 name = "traefik"
 about = "Traefik access log, JSON"
-json = ['"DownstreamStatus"', '"Duration"']
-duration = "ns"
+json = true
+fields = { status = "DownstreamStatus", client = "ClientHost", method = "RequestMethod", url = "RequestPath", host = "RequestHost", size = "DownstreamContentSize", duration_ns = "Duration", time = "StartUTC" }
 
 [[format]]
 name = "caddy"
 about = "Caddy and FrankenPHP"
-json = ['"request":{', '"logger":"http.log.access']
-duration = "s"
+json = true
+fields = { client = "request.remote_ip", method = "request.method", url = "request.uri", host = "request.host", status = "status", size = "size", duration_s = "duration", time = "ts" }
 
 [[format]]
 name = "istio"
 about = "Istio, JSON"
-json = ['"response_flags"', '"authority"']
-duration = "ms"
+json = true
+fields = { response_flags = "response_flags", client = "downstream_remote_address", method = "method", url = "path", host = "authority", status = "response_code", size = "bytes_sent", duration_ms = "duration", time = "start_time" }
 
 [[format]]
 name = "gcp-http-lb"
 about = "Google Cloud load balancer"
-json = ['"httpRequest":{']
+json = true
+fields = { client = "httpRequest.remoteIp", method = "httpRequest.requestMethod", url = "httpRequest.requestUrl", status = "httpRequest.status" }
 
 [[format]]
 name = "cloudflare"
 about = "Cloudflare Logpush"
-json = ['"EdgeResponseStatus"']
+json = true
+fields = { status = "EdgeResponseStatus", client = "ClientIP", method = "ClientRequestMethod" }
 
 [[format]]
 name = "gitlab"
 about = "GitLab production_json.log"
-json = ['"correlation_id"', '"controller"']
+json = true
+fields = { correlation_id = "correlation_id", source = "controller", client = "remote_ip", method = "method", url = "path", status = "status", duration_s = "duration_s", time = "time" }
 
 [[format]]
 name = "mongodb"
 about = "MongoDB"
-json = ['{"t":{"$date"']
+json = true
+fields = { time = "t.$date", level = "s", source = "c", message = "msg" }
 
 [[format]]
 name = "pino"
 about = "pino, bunyan, Fastify"
-json = ['"level":', '"pid":', '"hostname":']
+json = true
+fields = { hostname = "hostname", pid = "pid", level = "level", time = "time" }
 duration = "ms"
 
 [[format]]
 name = "elastic"
 about = "Elastic Common Schema"
-json = ['"@timestamp"', 'ecs']
+json = true
+fields = { "ecs.version" = "ecs.version", time = "@timestamp", level = "log.level", source = "log.logger", message = "message" }
 
 [[format]]
 name = "slog"
 about = "Go log/slog"
-json = ['{"time":"', ',"level":"', ',"msg":"']
+json = true
+fields = { message = "msg", level = "level", time = "time" }
 duration = "ns"
 
 [[format]]
 name = "zap"
 about = "Go zap"
-json = ['"level":"', '"ts":', '"caller":']
+json = true
+fields = { caller = "caller", message = "msg", level = "level", time = "ts" }
 duration = "s"
 
 [[format]]
 name = "journald"
 about = "journalctl -o json"
-json = ['"__REALTIME_TIMESTAMP"']
+json = true
+fields = { time = "__REALTIME_TIMESTAMP", message = "MESSAGE" }
 
 [[format]]
 name = "serilog"
 about = "Serilog, compact JSON"
-json = ['"@t":', '"Elapsed":']
-duration = "ms"
+json = true
+fields = { duration_ms = "Elapsed", time = "@t", message = "@mt" }
 
 [[format]]
 name = "json"
 about = "any JSON lines"
-json = []
+json = true
 
 [[format]]
 name = "logfmt"
@@ -327,75 +339,55 @@ name = "mysql general log"
 about = "MySQL and MariaDB general query log"
 line = "$time\t ${thread:number} ${source:word}\t$message"
 
-# Journals of applications have no exact form: time, level, source and message are found by shape. These entries give names to --preset.
-
-[[format]]
-name = "text"
-about = "any application log: time, level, source and message are found by shape"
-text = true
+# Logs of applications. The rest of the message is read by its look: a module or a client named in it is found too.
+# A log that is not here is read by its look as a whole.
 
 [[format]]
 name = "nginx"
 about = "nginx error log"
-text = true
+line = '$time [$level] ${pid:number}#${tid:number}: $message'
 
 [[format]]
 name = "apache"
 about = "Apache error log"
-text = true
-
-[[format]]
-name = "php"
-about = "PHP, php-fpm, Laravel, Symfony"
-text = true
+line = '[$time] [$source:$level] [$process] $message'
 
 [[format]]
 name = "php-fpm"
-about = "php-fpm error and slow log"
-text = true
+about = "php-fpm error log"
+line = '[$time] $level: $message'
 
 [[format]]
-name = "kafka"
-about = "Kafka and other log4j"
-text = true
+name = "mysql"
+about = "MySQL error log"
+line = '$time ${thread:number} [$level] [$code] [$source] $message'
 
 [[format]]
-name = "java"
-about = "Spring Boot, logback, log4j, Tomcat"
-text = true
-
-[[format]]
-name = "python"
-about = "Python logging, loguru, Django"
-text = true
+name = "mysql"
+about = "MariaDB error log"
+line = '$time ${thread:number} [$level] $message'
 
 [[format]]
 name = "postgres"
 about = "PostgreSQL"
-text = true
-
-[[format]]
-name = "mysql"
-about = "MySQL, MariaDB"
-text = true
+line = '$time [${pid:number}] $level: $message'
 
 [[format]]
 name = "redis"
 about = "Redis, Valkey"
-text = true
+line = '${pid:number}:$role $time $level $message'
 
 [[format]]
 name = "clickhouse"
 about = "ClickHouse"
-text = true
+line = '$time [ ${thread:number} ] {$query_id} <$level> $source: $message'
 
 [[format]]
 name = "rabbitmq"
 about = "RabbitMQ"
-text = true
+line = '$time [$level] <$process> $message'
 
 [[format]]
-name = "syslog"
-about = "syslog, journald"
-text = true
-
+name = "kafka"
+about = "Kafka and other log4j"
+line = '[$time] $level $message'

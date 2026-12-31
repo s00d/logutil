@@ -1,4 +1,4 @@
-//! Страница: вкладка или окно подробностей. Помнит, что на ней выбрано, и знает, о чём спрашивает каждый блок.
+//! A page: a tab or the details window. Remembers what is selected on it and knows what each block asks for.
 
 use super::answers::{Answers, Rows};
 use super::list::{Item, List, Sort};
@@ -14,10 +14,11 @@ use crate::text::{count, number, percent, span};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-/// Числа, которые меняются чаще, прочитать нельзя.
+/// Numbers that change more often cannot be read.
 pub const REFRESH: Duration = Duration::from_millis(250);
 
-/// Вопрос и тот его ответ, который сейчас виден: пока новый считается, экран не мигает пустотой.
+/// A question and the answer to it that is visible now: while the new one is being counted the screen does not blink
+/// empty.
 #[derive(Default)]
 pub struct Asked {
     next: Option<Query>,
@@ -25,7 +26,7 @@ pub struct Asked {
 }
 
 impl Asked {
-    /// Не даёт забыть ответ, пока его закрывает окно.
+    /// Keeps the answer from being forgotten while a window covers it.
     pub fn keep(&self, answers: &mut Answers) {
         [&self.next, &self.shown]
             .into_iter()
@@ -68,7 +69,7 @@ impl Asked {
         answers.view(self.shown.as_ref()?)
     }
 
-    /// На экране уже то, о чём спросили, и целиком.
+    /// The screen already shows what was asked for, all of it.
     pub fn is_ready(&self, answers: &Answers) -> bool {
         self.next == self.shown
             && self
@@ -78,23 +79,23 @@ impl Asked {
     }
 }
 
-/// Блок страницы: его выделение и построенная таблица.
+/// A block of the page: its selection and the table built for it.
 #[derive(Default)]
 pub struct State {
     pub list: List,
     pub asked: Asked,
-    /// `None` у записей.
+    /// `None` for records.
     pub by: Option<By>,
     pub table: Table,
-    /// Поле, выбранное клавишей b.
+    /// The field chosen with the b key.
     pub regroup: Option<String>,
-    /// Чего блок не понял в своём описании.
+    /// What the block did not understand in its description.
     pub error: Option<String>,
     condition: Option<Condition>,
     built: Option<(Key, u64)>,
 }
 
-/// По чему построена таблица, кроме самих данных.
+/// What the table is built from, besides the data itself.
 #[derive(PartialEq)]
 struct Key {
     query: Option<Query>,
@@ -109,27 +110,27 @@ struct Key {
 
 pub struct Page {
     pub tab: Arc<Tab>,
-    /// К общему фильтру добавляется это: о чём окно подробностей.
+    /// This is added to the common filter: what the details window is about.
     pub conditions: Vec<Condition>,
     pub states: Vec<State>,
-    /// Номер блока, по которому ходят клавиши.
+    /// Number of the block the keys move in.
     pub focus: usize,
-    /// Блок, в котором выбирали последним: за ним следят остальные.
+    /// The block where something was selected last: the others follow it.
     lead: usize,
-    /// Все записи страницы: для чисел в шапке и названиях.
+    /// All records of the page: for the numbers in the header and titles.
     pub whole: Asked,
     pub zoom: i32,
-    /// Час тепловой карты; пока его не выбирали, это час последней записи.
+    /// The hour of the heatmap; until one is chosen, the hour of the last record.
     pub hour: Option<usize>,
-    /// Сколько столбиков помещается на графике.
+    /// How many bars fit into the chart.
     pub width: usize,
     refreshed: Option<Instant>,
-    /// Данные уже новее того, что показано.
+    /// The data is already newer than what is shown.
     stale: bool,
 }
 
 impl Page {
-    /// `width`: сколько столбиков у графика.
+    /// `width`: how many bars the chart has.
     pub fn new(tab: Arc<Tab>, conditions: Vec<Condition>, width: usize) -> Page {
         let states: Vec<State> = tab
             .blocks
@@ -162,7 +163,7 @@ impl Page {
         }
     }
 
-    /// Блоки, для которых в этом журнале есть что показать, по порядку на экране.
+    /// The blocks that have something to show in this log, in their order on the screen.
     pub fn blocks(&self, answers: &Answers) -> Vec<usize> {
         let names = self.tab.layout.names();
         names
@@ -183,7 +184,7 @@ impl Page {
                     .is_some_and(|reader| reader.has(field))
             })
         };
-        // таблица из одной строки ничего не говорит, а у непонятых строк нет ни адреса, ни клиента
+        // a table of one line says nothing, and unrecognised lines have neither an address nor a client
         let idle = |condition: &Condition| match (condition, fields.first()) {
             (_, None) => false,
             (Condition::Unparsed, _) => true,
@@ -203,7 +204,8 @@ impl Page {
             .for_each(|asked| asked.keep(answers));
     }
 
-    /// То же для вкладки, которую не видно: к ней вернутся. С другим фильтром её ответы уже не нужны.
+    /// The same for a tab that is not visible: the user will come back to it. With another filter its answers are not
+    /// needed any more.
     pub fn keep_hidden(&self, filter: &[Condition], answers: &mut Answers) {
         if self
             .whole
@@ -219,7 +221,7 @@ impl Page {
         self.stale && self.refreshed.is_none_or(|at| at.elapsed() >= REFRESH)
     }
 
-    /// Всё, о чём спрашивают блоки, посчитано.
+    /// Everything the blocks ask for is counted.
     pub fn is_ready(&self, blocks: &[usize], answers: &Answers) -> bool {
         self.whole.is_ready(answers)
             && blocks
@@ -227,7 +229,8 @@ impl Page {
                 .all(|at| self.states[*at].asked.is_ready(answers))
     }
 
-    /// Готовит данные блоков. `generation` меняется, когда ждать обновления нельзя: загрузка кончилась, сменился фильтр.
+    /// Prepares the data of the blocks. `generation` changes when the update cannot wait: loading has ended, the
+    /// filter has changed.
     pub fn prepare(
         &mut self,
         answers: &mut Answers,
@@ -249,7 +252,7 @@ impl Page {
             self.stale = false;
         }
         let mut built = false;
-        // сначала те, за кем следят
+        // first those that are followed
         let tab = self.tab.clone();
         let parents = blocks
             .iter()
@@ -269,14 +272,14 @@ impl Page {
     fn depth(&self, mut at: usize) -> (usize, usize) {
         let own = at;
         let mut depth = 0;
-        // по кругу следить бессмысленно, но описать так можно
+        // following in a circle makes no sense, but it can be written so
         while let Some(parent) = self.parent(at).filter(|_| depth < 9) {
             (at, depth) = (parent, depth + 1);
         }
         (depth, own)
     }
 
-    /// За кем сейчас следит блок.
+    /// Which block this one follows now.
     pub fn parent(&self, at: usize) -> Option<usize> {
         let of = || {
             self.tab.blocks[at]
@@ -288,7 +291,7 @@ impl Page {
             .or_else(|| of().next())
     }
 
-    /// Ответ: построено ли заново из-за новых данных.
+    /// Returns whether it was rebuilt because of new data.
     fn fill(
         &mut self,
         at: usize,
@@ -352,7 +355,7 @@ impl Page {
                 .query()
                 .is_some_and(|query| !answers.has_something(query))
         {
-            // ответ забыли и считают заново: пока видно то, что было
+            // the answer was forgotten and is counted again: what was there stays visible meanwhile
             return false;
         }
         if show == Show::Records && !slow {
@@ -437,7 +440,7 @@ impl Page {
         rebuild
     }
 
-    /// Чем отобраны записи блока; `None`: показывать нечего.
+    /// What selects the records of the block; `None`: nothing to show.
     fn narrow(
         &mut self,
         at: usize,
@@ -464,13 +467,13 @@ impl Page {
         Some(found)
     }
 
-    /// График не сужается до выбранного промежутка, а показывает, где он.
+    /// The chart does not narrow to the selected span, it shows where the span is.
     fn marks(&self, at: usize, parent: usize) -> bool {
         self.tab.blocks[at].show() == Show::Chart
             && self.states[parent].by.as_ref().is_some_and(By::is_time)
     }
 
-    /// Столбик графика, выбранный в соседней таблице.
+    /// The bar of the chart selected in the table beside it.
     pub fn marked(&self, at: usize) -> Option<usize> {
         let parent = &self.states[self.parent(at)?];
         match parent.list.selected {
@@ -489,7 +492,7 @@ impl Page {
         if state.by != Some(By::Suspect) {
             return Some(vec![condition]);
         }
-        // у подозрительного показано то, чем он подозрителен
+        // a suspect is shown with what makes it suspicious
         let key = state.table.lines.get(state.list.at)?.key;
         Some(vec![
             condition,
@@ -501,7 +504,7 @@ impl Page {
         ])
     }
 
-    /// Выделенное в блоке.
+    /// What is selected in the block.
     pub fn selected(&self, at: usize, answers: &Answers) -> Option<Item> {
         let state = self.states.get(at)?;
         if self.tab.blocks[at].show() == Show::Heatmap {
@@ -530,7 +533,7 @@ impl Page {
 
     pub fn set_focus(&mut self, at: usize) {
         self.focus = at;
-        // выбор в самих записях не меняет того, за чем они следят
+        // a selection in the records themselves does not change what they follow
         let name = self.tab.blocks.get_index(at).map(|(name, _)| name);
         if self
             .tab
@@ -542,7 +545,7 @@ impl Page {
         }
     }
 
-    /// Название блока.
+    /// Title of the block.
     pub fn title(&self, at: usize, answers: &Answers) -> String {
         let (block, state) = (&self.tab.blocks[at], &self.states[at]);
         let messages = answers.store.is_messages();
@@ -559,7 +562,7 @@ impl Page {
         if !text.contains('{') {
             return text;
         }
-        // о чём блок: выбранное в соседнем или то, о чём вся страница
+        // what the block is about: the selection in its neighbour or what the whole page is about
         let conditions = match self.parent(at) {
             Some(parent) => self
                 .chosen(parent, answers)
@@ -590,7 +593,7 @@ impl Page {
         };
         let field = state.by.as_ref().map_or(String::new(), |by| by.titles().0);
         let step = super::series::step_name(state.table.series.step.max(1));
-        // пока ничего не выбрано, говорить о выбранном нечего
+        // while nothing is selected there is nothing to say about the selection
         let text = if of.is_empty() {
             [" of {of}", ": {of}", "{of}"]
                 .iter()
@@ -601,7 +604,7 @@ impl Page {
         fill(&text, messages, &[("field", &field), ("step", &step)]).replace("{of}", &of)
     }
 
-    /// Справа от названия: сколько всего и что ещё считается.
+    /// To the right of the title: how many in all and what is still being counted.
     pub fn note(&self, at: usize, answers: &Answers) -> String {
         let (block, state) = (&self.tab.blocks[at], &self.states[at]);
         let stats = self.whole.stats(answers);
@@ -657,7 +660,7 @@ impl Page {
         note
     }
 
-    /// Почему блок пуст: пустая таблица должна это объяснять.
+    /// Why the block is empty: an empty table must explain it.
     pub fn empty(&self, at: usize, answers: &Answers) -> String {
         let (block, state) = (&self.tab.blocks[at], &self.states[at]);
         let stats = self.whole.stats(answers);
@@ -714,7 +717,7 @@ fn series_note(series: &Series) -> String {
     )
 }
 
-/// О записях с далёкой датой, которых нет на графике.
+/// About records with a far date that are not in the chart.
 fn far(series: &Series, note: String) -> String {
     if series.outside > 0 {
         format!(

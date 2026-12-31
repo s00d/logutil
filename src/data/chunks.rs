@@ -1,5 +1,5 @@
-//! Массив из кусков: растёт без переноса уже записанного. На миллионах строк перенос обычного `Vec`
-//! останавливал бы экран и на время удваивал память.
+//! An array of chunks: grows without moving what is already written. With millions of lines moving an ordinary `Vec`
+//! would freeze the screen and double the memory for a while.
 
 const BITS: usize = 16;
 const SIZE: usize = 1 << BITS;
@@ -41,7 +41,7 @@ impl<T: Clone> Chunks<T> {
         }
     }
 
-    /// Дополняет до длины `len`.
+    /// Fills up to the length `len`.
     pub fn grow(&mut self, len: usize, value: T) {
         while self.len() < len {
             if self.0.last().is_none_or(|last| last.len() == SIZE) {
@@ -50,12 +50,12 @@ impl<T: Clone> Chunks<T> {
             let full = (self.0.len() - 1) * SIZE;
             self.0
                 .last_mut()
-                .expect("только что добавлен")
+                .expect("it has just been added")
                 .resize((len - full).min(SIZE), value.clone());
         }
     }
 
-    /// Куски и номер первого элемента каждого.
+    /// The chunks and the number of the first element of each.
     pub fn parts(&self) -> impl Iterator<Item = (usize, &[T])> {
         self.0
             .iter()

@@ -1,4 +1,4 @@
-//! Все загруженные записи и их счётчики. Владелец один: главный поток. Остальным отдаётся снимок.
+//! All loaded records and their counters. There is one owner: the main thread. The others get a snapshot.
 
 use super::batch::Batch;
 use super::file::{self, read_at};
@@ -22,20 +22,20 @@ pub struct Segment {
 pub struct Source {
     pub base: u64,
     pub file: Arc<File>,
-    /// Файл усечён: прежние смещения указывают на чужой текст.
+    /// The file is truncated: the previous offsets point at someone else's text.
     pub lost: bool,
-    /// Чем этот файл разобран: пока строк мало, выбор ещё уточняется.
+    /// What this file is parsed with: while there are few lines the choice is still being refined.
     pub reader: Option<Arc<Reader>>,
 }
 
 impl Source {
-    /// Часы, которыми читается время записей этого файла.
+    /// The clock that reads the time of the records of this file.
     pub fn clock(&self, zone: Zone) -> Clock {
         file::clock(&self.file, zone)
     }
 }
 
-/// Неизменный снимок записей для рабочих потоков: копируются только ссылки на куски.
+/// An unchanging snapshot of the records for worker threads: only references to the chunks are copied.
 #[derive(Clone, Default)]
 pub struct Snapshot {
     pub segments: Vec<Segment>,
@@ -58,7 +58,7 @@ impl Snapshot {
         segment.rows[(index - segment.start) as usize]
     }
 
-    /// Источник и смещение в нём.
+    /// The source and the offset in it.
     pub fn locate(&self, offset: u64) -> Option<(&Source, u64)> {
         let source = &self.sources[self
             .sources
@@ -67,7 +67,7 @@ impl Snapshot {
         Some((source, offset - source.base))
     }
 
-    /// Текст записи из файла, не длиннее `limit`. `None`: этого текста в файле больше нет.
+    /// The text of a record from the file, not longer than `limit`. `None`: this text is no longer in the file.
     pub fn text(&self, row: &Row, limit: usize) -> Option<Vec<u8>> {
         let (source, offset) = self.locate(row.offset).filter(|(s, _)| !s.lost)?;
         let mut buffer = vec![0; (row.len as usize).min(limit)];
@@ -76,22 +76,22 @@ impl Snapshot {
     }
 }
 
-/// Короткие пачки слежения собираются в куски такого размера.
+/// Short batches of following are collected into chunks of this size.
 const SEGMENT: usize = 1 << 16;
 
 #[derive(Default)]
 pub struct Store {
     pub names: Names,
-    /// Имена и значения полей, по которым фильтруют: в самих записях их нет.
+    /// Names and values of the fields used in filters: the records themselves do not have them.
     pub fields: Interner,
     pub stats: Stats,
     pub data: Snapshot,
-    /// Растёт при каждом изменении: по нему экран понимает, что пора пересчитать списки.
+    /// Grows with every change: it tells the screen that the lists must be counted again.
     pub version: u64,
 }
 
 impl Store {
-    /// Принимает загруженное. Что не относится к данным, возвращается: решает тот, кто показывает.
+    /// Accepts what is loaded. What is not data is returned: the one who shows it decides.
     pub fn accept(&mut self, event: Event) -> Option<Event> {
         match event {
             Event::Source {
@@ -102,7 +102,7 @@ impl Store {
                 if truncated && let Some(last) = self.data.sources.last_mut() {
                     last.lost = true;
                 }
-                // формат обычно тот же; если другой, сообщение о нём придёт следом
+                // the format is usually the same; if it is another one, a message about it comes next
                 let reader = self.data.sources.last().and_then(|s| s.reader.clone());
                 self.data.sources.push(Source {
                     base,
@@ -124,17 +124,17 @@ impl Store {
         None
     }
 
-    /// Чем читается то, что приходит сейчас.
+    /// What reads the lines that come now.
     pub fn reader(&self) -> Option<&Arc<Reader>> {
         self.data.sources.last()?.reader.as_ref()
     }
 
-    /// Журнал приложения, а не запросов: тогда `who` это источник, а `what` сообщение.
+    /// An application log, not a request log: then `who` is the source and `what` is the message.
     pub fn is_messages(&self) -> bool {
         self.stats.messages > self.stats.requests
     }
 
-    /// Поля, у которых смысл зависит от журнала: `who` и `what`.
+    /// Fields whose meaning depends on the log: `who` and `what`.
     pub fn columns(&self) -> [Column; 2] {
         if self.is_messages() {
             [Column::Source, Column::Template]
@@ -155,7 +155,7 @@ impl Store {
         self.append(batch.rows);
     }
 
-    /// Строки без начала: продолжают последнюю запись или остаются непонятыми.
+    /// Lines without a beginning: they continue the last record or stay unrecognised.
     fn adopt(&mut self, orphans: &[Row]) {
         let mut rest = Vec::new();
         for orphan in orphans {
@@ -194,8 +194,8 @@ impl Store {
         }
     }
 
-    /// Убирает всё, что прочитано начиная с `offset`: последняя строка оказалась недописанной.
-    /// Счётчики считаются заново во всех потоках: сам случай редкий, но на миллионах записей экран не должен замирать.
+    /// Removes everything read from `offset` on: the last line turned out to be unfinished. The counters are counted
+    /// again in all threads: the case is rare, but with millions of records the screen must not freeze.
     fn retract(&mut self, offset: u64) {
         while let Some(segment) = self.data.segments.last_mut() {
             let rows = Arc::make_mut(&mut segment.rows);
@@ -203,7 +203,7 @@ impl Store {
                 rows.pop();
             }
             if let Some(last) = rows.last_mut() {
-                // запись из нескольких строк: отрезается только хвост
+                // a record of several lines: only the tail is cut off
                 last.len = last
                     .len
                     .min((offset - last.offset).saturating_sub(1) as u32);

@@ -1,4 +1,4 @@
-//! Файл пользователя `.logutil.toml` и списки: свои форматы, боты, признаки атак, поля и вкладки.
+//! The user's file `.logutil.toml` and the lists: own formats, bots, signs of attacks, fields and tabs.
 
 mod common;
 
@@ -7,6 +7,7 @@ use common::{built_in, fields, file, load, log, options, own, settings, temp, va
 use logutil::config::{Config, FILE, Places};
 use logutil::data::load::Options;
 use logutil::data::row::Column;
+use logutil::format::meaning::micros;
 use logutil::mode::Settings;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -19,7 +20,7 @@ fn read(files: &[&Path]) -> Config {
     })
 }
 
-/// Журнал в формате, которого программа не знает, с ботом и признаком, которых она не знает.
+/// A log in a format the program does not know, with a bot and a sign it does not know.
 fn shop(dir: &tempfile::TempDir) -> PathBuf {
     let line = |i: usize| {
         let (agent, url) = if i.is_multiple_of(4) {
@@ -73,12 +74,12 @@ table = "bot"
 title = "My own bots"
 "#;
 
-/// Один файл, никаких параметров: формат, бот, признак и вкладки видны на экране и в печати.
+/// One file, no options: the format, the bot, the sign and the tabs are visible on the screen and in print.
 #[test]
 fn everything_of_ones_own() {
     let dir = temp();
     let path = shop(&dir);
-    // поля `store` нет среди известных ролей: такая запись это ошибка, а не молчание
+    // the field `store` is not among the known roles: such an entry is an error, not silence
     let text = SHOP.replace("[fields]\nstore = [\"store\"]\n", "");
     let config = own(&dir, &text);
     let mut screen = Screen::ready(Settings {
@@ -94,11 +95,11 @@ fn everything_of_ones_own() {
     screen.keys("9");
     screen.has("My own bots");
     screen.has("Shop watcher");
-    // десятая вкладка: до неё доходят клавишей Tab, и окна открываются из неё как из встроенных
+    // the tenth tab: the Tab key reaches it, and windows open from it as from the built-in ones
     screen.keys("Tab");
     screen.has("Top keys");
     screen.has("Addresses of KEY");
-    // доля и трафик есть и у таблицы по любому полю
+    // a table by any field has the share and the traffic too
     screen.has("10.3 KB");
     let all = screen.all().requests;
     screen.keys("Enter");
@@ -145,7 +146,7 @@ fn known_names_are_replaced_and_new_ones_added() {
     let config = read(&[&home, &here]);
     assert!(config.problems.is_empty(), "{:?}", config.problems);
     assert_eq!(config.read, [home.clone(), here.clone()]);
-    // оба своих вместо встроенного: из текущей папки важнее
+    // both own ones instead of the built-in: the one from the current folder matters more
     let mine: Vec<_> = config
         .formats
         .iter()
@@ -181,11 +182,11 @@ fn known_names_are_replaced_and_new_ones_added() {
             .name(b"Mozilla/5.0 (compatible; Googlebot/2.1)"),
         Some(&b"Googlebot"[..])
     );
-    // файла нет: это обычное дело
+    // there is no file: this is quite usual
     assert!(read(&[&dir.path().join("absent.toml")]).problems.is_empty());
 }
 
-/// Неверный файл назван вместе со строкой, а программа работает со встроенными настройками.
+/// A wrong file is named together with the line, and the program works with the built-in settings.
 #[test]
 fn a_broken_file_is_named_and_the_rest_works() {
     let dir = temp();
@@ -228,7 +229,7 @@ fn a_broken_file_is_named_and_the_rest_works() {
     }
 }
 
-/// Полные списки из `extra/` кладут рядом с журналами как `.logutil.toml`: каждый читается и помещается.
+/// The full lists from `extra/` are put beside logs as `.logutil.toml`: each is read and fits.
 #[test]
 fn full_lists_fit() {
     let found: Vec<PathBuf> = std::fs::read_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/extra"))
@@ -261,7 +262,7 @@ fn full_lists_fit() {
     }
 }
 
-/// Боты под своими именами, браузеры и телефоны не боты.
+/// Bots are under their own names, browsers and phones are not bots.
 #[test]
 fn bots_and_browsers() {
     let config = built_in();
@@ -317,7 +318,7 @@ fn bots_and_browsers() {
     assert_eq!(bots.kind(b"sqlmap"), "Scanner");
 }
 
-/// Свои форматы видно в списке форматов, и сказано, где они ищутся.
+/// Own formats are visible in the list of formats, and it says where they are looked for.
 #[test]
 fn the_list_of_formats() {
     let dir = temp();
@@ -336,7 +337,53 @@ fn the_list_of_formats() {
     );
 }
 
-/// `log_format … escape=json`: поле зовут так, как оно названо в журнале.
+/// JSON whose names say nothing to the program: the format tells what is taken from where, in any order of the keys.
+#[test]
+fn json_with_fields_named_by_the_format() {
+    let dir = temp();
+    let lines = [
+        r#"{"when":"2026-12-30T12:48:52Z","visitor":"192.0.2.7","code":404,"took":30898,"req":{"verb":"GET","path":"/cart"},"shop":{"id":"s-17"}}"#,
+        r#"{"took":1200000,"req":{"path":"/","verb":"POST"},"shop":{"id":"s-18"},"code":200,"visitor":"192.0.2.8","when":"2026-12-30T12:48:53Z","note":"x"}"#,
+        // one of the fields is missing: the others keep their meaning
+        r#"{"when":"2026-12-30T12:48:54Z","visitor":"192.0.2.9","code":200,"took":5000,"req":{"verb":"GET","path":"/a"}}"#,
+    ];
+    let log = file(&dir, "a.log", lines.join("\n") + "\n");
+    let config = own(
+        &dir,
+        r#"
+[[format]]
+name = "shop"
+json = true
+fields = { time = "when", client = "visitor", method = "req.verb", url = "req.path", status = "code", duration_ns = "took", shop = "shop.id" }
+"#,
+    );
+    let (store, reader) = load(Options {
+        config,
+        ..options(&log)
+    })
+    .unwrap();
+    assert_eq!(reader.name(), "shop");
+    let want = [
+        ("192.0.2.7", "GET", "/cart", "404", "s-17", 31),
+        ("192.0.2.8", "POST", "/", "200", "s-18", 1200),
+        ("192.0.2.9", "GET", "/a", "200", "", 5),
+    ];
+    for (number, (client, method, url, status, shop, took)) in (0..).zip(want) {
+        let got = fields(&store, number);
+        for (name, want) in [
+            ("client", client),
+            ("method", method),
+            ("url", url),
+            ("status", status),
+            ("shop", shop),
+        ] {
+            assert_eq!(value(&got, name), want, "{name} of line {number}");
+        }
+        assert_eq!(micros(store.data.row(number).duration), took);
+    }
+}
+
+/// `log_format … escape=json`: a field is called what it is called in the log.
 #[test]
 fn json_format_fields_are_named_by_their_keys() {
     let dir = temp();

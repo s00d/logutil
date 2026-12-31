@@ -1,4 +1,4 @@
-//! Запись из нескольких строк: первая начинает её, остальные узнаются внутри в любом порядке.
+//! A record of several lines: the first one begins it, the others are recognised inside in any order.
 
 use super::template::Template;
 use crate::format::meaning::{Level, Record, Role};
@@ -6,16 +6,16 @@ use crate::format::{Each, Need, time::Clock};
 use anyhow::{Result, ensure};
 
 pub struct Lines {
-    /// Строка, которая бывает перед первой и относится к той же записи.
+    /// A line that may stand before the first one and belongs to the same record.
     before: Option<Template>,
     first: Template,
     more: Vec<Template>,
 }
 
-/// Первая строка почти без постоянного текста бывает похожа на что угодно, поэтому таких строк должно быть много.
+/// A first line with almost no constant text looks like anything, so there must be many such lines.
 const FIXED: usize = 8;
 
-/// Строки записи без пробелов в конце.
+/// Lines of the record without spaces at the end.
 fn split(text: &[u8]) -> impl Iterator<Item = &[u8]> {
     let mut rest = Some(text);
     std::iter::from_fn(move || {
@@ -49,12 +49,12 @@ impl Lines {
             .is_some_and(|b| line.starts_with(b.lead.needle()))
     }
 
-    /// Начинается ли с этой строки новая запись. `previous`: строка перед ней.
+    /// Whether a new record begins with this line. `previous`: the line before it.
     pub fn starts(&self, previous: &[u8], line: &[u8], clock: &mut Clock) -> bool {
         self.is_before(line) || !self.is_before(previous) && self.first.fits(line, clock)
     }
 
-    /// Записи образца целиком и сколько строк они занимают; пусто: формат не тот.
+    /// Whole records of the sample and how many lines they take; empty: it is not this format.
     pub fn records(&self, sample: &[Vec<u8>], clock: &mut Clock) -> (Vec<Vec<u8>>, usize) {
         let mut records: Vec<Vec<u8>> = Vec::new();
         let (mut starts, mut lines) = (0, 0);
@@ -79,7 +79,7 @@ impl Lines {
         (records, lines)
     }
 
-    /// `text` это запись целиком.
+    /// `text` is the whole record.
     pub fn parse<'a>(&self, text: &'a [u8], clock: &mut Clock) -> Option<Record<'a>> {
         let mut lines = split(text);
         let mut line = lines.next()?;
@@ -98,8 +98,8 @@ impl Lines {
         self.first.finish(record, line, clock)
     }
 
-    /// Находит шаблон для каждой следующей строки. `each` получает `false`, если шаблон уже был: значения остаются
-    /// первые, а строка всё равно узнана.
+    /// Finds a template for each next line. `each` gets `false` if this template has occurred: the first values stay,
+    /// and the line is recognised anyway.
     fn each<'a>(
         &self,
         lines: impl Iterator<Item = &'a [u8]>,

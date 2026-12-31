@@ -1,4 +1,5 @@
-//! Печать в консоль: `--show` и `--follow`. Вкладки те же, что на экране, и считаются тем же кодом; здесь они текстом.
+//! Printing to the console: `--show` and `--follow`. The tabs are the same as on the screen and are counted by the
+//! same code; here they are text.
 
 use crate::blocks::answers::Answers;
 use crate::blocks::facts;
@@ -24,20 +25,20 @@ use std::io::{IsTerminal, Write, stderr, stdout};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-/// Строк в таблице, если не сказано иначе.
+/// Lines in a table unless said otherwise.
 const TOP: usize = 10;
-/// Столько столбиков времени ещё удобно читать строками.
+/// This many bars of time are still easy to read as lines.
 const STEPS: usize = 24;
-/// Длиннее запись не читается.
+/// A longer record is not read.
 const LONGEST: usize = 16 << 20;
 const SECOND: Duration = Duration::from_secs(1);
 
-/// Что напечатать.
+/// What to print.
 enum Part {
     Page(Box<Page>),
-    /// Любое поле.
+    /// Any field.
     Field(String),
-    /// Адреса и клиенты: у них своя короткая таблица.
+    /// Addresses and clients: they have a short table of their own.
     Short(Column),
 }
 
@@ -47,7 +48,7 @@ struct Console {
     filter: Vec<Condition>,
     warning: Option<String>,
     ended: bool,
-    /// Сколько прочитано из скольки: для хода загрузки.
+    /// How much is read out of how much: for the progress of loading.
     read: u64,
     total: u64,
 }
@@ -95,7 +96,7 @@ pub fn follow(settings: &Settings) -> Result<()> {
 }
 
 impl Console {
-    /// Читает то, что уже есть в журнале.
+    /// Reads what is already in the log.
     fn load(settings: &Settings, count: Count, follow: bool) -> Result<Console> {
         let zone = Zone::system();
         let loading = load::start(settings.options(count, follow)?, zone.clone())?;
@@ -116,7 +117,7 @@ impl Console {
         let started = Instant::now();
         let mut shown = None;
         while !console.pull(SECOND / 4)? {
-            // короткая загрузка обходится без лишних слов
+            // a short loading needs no extra words
             if stderr().is_terminal()
                 && started.elapsed() > SECOND / 2
                 && shown.is_none_or(|at: Instant| at.elapsed() > SECOND / 4)
@@ -139,7 +140,7 @@ impl Console {
         Ok(console)
     }
 
-    /// Принимает одно событие. Ответ: прежние данные прочитаны.
+    /// Takes one event. Returns whether the existing data has been read.
     fn pull(&mut self, wait: Duration) -> Result<bool> {
         let Some(event) = self.loading.next(wait) else {
             return Ok(false);
@@ -169,12 +170,12 @@ impl Console {
         Ok(self.ended)
     }
 
-    /// Имя из `--show` как его зовёт журнал: `ips` это `ip`, если поля `ips` в нём нет.
+    /// A name from `--show` as the log calls it: `ips` is `ip` if it has no field `ips`.
     fn singular(&self, name: &str, config: &Config) -> String {
         let name = name.to_ascii_lowercase();
         let is_real = |name: &String| {
             let field = config.field(name).to_ascii_lowercase();
-            // в пустом журнале годится любое имя, поэтому там верим только встроенным
+            // any name fits an empty log, so only the built-in ones are trusted there
             !matches!(By::new(&field, &self.answers), By::Field(_))
                 || !self.answers.store.data.is_empty() && known(&field, &self.answers.store).is_ok()
         };
@@ -245,7 +246,7 @@ impl Console {
         Ok(parts)
     }
 
-    /// То же, что в шапке экрана.
+    /// The same as in the header of the screen.
     fn head(&mut self, settings: &Settings) -> String {
         let query = Query {
             conditions: self.filter.clone(),
@@ -282,7 +283,7 @@ impl Console {
         out
     }
 
-    /// Ответ на вопрос целиком: в консоли его ждут.
+    /// The whole answer to a question: the console waits for it.
     fn wait(&mut self, query: &Query) {
         self.answers.ask(query);
         self.answers.update();
@@ -408,7 +409,7 @@ impl Console {
     ) {
         let blocks = page.blocks(&self.answers);
         self.answers.update();
-        // за выбором в одной таблице следит другая: каждый проход отвечает на вопросы, заданные в прошлом
+        // a table may follow the selection in another one: each pass answers the questions asked in the previous one
         loop {
             page.prepare(&mut self.answers, &self.filter, &blocks, 0);
             self.answers.sweep();
@@ -427,11 +428,11 @@ impl Console {
         }
         for at in blocks {
             let (block, state) = (&tab.blocks[at], &page.states[at]);
-            // тот же график есть рядом таблицей
+            // the same chart is beside it as a table
             if block.show() == Show::Chart && timed {
                 continue;
             }
-            // в соседнем блоке ничего не выбрать: он пуст
+            // nothing can be selected in the neighbour block: it is empty
             if page
                 .parent(at)
                 .is_some_and(|parent| page.states[parent].list.len == 0)
@@ -532,7 +533,7 @@ impl Console {
                 }
                 Show::Table | Show::Records => {
                     let mut columns = columns(block, state.by.as_ref(), &self.answers.store.stats);
-                    // полоса и доля рядом говорят одно и то же
+                    // the bar and the share beside it say the same thing
                     let part = columns.iter().any(|column| column.field == Field::Part);
                     columns.retain(|column| column.field != Field::Share || !part);
                     let heads = columns.iter().map(|column| Head {
@@ -577,7 +578,7 @@ impl Console {
         }
     }
 
-    /// Те же таблицы на том же месте раз в секунду. После Ctrl+C остаётся последняя.
+    /// The same tables at the same place once a second. After Ctrl+C the last one stays.
     fn live(&mut self, settings: &Settings, parts: &mut [Part]) -> Result<()> {
         let mut growth = Growth::default();
         let (mut drawn, mut before) = (0, None::<(Instant, u64)>);
@@ -595,7 +596,7 @@ impl Console {
                 .map_or((80, 24), |(wide, high)| (wide as usize, high as usize));
             let lines: Vec<&str> = text.lines().collect();
             let fit = high.saturating_sub(2).max(1).min(lines.len());
-            // пишется одним куском: остановка не оставит таблицу наполовину
+            // written in one piece: stopping does not leave half of a table
             let mut screen = if drawn > 0 {
                 format!("\x1b[{drawn}A\r")
             } else {
@@ -626,7 +627,7 @@ impl Console {
         }
     }
 
-    /// Записи одна за другой: в терминал разобранные, в канал исходные строки.
+    /// Records one after another: parsed ones to a terminal, the original lines to a pipe.
     fn stream(mut self, terminal: bool) -> Result<()> {
         let mut view = View::new(
             Query {
@@ -649,7 +650,7 @@ impl Console {
             .cloned()
             .collect();
         let mut shown = 0;
-        // до этого места текст уже отдан
+        // the text up to this place has been given out
         let mut done = 0;
         loop {
             view.update(&self.answers.store);
@@ -684,7 +685,7 @@ impl Console {
             }
             let last = self.answers.store.data.len();
             self.pull(SECOND)?;
-            // всё, что уже пришло, печатается вместе
+            // everything that has already come is printed together
             while !self.ended && self.loading_more()? {}
             let data = &self.answers.store.data;
             if data.len() < last {
@@ -692,7 +693,7 @@ impl Console {
                 view.wait(&self.answers.store);
                 shown = view.len();
             } else if last > 0 && shown > 0 {
-                // у последней записи появилось продолжение: следующие строки трассировки
+                // the last record got a continuation: the next lines of a stack trace
                 let row = data.row(last - 1);
                 let end = row.offset + row.len as u64;
                 view.update(&self.answers.store);
@@ -712,7 +713,7 @@ impl Console {
         Ok(self.read != before)
     }
 
-    /// Запись одной строкой: ошибка красная, медленная жёлтая.
+    /// A record in one line: an error is red, a slow one is yellow.
     fn record(&self, row: &Row, more: &[String]) -> String {
         let store = &self.answers.store;
         let mut zone = self.answers.zone.clone();
@@ -750,7 +751,7 @@ impl Console {
                     .map_or(String::new(), |value| format!("  {name}={value}")),
             );
         }
-        // трассировка стоит под своим сообщением, как в файле
+        // a stack trace stands under its message, as in the file
         if row.kind == Kind::Message
             && !store.reader().is_some_and(|reader| reader.is_long())
             && let Some(text) = store.data.text(row, LONGEST)
@@ -805,7 +806,7 @@ fn paint(text: &str, tone: Tone, colour: bool) -> String {
     }
 }
 
-/// Строка с цветом не шире экрана.
+/// A coloured line not wider than the screen.
 fn fit_line(line: &str, wide: usize) -> String {
     let mut out = String::new();
     let mut room = wide;
@@ -825,7 +826,7 @@ fn fit_line(line: &str, wide: usize) -> String {
     out
 }
 
-/// Сколько было у каждой строки таблицы в прошлый раз: из этого видно, что растёт.
+/// How many each line of the table had last time: this shows what grows.
 #[derive(Default)]
 struct Growth {
     counts: HashMap<(String, String), u64>,
@@ -834,7 +835,7 @@ struct Growth {
 
 struct Head {
     title: String,
-    /// Наименьшая ширина столбца и длина черты под ним.
+    /// The least width of a column and the length of the rule under it.
     width: usize,
     rule: usize,
     right: bool,
@@ -858,7 +859,7 @@ impl Head {
     }
 }
 
-/// Таблица текстом: столбцы по ширине содержимого, значения не обрезаются.
+/// A table as text: columns by the width of their contents, values are not cut.
 struct Text<'a> {
     heads: Vec<Head>,
     rows: Vec<Vec<Cell>>,
@@ -926,7 +927,8 @@ impl<'a> Text<'a> {
                 .max()
                 .unwrap_or(0)
                 .max(width(&head.title));
-            // за последним столбцом выравнивать нечего, а сообщение на тысячи знаков не повод чертить такую же линию
+            // nothing is aligned after the last column, and a message of thousands of characters is no reason to draw
+            // a rule as long
             (head.width, head.rule) = if at == last && !head.right {
                 (0, most.min(80))
             } else {

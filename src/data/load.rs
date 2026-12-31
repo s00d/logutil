@@ -1,4 +1,4 @@
-//! Поток загрузки: выбирает формат, разбирает файл всеми ядрами, потом следит за новыми строками.
+//! The loading thread: chooses the format, parses the file with all cores, then follows new lines.
 
 use super::batch::{Batch, Parser};
 use super::file::{self, read_at};
@@ -17,7 +17,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, SyncSender, channel, sync_channel};
 use std::time::{Duration, Instant, SystemTime};
 
-/// Сколько строк прочитать, прежде чем следить за новыми.
+/// How many lines to read before following new ones.
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Count {
     New,
@@ -25,15 +25,15 @@ pub enum Count {
     Last(u64),
 }
 
-/// Что и как читать.
+/// What to read and how.
 #[derive(Clone)]
 pub struct Options {
     pub input: Input,
     pub count: Count,
     pub config: Arc<Config>,
-    /// Формат, если его выбрал человек.
+    /// The format, if a person chose it.
     pub preset: Option<String>,
-    /// Следить за файлом после загрузки.
+    /// Follow the file after loading.
     pub follow: bool,
 }
 
@@ -44,30 +44,30 @@ pub enum Event {
         file: Arc<File>,
         truncated: bool,
     },
-    /// Сколько байт предстоит прочитать.
+    /// How many bytes are to be read.
     Total(u64),
     Batch(Box<Batch>),
-    /// Последняя строка была недописана и сейчас придёт целиком: всё с этого смещения нужно убрать.
+    /// The last line was unfinished and will come whole now: everything from this offset must be removed.
     Retract(u64),
-    /// Прочитано не всё, и вот почему.
+    /// Not everything is read, and this is why.
     Warning(String),
-    /// Прежние данные прочитаны.
+    /// The existing data is read.
     Loaded,
-    /// Новых строк больше не будет.
+    /// There will be no more new lines.
     Ended,
     Failed(String),
 }
 
-/// Канал от загрузки. Поток загрузки останавливается, когда это значение исчезает.
+/// The channel from loading. The loading thread stops when this value disappears.
 pub struct Loading {
-    /// Разобранное приходит в любом порядке, поэтому с номером.
+    /// Parsed parts come in any order, so they have a number.
     events: Receiver<(Option<u64>, Event)>,
     _stop: Sender<()>,
     parsed: InOrder<Event>,
 }
 
 impl Loading {
-    /// `None`: за это время ничего не пришло.
+    /// `None`: nothing came during this time.
     pub fn next(&mut self, wait: Duration) -> Option<Event> {
         let until = Instant::now() + wait;
         loop {
@@ -88,12 +88,12 @@ impl Loading {
     }
 }
 
-/// Больше памяти уходит на буферы, а быстрее не становится: проверены 256 КБ, 1 и 4 МБ.
+/// More memory goes to buffers and it gets no faster: 256 KB, 1 and 4 MB were checked.
 const CHUNK: u64 = 1 << 20;
-/// Больше записей не открывается.
+/// More records are not opened.
 const MOST: usize = u32::MAX as usize - 1;
 const POLL: Duration = Duration::from_millis(50);
-/// Меньше строк недостаточно, чтобы окончательно выбрать формат.
+/// Fewer lines are not enough to choose the format for good.
 const SURE: usize = 20;
 
 pub fn start(options: Options, zone: Zone) -> Result<Loading> {
@@ -126,7 +126,7 @@ pub fn start(options: Options, zone: Zone) -> Result<Loading> {
 }
 
 enum Stop {
-    /// Программа закрывается.
+    /// The program is closing.
     Closed,
     Failed(String),
 }
@@ -142,23 +142,23 @@ struct Loader {
     stopped: Receiver<()>,
     options: Options,
     zone: Zone,
-    /// Номер следующей пачки.
+    /// The number of the next batch.
     number: u64,
     reader: Arc<Reader>,
-    /// Формат выбран по достаточному числу строк.
+    /// The format is chosen by enough lines.
     sure: bool,
-    /// Сколько записей разобрано: номер записи занимает 32 бита.
+    /// How many records are parsed: the number of a record takes 32 bits.
     records: AtomicUsize,
 }
 
-/// Файл, который сейчас читается.
+/// The file being read now.
 struct Current {
     file: Arc<File>,
     base: u64,
     follow: Follow,
-    /// Последние разобранные байты: по ним видно, что файл переписан на месте.
+    /// The last parsed bytes: they show that the file was rewritten in place.
     print: Vec<u8>,
-    /// Размер и время изменения в прошлый раз: пока они те же, байты сравнивать незачем.
+    /// Size and modification time of the last time: while they are the same the bytes need not be compared.
     seen: Option<(u64, SystemTime)>,
 }
 
@@ -174,7 +174,8 @@ impl Current {
     }
 
     fn remember(&mut self) -> io::Result<()> {
-        // новый журнал бывает похож на старый до последней сотни байт: отличие ищется на многих строках
+        // a new log may be like the old one up to the last hundred bytes: the difference is looked for over many
+        // lines
         let len = self.follow.at.min(16 << 10);
         self.print.resize(len as usize, 0);
         read_at(&self.file, &mut self.print, self.follow.at - len)?;
@@ -183,7 +184,7 @@ impl Current {
 
     fn is_rewritten(&self) -> io::Result<bool> {
         let mut now = vec![0; self.print.len()];
-        // во время загрузки здесь ещё прежнее место
+        // during loading the previous place is still here
         read_at(
             &self.file,
             &mut now,
@@ -198,7 +199,7 @@ impl Loader {
         self.sender.send((None, event)).map_err(|_| Stop::Closed)
     }
 
-    /// Пауза, которую прерывает выход из программы.
+    /// A pause that leaving the program interrupts.
     fn pause(&self) -> Result<(), Stop> {
         match self.stopped.recv_timeout(POLL) {
             Err(RecvTimeoutError::Timeout) => Ok(()),
@@ -221,9 +222,9 @@ impl Loader {
         let follow = self.options.follow;
         let start = match self.options.count {
             Count::All => 0,
-            // архив и stdin смотрят целиком: «только новых строк» у них нет
+            // an archive and stdin are looked at whole: they have no "only new lines"
             Count::New if follow && spool.is_some() => 0,
-            // где конец у живого потока, неизвестно: он читается как идёт
+            // nobody knows where a live stream ends: it is read as it goes
             Count::Last(_) if follow && spool.as_ref().is_some_and(|spool| !spool.archive) => 0,
             Count::New if !follow => end,
             Count::New => file::last_line_end(&current.file, 0, end)?,
@@ -234,7 +235,7 @@ impl Loader {
         self.send(Event::Total(end - start))?;
         let mut loaded = false;
         loop {
-            // признак читается до данных: иначе последние строки можно пропустить
+            // the flag is read before the data: otherwise the last lines may be missed
             let done = spool
                 .as_ref()
                 .map_or(!follow, |s| s.done.load(Ordering::Acquire));
@@ -260,7 +261,8 @@ impl Loader {
         }
     }
 
-    /// Ждёт от архива столько, чтобы хватило на выбор формата, а если нужны последние строки, то весь архив.
+    /// Waits for as much of an archive as is needed to choose the format, and if the last lines are needed, for the
+    /// whole archive.
     fn fill(&self, current: &Current, spool: &Spool) -> Result<(), Stop> {
         let enough = match self.options.count {
             Count::Last(_) if spool.archive || !self.options.follow => u64::MAX,
@@ -274,7 +276,7 @@ impl Loader {
         Ok(())
     }
 
-    /// Выбирает формат. Пока строк мало, выбор повторяется с каждой новой порцией.
+    /// Chooses the format. While there are few lines, the choice is repeated with each new portion.
     fn detect(&mut self, file: &File, len: u64) -> Result<(), Stop> {
         let (head, tail) = file::sample(file, len)?;
         let mut clock = file::clock(file, self.zone.clone());
@@ -293,7 +295,7 @@ impl Loader {
         Ok(())
     }
 
-    /// Всё, что нужно знать о файле, чтобы решить, что делать дальше.
+    /// Everything one must know about the file to decide what to do next.
     fn facts(
         &mut self,
         current: &mut Current,
@@ -307,10 +309,10 @@ impl Loader {
         let seen = modified.map(|time| (len, time));
         let changed = seen.is_none() || current.seen != seen;
         current.seen = seen;
-        // файл давно не меняли: последняя строка без перевода уже не допишется
+        // the file has not been changed for long: the last line without a line feed will not be finished any more
         let idle =
             !spooled && modified.is_some_and(|time| time.elapsed().is_ok_and(|age| age > SETTLED));
-        // пока на месте файла ничего нет, ждём
+        // while there is nothing at the place of the file, we wait
         let replaced = path
             .is_some_and(|path| file::is_same_file(path, file::identity(&meta)) == Some(false))
             && self.options.follow;
@@ -362,13 +364,13 @@ impl Loader {
             Step::Restart { truncated } => {
                 let file = match path.filter(|_| !truncated) {
                     None => current.file.try_clone()?,
-                    // пока открывали, файл могли убрать снова
+                    // while it was being opened, the file may have been removed again
                     Some(path) => match File::open(path) {
                         Ok(file) => file,
                         Err(_) => return self.pause(),
                     },
                 };
-                // смещения нового файла начинаются после всех прежних
+                // the offsets of a new file begin after all previous ones
                 let base = current.base + facts.len.max(current.follow.at) + 1;
                 *current = Current::new(file, base);
                 self.sure = false;
@@ -382,7 +384,7 @@ impl Loader {
         Ok(())
     }
 
-    /// Разбирает кусок файла всеми потоками.
+    /// Parses a piece of the file with all threads.
     fn load(&mut self, current: &Current, from: u64, to: u64) -> Result<(), Stop> {
         let (file, base) = (&current.file, current.base);
         let cuts = self.cuts(file, from, to)?;
@@ -417,7 +419,7 @@ impl Loader {
         results.into_iter().collect()
     }
 
-    /// Границы кусков: начала строк, и не внутри записи из нескольких строк.
+    /// Borders of the chunks: beginnings of lines, and not inside a record of several lines.
     fn cuts(&self, file: &File, start: u64, end: u64) -> io::Result<Vec<u64>> {
         let mut clock = file::clock(file, self.zone.clone());
         let mut cuts = vec![start];
@@ -448,7 +450,7 @@ impl Loader {
         Ok(cuts)
     }
 
-    /// Последняя запись из нескольких строк ещё может дописываться: ответ это место до неё.
+    /// The last record of several lines may still be being written: returns the place before it.
     fn complete(&self, file: &File, from: u64, end: u64) -> io::Result<u64> {
         if !self.reader.is_long() || end <= from {
             return Ok(end);
@@ -457,7 +459,7 @@ impl Loader {
         let mut data = vec![0; (end - start) as usize];
         let read = read_at(file, &mut data, start)?;
         let data = &data[..read];
-        // от конца к началу: первая же граница записей и есть начало последней
+        // from the end to the beginning: the first border of records is the beginning of the last one
         let begins = |end: usize| {
             memchr::memrchr(b'\n', &data[..end.saturating_sub(1)]).map_or(0, |at| at + 1)
         };

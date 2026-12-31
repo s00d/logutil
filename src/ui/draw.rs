@@ -1,4 +1,5 @@
-//! Рисование экрана по описанию вкладки: где стоит каждый блок и как выглядит. Состояние меняет только `app`.
+//! Drawing the screen by the description of the tab: where each block stands and what it looks like. Only `app`
+//! changes the state.
 
 use super::app::{App, Choosing, Hit, Stage, Typing, Window, top_page};
 use super::input::KEYS;
@@ -19,25 +20,25 @@ use ratatui::layout::{Constraint, Rect};
 use ratatui::style::{Modifier, Style};
 use ratatui::widgets::{Clear, Widget};
 
-/// Отступ до первого часа тепловой карты: рамка и дата.
+/// The indent before the first hour of the heatmap: the frame and the date.
 const GRID_LEFT: u16 = 17;
-/// Подписи слева от графика.
+/// Labels to the left of the chart.
 const AXIS: u16 = 7;
-/// Длиннее строка на экране не видна.
+/// A longer line is not visible on the screen.
 const SEEN: usize = 16 << 10;
 const BOLD: Modifier = Modifier::BOLD;
 
 pub fn screen(app: &mut App, buffer: &mut Buffer) {
     let area = buffer.area;
     app.hits.clear();
-    // неверная настройка видна всё время: иначе непонятно, почему своего формата нет
+    // a wrong setting is visible all the time: otherwise it is unclear why the user's format is missing
     let wrong = app
         .warning
         .clone()
         .or_else(|| app.answers.config.problems.first().cloned());
     let filter = !app.filter.is_empty();
     let line = |shown: bool| Constraint::Length(shown as u16);
-    // на совсем низком экране остаётся главное: таблица
+    // on a very low screen the main thing stays: the table
     let tall = |rows: u16| line(area.height >= rows);
     let [head, tabs, warn, above, body, info, mut foot] = ratatui::layout::Layout::vertical([
         tall(8),
@@ -50,7 +51,7 @@ pub fn screen(app: &mut App, buffer: &mut Buffer) {
     ])
     .areas(area);
     app.resize(body);
-    // сколько строк в таблице, известно после подсчёта, а от этого зависит её высота
+    // how many lines the table has is known after counting, and its height depends on it
     let places = arrange(app, body);
     app.prepare();
     let places = if fits(app) {
@@ -108,7 +109,7 @@ pub fn screen(app: &mut App, buffer: &mut Buffer) {
             },
         );
     }
-    // на низком экране строки сведений нет: набираемый фильтр и сообщение занимают последнюю
+    // on a low screen there is no line of details: the filter being typed and a message take the last one
     let urgent = app.toast.is_some() || app.typing == Some(Typing::Filter);
     let info = if info.is_empty() && urgent {
         let area = buffer.area;
@@ -123,9 +124,9 @@ pub fn screen(app: &mut App, buffer: &mut Buffer) {
     footer(app, buffer, foot);
 }
 
-// ---- где что стоит ----
+// ---- what stands where ----
 
-/// Есть блоки, высота которых зависит от числа строк.
+/// There are blocks whose height depends on the number of lines.
 fn fits(app: &App) -> bool {
     app.page()
         .tab
@@ -134,11 +135,11 @@ fn fits(app: &App) -> bool {
         .any(|block| block.height == "fit")
 }
 
-/// Места блоков страницы; остальным считать незачем.
+/// Places of the blocks of the page; the others need no counting.
 fn arrange(app: &mut App, body: Rect) -> Vec<(usize, Rect)> {
     app.room = (body.width, body.height);
     let (page, shown) = (app.page(), app.blocks());
-    // выбранного блока может не быть: экран стал уже или такого поля нет
+    // the chosen block may be missing: the screen has become narrower or there is no such field
     let first = shown
         .iter()
         .copied()
@@ -148,7 +149,8 @@ fn arrange(app: &mut App, body: Rect) -> Vec<(usize, Rect)> {
     }
     let page = app.page();
     let (blocks, layout) = (&page.tab.blocks, &page.tab.layout);
-    // на низком экране графики уступают место таблицам, а потом таблицы друг другу; о чём окно, видно до последнего
+    // on a low screen charts give their space to tables, and then tables to each other; what the window is about
+    // stays visible to the last
     let is = |at: &usize, show| blocks[*at].show() == show;
     let only = |keep: &dyn Fn(&usize) -> bool| Plan {
         page,
@@ -196,7 +198,7 @@ impl Plan<'_> {
             .collect()
     }
 
-    /// Соседям по строке тесно: они встают друг под друга.
+    /// Neighbours in a row are cramped: they stand one under another.
     fn is_tight(&self, parts: &[&Layout], width: u16) -> bool {
         parts.len() > 1
             && parts
@@ -206,7 +208,7 @@ impl Plan<'_> {
                 > width
     }
 
-    /// Меньше этого места не хватит: ширина и высота. `width`: сколько ширины есть.
+    /// Less space than this is not enough: width and height. `width`: how much width there is.
     fn least(&self, layout: &Layout, width: u16, down: bool) -> (u16, u16) {
         match layout {
             Layout::Block(name) => {
@@ -235,7 +237,7 @@ impl Plan<'_> {
         }
     }
 
-    /// Сколько места просит блок; у нескольких просит первый.
+    /// How much space a block asks for; of several the first one asks.
     fn wanted(&self, layout: &Layout, area: Rect, down: bool) -> Option<u16> {
         let at = layout.names().into_iter().find_map(|name| self.at(name))?;
         let block = &self.page.tab.blocks[at];
@@ -249,7 +251,7 @@ impl Plan<'_> {
             .and_then(|part| part.parse::<u32>().ok())
             .map(|part| (whole as u32 * part / 100) as u16);
         match (part.or_else(|| text.parse().ok()), block.show()) {
-            // выше график не становится понятнее
+            // a higher chart does not become clearer
             (Some(size), Show::Chart) if down => Some(size.clamp(5, 18)),
             (Some(size), _) if !down && part.is_some() => Some(size.max(30)),
             (Some(size), _) => Some(size),
@@ -272,7 +274,7 @@ impl Plan<'_> {
         let stacked = down || tight;
         let whole = if stacked { area.height } else { area.width };
         let side = |(wide, high): (u16, u16)| if stacked { high } else { wide };
-        // поставленным друг под друга размеры из описания не подходят: они для соседей
+        // the sizes from the description do not fit blocks put one under another: they are for neighbours
         let wanted = |part| {
             if tight {
                 None
@@ -297,7 +299,8 @@ impl Plan<'_> {
     }
 }
 
-/// Делит место: сколько просили, но так, чтобы хватило и остальным; оставшееся поровну тем, кто ничего не просил.
+/// Divides the space: as much as was asked, but so that the others have enough too; what is left goes equally to
+/// those that asked for nothing.
 fn sizes(whole: u16, wants: &[(Option<u16>, u16)]) -> Vec<u16> {
     let mut sizes: Vec<u16> = wants
         .iter()
@@ -308,7 +311,7 @@ fn sizes(whole: u16, wants: &[(Option<u16>, u16)]) -> Vec<u16> {
         let cut = over.min(*size - *least);
         (*size, over) = (*size - cut, over - cut);
     }
-    // те, кто не просил, начинают с равного
+    // those that did not ask begin with an equal share
     let free: Vec<usize> = (0..wants.len())
         .filter(|at| wants[*at].0.is_none())
         .collect();
@@ -332,7 +335,7 @@ fn sizes(whole: u16, wants: &[(Option<u16>, u16)]) -> Vec<u16> {
     sizes
 }
 
-// ---- шапка и низ ----
+// ---- header and bottom ----
 
 fn header(app: &App, buffer: &mut Buffer, area: Rect) {
     if area.is_empty() {
@@ -388,7 +391,7 @@ fn header(app: &App, buffer: &mut Buffer, area: Rect) {
         }
         Stage::Ended => vec![("ENDED".into(), theme.dim.add_modifier(BOLD))],
     };
-    // на узком экране скорость и остаток времени уступают имени файла
+    // on a narrow screen the speed and the time left give way to the name of the file
     state.truncate(if area.width < 60 { 3 } else { 4 });
     let state_width: usize = state.iter().map(|(t, _)| width(t)).sum();
     let mut x = area.right().saturating_sub(state_width as u16 + 1);
@@ -436,6 +439,17 @@ fn header(app: &App, buffer: &mut Buffer, area: Rect) {
             &[("   ", theme.dim), (&fact.text, style)],
         );
     }
+    // whose settings are in force: a foreign file beside the log must not change them unnoticed
+    let config = app.answers.config.used();
+    if !config.is_empty() && used + width(&config) + 3 <= room {
+        put(
+            buffer,
+            x,
+            area.y,
+            end,
+            &[("   ", theme.dim), (&config, theme.dim)],
+        );
+    }
 }
 
 fn tab_line(app: &mut App, buffer: &mut Buffer, area: Rect) {
@@ -444,7 +458,7 @@ fn tab_line(app: &mut App, buffer: &mut Buffer, area: Rect) {
     }
     let theme = app.theme;
     let messages = app.is_messages();
-    // чем уже экран, тем короче названия; открытая вкладка подписана всегда
+    // the narrower the screen, the shorter the names; the open tab always has a label
     let titles = |level: usize| -> Vec<String> {
         app.tabs
             .iter()
@@ -539,7 +553,7 @@ fn filter_line(app: &App, buffer: &mut Buffer, area: Rect) {
     put(buffer, end, area.y, area.right(), &[(note, theme.dim)]);
 }
 
-/// Полный текст выделенного, поле ввода или сообщение.
+/// The full text of the selection, an input field or a message.
 fn info_line(app: &App, buffer: &mut Buffer, area: Rect) {
     if area.is_empty() {
         return;
@@ -561,7 +575,7 @@ fn info_line(app: &App, buffer: &mut Buffer, area: Rect) {
         } else {
             ""
         };
-        // виден конец набранного
+        // the end of what is typed is visible
         let skip = app
             .entry
             .chars()
@@ -616,7 +630,7 @@ fn footer(app: &App, buffer: &mut Buffer, area: Rect) {
     hints(buffer, area, &app.theme, keys);
 }
 
-/// Подсказки клавиш. Когда места мало, менее важные исчезают.
+/// Hints of keys. When there is little space the less important ones disappear.
 pub fn hints(buffer: &mut Buffer, area: Rect, theme: &Theme, mut keys: Vec<(&str, &str, u8)>) {
     if area.is_empty() {
         return;
@@ -649,9 +663,9 @@ pub fn hints(buffer: &mut Buffer, area: Rect, theme: &Theme, mut keys: Vec<(&str
     }
 }
 
-// ---- блоки ----
+// ---- blocks ----
 
-/// Чего нет в журнале: пустой блок должен объяснять, почему он пуст.
+/// What the log does not have: an empty block must explain why it is empty.
 fn nothing(app: &App, otherwise: String) -> String {
     let stats = app.stats();
     match app.progress.stage {
@@ -697,7 +711,7 @@ fn block(app: &mut App, buffer: &mut Buffer, at: usize, area: Rect) {
     let place = match block.show() {
         Show::Table | Show::Records => {
             let columns = columns(block, page.states[at].by.as_ref(), &answers.store.stats);
-            // список прокручивается, пока его строки читаются
+            // the list can be scrolled while its lines are being read
             let mut list = std::mem::take(&mut page.states[at].list);
             page.states[at].list.find.clone_from(&list.find);
             page.states[at].list.sort = list.sort;
@@ -807,7 +821,7 @@ fn numbers(buffer: &mut Buffer, area: Rect, theme: &Theme, tiles: &[(&str, Cell)
 
 const BLOCKS: [&str; 9] = [" ", "▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"];
 
-/// Столбики по времени: ошибки снизу своим цветом, под ними подписи времени.
+/// Bars over time: errors at the bottom in their own colour, labels of time under them.
 fn chart(
     buffer: &mut Buffer,
     area: Rect,
@@ -827,7 +841,7 @@ fn chart(
     let plot = Rect::new(area.x + AXIS, area.y, area.width - AXIS, area.height - 1);
     let count = series.values.len();
     let fit = plot.width as usize;
-    // мелкий масштаб не помещается целиком: видна часть вокруг выбранного
+    // a fine scale does not fit as a whole: the part around the selection is visible
     let from = if count > fit {
         chosen
             .unwrap_or(count - 1)
@@ -837,7 +851,7 @@ fn chart(
         0
     };
     let shown = &series.values[from..count.min(from + fit)];
-    // график занимает всю ширину, поэтому соседние столбики могут отличаться на знак; пара столбиков не растягивается
+    // the chart takes the whole width, so neighbour bars may differ by a character; a couple of bars is not stretched
     let used = fit.min(shown.len() * 12);
     let left = |index: usize| (index * used / shown.len()) as u16;
     let max = shown.iter().map(|v| v.count).max().unwrap_or(0).max(1);
@@ -882,7 +896,7 @@ fn chart(
                 && filled == 8
                 && let Some(behind) = theme.accent.fg.filter(|_| theme.colours)
             {
-                // в одной клетке оба цвета: снизу ошибки, за ними остальное
+                // both colours in one cell: errors at the bottom, the rest behind them
                 (symbol, style) = (red, theme.bad.bg(behind));
             } else if red * 2 > filled {
                 style = theme.bad;
@@ -898,7 +912,7 @@ fn chart(
                         }),
                 );
             }
-            // между широкими столбиками есть просвет
+            // there is a gap between wide bars
             let (start, end) = (left(index), left(index + 1));
             for x in start..(if used > shown.len() * 2 { end - 1 } else { end }) {
                 buffer[(plot.x + x, plot.bottom() - 1 - line as u16)]
@@ -907,7 +921,7 @@ fn chart(
             }
         }
     }
-    // подписи по краям и посередине, если есть место
+    // labels at the edges and in the middle, if there is space
     let time = |index: usize, zone: &mut Zone| {
         let m = moment((series.start + index as i64 * series.step) * 1000, zone);
         if series.step >= 86_400 {
@@ -935,13 +949,13 @@ fn cell_width(area: Rect) -> u16 {
     (area.width.saturating_sub(GRID_LEFT + 2) / 24).clamp(1, 4)
 }
 
-/// Первый видимый час: на узком экране сутки не помещаются, но выбранный час виден.
+/// The first visible hour: a narrow screen has no space for a whole day, but the chosen hour is visible.
 fn first_hour(area: Rect, current: usize) -> usize {
     let room = area.width.saturating_sub(GRID_LEFT + 1) / cell_width(area);
     (current + 1).saturating_sub(room.max(1) as usize)
 }
 
-/// Час, в который попал щелчок.
+/// The hour that was clicked.
 pub fn hour_at(area: Rect, x: u16, current: usize) -> Option<usize> {
     x.checked_sub(area.x + GRID_LEFT)
         .map(|x| (x / cell_width(area)) as usize + first_hour(area, current))
@@ -1020,7 +1034,7 @@ fn heatmap(
             for x in 0..cell {
                 let spot = (left + (hour - first) as u16 * cell + x, y);
                 if spot.0 < inner.right() {
-                    // пустой час это одна точка, а не сплошная линия
+                    // an empty hour is one dot, not a solid line
                     buffer[spot]
                         .set_char(if value.count == 0 && x != cell / 2 {
                             ' '
@@ -1052,7 +1066,7 @@ mod tests {
     fn everyone_gets_enough_room() {
         assert_eq!(sizes(100, &[(Some(33), 7), (None, 5)]), [33, 67]);
         assert_eq!(sizes(90, &[(None, 5), (None, 5), (None, 5)]), [30, 30, 30]);
-        // просивший уступает, когда остальным не хватает
+        // the one that asked gives way when the others have too little
         assert_eq!(sizes(12, &[(Some(10), 5), (None, 5)]), [7, 5]);
         assert_eq!(sizes(60, &[(None, 43), (Some(30), 16)]), [43, 17]);
         assert_eq!(sizes(50, &[(Some(10), 5), (Some(10), 5)]), [10, 40]);

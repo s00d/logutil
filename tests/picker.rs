@@ -1,4 +1,4 @@
-//! Окно выбора файла: каталоги, настройки, предпросмотр, предупреждения.
+//! The window for choosing a file: folders, settings, preview, warnings.
 
 mod common;
 
@@ -128,7 +128,7 @@ fn files_are_listed_and_previewed() {
     ] {
         window.has(what);
     }
-    // в каталог и обратно; выделен тот каталог, из которого вышли
+    // into a folder and back; the folder that was left is selected
     window.click("inner");
     window.has("broker.log");
     window.keys("h Enter");
@@ -141,7 +141,7 @@ fn files_are_listed_and_previewed() {
 fn settings_are_edited_and_passed() {
     let dir = folder();
     let mut window = Window::new(dir.path());
-    // Count: неверное число остаётся в поле с объяснением
+    // Count: a wrong number stays in the field with an explanation
     window.keys("Tab j Enter").write("x");
     window.keys("Enter");
     window.has("Count must be a number");
@@ -171,14 +171,14 @@ fn settings_are_edited_and_passed() {
             true
         )
     );
-    // Esc отменяет правку, второй Esc выходит
+    // Esc cancels the editing, the second Esc leaves
     window.keys("k k Enter").write("9").keys("Esc");
     window.has("25");
     window.keys("Esc");
     assert!(matches!(window.picker.outcome, Some(Outcome::Quit)));
 }
 
-/// Формат выбирают из списка, набирать его не нужно. Свой стоит вместе со встроенными.
+/// A format is chosen from a list, there is no need to type it. An own one stands together with the built-in ones.
 #[test]
 fn a_format_is_chosen() {
     let dir = folder();
@@ -197,7 +197,7 @@ fn a_format_is_chosen() {
     window.has("combined");
     window.has("100%");
     window.write("mine").keys("Enter");
-    // выбранному формату сказано, где он не подошёл
+    // the chosen format is told where it did not fit
     window.has("mine: 0 of 200 lines match; line 1, column ");
     window.keys("Enter Home Enter");
     window.has("of 200 lines match");

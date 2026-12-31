@@ -1,4 +1,4 @@
-//! Строки таблиц: какие они, в каком порядке, какие у них столбцы и что написано в каждой ячейке.
+//! Lines of tables: what they are, in what order, which columns they have and what is written in each cell.
 
 use super::Block;
 use super::answers::Answers;
@@ -21,23 +21,23 @@ use crate::search::Finder;
 use crate::text::{clean, date_time, duration, number, percent, short_time, size, url};
 use serde::Deserialize;
 
-/// Больше строк таблица не держит: пролистать их всё равно нельзя.
+/// A table holds no more lines: nobody can scroll through them anyway.
 const MOST: usize = 10_000;
 
-/// По чему сложена таблица.
+/// What the table is grouped by.
 #[derive(Clone, PartialEq, Debug)]
 pub enum By {
     Column(Own),
-    /// 2xx, 3xx... или уровни сообщений.
+    /// 2xx, 3xx... or levels of messages.
     Class,
-    /// Коды ошибок, плохие уровни и непонятые строки.
+    /// Error codes, bad levels and unrecognised lines.
     Problem,
     Attack,
     Suspect,
     Time,
     Day,
     Week,
-    /// Любое другое поле: считается по тексту записей.
+    /// Any other field: counted by the text of the records.
     Field(String),
 }
 
@@ -66,12 +66,12 @@ impl By {
         matches!(self, By::Time | By::Day | By::Week)
     }
 
-    /// У строк есть все счётчики, а не только количество.
+    /// The lines have all counters, not only the number.
     fn is_full(&self) -> bool {
         matches!(self, By::Column(_) | By::Field(_))
     }
 
-    /// Как называется первый столбец и вся таблица, если названия нет.
+    /// How the first column and the whole table are called when there is no title.
     pub fn titles(&self) -> (String, String) {
         let both = |one: &str, many: &str| (one.to_string(), many.to_string());
         match self {
@@ -93,7 +93,7 @@ impl By {
         }
     }
 
-    /// Ширина первого столбца: 0 всё свободное место. И сколько ему нужно самое меньшее.
+    /// Width of the first column: 0 is all free space. And the least it needs.
     fn width(&self) -> (u16, u16) {
         match self {
             By::Class => (6, 0),
@@ -110,7 +110,7 @@ impl By {
     }
 }
 
-/// Цвет со значением; каким он будет, решает тот, кто показывает.
+/// A colour with a meaning; what it looks like is decided by the one who shows it.
 #[derive(Clone, Copy, PartialEq, Debug, Default)]
 pub enum Tone {
     #[default]
@@ -121,7 +121,7 @@ pub enum Tone {
     Moved,
     Warn,
     Bad,
-    /// Доля от самого большого, от 0 до 1.
+    /// A share of the largest, from 0 to 1.
     Heat(f32),
 }
 
@@ -146,7 +146,7 @@ impl Tone {
         }
     }
 
-    /// Доля ошибок: незаметная, заметная, большая.
+    /// The share of errors: unnoticeable, noticeable, large.
     pub fn errors(part: u64, whole: u64) -> Tone {
         match ratio(part, whole) {
             share if share >= 0.2 => Tone::Bad,
@@ -164,11 +164,11 @@ fn ratio(value: u64, most: u64) -> f64 {
 pub struct Cell {
     pub text: String,
     pub tone: Tone,
-    /// У адресов вырезается середина: начало и конец важнее.
+    /// Addresses are cut in the middle: the beginning and the end matter more.
     pub middle: bool,
-    /// Полоса вместо текста, доля от 0 до 1.
+    /// A bar instead of text, a share from 0 to 1.
     pub bar: Option<f64>,
-    /// Подсвеченные участки текста, в байтах.
+    /// Highlighted parts of the text, in bytes.
     pub marks: Vec<(usize, usize)>,
 }
 
@@ -192,13 +192,13 @@ impl Cell {
 pub enum Field {
     Name,
     Count,
-    /// Полоса: доля от самого большого.
+    /// A bar: a share of the largest.
     Share,
-    /// Доля от всего, в процентах.
+    /// A share of everything, in per cent.
     Part,
-    /// Доля ошибок.
+    /// The share of errors.
     Errors,
-    /// Сколько ошибок.
+    /// How many errors.
     Failed,
     Rate,
     Traffic,
@@ -221,12 +221,12 @@ pub enum Field {
 pub struct Column {
     pub field: Field,
     pub title: String,
-    /// 0: занимает всё свободное место.
+    /// 0: takes all free space.
     pub width: u16,
-    /// Меньше этого столбцу во всю ширину не хватит; 0: как получится.
+    /// A column over the whole width needs at least this much; 0: whatever is left.
     pub least: u16,
     pub right: bool,
-    /// Столбцы с большим числом исчезают первыми, когда места мало.
+    /// Columns with a big number disappear first when there is little space.
     pub priority: u8,
     pub sort: Option<Sort>,
 }
@@ -298,8 +298,8 @@ impl Column {
     }
 }
 
-/// Столбцы блока. Чего в журнале нет, то и места не занимает.
-/// `stats` всего журнала: какие столбцы нужны, решает он, а не выбранное сейчас.
+/// Columns of the block. What the log does not have takes no space. `stats` of the whole log: it decides which
+/// columns are needed, not what is selected now.
 pub fn columns(block: &Block, by: Option<&By>, stats: &Stats) -> Vec<Column> {
     use Field::*;
     let messages = stats.messages > stats.requests;
@@ -330,7 +330,7 @@ pub fn columns(block: &Block, by: Option<&By>, stats: &Stats) -> Vec<Column> {
         if !by.is_full() {
             column.sort = None;
         }
-        // то, ради чего таблица отсортирована, видно всегда
+        // what the table is sorted by is always visible
         if column.sort == Some(block.sort)
             || column.field == Duration && block.sort == Sort::Duration
         {
@@ -349,12 +349,12 @@ pub struct Line {
 #[derive(Default)]
 pub struct Table {
     pub lines: Vec<Line>,
-    /// Сколько разных значений всего и сколько записей не поместилось ни в одно.
+    /// How many different values in all and how many records fitted into none.
     pub all: u64,
     pub other: u64,
-    /// От этого числа записей считается доля.
+    /// The share is counted from this number of records.
     pub whole: u64,
-    /// Наибольшее количество: с ним сравниваются полосы.
+    /// The largest number: bars are compared with it.
     pub most: u64,
     pub series: Series,
     pub heat: Heat,
@@ -380,7 +380,7 @@ fn weight(sort: Sort) -> impl Fn(&Key) -> u64 {
 }
 
 impl Table {
-    /// `width`, `zoom`: сколько столбиков у графика и его масштаб.
+    /// `width`, `zoom`: how many bars the chart has and its scale.
     pub fn new(
         by: Option<&By>,
         list: &List,
@@ -529,7 +529,7 @@ impl Table {
                         )
                     })
                     .collect();
-                // сканеров обычно больше всего, а важнее то, что они пробовали
+                // scanners are usually the most frequent, but what they tried matters more
                 all.sort_by_key(|line| {
                     (
                         line.item == Item::Group(Condition::Attack(SCANNER)),
@@ -587,7 +587,7 @@ impl Table {
             }
         };
         if let Some(by) = by.filter(|by| !by.is_full()) {
-            // дни и столбики бывают и пустыми, остальное без записей не показывается
+            // days and bars may be empty, the rest is not shown without records
             let class = |line: &Line| {
                 matches!(
                     line.item,
@@ -630,7 +630,7 @@ fn moment(range: Condition, value: &crate::data::stats::Second) -> Line {
     }
 }
 
-/// Условие «поле равно этому значению». Значение бывает и не текстом.
+/// The condition "the field equals this value". The value may be other than text.
 pub fn equal(field: &str, value: &[u8], store: &mut Store, config: &Config) -> Condition {
     let known = std::str::from_utf8(value)
         .ok()
@@ -644,7 +644,7 @@ pub fn equal(field: &str, value: &[u8], store: &mut Store, config: &Config) -> C
     })
 }
 
-/// Как строка названа в первом столбце.
+/// What the line is called in the first column.
 fn title(by: &By, item: &Item, answers: &Answers, zone: &mut Zone) -> String {
     let Item::Group(condition) = item else {
         return String::new();
@@ -664,14 +664,14 @@ fn title(by: &By, item: &Item, answers: &Answers, zone: &mut Zone) -> String {
     }
 }
 
-/// Разобранная запись и то, чем она разобрана: отсюда берутся все её поля, см. `Reader::fields`.
+/// A parsed record and what it was parsed with: all its fields are taken from here, see `Reader::fields`.
 pub struct Parts<'a> {
     pub record: &'a Record<'a>,
     pub reader: &'a Reader,
     pub clock: &'a mut Clock,
 }
 
-/// Текст записи, прочитанный из файла, и его разбор: тем же форматом и теми же часами, что и при подсчёте.
+/// Text of a record read from the file and its parsing: with the same format and clock as when counting.
 pub fn with_record<T>(
     store: &Store,
     row: &Row,
@@ -704,16 +704,16 @@ pub fn with_record<T>(
     ))
 }
 
-/// Ячейки одного блока; зовётся только для видимых строк.
+/// Cells of one block; called only for visible lines.
 pub struct Cells<'a> {
     answers: &'a Answers,
     state: &'a State,
     zone: Zone,
     scratch: Scratch,
     search: Option<Finder>,
-    /// Подсвечивать признаки атак.
+    /// Highlight the signs of attacks.
     evidence: bool,
-    /// Длиннее запись не читается.
+    /// A longer record is not read.
     limit: usize,
 }
 
@@ -783,7 +783,7 @@ impl<'a> Cells<'a> {
                 .find(|s| Condition::is(Own::Client, s.client) == *condition)
         };
         match field {
-            // у сообщений конец меняется чаще, чем начало важно: режется он
+            // the end of a message changes more often than its beginning matters: the end is cut
             Field::Name => Cell {
                 middle: *by != By::Column(Own::Template),
                 ..Cell::new(title(by, &line.item, self.answers, &mut self.zone), tone)
@@ -897,10 +897,10 @@ impl<'a> Cells<'a> {
             .collect()
     }
 
-    /// Адрес с параметрами или сообщение: читается из файла.
+    /// An address with parameters or a message: read from the file.
     fn what(&mut self, row: &Row) -> Cell {
         let names = &self.answers.store.names;
-        // длинная строка обрезается ещё до разбора, поэтому полный адрес есть только у обычных
+        // a long line is cut before parsing, so only ordinary ones have the full address
         let read = what(
             &self.answers.store,
             row,
@@ -919,7 +919,7 @@ impl<'a> Cells<'a> {
         if text.is_empty() && row.kind == Kind::Request {
             text = String::from_utf8_lossy(BAD_REQUEST).into_owned();
         }
-        // подсвечиваются только целые буквы
+        // only whole letters are highlighted
         let whole = |found: &mut dyn Iterator<Item = (usize, usize)>, text: &str| {
             found
                 .filter(|(a, b)| a < b && text.is_char_boundary(*a) && text.is_char_boundary(*b))
@@ -928,7 +928,7 @@ impl<'a> Cells<'a> {
         let marks: Vec<(usize, usize)> = if let Some(search) = &self.search {
             whole(&mut search.all(text.as_bytes()), &text)
         } else if self.evidence {
-            // закодированное показано раскодированным, иначе подсвечивать нечего
+            // encoded text is shown decoded, otherwise there is nothing to highlight
             let mut decoded = Vec::new();
             crate::format::percent_decode(text.as_bytes(), &mut decoded);
             text = clean(&decoded);
@@ -957,7 +957,8 @@ impl<'a> Cells<'a> {
     }
 }
 
-/// То, о чём запись: адрес вместе с параметрами или сообщение. `None`: этого текста в файле больше нет.
+/// What the record is about: the address with its parameters or the message. `None`: this text is no longer in the
+/// file.
 pub fn what(
     store: &Store,
     row: &Row,
@@ -980,7 +981,7 @@ pub fn what(
     })
 }
 
-/// То, что известно о записи без чтения файла.
+/// What is known about the record without reading the file.
 pub fn row_cell(store: &Store, row: &Row, field: Field, zone: &mut Zone) -> Cell {
     let level = if row.kind == Kind::Message {
         row.verb & 7

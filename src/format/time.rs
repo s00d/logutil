@@ -1,11 +1,11 @@
-//! Время из журналов: узнаётся по форме, а не по заранее заданной строке. Результат: миллисекунды от 1970 года, UTC.
+//! Time in logs: recognised by its look, not by a string given beforehand. The result: milliseconds since 1970, UTC.
 
 use jiff::{Timestamp, civil, fmt::strtime::BrokenDownTime, tz::TimeZone};
 use std::sync::Arc;
 
 const DAY: i64 = 86_400;
 
-/// Дни от 1970-01-01 (алгоритм Говарда Хиннанта).
+/// Days since 1970-01-01 (the algorithm of Howard Hinnant).
 pub fn days(year: i64, month: i64, day: i64) -> i64 {
     let year = if month <= 2 { year - 1 } else { year };
     let era = year.div_euclid(400);
@@ -29,7 +29,7 @@ pub fn date(days: i64) -> (i64, i64, i64) {
     )
 }
 
-/// Пояс машины. Смещение запоминается на получас: переходы бывают только на его границах.
+/// The zone of the machine. The offset is remembered for half an hour: changes happen only on its borders.
 #[derive(Clone)]
 pub struct Zone {
     zone: TimeZone,
@@ -50,7 +50,7 @@ impl Zone {
         }
     }
 
-    /// Секунды UTC -> секунды по местным часам.
+    /// Seconds UTC -> seconds by the local clock.
     pub fn local(&mut self, utc: i64) -> i64 {
         let half = utc.div_euclid(1800);
         if self.to_local.0 != half {
@@ -61,7 +61,7 @@ impl Zone {
         utc + self.to_local.1
     }
 
-    /// Секунды по местным часам -> секунды UTC.
+    /// Seconds by the local clock -> seconds UTC.
     pub fn utc(&mut self, local: i64) -> i64 {
         let half = local.div_euclid(1800);
         if self.to_utc.0 != half {
@@ -88,20 +88,20 @@ impl Zone {
 #[derive(Clone)]
 pub struct Clock {
     zone: Zone,
-    /// Когда файл изменён: отсюда берётся год (syslog) и день (журналы только с часами).
+    /// When the file was changed: the year (syslog) and the day (logs with only a clock) are taken from here.
     modified: i64,
-    /// Как время записано в этом формате, если само оно непонятно.
+    /// How the time is written in this format, if it is not clear by itself.
     custom: Option<Arc<str>>,
     last: Last,
 }
 
-/// Прошлое прочитанное время: у соседних строк оно обычно то же.
+/// The last time that was read: neighbour lines usually have the same one.
 #[derive(Clone)]
 struct Last {
-    /// Текст времени и `AHEAD` знаков за ним: дальше разбор не смотрит.
+    /// The text of the time and `AHEAD` characters after it: the parser looks no further.
     text: [u8; 48],
     len: usize,
-    /// Строка на этом кончилась.
+    /// The line ended here.
     whole: bool,
     answer: (i64, usize),
 }
@@ -153,7 +153,7 @@ fn valid(month: i64, day: i64) -> bool {
     (1..=12).contains(&month) && (1..=31).contains(&day)
 }
 
-/// Доли секунды от `at`: миллисекунды и где цифры кончились.
+/// Fractions of a second from `at`: milliseconds and where the digits ended.
 fn fraction(b: &[u8], mut at: usize) -> (i64, usize) {
     let (mut ms, mut scale) = (0, 100);
     while let Some(c) = b.get(at).filter(|c| c.is_ascii_digit()) {
@@ -164,7 +164,8 @@ fn fraction(b: &[u8], mut at: usize) -> (i64, usize) {
     (ms, at)
 }
 
-/// `H:MM:SS` или `HH:MM:SS` с долями секунды и AM/PM: миллисекунды от полуночи и сколько байт прочитано.
+/// `H:MM:SS` or `HH:MM:SS` with fractions of a second and AM/PM: milliseconds since midnight and how many bytes were
+/// read.
 fn time_of_day(b: &[u8]) -> Option<(i64, usize)> {
     let h = if b.get(1) == Some(&b':') { 1 } else { 2 };
     if b.get(h) != Some(&b':') || b.get(h + 3) != Some(&b':') {
@@ -194,7 +195,8 @@ fn time_of_day(b: &[u8]) -> Option<(i64, usize)> {
     Some(((hour * 3600 + minute * 60 + second) * 1000 + ms, end))
 }
 
-/// Пояс сразу после времени: `Z`, `+0300`, ` +03:00`, ` UTC`. Ответ: смещение в секундах (если известно) и длина.
+/// The zone right after the time: `Z`, `+0300`, ` +03:00`, ` UTC`. Returns the offset in seconds (if known) and the
+/// length.
 fn offset(b: &[u8]) -> (Option<i64>, usize) {
     let space = (b.first() == Some(&b' ')) as usize;
     let z = &b[space..];
@@ -234,7 +236,7 @@ impl Clock {
         }
     }
 
-    /// Дальше время читается так, как оно записано в этом формате.
+    /// From here on the time is read as it is written in this format.
     pub fn follow(&mut self, format: Option<&Arc<str>>) {
         if self.custom.as_ref() != format {
             self.custom = format.cloned();
@@ -242,12 +244,12 @@ impl Clock {
         }
     }
 
-    /// Поле, целиком состоящее из времени.
+    /// A field that is a time as a whole.
     pub fn parse(&mut self, b: &[u8]) -> Option<i64> {
         self.measure(b).map(|(time, _)| time)
     }
 
-    /// Время в начале текста и его длина, каким бы способом оно ни было записано.
+    /// The time at the beginning of a text and its length, whatever way it is written.
     pub fn measure(&mut self, b: &[u8]) -> Option<(i64, usize)> {
         if self.custom.is_some() {
             return self.parse_custom(b);
@@ -269,7 +271,7 @@ impl Clock {
     }
 
     fn parse_custom(&mut self, b: &[u8]) -> Option<(i64, usize)> {
-        // дальше может стоять что угодно, время от этого не портится
+        // anything may follow, the time is not spoilt by it
         let text = std::str::from_utf8(b)
             .unwrap_or_else(|e| std::str::from_utf8(&b[..e.valid_up_to()]).unwrap_or_default());
         let (parts, len) = BrokenDownTime::parse_prefix(self.custom.as_deref()?, text).ok()?;
@@ -284,7 +286,7 @@ impl Clock {
         Some((self.zone.utc(local) * 1000 + dt.millisecond() as i64, len))
     }
 
-    /// День и часы из разных полей (W3C, IIS).
+    /// The day and the clock from different fields (W3C, IIS).
     pub fn join(&mut self, day: &[u8], clock: &[u8], utc: bool) -> Option<i64> {
         let (day, _) = self.day(day)?;
         let (ms, _) = time_of_day(clock)?;
@@ -302,7 +304,7 @@ impl Clock {
         (utc * 1000 + ms % 1000, end + len)
     }
 
-    /// Дата в начале `b`: номер дня и длина.
+    /// The date at the beginning of `b`: the number of the day and the length.
     fn day(&self, b: &[u8]) -> Option<(i64, usize)> {
         match (b.get(2)?, b.get(4)?) {
             // 31/Dec/2026, 31-Dec-2026, 31 Dec 2026
@@ -315,7 +317,7 @@ impl Clock {
                 let (y, m, d) = (at(b, 0, 4)?, at(b, 5, 2)?, at(b, 8, 2)?);
                 (valid(m, d) && y > 1900).then(|| (days(y, m, d), 10))
             }
-            // 12/31/2026, 1/2/2026: месяц первый, если это возможно
+            // 12/31/2026, 1/2/2026: the month goes first, if that is possible
             _ => {
                 let mut at = 0;
                 let mut next = |stop: Option<u8>| {
@@ -339,7 +341,7 @@ impl Clock {
         }
     }
 
-    /// Время в самом начале `b`: значение и сколько байт оно занимает.
+    /// The time at the very beginning of `b`: the value and how many bytes it takes.
     pub fn parse_at(&mut self, b: &[u8]) -> Option<(i64, usize)> {
         let first = *b.first()?;
         if first.is_ascii_alphabetic() {
@@ -368,7 +370,7 @@ impl Clock {
             let day = self.zone.local(self.modified).div_euclid(DAY);
             return Some(self.finish(day, ms, b, len));
         }
-        // старый общий журнал MySQL: `261231  5:06:32`
+        // the old general log of MySQL: `261231  5:06:32`
         if b.get(6) == Some(&b' ') && b[..6].iter().all(u8::is_ascii_digit) {
             let (y, m, d) = (at(b, 0, 2)?, at(b, 2, 2)?, at(b, 4, 2)?);
             let start = if b.get(7) == Some(&b' ') { 8 } else { 7 };
@@ -429,7 +431,7 @@ impl Clock {
         Some(self.nearest(m, d, ms, b, end))
     }
 
-    /// Года в записи нет: ближайший, при котором она не позже изменения файла.
+    /// There is no year in the record: the nearest one with which it is not later than the change of the file.
     fn nearest(&mut self, m: i64, d: i64, ms: i64, b: &[u8], end: usize) -> (i64, usize) {
         let (year, ..) = date(self.zone.local(self.modified).div_euclid(DAY));
         let this = self.finish(days(year, m, d), ms, b, end);
@@ -440,7 +442,7 @@ impl Clock {
         }
     }
 
-    /// Дата klog после буквы уровня: `1231 05:15:13.238000`.
+    /// The date of klog after the letter of the level: `1231 05:15:13.238000`.
     pub fn klog(&mut self, b: &[u8]) -> Option<(i64, usize)> {
         let (m, d) = (at(b, 0, 2)?, at(b, 2, 2)?);
         if b.get(4) != Some(&b' ') || !valid(m, d) {
@@ -451,7 +453,7 @@ impl Clock {
     }
 }
 
-/// Секунды, милли-, микро- или наносекунды от 1970 года: различаются числом цифр.
+/// Seconds, milli-, micro- or nanoseconds since 1970: told apart by the number of digits.
 fn epoch(b: &[u8]) -> Option<(i64, usize)> {
     let len = b.iter().take_while(|c| c.is_ascii_digit()).count();
     if b.get(len)
@@ -473,7 +475,7 @@ fn epoch(b: &[u8]) -> Option<(i64, usize)> {
         13 => Some((value, len)),
         16 => Some((value / 1000, len)),
         19 => Some((value / 1_000_000, len)),
-        // 1.7987e9 и подобное
+        // 1.7987e9 and the like
         1 if b.get(1) == Some(&b'.') => {
             let seconds: f64 = std::str::from_utf8(b).ok()?.parse().ok()?;
             (seconds > 1e9 && seconds < 1e10).then_some(((seconds * 1000.0) as i64, b.len()))
@@ -486,7 +488,7 @@ fn epoch(b: &[u8]) -> Option<(i64, usize)> {
 mod tests {
     use super::*;
 
-    /// Все способы записать одно и то же мгновение дают одно число.
+    /// All ways to write one and the same moment give one number.
     #[test]
     fn one_moment_many_shapes() {
         let modified = days(2027, 1, 2) * DAY * 1000;

@@ -1,4 +1,4 @@
-//! Настоящая программа в псевдотерминале: запуск, клавиши, выход, ошибки, вход со стандартного ввода.
+//! The real program in a pseudoterminal: start, keys, exit, errors, reading standard input.
 
 mod common;
 
@@ -40,10 +40,10 @@ impl Terminal {
         builder.cwd(dir);
         builder.env("TERM", "xterm-256color");
         builder.env("TZ", "UTC");
-        // свой `.logutil.toml` разработчика тестам не виден
+        // tests do not see the developer's own `.logutil.toml`
         builder.env("HOME", dir);
         builder.env("USERPROFILE", dir);
-        // буфер обмена хозяина не трогаем: по SSH копирование идёт в терминал
+        // the owner's clipboard is not touched: over SSH copying goes to the terminal
         builder.env("SSH_TTY", "/dev/test");
         let child = pair.slave.spawn_command(builder).unwrap();
         let mut reader = pair.master.try_clone_reader().unwrap();
@@ -101,7 +101,7 @@ impl Terminal {
         self
     }
 
-    /// Код выхода; терминал возвращён в прежнее состояние.
+    /// The exit code; the terminal is back in its previous state.
     fn end(mut self) -> (u32, String) {
         self.until("the terminal is restored", |t| {
             let raw = String::from_utf8_lossy(&t.raw);
@@ -111,7 +111,7 @@ impl Terminal {
                 && !t.screen.screen().hide_cursor()
         });
         let code = self.child.wait().unwrap().exit_code();
-        // программа закрыла терминал: читается до конца, а не до первой тишины
+        // the program closed the terminal: it is read to the end, not to the first silence
         while let Ok(bytes) = self.output.recv() {
             self.screen.process(&bytes);
         }
@@ -164,13 +164,13 @@ fn a_whole_session() {
         .until("the record is closed", |t| !t.text().contains("Attack"))
         .keys("\x1b")
         .until("the search is cleared", |t| !t.text().contains("/union"));
-    // копирование по SSH уходит в терминал
+    // over SSH copying goes to the terminal
     terminal.keys("y").wait("Sent to the terminal clipboard");
     assert!(String::from_utf8_lossy(&terminal.raw).contains("\x1b]52;c;"));
-    // дописанная строка видна без клавиш
+    // an added line is visible without keys
     std::fs::OpenOptions::new().append(true).open(&path).unwrap().write_all(b"192.0.2.9 - - [31/Dec/2026:23:00:00 +0000] \"GET /appended HTTP/1.1\" 200 1 \"-\" \"x\" rt=0.001 uct=- urt=-\n").unwrap();
     terminal.wait("/appended").wait("201 requests");
-    // размер меняется на ходу
+    // the size changes on the fly
     for (rows, cols, sign) in [
         (24, 80, "201 requests"),
         (8, 30, "2 List"),
@@ -220,7 +220,7 @@ fn picker_to_screen_and_to_console() {
     terminal.wait("choose a log").wait("lines match").keys("\r");
     terminal.wait("requests").wait("Top clients").keys("q");
     assert_eq!(terminal.end().0, 0);
-    // печать из окна выбора: таблица остаётся в обычном терминале
+    // printing from the window for choosing: the table stays in the ordinary terminal
     let mut terminal = Terminal::open(&["--show", "ip", "--top", "3"], dir.path());
     terminal.wait("lines match").keys("\x1b[21~");
     let (code, text) = terminal.end();
@@ -229,14 +229,27 @@ fn picker_to_screen_and_to_console() {
         text.contains("Top 3 IPs") && text.contains("10.77.1.1"),
         "{text}"
     );
-    // файл записан в настройках, а названный каталог всё равно открывает выбор
+    // the settings name a file, and a named folder opens the choice anyway
     std::fs::write(
         dir.path().join(".logutil.toml"),
         "[options]\nfile = \"caddy.log\"\n",
     )
     .unwrap();
     let mut terminal = Terminal::open(&["."], dir.path());
-    terminal.wait("choose a log").wait("caddy.log").keys("\x1b");
+    // which settings file is in force is visible both here and on the screen
+    terminal
+        .wait("choose a log   ~/.logutil.toml")
+        .wait("caddy.log")
+        .keys("\x1b");
+    assert_eq!(terminal.end().0, 0);
+    let mut terminal = Terminal::open(&["--count=-1"], dir.path());
+    terminal
+        .wait("Settings from ~/.logutil.toml")
+        .wait("   ~/.logutil.toml")
+        .keys("q");
+    assert_eq!(terminal.end().0, 0);
+    let mut terminal = Terminal::open(&["--no-config"], dir.path());
+    terminal.wait("choose a log").keys("\x1b");
     assert_eq!(terminal.end().0, 0);
     std::fs::remove_file(dir.path().join(".logutil.toml")).unwrap();
     let mut terminal = Terminal::open(&[], dir.path());
@@ -305,7 +318,7 @@ fn console_prints_only_the_table() {
             && lines[8].contains("| 120"),
         "{out}"
     );
-    // последние строки, а не весь файл
+    // the last lines, not the whole file
     let (_, out, _) = plain(
         &[path.to_str().unwrap(), "--show", "ip", "--count", "1"],
         dir.path(),
@@ -373,7 +386,7 @@ fn mistakes_are_explained_and_the_screen_is_not_touched() {
         )
         .unwrap();
         let (code, _, err) = plain(&["a.log", "--show", "ip"], dir.path());
-        // у root прав хватает всегда
+        // root always has enough rights
         assert!(
             code != 0 && err.contains("Permission denied") || code == 0,
             "{err}"
@@ -381,7 +394,7 @@ fn mistakes_are_explained_and_the_screen_is_not_touched() {
     }
 }
 
-/// `kill` закрывает программу так же чисто, как клавиша.
+/// `kill` closes the program as cleanly as a key.
 #[test]
 #[cfg(unix)]
 fn signals_give_the_terminal_back() {
@@ -408,7 +421,7 @@ fn console_says_what_it_did_not_print() {
     let show = |file: &str, args: &[&str]| {
         plain(&[&[log(file).to_str().unwrap()], args].concat(), dir.path())
     };
-    // адресов нет вовсе
+    // there are no addresses at all
     let (code, _, err) = show("spring-boot.log", &["--show", "ip"]);
     assert!(
         code == 0 && err.contains("no IPs found in this log"),
@@ -433,14 +446,14 @@ fn console_says_what_it_did_not_print() {
         code == 1 && err.contains("no field «colour»"),
         "{code} {err}"
     );
-    // ноль строк это ноль, а без --count весь файл
+    // zero lines is zero, and without --count the whole file
     let (_, out, _) = show("nginx.combined.log", &["--show", "ip", "--count", "0"]);
     assert!(!out.contains("10.77.1.1"), "{out}");
     let (_, out, _) = show("nginx.combined.log", &["--show", "ip"]);
     assert!(out.contains("| 120"), "{out}");
 }
 
-/// Читатель закрыл канал раньше времени: это не ошибка.
+/// The reader closed the pipe early: this is not an error.
 #[test]
 #[cfg(unix)]
 fn a_closed_pipe_is_quiet() {
@@ -495,7 +508,7 @@ fn append(path: &Path, text: impl AsRef<[u8]>) {
         .unwrap();
 }
 
-/// Программа, вывод которой читают по мере появления.
+/// A program whose output is read as it appears.
 struct Pipe {
     child: std::process::Child,
     lines: Receiver<String>,
@@ -552,7 +565,7 @@ impl Drop for Pipe {
     }
 }
 
-/// `-f` на экране терминала: последние десять, новые, ротация, усечение, выход.
+/// `-f` on the screen of a terminal: the last ten, new ones, rotation, truncation, exit.
 #[test]
 fn follow_in_a_terminal() {
     let dir = temp();
@@ -569,7 +582,7 @@ fn follow_in_a_terminal() {
     assert!(!terminal.text().contains("/old/19/"), "{}", terminal.text());
     append(&path, line(3, 502, "/bad/"));
     terminal.wait("/bad/").wait("502");
-    // ошибка выделена красным
+    // an error is marked in red
     let row = terminal
         .text()
         .lines()
@@ -596,7 +609,7 @@ fn follow_in_a_terminal() {
         !String::from_utf8_lossy(&terminal.raw).contains("\x1b[?1049h"),
         "the screen is not touched"
     );
-    // --count меняет начало, --filter отбирает
+    // --count changes the beginning, --filter selects
     let mut terminal = Terminal::open(
         &[
             "a.log",
@@ -608,7 +621,7 @@ fn follow_in_a_terminal() {
         ],
         dir.path(),
     );
-    // что программа уже ждёт новых строк, видно только по ним
+    // only new lines show that the program is already waiting for them
     let end = Instant::now() + Duration::from_secs(20);
     while !terminal.text().contains("/broken/") {
         assert!(Instant::now() < end, "nothing is printed");
@@ -626,7 +639,7 @@ fn follow_in_a_terminal() {
     terminal.child.wait().unwrap();
 }
 
-/// `-f` вместе с `--show`: та же таблица на том же месте, последняя остаётся после выхода.
+/// `-f` together with `--show`: the same table at the same place, the last one stays after the exit.
 #[test]
 fn a_live_table() {
     let dir = temp();
@@ -654,7 +667,7 @@ fn a_live_table() {
         .until("the cursor is back", |t| !t.screen.screen().hide_cursor());
     terminal.child.wait().unwrap();
     assert!(terminal.text().contains("192.0.2.7 "));
-    // в канал перерисовывать нечего
+    // in a pipe there is nothing to redraw
     let (code, out, err) = plain(&["a.log", "-f", "--show", "ip"], dir.path());
     assert!(
         code != 0 && out.is_empty() && err.contains("needs a terminal"),
@@ -662,7 +675,7 @@ fn a_live_table() {
     );
 }
 
-/// `-f` в канал: исходные строки сразу, без цвета, каждая один раз.
+/// `-f` into a pipe: the original lines at once, without colour, each one once.
 #[test]
 fn follow_into_a_pipe() {
     let dir = temp();
@@ -673,19 +686,19 @@ fn follow_into_a_pipe() {
     old[2..].iter().for_each(|line| pipe.next(line));
     pipe.adds(&line(1, 200, "/new?apikey=KEY&q=%D1%87"));
     pipe.adds(&(line(2, 500, "/x") + &line(3, 200, "/y")));
-    // ротация: и последние строки прежнего файла, и новые
+    // rotation: both the last lines of the previous file and the new ones
     std::fs::rename(&pipe.path, dir.path().join("a.log.1")).unwrap();
     append(&dir.path().join("a.log.1"), line(4, 200, "/tail"));
     write("a.log", line(5, 200, "/next"));
     pipe.next(&line(4, 200, "/tail"));
     pipe.next(&line(5, 200, "/next"));
-    // отбор
+    // selection
     write("b.log", line(1, 200, "/ok") + &line(1, 503, "/no"));
     let pipe = Pipe::run(dir.path(), "b.log", &["-f", "--filter", "status >= 500"]);
     pipe.next(&line(1, 503, "/no"));
     append(&pipe.path, line(2, 200, "/ok"));
     pipe.adds(&line(2, 500, "/again"));
-    // журнал приложения: трассировка печатается вместе со своим сообщением, даже если пришла позже
+    // an application log: a stack trace is printed together with its message, even if it came later
     write(
         "c.log",
         "2026-12-31 10:00:00 INFO app.main: started\n2026-12-31 10:00:01 ERROR app.db: lost\n"
@@ -698,7 +711,7 @@ fn follow_into_a_pipe() {
     pipe.adds("2026-12-31 10:00:02 WARN app.db: retry\n");
 }
 
-/// Читатель ушёл: программа кончается сама и молча.
+/// The reader has left: the program ends by itself and silently.
 #[test]
 #[cfg(unix)]
 fn follow_ends_with_its_reader() {
@@ -734,7 +747,7 @@ fn follow_ends_with_its_reader() {
     assert_eq!((status.code(), err.as_str()), (Some(0), ""));
 }
 
-/// Поток без файла: `docker logs -f web | logutil -f`.
+/// A stream without a file: `docker logs -f web | logutil -f`.
 #[test]
 fn follow_standard_input() {
     let dir = temp();
@@ -758,7 +771,7 @@ fn follow_standard_input() {
     assert_eq!(child.wait().unwrap().code(), Some(0));
 }
 
-/// Таблицы печатаются так же, как всегда: образцы сделаны программой до появления `--show`.
+/// Tables are printed the same as always: the samples were made by the program before `--show` appeared.
 #[test]
 fn tables_have_not_changed() {
     let dir = temp();
@@ -814,7 +827,7 @@ fn tables_have_not_changed() {
     }
 }
 
-/// Печать любой вкладки говорит то же, что экран; `all` это все вкладки подряд.
+/// Printing any tab says the same as the screen; `all` is all tabs one after another.
 #[test]
 fn every_tab_is_printed() {
     let dir = temp();
@@ -847,7 +860,7 @@ fn every_tab_is_printed() {
         show("all").lines().filter(|l| l.starts_with("===")).count(),
         all
     );
-    // отбор действует и здесь
+    // the selection works here too
     let (_, out, _) = plain(
         &[
             path.to_str().unwrap(),

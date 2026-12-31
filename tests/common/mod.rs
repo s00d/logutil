@@ -25,13 +25,13 @@ pub fn utc() -> Zone {
     Zone::new(jiff::tz::TimeZone::UTC)
 }
 
-/// Встроенные настройки: файлы разработчика тестам не видны.
+/// Built-in settings: tests do not see the developer's files.
 pub fn built_in() -> Arc<Config> {
     static CONFIG: LazyLock<Arc<Config>> = LazyLock::new(|| Arc::new(Config::built_in()));
     CONFIG.clone()
 }
 
-/// Настройки с таким файлом пользователя.
+/// Settings with this file of the user.
 pub fn own(dir: &tempfile::TempDir, text: &str) -> Arc<Config> {
     let path = file(dir, FILE, text);
     let config = Config::load(&Places {
@@ -42,7 +42,7 @@ pub fn own(dir: &tempfile::TempDir, text: &str) -> Arc<Config> {
     Arc::new(config)
 }
 
-/// Файл целиком, без подсказок.
+/// The whole file, without hints.
 pub fn settings(path: &Path) -> Settings {
     Settings {
         input: Some(Input::Path(path.to_path_buf())),
@@ -60,7 +60,7 @@ pub fn options(path: &Path) -> Options {
     settings(path).options(Count::All, false).unwrap()
 }
 
-/// Как в консольном режиме.
+/// As in the console mode.
 pub fn load(options: Options) -> Result<(Store, Arc<Reader>), String> {
     let mut loading = load::start(options, utc()).map_err(|e| format!("{e:#}"))?;
     let mut store = Store::default();
@@ -129,7 +129,7 @@ pub fn manifest() -> Vec<Entry> {
         .collect()
 }
 
-/// План запросов, по которому получены журналы: клиент, метод, адрес, агент, источник.
+/// The plan of requests the logs were made by: client, method, address, agent, source.
 pub fn plan() -> Vec<Vec<String>> {
     let text = std::fs::read_to_string(corpus().join("generate/plan.tsv")).unwrap();
     text.lines()
@@ -138,12 +138,12 @@ pub fn plan() -> Vec<Vec<String>> {
         .collect()
 }
 
-/// Свой каталог для каждого теста, исчезает вместе со значением.
+/// A folder of its own for each test, disappears together with the value.
 pub fn temp() -> tempfile::TempDir {
     tempfile::tempdir_in(env!("CARGO_TARGET_TMPDIR")).unwrap()
 }
 
-/// Все поля записи так, как их получают подробности, группы и фильтр.
+/// All fields of a record as the details, groups and the filter get them.
 pub fn fields(store: &Store, index: u32) -> Vec<(String, String)> {
     let row = store.data.row(index);
     let raw = store.data.text(&row, usize::MAX).unwrap();
@@ -171,7 +171,7 @@ pub fn value<'a>(fields: &'a [(String, String)], name: &str) -> &'a str {
         .map_or("", |(_, v)| v)
 }
 
-/// Файл в своём каталоге.
+/// A file in a folder of its own.
 pub fn file(dir: &tempfile::TempDir, name: &str, text: impl AsRef<[u8]>) -> PathBuf {
     let path = dir.path().join(name);
     std::fs::write(&path, text).unwrap();
@@ -186,7 +186,8 @@ pub fn counts(values: impl Iterator<Item = String>) -> Vec<(String, u64)> {
     all
 }
 
-/// Подставляет значения вместо переменных nginx, как это делает сам nginx. Своя маленькая реализация: программа тут ни при чём.
+/// Puts values in place of nginx variables, as nginx itself does. A small implementation of its own: the program has
+/// nothing to do with it.
 pub fn render(format: &str, json: bool, get: &dyn Fn(&str) -> String) -> String {
     let mut out = String::new();
     let mut rest = format;

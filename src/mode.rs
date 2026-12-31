@@ -1,4 +1,4 @@
-//! Параметры и настройки -> что делать. Все значения по умолчанию выбираются здесь.
+//! Options and settings -> what to do. All default values are chosen here.
 
 use crate::cli::{self, Cli};
 use crate::config::{Config, Places};
@@ -10,18 +10,18 @@ use anyhow::{Context, Result};
 use std::io::IsTerminal;
 use std::sync::Arc;
 
-/// Что и как читать и показывать.
+/// What to read and show, and how.
 #[derive(Clone)]
 pub struct Settings {
-    /// `None`: файл выбирают на экране.
+    /// `None`: the file is chosen on the screen.
     pub input: Option<Input>,
-    /// `None`: сколько прочитать, зависит от того, что с этим делать.
+    /// `None`: how much to read depends on what is done with it.
     pub count: Option<Count>,
     pub preset: Option<String>,
     pub config: Arc<Config>,
-    /// Условия фильтра, как их написали.
+    /// Conditions of the filter as they were written.
     pub filters: Vec<String>,
-    /// Какие вкладки и поля напечатать.
+    /// Which tabs and fields to print.
     pub show: Vec<String>,
     pub top: Option<usize>,
     pub log: bool,
@@ -47,16 +47,16 @@ impl Settings {
 pub enum Mode {
     List(Arc<Config>),
     Screen(Settings),
-    /// Напечатать названное и закончить.
+    /// Print what is named and finish.
     Print(Settings),
-    /// Печатать новое, пока не остановят; если ничего не названо, то сами записи.
+    /// Print what is new until stopped; if nothing is named, the records themselves.
     Follow(Settings),
 }
 
-/// Вместо имени формата: определить самому.
+/// Instead of the name of a format: find out by itself.
 pub const AUTO: &str = "auto";
 
-/// Опечатка видна сразу, а не после чтения журнала; есть ли в нём такое поле, скажет он сам.
+/// A typo is seen at once, not after the log is read; whether the log has such a field it will tell itself.
 fn check(options: &cli::Options, config: &Config) -> Result<()> {
     if let Some(name) = options.preset.as_ref().filter(|name| *name != AUTO) {
         config.check_preset(name)?;
@@ -69,7 +69,8 @@ fn check(options: &cli::Options, config: &Config) -> Result<()> {
         .try_for_each(|text| parse(text, &mut Store::default(), config).map(drop))
 }
 
-/// Подано ли что-то на вход. Из cron и служб вместо входа приходит пустое устройство: это не поданный журнал.
+/// Whether anything is given on the input. From cron and services an empty device comes instead of input: this is not
+/// a given log.
 fn is_piped() -> bool {
     #[cfg(unix)]
     let empty = {
@@ -87,10 +88,15 @@ fn is_piped() -> bool {
 
 impl Mode {
     pub fn new(cli: Cli) -> Result<Mode> {
-        let mut config = Config::load(&Places::usual());
-        // ошибка в командной строке останавливает, а раздел файла с ошибкой пропускается, как и весь файл
+        let log = cli.options.file.as_deref().filter(|p| p.as_os_str() != "-");
+        let mut places = Places::usual(log);
+        if cli.no_config {
+            places.files.clear();
+        }
+        let mut config = Config::load(&places);
+        // an error on the command line stops, and a section of a file with an error is skipped, as the whole file is
         let mut options = cli.options;
-        // поданное на вход важнее записанного файла
+        // what is given on the input matters more than the file written down
         if options.file.is_none() && is_piped() {
             options.file = Some("-".into());
         }
@@ -109,7 +115,7 @@ impl Mode {
             return Ok(Mode::List(Arc::new(config)));
         }
         check(&options, &config)?;
-        // `docker logs web | logutil`: раз что-то подано на вход, выбирать файл не нужно
+        // `docker logs web | logutil`: once something is given on the input, no file need be chosen
         let input = match options.file {
             Some(path) if path.as_os_str() == "-" => Some(Input::Stdin),
             Some(path) => Some(Input::Path(path)),
@@ -142,6 +148,12 @@ impl Mode {
             top: options.top.map(|top| top as usize),
             log: options.log_to_file == Some(true),
         };
+        let prints = options.follow == Some(true) || !settings.show.is_empty();
+        let used = settings.config.used();
+        // the screen names the file itself, and another program gets only the table
+        if prints && !used.is_empty() && std::io::stderr().is_terminal() {
+            eprintln!("logutil: settings from {used}");
+        }
         Ok(if options.follow == Some(true) {
             Mode::Follow(settings)
         } else if settings.input.is_some() && !settings.show.is_empty() {

@@ -1,4 +1,5 @@
-//! Отбор записей: фильтр, поиск по тексту и подробности считаются одним и тем же проходом в фоне.
+//! Selecting records: the filter, the text search and the details are counted by one and the same pass in the
+//! background.
 
 use super::condition::{Condition, Test, first};
 use super::file::read_at;
@@ -15,16 +16,16 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, Sender, channel, sync_channel};
 
-/// Что нужно от подходящих записей.
+/// What is needed from the records that fit.
 #[derive(Clone, PartialEq, Default, Debug)]
 pub enum Want {
     #[default]
     List,
-    /// Список и все счётчики.
+    /// The list and all counters.
     Stats,
-    /// Сложить по значениям поля.
+    /// Group by the values of a field.
     Groups(String),
-    /// Сложить по именам полей: какие они вообще есть.
+    /// Group by the names of fields: which ones there are at all.
     Names,
 }
 
@@ -37,13 +38,13 @@ impl Want {
 #[derive(Clone, PartialEq, Default, Debug)]
 pub struct Query {
     pub conditions: Vec<Condition>,
-    /// Подстрока исходного текста без учёта регистра.
+    /// A substring of the original text, letter case ignored.
     pub text: String,
     pub want: Want,
 }
 
 struct Part {
-    /// От новых к старым.
+    /// From new to old.
     rows: Vec<u32>,
     stats: Option<Box<Stats>>,
     groups: Option<Box<Groups>>,
@@ -54,7 +55,7 @@ struct Job {
     parts: Receiver<Part>,
     cancel: Arc<AtomicBool>,
     to: u32,
-    /// Первый проход по всем записям; остальные досматривают новые.
+    /// The first pass over all records; the others look through the new ones.
     first: bool,
 }
 
@@ -64,12 +65,12 @@ impl Drop for Job {
     }
 }
 
-/// Результат запроса. Пополняется, пока идёт поиск и пока растёт файл.
+/// The result of a query. It grows while the search goes on and while the file grows.
 pub struct View {
     pub query: Query,
     pub stats: Stats,
     pub groups: Groups,
-    /// Найденное до начала запроса, от новых к старым, и появившееся после, от старых к новым.
+    /// What was found before the query began, from new to old, and what appeared after, from old to new.
     older: Vec<u32>,
     newer: Vec<u32>,
     job: Option<Job>,
@@ -103,12 +104,12 @@ impl View {
         self.len() == 0
     }
 
-    /// Уже есть что показать, хотя поиск ещё идёт.
+    /// There is already something to show, though the search still goes on.
     pub fn has_something(&self) -> bool {
         self.ready || !self.is_empty() && self.query.want != Want::Stats || self.groups.count() > 0
     }
 
-    /// Номер записи; 0 это самая новая.
+    /// The number of a record; 0 is the newest one.
     pub fn at(&self, position: usize) -> Option<u32> {
         match self.newer.len().checked_sub(position + 1) {
             Some(at) => Some(self.newer[at]),
@@ -116,7 +117,7 @@ impl View {
         }
     }
 
-    /// Где в списке стоит запись с этим номером.
+    /// Where in the list the record with this number stands.
     pub fn position(&self, index: u32) -> Option<usize> {
         if let Ok(at) = self.newer.binary_search(&index) {
             return Some(self.newer.len() - 1 - at);
@@ -131,7 +132,8 @@ impl View {
         self.job.as_ref().is_some_and(|job| job.first)
     }
 
-    /// Записи убраны из хранилища: всё считается заново, до тех пор видны прежние числа.
+    /// Records were removed from the store: everything is counted again, the previous numbers stay visible until
+    /// then.
     pub fn restart(&mut self, store: &Store) {
         *self = View {
             stats: std::mem::take(&mut self.stats),
@@ -175,7 +177,8 @@ impl View {
         }
     }
 
-    /// Забирает готовое и, если записей стало больше, досматривает новые. Ответ: изменилось ли что-нибудь.
+    /// Takes what is ready and, if there are more records, looks through the new ones. Returns whether anything
+    /// changed.
     pub fn update(&mut self, store: &Store) -> bool {
         let mut changed = false;
         while let Some(part) = self.job.as_ref().and_then(|job| job.parts.try_recv().ok()) {
@@ -189,7 +192,7 @@ impl View {
         changed
     }
 
-    /// Ждёт полного ответа: для печати в консоль.
+    /// Waits for the full answer: for printing to the console.
     pub fn wait(&mut self, store: &Store) {
         while let Some(part) = self.job.as_ref().and_then(|job| job.parts.recv().ok()) {
             self.version += 1;
@@ -237,26 +240,26 @@ struct Task {
     query: Query,
     from: u32,
     to: u32,
-    /// Сколько разных строк в хранилище.
+    /// How many different strings the store has.
     names: usize,
     sender: Sender<Part>,
     cancel: Arc<AtomicBool>,
     first: bool,
 }
 
-/// Сколько записей смотрит поток за раз.
+/// How many records a thread looks at in one go.
 const PIECE: u32 = 1 << 15;
-/// Сколько памяти занимает чтение соседних записей одним куском.
+/// How much memory reading neighbour records in one piece takes.
 const READ: u64 = 1 << 20;
 
-/// Найденное в одном куске записей.
+/// What was found in one chunk of records.
 struct Piece {
     number: u64,
     rows: Vec<u32>,
     groups: Option<Groups>,
 }
 
-/// Рабочая память одного потока.
+/// Working memory of one thread.
 struct Worker<'a> {
     task: &'a Task,
     search: Option<&'a Finder>,
@@ -264,7 +267,7 @@ struct Worker<'a> {
     groups: Option<Groups>,
     buffer: Vec<u8>,
     scratch: Scratch,
-    /// Часы файла, который начинается с этого смещения.
+    /// The clock of the file that begins at this offset.
     clock: Option<(u64, Clock)>,
     value: Vec<u8>,
     names: Vec<u32>,
@@ -278,7 +281,7 @@ impl Task {
             .rev()
             .collect();
         let search = Finder::new(&self.query.text);
-        // складывать группы дольше, чем находить: очередь не должна копиться
+        // adding groups takes longer than finding them: the queue must not pile up
         let (sender, found) = sync_channel::<Piece>(threads() * 2);
         let (stats, (rows, groups)) = std::thread::scope(|scope| {
             let collector = scope.spawn(|| self.collect(found, pieces.len()));
@@ -334,12 +337,12 @@ impl Task {
         });
     }
 
-    /// Счётчики новых записей добавляет владелец ответа.
+    /// The owner of the answer adds the counters of new records.
     fn counts(&self) -> bool {
         self.first && self.query.want == Want::Stats
     }
 
-    /// Потоки заканчивают куски вразнобой, а отдавать их нужно от новых к старым.
+    /// Threads finish chunks out of order, and they must be given out from new to old.
     fn collect(&self, found: Receiver<Piece>, count: usize) -> (Vec<u32>, Groups) {
         let (mut rows, mut groups) = (Vec::new(), Groups::default());
         let mut pieces = InOrder::default();
@@ -352,7 +355,7 @@ impl Task {
                 if let Some(part) = &piece.groups {
                     groups.merge(part);
                 }
-                // первый поиск показывает найденное сразу; новые строки отдаются все вместе
+                // the first search shows what it finds at once; new lines are given out all together
                 if self.first && !rows.is_empty() {
                     let _ = self.sender.send(Part {
                         rows: std::mem::take(&mut rows),
@@ -361,7 +364,7 @@ impl Task {
                         last: false,
                     });
                 }
-                // копия групп стоит дорого, поэтому каждая следующая вдвое позже
+                // copying groups is expensive, so each next copy comes twice as late
                 if self.first && self.query.want.groups() && done == shown && done < count {
                     shown *= 2;
                     let _ = self.sender.send(Part {
@@ -410,7 +413,7 @@ impl Worker<'_> {
         found
     }
 
-    /// Проверяет то, для чего нужен текст. Соседние записи читаются с диска вместе.
+    /// Checks what needs the text. Neighbour records are read from the disk together.
     fn read(&mut self, rows: Vec<u32>) -> Vec<u32> {
         let task = self.task;
         let mut found = Vec::new();
@@ -455,7 +458,7 @@ impl Worker<'_> {
             if !task.tests.is_empty() || task.query.want.groups() {
                 group.retain(|(_, row)| text(row).is_some_and(|text| self.look(source, row, text)));
             }
-            // группе нужны числа, а не список записей
+            // a group needs numbers, not a list of records
             if !task.query.want.groups() {
                 found.extend(group.iter().map(|(index, _)| *index));
             }
@@ -464,7 +467,7 @@ impl Worker<'_> {
         found
     }
 
-    /// Разбирает запись тем же форматом, что и при загрузке, проверяет поля и считает группы.
+    /// Parses a record with the same format as when loading, checks the fields and counts groups.
     fn look(&mut self, source: &Source, row: &Row, text: &[u8]) -> bool {
         let task = self.task;
         let Some(reader) = source
@@ -479,7 +482,7 @@ impl Worker<'_> {
             .as_ref()
             .is_none_or(|(base, _)| *base != source.base)
         {
-            // пояс значения не имеет: само время здесь не нужно
+            // the zone does not matter: the time itself is not needed here
             self.clock = Some((
                 source.base,
                 source.clock(Zone::new(jiff::tz::TimeZone::UTC)),
@@ -515,7 +518,7 @@ impl Worker<'_> {
                         add(name);
                     }
                 });
-                // у программы они зовутся по-своему, а здесь это одно и то же поле в любом журнале
+                // the program calls them its own way, and here it is one and the same field in any log
                 [
                     ("size", row.size != NO_SIZE),
                     ("duration", row.duration != NO_DURATION),
@@ -529,8 +532,8 @@ impl Worker<'_> {
     }
 }
 
-/// Оставляет записи, в которых есть искомое. Весь прочитанный кусок просматривается за один проход, а не каждая
-/// запись отдельно: на коротких строках это вдвое быстрее (так же ищет ripgrep).
+/// Keeps the records that contain what is looked for. The whole piece that was read is looked through in one pass,
+/// not each record apart: on short lines this is twice as fast (ripgrep searches the same way).
 fn keep_found(rows: &mut Vec<(u32, Row)>, text: &[u8], start: u64, search: &Finder) {
     let mut kept = 0;
     let mut next = 0;
@@ -554,10 +557,10 @@ fn keep_found(rows: &mut Vec<(u32, Row)>, text: &[u8], start: u64, search: &Find
             rows[kept] = rows[next];
             kept += 1;
             next += 1;
-            // в записи уже найдено: дальше со следующей
+            // already found in this record: on to the next one
             at = to;
         } else {
-            // между отобранными записями или на границе
+            // between the selected records or on a border
             at = (hit.0 + 1).max(from.min(text.len()));
         }
         if at > text.len() {
@@ -571,7 +574,7 @@ fn keep_found(rows: &mut Vec<(u32, Row)>, text: &[u8], start: u64, search: &Find
 mod tests {
     use super::*;
 
-    /// Проход по куску находит те же записи, что и поиск в каждой отдельно.
+    /// A pass over a piece finds the same records as a search in each of them apart.
     #[test]
     fn block_search_equals_row_search() {
         let mut seed = 7u64;
@@ -600,7 +603,7 @@ mod tests {
                         ][random(8) as usize],
                     );
                 }
-                // часть строк не отобрана: найденное в них не считается
+                // some lines are not selected: what is found in them does not count
                 if random(3) > 0 {
                     let mut row = Row::new(from as u64 + 100, 0, Kind::Message);
                     row.len = (text.len() - from) as u32;

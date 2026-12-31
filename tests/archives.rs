@@ -1,4 +1,4 @@
-//! Сжатые журналы: распаковываются программами системы, а оборванный архив не выдаётся за целый.
+//! Compressed logs: programs of the system unpack them, and a broken archive is not passed off as a whole one.
 
 mod common;
 
@@ -10,7 +10,7 @@ use std::process::Command;
 const BIN: &str = env!("CARGO_BIN_EXE_logutil");
 const PROGRAMS: [&str; 5] = ["gzip", "zstd", "xz", "bzip2", "lz4"];
 
-/// Сжимает той же программой, которой logutil распаковывает; `None`, если её нет.
+/// Compresses with the same program logutil unpacks with; `None` if there is none.
 fn pack(program: &str, text: &Path, into: &Path) -> Option<()> {
     let out = Command::new(program)
         .args(["-c", text.to_str().unwrap()])
@@ -35,7 +35,7 @@ fn whole_and_cut() {
     };
     std::fs::write(&text, (0..60_000).map(line).collect::<String>()).unwrap();
     for program in PROGRAMS {
-        // имя файла похоже на ключ программы: он всё равно остаётся именем
+        // the name of the file looks like an option of the program: it stays a name anyway
         let path = dir.path().join(format!("-{program}.log"));
         if pack(program, &text, &path).is_none() {
             println!("{program} is not installed, skipped");
@@ -67,7 +67,7 @@ fn whole_and_cut() {
             (60_000, true),
             "{program}"
         );
-        // оборван посередине: прочитанное показано, но сказано, что это не всё
+        // broken off in the middle: what was read is shown, but it says that this is not all
         let bytes = std::fs::read(&path).unwrap();
         std::fs::write(&path, &bytes[..bytes.len() * 2 / 3]).unwrap();
         let out = run(&name);
@@ -86,7 +86,7 @@ fn whole_and_cut() {
     }
 }
 
-/// Программы нет: сказано, какой и что сделать. Рядом лежащая с тем же именем не запускается.
+/// There is no program: it says which one and what to do. One with the same name lying nearby is not started.
 #[test]
 fn no_program() {
     let dir = temp();
@@ -116,12 +116,12 @@ fn no_program() {
     }
 }
 
-/// Уход во время распаковки останавливает распаковщик.
+/// Leaving during unpacking stops the unpacker.
 #[test]
 #[cfg(unix)]
 fn the_unpacker_stops_with_the_program() {
     let dir = temp();
-    // «распаковщик», который никогда не кончается и пишет свой номер
+    // an "unpacker" that never ends and writes its number
     let (bin, pid) = (dir.path().join("bin"), dir.path().join("pid"));
     std::fs::create_dir(&bin).unwrap();
     let script = format!(
@@ -163,7 +163,7 @@ fn the_unpacker_stops_with_the_program() {
     };
     child.kill().unwrap();
     child.wait().unwrap();
-    // без читателя запись в канал кончает и его
+    // without a reader, writing to the pipe ends it too
     while Command::new("kill")
         .args(["-0", id.trim()])
         .stderr(std::process::Stdio::null())
@@ -179,7 +179,7 @@ fn the_unpacker_stops_with_the_program() {
     }
 }
 
-/// Архив виден и в окне выбора файла.
+/// An archive is visible in the window for choosing a file too.
 #[test]
 fn a_real_archive() {
     let (store, reader) = common::load(common::options(&log("hostile/gzip.log"))).unwrap();

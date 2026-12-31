@@ -1,4 +1,5 @@
-//! Параметры запуска: только их описание, одно для командной строки и для файла. Что с ними делать, решает `mode`.
+//! Launch options: only their description, one for the command line and for the file. `mode` decides what to do with
+//! them.
 
 use clap::error::ErrorKind;
 use clap::{Args, CommandFactory, Parser};
@@ -22,7 +23,7 @@ Examples:
   logutil access.log -f --filter 'status >= 500'
 
 Your own formats, bots, attack signs and tabs, and these options too, may be written
-in .logutil.toml in the home or the current folder: [options] count = -1; see README"
+in .logutil.toml in the home folder and in the project: [options] count = -1; see README"
 )]
 pub struct Cli {
     #[command(flatten)]
@@ -31,12 +32,16 @@ pub struct Cli {
     /// List known formats and where your own ones are looked for
     #[arg(long)]
     pub list_presets: bool,
+
+    /// Read no .logutil.toml at all
+    #[arg(long)]
+    pub no_config: bool,
 }
 
 const COUNT: i64 = -1;
 const TOP: i64 = 1;
 
-/// Всё, что можно и передать, и записать в `[options]` файла `.logutil.toml`. `None`: не сказано.
+/// Everything that can be both passed and written in `[options]` of `.logutil.toml`. `None`: not said.
 #[derive(Args, Deserialize, Debug, Default, Clone)]
 #[serde(default, deny_unknown_fields, rename_all = "kebab-case")]
 pub struct Options {
@@ -98,7 +103,7 @@ pub struct Options {
 }
 
 impl Options {
-    /// Чего не сказано здесь, берётся из `other`. Списки не складываются.
+    /// What is not said here is taken from `other`. Lists are not added together.
     pub fn or(self, other: Options) -> Options {
         Options {
             file: self.file.or(other.file),
@@ -113,7 +118,7 @@ impl Options {
     }
 }
 
-/// Число с той же нижней границей, что в командной строке.
+/// A number with the same lower bound as on the command line.
 fn from<'de, const LEAST: i64, T: TryFrom<i64>, D: Deserializer<'de>>(
     source: D,
 ) -> Result<Option<T>, D::Error> {
@@ -124,7 +129,7 @@ fn from<'de, const LEAST: i64, T: TryFrom<i64>, D: Deserializer<'de>>(
         .ok_or_else(|| D::Error::custom(format!("{number} does not fit, the least is {LEAST}")))
 }
 
-/// Один текст или список.
+/// One text or a list.
 fn texts<'de, D: Deserializer<'de>>(source: D) -> Result<Option<Vec<String>>, D::Error> {
     #[derive(Deserialize)]
     #[serde(untagged, expecting = "expected a text or a list of texts")]
@@ -140,7 +145,7 @@ fn texts<'de, D: Deserializer<'de>>(source: D) -> Result<Option<Vec<String>>, D:
 
 const FORMAT: &str = "put the format into .logutil.toml in the current or the home folder, it is found by itself:\n\n[[format]]\nname = \"my\"\nline = '$ip [$time] \"$request\" $status $size'\n\nAn nginx log_format or an Apache LogFormat fits as it is; see README";
 
-/// Параметры, которых больше нет, и чем их заменить.
+/// Options that no longer exist and what replaces them.
 const REMOVED: [(&str, &str); 9] = [
     ("--show-ips", "write --show ip"),
     ("--show-urls", "write --show url"),
@@ -163,7 +168,7 @@ const REMOVED: [(&str, &str); 9] = [
 ];
 
 impl Cli {
-    /// Читает параметры. Ошибка, справка и версия печатаются здесь же, и программа завершается.
+    /// Reads the options. An error, help and version are printed right here, and the program ends.
     pub fn read() -> Cli {
         let given: Vec<String> = std::env::args_os()
             .skip(1)

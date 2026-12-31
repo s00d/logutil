@@ -1,4 +1,4 @@
-//! Параметры запуска, записанные в `[options]` файла `.logutil.toml`.
+//! Launch options written in `[options]` of `.logutil.toml`.
 
 mod common;
 
@@ -8,7 +8,7 @@ use std::io::Write;
 use std::path::Path;
 use std::process::{Command, Stdio};
 
-/// `piped`: что подано на вход. Домашняя папка это `home` внутри `dir`, у разработчика ничего не читается.
+/// `piped`: what is given on the input. The home folder is `home` inside `dir`, nothing of the developer's is read.
 fn run(dir: &Path, args: &[&str], piped: Option<&str>) -> (bool, String, String) {
     let home = dir.join("home");
     let mut child = Command::new(env!("CARGO_BIN_EXE_logutil"))
@@ -47,7 +47,7 @@ fn lines(url: &str, count: usize) -> String {
     (0..count).map(|i| format!("192.0.2.{} - - [31/Dec/2026:10:00:{i:02} +0000] \"GET {url}{i} HTTP/1.1\" {} 5 \"-\" \"x\"\n", i % 4, if i % 2 == 0 { 200 } else { 500 })).collect()
 }
 
-/// Папка с журналом, домашним файлом и файлом рядом с журналом.
+/// A folder with a log, a home file and a file beside the log.
 fn place(home: &str, here: &str) -> tempfile::TempDir {
     let dir = temp();
     std::fs::create_dir(dir.path().join("home")).unwrap();
@@ -58,7 +58,7 @@ fn place(home: &str, here: &str) -> tempfile::TempDir {
     dir
 }
 
-/// Командная строка, потом текущая папка, потом домашняя, потом обычное: каждый параметр отдельно.
+/// The command line, then the current folder, then the home one, then the default: each option apart.
 #[test]
 fn the_nearest_wins() {
     let dir = place(
@@ -79,13 +79,82 @@ fn the_nearest_wins() {
     );
     assert!(get(&["b.log"]).contains("/b1 "));
     assert!(get(&["--top", "5"]).starts_with("Top 5 URLs"));
-    // переданный список заменяет записанный
+    // a given list replaces the written one
     assert!(get(&["--show", "ip"]).starts_with("Top 3 IPs"));
     assert!(get(&["--filter", "status = 200"]).contains("/a2 "));
     assert!(get(&["--count=4"]).contains("(total unique: 2)"));
-    // поданное на вход важнее записанного файла
+    // what is given on the input matters more than the file written down
     let (good, out, _) = run(dir.path(), &[], Some(&lines("/piped", 4)));
     assert!(good && out.contains("/piped1 "), "{out}");
+}
+
+/// From a subfolder the nearest file upwards is taken, and the log in it is named from its folder.
+#[test]
+fn a_project_is_found_from_its_subfolder() {
+    let dir = place(
+        "[options]\ntop = 3\n",
+        "[options]\nfile = \"a.log\"\nshow = \"url\"\n",
+    );
+    let deep = dir.path().join("src/deep");
+    std::fs::create_dir_all(&deep).unwrap();
+    let get = || {
+        let out = Command::new(env!("CARGO_BIN_EXE_logutil"))
+            .current_dir(&deep)
+            .envs([
+                ("HOME", dir.path().join("home")),
+                ("USERPROFILE", dir.path().join("home")),
+            ])
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        String::from_utf8(out.stdout).unwrap()
+    };
+    let out = get();
+    assert!(
+        out.trim_start().starts_with("Top 3 URLs") && out.contains("/a1 "),
+        "{out}"
+    );
+    file(
+        &dir,
+        &format!("src/{FILE}"),
+        "[options]\nfile = \"../b.log\"\nshow = \"url\"\n",
+    );
+    let out = get();
+    assert!(out.contains("/b1 ") && !out.contains("/a1 "), "{out}");
+}
+
+/// Without a project file the file beside the named log is taken; `--no-config` reads nothing.
+#[test]
+fn a_file_beside_the_log() {
+    let dir = temp();
+    for name in ["home/work", "logs/old"] {
+        std::fs::create_dir_all(dir.path().join(name)).unwrap();
+    }
+    file(&dir, "logs/old/a.log", lines("/a", 20));
+    file(&dir, &format!("home/{FILE}"), "[options]\nshow = \"url\"\n");
+    file(&dir, &format!("logs/{FILE}"), "[options]\ntop = 3\n");
+    let get = |args: &[&str]| {
+        let out = Command::new(env!("CARGO_BIN_EXE_logutil"))
+            .args(args)
+            .current_dir(dir.path().join("home/work"))
+            .envs([
+                ("HOME", dir.path().join("home")),
+                ("USERPROFILE", dir.path().join("home")),
+            ])
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        String::from_utf8(out.stdout)
+            .unwrap()
+            .trim_start()
+            .to_string()
+    };
+    let log = "../../logs/old/a.log";
+    assert!(get(&[log]).starts_with("Top 3 URLs"), "{}", get(&[log]));
+    assert!(get(&[log, "--no-config", "--show", "ip"]).starts_with("Top 10 IPs"));
+    // the project file matters more than the file beside the log
+    file(&dir, &format!("home/work/{FILE}"), "[options]\ntop = 4\n");
+    assert!(get(&[log]).starts_with("Top 4 URLs"));
 }
 
 #[test]
@@ -111,7 +180,7 @@ fn a_written_option_is_cancelled() {
         "{out}"
     );
     assert!(!dir.path().join("app.log").exists());
-    // печатать нечего, остаётся экран, а здесь не терминал
+    // there is nothing to print, the screen is left, and here is no terminal
     let (good, out, err) = run(dir.path(), &[&args[..], &["--show", ""]].concat(), None);
     assert!(
         !good && out.is_empty() && err.contains("not a terminal"),
@@ -127,7 +196,7 @@ fn a_wrong_value_is_named_with_its_line() {
         ("top = \"many\"", 3, "expected i64"),
         ("show = 5", 3, "a text or a list of texts"),
         ("folow = true", 3, "unknown field `folow`"),
-        // эти проверяются, когда прочитаны все форматы и поля: назван весь раздел
+        // these are checked when all formats and fields have been read: the whole section is named
         ("preset = \"nope\"", 2, "Unknown format «nope»"),
         ("filter = \"status\"", 2, "is not a filter"),
     ] {

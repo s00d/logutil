@@ -135,6 +135,7 @@ logutil access.log -f --filter error | grep api    # a pipe gets the original li
 | `-t`, `--top N` | rows in the tables | `10` when printing |
 | `--preset NAME` | force a format | detected |
 | `--list-presets` | list known formats and the files that were read | |
+| `--no-config` | read no `.logutil.toml` | |
 | `--log-to-file` | write a diagnostic log to `app.log` | |
 
 Any of them can be written down once in [`.logutil.toml`](https://s00d.github.io/logutil/guides/options); then plain `logutil` is enough.

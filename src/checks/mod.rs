@@ -1,4 +1,5 @@
-//! Кто пришёл и чего хочет: боты и признаки атак. Сами списки в `config/bots.toml` и `config/attacks.toml`.
+//! Who came and what they want: bots and signs of attacks. The lists are in `config/bots.toml` and
+//! `config/attacks.toml`.
 
 pub mod attacks;
 pub mod bots;
@@ -8,7 +9,7 @@ use aho_corasick::{AhoCorasick, AhoCorasickKind};
 use attacks::Attacks;
 use bots::Bots;
 
-/// Место слова в тексте без учёта регистра.
+/// The place of a word in a text, letter case ignored.
 fn find(text: &[u8], word: &[u8]) -> Option<usize> {
     text.windows(word.len())
         .position(|w| w.eq_ignore_ascii_case(word))
@@ -20,7 +21,8 @@ pub struct Checks {
 }
 
 impl Checks {
-    /// Имя бота и признаки атаки в User-Agent. Каждый агент проверяется один раз на пачку, а не на каждую строку.
+    /// The name of the bot and signs of an attack in User-Agent. Each agent is checked once per batch, not for every
+    /// line.
     pub fn agent<'a>(&'a self, agent: &'a [u8], buffer: &mut Vec<u8>) -> (Option<&'a [u8]>, u16) {
         let bot = self.bots.name(agent);
         let scanner =
@@ -31,7 +33,7 @@ impl Checks {
         )
     }
 
-    /// Где в строке журнала признаки атак и сканеров, для подсветки.
+    /// Where the signs of attacks and scanners are in a line of the log, for highlighting.
     pub fn evidence(&self, line: &[u8]) -> Vec<(usize, usize)> {
         let mut found: Vec<_> = self
             .attacks
@@ -44,11 +46,11 @@ impl Checks {
     }
 }
 
-/// `kind`: полная таблица строится на полмиллисекунды дольше, зато ищет вдвое быстрее.
+/// `kind`: the full table takes half a millisecond longer to build but searches twice as fast.
 fn automaton<W: AsRef<[u8]>>(words: impl IntoIterator<Item = W>) -> AhoCorasick {
     AhoCorasick::builder()
         .ascii_case_insensitive(true)
         .kind(Some(AhoCorasickKind::DFA))
         .build(words)
-        .expect("слова короткие")
+        .expect("the words are short")
 }

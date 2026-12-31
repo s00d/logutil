@@ -1,4 +1,4 @@
-//! Большой журнал с ответами, известными из того, как он составлен. Маленький проверяется всегда, большой вручную:
+//! A big log with answers known from how it was made. A small one is always checked, a big one by hand:
 //! `SIZE=5G KIND=vhost PROFILE=hard cargo test --release --test big -- --ignored --nocapture`
 
 #[path = "../examples/biglog.rs"]
@@ -16,7 +16,7 @@ use logutil::ui::app::Stage;
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
-/// Файл исчезает, чем бы ни кончилась проверка.
+/// The file disappears however the check ends.
 struct Temporary(PathBuf);
 
 impl Drop for Temporary {
@@ -157,9 +157,10 @@ fn right_by_construction() {
     }
 }
 
-/// Замер на большом файле. Место на диске проверяет тот, кто запускает: нужен размер файла и ещё 20 ГБ.
+/// A measurement on a big file. The one who starts it checks the space on the disk: the size of the file and 20 GB
+/// more are needed.
 #[test]
-#[ignore = "пишет гигабайты, запускается вручную"]
+#[ignore = "writes gigabytes, started by hand"]
 fn big() {
     let set = |name: &str, default: &str| std::env::var(name).unwrap_or(default.into());
     let kind = biglog::parse_kind(&set("KIND", "vhost")).unwrap();
@@ -185,7 +186,7 @@ fn big() {
         started.elapsed().as_secs_f64()
     );
 
-    // экран рисуется всё время загрузки, как в программе
+    // the screen is drawn all the time while loading, as in the program
     let started = Instant::now();
     let mut screen = Screen::open(common::settings(&file.0));
     screen.size(200, 50);

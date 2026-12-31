@@ -1,5 +1,5 @@
-//! Порядок данных: `config` собирает настройки, `data` читает и считает, разбирая строки через `format` и проверяя
-//! их через `checks`, `ui` и `console` показывают. `cli` это параметры, `mode` это что с ними делать.
+//! The order of data: `config` gathers the settings, `data` reads and counts, parsing lines through `format` and
+//! checking them through `checks`, `ui` and `console` show. `cli` is the options, `mode` is what to do with them.
 
 pub mod blocks;
 pub mod checks;

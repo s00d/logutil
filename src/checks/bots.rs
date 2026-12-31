@@ -1,28 +1,28 @@
-//! Боты по User-Agent: известные по списку, остальные под тем именем, которым назвались сами.
+//! Bots by User-Agent: the known ones by the list, the others under the name they gave themselves.
 
 use super::automaton;
 use crate::config::Bot;
 use aho_corasick::AhoCorasick;
 
-/// Вид, который делает клиента подозрительным.
+/// The kind that makes a client suspicious.
 pub const SCANNER: &str = "Scanner";
-/// Вид бота, которого нет в списке.
+/// The kind of a bot that is not in the list.
 const OTHER: &str = "Other";
-/// Бот есть, а имени у него нет.
+/// It is a bot, but it has no name.
 const UNNAMED: &[u8] = b"Unnamed bot";
-/// Так боты называют себя сами или дают адрес для связи.
+/// This is how bots call themselves or give an address for contact.
 const WORDS: [&[u8]; 7] = [
     b"bot", b"crawl", b"spider", b"scan", b"fetch", b"monitor", b"preview",
 ];
 const CONTACT: &[u8] = b"+http";
-/// Длиннее имён не бывает, а чужой текст может быть любым.
+/// Names are never longer, and a foreign text may be anything.
 const LONGEST: usize = 40;
 
 pub struct Bots {
-    /// Имя и вид; верхние важнее.
+    /// Name and kind; the upper ones matter more.
     list: Vec<(String, String)>,
     words: AhoCorasick,
-    /// Какому боту принадлежит слово; за последним стоят слова, по которым узнаётся незнакомый.
+    /// Which bot a word belongs to; after the last one stand the words that reveal an unknown bot.
     owner: Vec<u16>,
 }
 
@@ -50,7 +50,7 @@ impl Bots {
         }
     }
 
-    /// `None`: обычный браузер или неизвестно кто.
+    /// `None`: an ordinary browser or nobody knows who.
     pub fn name<'a>(&'a self, agent: &'a [u8]) -> Option<&'a [u8]> {
         let known = self
             .words
@@ -82,14 +82,14 @@ impl Bots {
     }
 }
 
-/// Имя, в котором есть слово вроде bot, или программа, которая оставила адрес для жалоб: `NAME/1.0 (+https://...)`.
+/// A name that contains a word like bot, or a program that left an address for complaints: `NAME/1.0 (+https://...)`.
 fn own_name(agent: &[u8]) -> Option<&[u8]> {
     let has = |text: &[u8], word: &[u8]| super::find(text, word).is_some();
     let mut product: Option<&[u8]> = None;
     let mut contact = false;
-    // части: `Mozilla/5.0`, `(compatible; Name/1.0; +https://...)`
+    // parts: `Mozilla/5.0`, `(compatible; Name/1.0; +https://...)`
     for part in agent.split_inclusive(|c| *c == b'(' || *c == b')') {
-        // у телефона в скобках модель, и называться она может как угодно
+        // a phone has its model in brackets, and it may be called anything
         if has(part, b"android") && !has(part, b"compatible") {
             continue;
         }
@@ -104,7 +104,7 @@ fn own_name(agent: &[u8]) -> Option<&[u8]> {
             for word in piece.split(|c| *c == b' ').filter(|w| !w.is_empty()) {
                 let name = word.split(|c| *c == b'/').next().unwrap_or(word);
                 if WORDS.iter().any(|w| name.len() >= w.len() && has(name, w)) {
-                    // просто `Bot`: имя стоит перед ним
+                    // just `Bot`: the name stands before it
                     let generic = WORDS
                         .iter()
                         .any(|w| name.len() <= w.len() + 3 && has(name, w));

@@ -1,4 +1,4 @@
-//! Из чего рисуется экран: рамка, список, полоса, текст. Что в них, здесь не известно.
+//! What the screen is drawn from: a frame, a list, a bar, a text. What is in them is not known here.
 
 use super::theme::Theme;
 use crate::blocks::list::{List, Sort};
@@ -8,7 +8,7 @@ use ratatui::buffer::Buffer;
 use ratatui::layout::Rect;
 use ratatui::style::{Modifier, Style};
 
-/// Где список нарисован: по этому месту понятно, во что попал щелчок.
+/// Where a list is drawn: this place tells what was clicked.
 #[derive(Default, Clone)]
 pub struct Place {
     pub area: Rect,
@@ -25,7 +25,7 @@ impl Place {
         }
     }
 
-    /// Щелчок. `true`: по строке; заголовок меняет сортировку.
+    /// A click. `true`: on a line; a heading changes the sorting.
     pub fn click(&self, list: &mut List, x: u16, y: u16) -> bool {
         if self.rows.contains((x, y).into()) {
             let at = list.offset + (y - self.rows.y) as usize;
@@ -54,7 +54,7 @@ pub fn clear(buffer: &mut Buffer, area: Rect) {
     }
 }
 
-/// Куски текста подряд; ответ: где закончилось.
+/// Pieces of text in a row; returns where it ended.
 pub fn put(buffer: &mut Buffer, x: u16, y: u16, end: u16, pieces: &[(&str, Style)]) -> u16 {
     let mut at = x;
     for (text, style) in pieces {
@@ -79,14 +79,14 @@ pub fn message(buffer: &mut Buffer, area: Rect, theme: &Theme, text: &str) {
 
 pub struct Frame<'a> {
     pub title: &'a str,
-    /// Справа в рамке.
+    /// At the right in the frame.
     pub note: &'a str,
     pub focused: bool,
 }
 
 const EDGES: [&str; 6] = ["╭", "╮", "╰", "╯", "─", "│"];
 
-/// Рамка с заголовком; ответ: место внутри.
+/// A frame with a title; returns the space inside.
 pub fn frame(buffer: &mut Buffer, area: Rect, theme: &Theme, frame: &Frame) -> Rect {
     if area.width < 2 || area.height < 2 {
         return Rect::ZERO;
@@ -137,10 +137,10 @@ pub fn frame(buffer: &mut Buffer, area: Rect, theme: &Theme, frame: &Frame) -> R
     Rect::new(left + 1, top + 1, area.width - 2, area.height - 2)
 }
 
-/// Горизонтальная полоса с точностью до восьмой части знака.
+/// A horizontal bar with the precision of an eighth of a character.
 pub fn bar(buffer: &mut Buffer, x: u16, y: u16, room: u16, share: f64, style: Style) {
     let eighths = (share.clamp(0.0, 1.0) * room as f64 * 8.0).round() as usize;
-    // даже малое значение видно
+    // even a small value is visible
     let eighths = if share > 0.0 { eighths.max(1) } else { 0 };
     for cell in 0..room as usize {
         let filled = eighths.saturating_sub(cell * 8).min(8);
@@ -152,7 +152,7 @@ pub fn bar(buffer: &mut Buffer, x: u16, y: u16, room: u16, share: f64, style: St
     }
 }
 
-/// Текст с подсвеченными участками, обрезанный по ширине.
+/// A text with highlighted parts, cut by width.
 pub fn text(
     buffer: &mut Buffer,
     x: u16,
@@ -179,7 +179,7 @@ pub fn text(
         buffer.set_stringn(x, y, &shown, room, style);
         return;
     }
-    // подсвечивается видимое начало; если совпадение дальше, строка сдвигается к нему
+    // the visible beginning is highlighted; if the match is further on, the line is shifted to it
     let first = cell.marks[0].0;
     let mut from = 0;
     if width(&cell.text[..cell.marks[0].1.min(cell.text.len())]) > room {
@@ -219,7 +219,7 @@ pub fn text(
 }
 
 #[allow(clippy::too_many_arguments)]
-/// Рисует список внутри рамки. `cells` вызывается только для видимых строк.
+/// Draws a list inside a frame. `cells` is called only for visible lines.
 pub fn draw(
     buffer: &mut Buffer,
     area: Rect,
@@ -285,7 +285,7 @@ pub fn draw(
     place
 }
 
-/// Заголовки столбцов; ответ: где какой, для щелчка мышью.
+/// Headings of columns; returns where each one is, for a mouse click.
 fn heads(
     buffer: &mut Buffer,
     inner: Rect,
@@ -387,9 +387,9 @@ pub fn scrollbar(
     }
 }
 
-/// Какие столбцы помещаются и какой ширины.
+/// Which columns fit and how wide they are.
 fn fit(columns: &[Column], room: u16) -> Vec<(usize, u16)> {
-    // главному столбцу нужно хотя бы столько
+    // the main column needs at least this much
     let wanted = (room / 3).clamp(8, 20);
     let mut shown: Vec<usize> = (0..columns.len()).collect();
     loop {

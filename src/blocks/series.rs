@@ -1,4 +1,4 @@
-//! Записи по времени: столбики графика и тепловая карта. Строятся из посекундных счётчиков.
+//! Records over time: bars of the chart and the heatmap. They are built from counters by second.
 
 use crate::data::condition::Condition;
 use crate::data::stats::{Second, Stats};
@@ -39,18 +39,18 @@ pub fn step_name(step: i64) -> String {
 
 #[derive(Default)]
 pub struct Series {
-    /// Ширина столбика и начало первого, секунды UTC.
+    /// Width of a bar and the start of the first one, seconds UTC.
     pub step: i64,
     pub start: i64,
     pub values: Vec<Second>,
-    /// Сколько секунд от первой показанной записи до последней; 0: времени нет.
+    /// How many seconds from the first shown record to the last; 0: there is no time.
     pub span: f64,
-    /// Записи с далёкой датой (сбитые часы, 1970 год): по ним масштаб не выбирается.
+    /// Records with a far date (a wrong clock, the year 1970): the scale is not chosen by them.
     pub outside: u64,
 }
 
-/// Промежуток, на котором сосредоточены записи, и сколько осталось снаружи. Снаружи может быть не больше десятой
-/// части, и отделять её должен пустой год.
+/// The span where the records are concentrated and how many are left outside. No more than a tenth may be outside,
+/// and an empty year must separate it.
 fn bounds(stats: &Stats) -> (i64, i64, u64) {
     let (first, last) = (stats.first.div_euclid(1000), stats.last.div_euclid(1000));
     if last - first < 2 * 365 * 86_400 {
@@ -87,11 +87,11 @@ fn bounds(stats: &Stats) -> (i64, i64, u64) {
     )
 }
 
-/// Больше столбиков не рисуется и не листается.
+/// More bars are neither drawn nor scrolled.
 const MOST: i64 = 20_000;
 
 impl Series {
-    /// `columns`: сколько столбиков помещается. `zoom` сдвигает выбранный масштаб мельче или крупнее.
+    /// `columns`: how many bars fit. `zoom` shifts the chosen scale finer or coarser.
     pub fn new(stats: &Stats, columns: usize, zoom: i32, zone: &mut Zone) -> Series {
         let Some(whole) = stats.span_seconds() else {
             return Series::default();
@@ -111,7 +111,7 @@ impl Series {
             .position(|step| span as i64 / step < MOST)
             .unwrap_or(STEPS.len() - 1) as i32;
         let step = STEPS[(auto + zoom).clamp(least, STEPS.len() as i32 - 1) as usize];
-        // часы и сутки начинаются по местному времени
+        // hours and days begin by local time
         let shift = zone.local(first) - first;
         let start = (first + shift).div_euclid(step) * step - shift;
         let mut values = vec![Second::default(); ((last - start) / step + 1) as usize];
@@ -154,12 +154,12 @@ impl Series {
     }
 }
 
-/// Счётчики по местным часам, дням и неделям. Дни и недели без записей тоже есть.
+/// Counters by local hours, days and weeks. Days and weeks without records are there too.
 #[derive(Default)]
 pub struct Heat {
-    /// Местный номер дня и его часы, от новых к старым.
+    /// The local number of the day and its hours, from new to old.
     pub days: Vec<(i64, [Second; 24])>,
-    /// Понедельник недели.
+    /// Monday of the week.
     pub weeks: Vec<(i64, Second)>,
 }
 
@@ -176,7 +176,7 @@ impl Heat {
         else {
             return Heat::default();
         };
-        // записи с неверным годом не должны порождать миллион пустых дней
+        // records with a wrong year must not produce a million empty days
         if last - first < 4000 {
             (first..=last).for_each(|day| {
                 days.entry(day).or_default();
@@ -200,7 +200,7 @@ pub fn total(hours: &[Second; 24]) -> Second {
     })
 }
 
-/// 1970-01-01 был четвергом.
+/// 1970-01-01 was a Thursday.
 pub fn weekday(day: i64) -> usize {
     (day + 3).rem_euclid(7) as usize
 }
@@ -209,7 +209,7 @@ pub fn monday(day: i64) -> i64 {
     day - weekday(day) as i64
 }
 
-/// Год и номер недели по ISO: неделя принадлежит году своего четверга.
+/// Year and number of the week by ISO: a week belongs to the year of its Thursday.
 pub fn iso_week(monday: i64) -> (i64, i64) {
     use crate::format::time::{date, days};
     let (year, ..) = date(monday + 3);
@@ -224,7 +224,7 @@ pub fn day_name(day: i64) -> String {
     )
 }
 
-/// Местные сутки и часы -> отрезок времени.
+/// Local days and hours -> a span of time.
 pub fn local_range(from: i64, to: i64, zone: &mut Zone) -> Condition {
     Condition::Time(zone.utc(from) * 1000, zone.utc(to) * 1000)
 }
@@ -235,7 +235,7 @@ mod tests {
     use crate::data::row::{Kind, Row};
     use crate::format::time::days;
 
-    /// Одна запись из 1970 года не растягивает график на полвека.
+    /// One record from 1970 does not stretch the chart over half a century.
     #[test]
     fn far_dates_do_not_stretch() {
         let mut stats = Stats::default();

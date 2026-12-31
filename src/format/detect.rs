@@ -1,5 +1,5 @@
-//! Выбор формата по образцу файла. Все форматы, какими бы они ни были, получают одну оценку: сколько строк прочитано
-//! и сколько в них нашлось полей.
+//! Choosing the format by a sample of the file. All formats, whatever they are, get one score: how many lines are
+//! read and how many fields are found in them.
 
 use super::columns::Layout;
 use super::guess::{self, Anchor};
@@ -13,7 +13,7 @@ use std::sync::Arc;
 
 const LINES: usize = 400;
 
-/// Строки образца, без последней недописанной.
+/// Lines of the sample without the last unfinished one.
 fn lines(sample: &[u8]) -> impl Iterator<Item = &[u8]> {
     sample
         .split(|c| *c == b'\n')
@@ -22,14 +22,14 @@ fn lines(sample: &[u8]) -> impl Iterator<Item = &[u8]> {
         .filter(|l| !l.trim_ascii().is_empty())
 }
 
-/// Как форматы прочитали образец.
+/// How formats have read the sample.
 struct Sample<'c> {
     lines: Vec<Vec<u8>>,
     keys: Keys,
     clock: &'c mut Clock,
 }
 
-/// Сколько строк прочитано, сколько в них полей и у скольких строк не осталось лишнего хвоста.
+/// How many lines are read, how many fields they have and how many lines have no tail left.
 #[derive(Clone, Copy, Default, PartialEq)]
 struct Score {
     lines: usize,
@@ -63,10 +63,10 @@ impl Sample<'_> {
         score
     }
 
-    /// Убирает строки, которые этот формат прочитал.
+    /// Removes the lines this format has read.
     fn take(&mut self, format: &Format) {
         if matches!(format.rule, Rule::Lines(_) | Rule::Table(_)) {
-            // остальное это продолжения записей
+            // the rest continues the records
             return self.lines.clear();
         }
         let (keys, clock) = (&mut self.keys, &mut *self.clock);
@@ -80,7 +80,7 @@ impl Sample<'_> {
             .filter_map(|line| format.parse(line, &mut self.keys, self.clock))
     }
 
-    /// Снимает цвета и обёртки и запоминает их в `reader`.
+    /// Takes off colours and envelopes and remembers them in `reader`.
     fn peel(&mut self, reader: &mut Reader) {
         let mut buffer = Vec::new();
         if self.lines.iter().any(|l| l.contains(&0x1b)) {
@@ -115,7 +115,8 @@ impl Sample<'_> {
     }
 }
 
-/// `head` это начало файла, `tail` его конец (пустой, если файл маленький). `preset`: имя формата, если его выбрал человек.
+/// `head` is the beginning of the file, `tail` its end (empty if the file is small). `preset`: the name of the format
+/// if a person chose it.
 pub fn detect(
     head: &[u8],
     tail: &[u8],
@@ -140,7 +141,8 @@ pub fn detect(
         .filter(|f| preset.map_or(!f.is_text(), |name| f.is_named(name)))
         .cloned()
         .collect();
-    // формат, написанный под всю строку, важнее обёртки: `$host | $status` похоже на вывод docker compose
+    // a format written for the whole line matters more than an envelope: `$host | $status` looks like the output of
+    // docker compose
     let written: Vec<_> = formats
         .iter()
         .filter(|f| f.origin != Origin::BuiltIn)
@@ -170,7 +172,7 @@ pub fn detect(
     if preset.is_none() {
         fallback(&mut reader, &sample, all.len(), config);
     } else if reader.formats.is_empty() {
-        // образец не подошёл: пусть решают все варианты этого имени
+        // the sample did not fit: let all variants of this name decide
         reader.formats = formats;
     }
     sample.lines = all;
@@ -178,7 +180,7 @@ pub fn detect(
     reader
 }
 
-/// Разбор по форме для строк, которые не прочитал ни один известный формат.
+/// Parsing by the look for lines that no known format has read.
 fn fallback(reader: &mut Reader, sample: &Sample, all: usize, config: &Config) {
     if reader
         .formats
@@ -208,7 +210,7 @@ fn fallback(reader: &mut Reader, sample: &Sample, all: usize, config: &Config) {
         .count();
     let leveled = left.iter().filter(|l| guess::starts_with_level(l)).count();
     let anchor = if !reader.wraps.is_empty() {
-        // у строки в обёртке есть время и источник: она всегда запись
+        // a line in an envelope has a time and a source: it is always a record
         Anchor::Any
     } else if !reader.formats.is_empty() && left.len() <= 20 || timed > 0 && timed * 2 >= leveled {
         Anchor::Time
@@ -219,7 +221,7 @@ fn fallback(reader: &mut Reader, sample: &Sample, all: usize, config: &Config) {
     } else {
         Anchor::Time
     };
-    // запасной разбор не назван, пока узнанный формат читает хотя бы половину строк
+    // the fallback has no name while the recognised format reads at least half of the lines
     let name = match reader.formats.is_empty() || left.len() * 2 > all {
         true if requests => "access log",
         true => "app log",
@@ -238,7 +240,8 @@ fn fallback(reader: &mut Reader, sample: &Sample, all: usize, config: &Config) {
     }
 }
 
-/// Сервер, чьё имя стоит в адресах почти всех запросов. У прямого прокси серверы разные, и его адреса остаются полными.
+/// The server whose name stands in the addresses of almost all requests. A forward proxy has different servers, and
+/// its addresses stay full.
 fn site(reader: &Reader, sample: &mut Sample) -> Option<Vec<u8>> {
     let (keys, clock) = (&mut sample.keys, &mut *sample.clock);
     let target = |line: &Vec<u8>| {
@@ -257,14 +260,15 @@ fn site(reader: &Reader, sample: &mut Sample) -> Option<Vec<u8>> {
     (same > 1 && same * 10 >= targets.len() * 9).then(|| name.to_vec())
 }
 
-/// Берёт формат, который прочитал больше строк (с точностью до 5%), а среди таких больше полей, убирает его строки
-/// и повторяет: в одном потоке бывает несколько форматов.
+/// Takes the format that read more lines (to within 5%), and among those the one with more fields, removes its lines
+/// and repeats: one stream may have several formats.
 fn cover(
     mut candidates: Vec<Arc<Format>>,
     sample: &mut Sample,
     config: &Config,
 ) -> Vec<Arc<Format>> {
     let mut chosen: Vec<Arc<Format>> = Vec::new();
+    let general = |f: &Arc<Format>| matches!(&f.rule, Rule::Json(json) if json.is_general());
     let shape = Format::found(
         "",
         Rule::Text(config.guess(Anchor::Any, Layout::of(&sample.lines))),
@@ -272,22 +276,41 @@ fn cover(
     let least = (sample.lines.len() / 50).max(1);
     while !sample.lines.is_empty() {
         let all = sample.lines.len();
-        let mut best: Option<((usize, u32, usize), usize, Score)> = None;
+        let mut fit = Vec::new();
         for (index, format) in candidates.iter().enumerate() {
             let score = sample.score(format);
-            // при равных полях лучше тот, у кого не осталось лишнего хвоста
-            let order = ((score.lines * 20).div_ceil(all), score.fields, score.exact);
-            // у программы бывает второй вид строк, и он может быть редким
+            // a program may have a second kind of lines, and it may be rare
             let related = chosen.iter().any(|c| c.name == format.name);
-            if (score.lines >= least || related && score.lines > 0)
-                && best.is_none_or(|(s, ..)| order > s)
-            {
-                best = Some((order, index, score));
+            if score.lines >= least || related && score.lines > 0 {
+                // of equal fields the one that leaves no tail is better
+                let order = ((score.lines * 20).div_ceil(all), score.fields, score.exact);
+                fit.push((order, index, score));
             }
         }
-        let Some((_, index, score)) = best else { break };
+        // the upper one of equals
+        let best = |fit: &mut dyn Iterator<Item = &(_, usize, Score)>| {
+            fit.fold(None, |best: Option<&(_, usize, Score)>, new| match best {
+                Some(best) if best.0 >= new.0 => Some(best),
+                _ => Some(new),
+            })
+            .copied()
+        };
+        let mut found = best(&mut fit.iter());
+        // any JSON reads every line, but the format of the program knows what the fields mean
+        if found.is_some_and(|(_, index, _)| general(&candidates[index])) {
+            let known = |f: &Arc<Format>| matches!(f.rule, Rule::Json(_)) && !general(f);
+            found = best(
+                &mut fit
+                    .iter()
+                    .filter(|(_, index, _)| known(&candidates[*index])),
+            )
+            .or(found);
+        }
+        let Some((_, index, score)) = found else {
+            break;
+        };
         let format = candidates.remove(index);
-        // сервер пишет строку целиком: формат из его настроек, после которого остаётся хвост, не от этого журнала
+        // the server writes the whole line: a format from its settings that leaves a tail is not of this log
         if matches!(format.origin, Origin::Server(_)) && score.exact * 2 < score.lines {
             continue;
         }
@@ -296,7 +319,8 @@ fn cover(
             if template.is_doubtful(&sample.lines, sample.clock) {
                 continue;
             }
-            // похожий чужой формат кладёт значения не в свои поля; разбор по форме, нашедший больше, вернее
+            // a similar foreign format puts values into the wrong fields; parsing by the look that found more is more
+            // correct
             if chosen.is_empty()
                 && score.exact * 2 < all
                 && sample
@@ -312,32 +336,29 @@ fn cover(
         sample.take(&format);
         chosen.push(format);
     }
-    // точные форматы раньше общих: иначе общий заберёт их строки
-    let general = |f: &Arc<Format>| matches!(&f.rule, Rule::Json(json) if json.is_general());
-    chosen.sort_by_key(general);
-    if !chosen.iter().any(general)
-        && let Some((name, json)) = chosen.iter().find_map(|f| {
-            if let Rule::Json(json) = &f.rule {
-                Some((f.name.clone(), json.general()))
-            } else {
-                None
-            }
-        })
-    {
-        chosen.push(Format::found(&name, Rule::Json(json)));
+    // other lines of the program are read with the same names, after the exact ones
+    let rest = chosen.iter().find_map(|f| match &f.rule {
+        Rule::Json(json) if !json.is_general() => {
+            Some(Format::found(&f.name, Rule::Json(json.general())))
+        }
+        _ => None,
+    });
+    if let Some(rest) = rest {
+        chosen.retain(|f| !general(f));
+        chosen.push(rest);
     }
     chosen
 }
 
-/// Насколько формат подходит файлу.
+/// How well a format fits the file.
 pub struct Match {
     pub format: Arc<Format>,
-    /// Сколько строк образца прочитано, в процентах, и сколько полей в среднем находится.
+    /// How many lines of the sample are read, in per cent, and how many fields are found on average.
     pub lines: usize,
     pub fields: usize,
 }
 
-/// Оценка каждого известного формата, для выбора вручную.
+/// The score of every known format, for choosing by hand.
 pub fn matches(head: &[u8], config: &Config, clock: &mut Clock) -> Vec<Match> {
     let mut sample = Sample {
         lines: lines(head).take(LINES / 4).map(<[u8]>::to_vec).collect(),
@@ -360,7 +381,7 @@ pub fn matches(head: &[u8], config: &Config, clock: &mut Clock) -> Vec<Match> {
         .collect()
 }
 
-/// Сколько строк образца понятно выбранному формату и сколько их всего.
+/// How many lines of the sample the chosen format understands and how many there are.
 pub fn coverage(reader: &Reader, sample: &[u8], clock: &mut Clock) -> (usize, usize) {
     let mut scratch = Scratch::default();
     let (mut good, mut all) = (0, 0);

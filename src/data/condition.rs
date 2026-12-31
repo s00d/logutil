@@ -1,4 +1,5 @@
-//! Условия отбора: как они проверяются, пишутся и читаются. Один язык у фильтра на экране, `--filter` и вкладок.
+//! Conditions of selection: how they are checked, written and read. One language for the filter on the screen,
+//! `--filter` and tabs.
 
 use super::keys::Groups;
 use super::row::{Column, Kind, Row};
@@ -24,7 +25,7 @@ pub enum Op {
     Contains,
 }
 
-/// Как пишется сравнение; длинные раньше: `>=` это не `>`.
+/// How a comparison is written; long ones first: `>=` is not `>`.
 const OPS: [(&str, Op); 8] = [
     ("!=", Op::Not),
     (">=", Op::AtLeast),
@@ -50,31 +51,32 @@ impl Op {
     }
 }
 
-/// Число, которое есть в самой записи.
+/// A number that is in the record itself.
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Measure {
     Status,
-    /// Первая цифра статуса: `5xx`.
+    /// The first digit of the status: `5xx`.
     Class,
     Size,
-    /// В микросекундах.
+    /// In microseconds.
     Duration,
 }
 
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Condition {
-    /// Значение столбца; `Is` или `Not`.
+    /// The value of a column; `Is` or `Not`.
     Value(Column, Op, u32),
     Measure(Measure, Op, u64),
     Method(Op, u8),
     Level(Op, u8),
-    /// Биты `Row::flags`: подходит любой из них.
+    /// Bits of `Row::flags`: any of them fits.
     Attack(u16),
     Errors,
     Bots,
     Time(i64, i64),
     Unparsed,
-    /// Любое поле формата, адреса или тела: номера имени и значения в `Store::fields`. Проверяется по тексту, см. `Test`.
+    /// Any field of the format, the address or the body: numbers of the name and the value in `Store::fields`.
+    /// Checked by the text, see `Test`.
     Field(u32, Op, u32),
 }
 
@@ -102,7 +104,7 @@ impl Condition {
             Condition::Method(op, method) => {
                 row.kind == Kind::Request && op.holds(row.verb, method)
             }
-            // нет уровня: это не «меньше любого»
+            // no level: this is not "lower than any"
             Condition::Level(op, level) => {
                 row.kind == Kind::Message
                     && (row.verb > 0 || matches!(op, Op::Is | Op::Not))
@@ -117,7 +119,7 @@ impl Condition {
         }
     }
 
-    /// Проверка по тексту записи, если в самой записи этого поля нет.
+    /// A check by the text of the record, if the record itself does not have this field.
     pub fn test(&self, store: &Store) -> Option<Test> {
         let Condition::Field(field, op, value) = *self else {
             return None;
@@ -134,11 +136,11 @@ impl Condition {
     }
 }
 
-/// Условие на поле, которого нет в `Row`.
+/// A condition on a field that `Row` does not have.
 pub struct Test {
     field: String,
     op: Op,
-    /// Пусто: у записи нет такого поля.
+    /// Empty: the record has no such field.
     value: Vec<u8>,
     part: Option<Finder>,
     number: Option<f64>,
@@ -160,7 +162,7 @@ impl Test {
             return found;
         }
         first(reader, record, &self.field, clock, value);
-        // адрес на экране раскодирован, и пишут его так же
+        // the address is decoded on the screen, and people write it the same way
         let same = || {
             *value == self.value
                 || self.field.eq_ignore_ascii_case("url") && url(value).as_bytes() == self.value
@@ -177,7 +179,7 @@ impl Test {
     }
 }
 
-/// Значение поля; если имя встретилось несколько раз, то первое. Пусто: поля нет.
+/// The value of a field; if the name occurs several times, the first one. Empty: there is no field.
 pub fn first(reader: &Reader, record: &Record, field: &str, clock: &mut Clock, out: &mut Vec<u8>) {
     out.clear();
     reader.fields(record, Some(field), clock, &mut |_, value| {
@@ -190,7 +192,7 @@ pub fn first(reader: &Reader, record: &Record, field: &str, clock: &mut Clock, o
 pub const HOW: &str =
     "FIELD = VALUE, also !=, >, >=, <, <=, contains; or one word: error, bot, attack, unrecognised";
 
-/// Читает условие: `status >= 500`, `apikey = KEY`, `arg.page = 2`, `error`.
+/// Reads a condition: `status >= 500`, `apikey = KEY`, `arg.page = 2`, `error`.
 pub fn parse(text: &str, store: &mut Store, config: &Config) -> Result<Condition> {
     let text = text.trim();
     let sign = OPS
@@ -223,7 +225,8 @@ pub fn parse(text: &str, store: &mut Store, config: &Config) -> Result<Condition
     condition(field, op, value, store, config)
 }
 
-/// «Поле равно значению» и другие сравнения. Если поле есть в самих записях, файл для проверки не читается.
+/// "The field equals the value" and other comparisons. If the records themselves have the field, the file is not read
+/// for the check.
 pub fn condition(
     field: &str,
     op: Op,
@@ -239,7 +242,7 @@ pub fn condition(
         "what" => what.name(),
         _ => &name,
     };
-    // в журнале с записями обоих видов клиент сообщения лежит не в столбце
+    // in a log with records of both kinds the client of a message is not in a column
     let store_only = |kind: Kind| {
         let (own, other) = if kind == Kind::Request {
             (store.stats.requests, store.stats.messages)
@@ -294,7 +297,7 @@ pub fn condition(
                 }
                 ("status", _) => value.parse().ok().map(|v| (Measure::Status, v)),
                 ("size", _) => amount(value, &SIZES, 1.0).map(|v| (Measure::Size, v)),
-                // дробь это секунды, целое число миллисекунды: так же читаются и сами журналы
+                // a fraction is seconds, a whole number is milliseconds: logs are read the same way
                 _ => amount(value, &TIMES, if value.contains('.') { 1e6 } else { 1e3 })
                     .map(|v| (Measure::Duration, v)),
             };
@@ -366,7 +369,7 @@ const SIZES: [(&str, f64); 9] = [
     ("t", 1099511627776.0),
     ("b", 1.0),
 ];
-/// В микросекундах.
+/// In microseconds.
 const TIMES: [(&str, f64); 6] = [
     ("ms", 1e3),
     ("us", 1.0),
@@ -376,7 +379,7 @@ const TIMES: [(&str, f64); 6] = [
     ("h", 3.6e9),
 ];
 
-/// `10KB`, `1.5 s`; без единицы число умножается на `bare`.
+/// `10KB`, `1.5 s`; a number without a unit is multiplied by `bare`.
 fn amount(value: &str, units: &[(&str, f64)], bare: f64) -> Option<u64> {
     let value = value.to_lowercase();
     let (number, by) = units
@@ -391,8 +394,8 @@ fn amount(value: &str, units: &[(&str, f64)], bare: f64) -> Option<u64> {
         .map(|v| (v * by).round() as u64)
 }
 
-/// Ошибка, если такого поля нет ни в одной записи: иначе опечатка выглядит как «ничего не найдено».
-/// ponytail: редкое поле ищется проходом по всему журналу и держит экран; сначала смотрится образец.
+/// An error if no record has such a field: otherwise a typo looks like "nothing found". ponytail: a rare field is
+/// looked for through the whole log and holds the screen; a sample is looked at first.
 pub fn known(field: &str, store: &Store) -> Result<()> {
     let inside = ["arg.", "body."]
         .iter()
@@ -443,7 +446,7 @@ pub fn known(field: &str, store: &Store) -> Result<()> {
     )
 }
 
-/// Как условие показано: поле, знак и значение.
+/// How the condition is shown: field, sign and value.
 pub fn show(
     condition: &Condition,
     store: &Store,
@@ -491,7 +494,7 @@ pub fn show(
         Condition::Unparsed => ("unrecognised", Op::Is, YES.into()),
         Condition::Time(from, to) => {
             let (a, b) = (date_time(from, zone), date_time(to, zone));
-            // общая дата пишется один раз
+            // a common date is written once
             (
                 "time",
                 Op::Is,
@@ -514,13 +517,13 @@ pub fn show(
     (field.into(), sign(op), value)
 }
 
-/// Значение условия, у которого есть только название: `errors`.
+/// The value of a condition that has only a name: `errors`.
 pub const YES: &str = "yes";
 
-/// Так показано отсутствие значения.
+/// This is how a missing value is shown.
 pub const NONE: &str = "(none)";
 
-/// Значение столбца, как его показывает экран.
+/// The value of a column as the screen shows it.
 pub fn column_text(column: Column, value: &[u8]) -> String {
     if column == Column::Url {
         url(value)

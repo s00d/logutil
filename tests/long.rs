@@ -1,5 +1,6 @@
-//! Длинные строки: разбор идёт один раз по каждому байту. Сравниваются 128 КБ с 512 КБ того же вида: при линейном
-//! разборе вторая строка дороже вчетверо, при квадратичном в 16 раз. Само время ни с чем не сравнивается.
+//! Long lines: parsing goes over each byte once. 128 KB are compared with 512 KB of the same kind: with linear
+//! parsing the second line costs four times more, with quadratic parsing 16 times. The time itself is compared with
+//! nothing.
 
 mod common;
 
@@ -11,8 +12,9 @@ use logutil::ui::app::Window;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-/// Растёт ли время быстрее длины. Помехи только удлиняют, поэтому берётся лучшее время, а при подозрении замер
-/// повторяется: настоящий квадрат останется и в лучшем из многих. Ответ: оба времени, если растёт.
+/// Whether the time grows faster than the length. Disturbances only make it longer, so the best time is taken, and at
+/// a suspicion the measurement is repeated: a real square stays in the best of many too. Returns both times if it
+/// grows.
 fn grows(mut short: impl FnMut(), mut long: impl FnMut()) -> Option<(Duration, Duration)> {
     let time = |work: &mut dyn FnMut()| {
         let from = Instant::now();
@@ -23,7 +25,7 @@ fn grows(mut short: impl FnMut(), mut long: impl FnMut()) -> Option<(Duration, D
     for _ in 0..15 {
         a = a.min(time(&mut short));
         b = b.min(time(&mut long));
-        // пара миллисекунд это шум, а не рост
+        // a couple of milliseconds is noise, not growth
         if b <= a * 8 + Duration::from_millis(3) {
             return None;
         }
@@ -68,7 +70,7 @@ fn time_grows_with_length_only() {
         "http://",
         "a b/c ",
     ];
-    // начало строки задаёт формат, хвост может быть любым
+    // the beginning of a line sets the format, the tail may be anything
     let heads: [(&str, &str, Option<&str>); 10] = [
         ("2026-12-31 10:00:00 INFO app: ", "", None),
         ("", "", None),
@@ -118,7 +120,7 @@ fn time_grows_with_length_only() {
             )
         });
         let clock = || Clock::new(common::utc(), 0);
-        // формат выбирается по обычным строкам и по длинным
+        // the format is chosen by ordinary lines and by long ones
         let short = format!("{head}short{tail}\n").repeat(30);
         for unit in units {
             let line = |len: usize| format!("{head}{}{tail}\n", fill(unit, len));
@@ -133,7 +135,7 @@ fn time_grows_with_length_only() {
                         .is_empty()
                 )
             };
-            // образец для выбора формата не длиннее 256 КБ
+            // a sample for choosing the format is not longer than 256 KB
             let (part, sample) = (line(64 << 10), line(256 << 10));
             for (step, found) in [
                 ("parsing", grows(|| parse(&one), || parse(&two))),
@@ -164,7 +166,7 @@ fn time_grows_with_length_only() {
     assert!(slow.is_empty(), "\n{}", slow.join("\n"));
 }
 
-/// Запись в мегабайт открывается в подробностях, и каждая строка окна не держит её копию.
+/// A record of a megabyte opens in the details, and the lines of the window do not each keep a copy of it.
 #[test]
 fn details_of_a_long_record() {
     let dir = common::temp();

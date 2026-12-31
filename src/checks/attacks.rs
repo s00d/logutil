@@ -1,5 +1,5 @@
-//! Признаки атак. Ищутся в раскодированном адресе запроса и в User-Agent, а не во всей строке: в ней `;` и `'` есть
-//! у каждого обычного браузера.
+//! Signs of attacks. They are looked for in the decoded address of the request and in User-Agent, not in the whole
+//! line: every ordinary browser has `;` and `'` there.
 
 use super::automaton;
 use crate::config::Logins;
@@ -9,15 +9,16 @@ use crate::format::percent_decode;
 use aho_corasick::AhoCorasick;
 use indexmap::IndexMap;
 
-/// Больше видов атак не помещается в `Row::flags`.
+/// `Row::flags` has no room for more kinds of attacks.
 pub const MOST: usize = SCANNER.trailing_zeros() as usize;
-/// Больше стольких попыток входа это уже подбор пароля.
+/// More login attempts than this is guessing a password.
 pub const BRUTE_FORCE: u32 = 10;
 
 pub struct Attacks {
     kinds: Vec<String>,
     signs: AhoCorasick,
-    /// Вид каждого признака и его части до и после `*`: ищется длинная, вторая должна быть в том же пути.
+    /// The kind of each sign and its parts before and after `*`: the long one is looked for, the other must be in the
+    /// same path.
     kind: Vec<(u8, Option<(String, String)>)>,
     logins: Logins,
 }
@@ -29,7 +30,7 @@ impl Attacks {
             .zip(sections.values())
             .flat_map(|(number, signs)| signs.iter().map(move |sign| (number, sign)))
         {
-            // в комментарии SQL, `/**/` и `/*!`, звёздочка значит сама себя
+            // in an SQL comment, `/**/` and `/*!`, the asterisk means itself
             let any = sign
                 .match_indices('*')
                 .map(|(at, _)| (&sign[..at], &sign[at + 1..]))
@@ -59,7 +60,7 @@ impl Attacks {
         }
     }
 
-    /// Бит и название каждого вида.
+    /// Bit and name of each kind.
     pub fn kinds(&self) -> impl Iterator<Item = (u16, &str)> {
         self.kinds
             .iter()
@@ -68,7 +69,7 @@ impl Attacks {
             .chain([(SCANNER, "Scanner"), (LOGIN, "Login pages")])
     }
 
-    /// `buffer` это рабочая память для раскодирования.
+    /// `buffer` is working memory for decoding.
     pub fn target(&self, target: &[u8], buffer: &mut Vec<u8>) -> u16 {
         let mut flags = self.find(target);
         if memchr::memchr2(b'%', b'+', target).is_some() {
@@ -79,7 +80,7 @@ impl Attacks {
                 .filter(|c| **c == b'+')
                 .for_each(|c| *c = b' ');
             flags |= self.find(buffer);
-            // двойное кодирование
+            // double encoding
             if memchr::memchr(b'%', buffer).is_some() {
                 let mut twice = Vec::with_capacity(buffer.len());
                 percent_decode(buffer, &mut twice);
@@ -94,7 +95,7 @@ impl Attacks {
             .fold(0, |flags, (_, _, kind)| flags | 1 << kind)
     }
 
-    /// Начало, конец и вид каждого признака.
+    /// Start, end and kind of each sign.
     pub fn found(&self, text: &[u8]) -> impl Iterator<Item = (usize, usize, u8)> {
         let find = |part: &str, from: usize, to: usize| {
             super::find(&text[from..to], part.as_bytes()).map(|at| from + at)
@@ -112,12 +113,12 @@ impl Attacks {
         })
     }
 
-    /// `LOGIN`, если это страница входа или то, что за ней: `/login`, `/admin/users`, но не `/authors`.
+    /// `LOGIN` if this is a login page or what lies behind it: `/login`, `/admin/users`, but not `/authors`.
     pub fn login(&self, path: &[u8]) -> u16 {
         let (mut form, mut inside, mut except) = (false, false, false);
         for at in memchr::memchr_iter(b'/', path) {
             let part = &path[at..];
-            // все слова начинаются с косой черты: почти все отсеивает вторая буква
+            // all words begin with a slash: the second letter rejects almost everything
             let any = |words: &[String]| {
                 words.iter().any(|word| {
                     part.get(1) == word.as_bytes().get(1)
@@ -149,12 +150,12 @@ pub enum Threat {
 pub struct Suspect {
     pub client: u32,
     pub threat: Threat,
-    /// Из-за чего клиент попал в список, самое важное первым.
+    /// Why the client got into the list, the most important first.
     pub reasons: Vec<String>,
 }
 
 impl Attacks {
-    /// Клиент подозрителен, если есть признаки атак, подбор пароля или большая доля ошибок 4xx/5xx.
+    /// A client is suspicious if there are signs of attacks, password guessing or a large share of 4xx/5xx errors.
     pub fn suspect(&self, client: u32, key: &Key) -> Option<Suspect> {
         let mut reasons = Vec::new();
         let mut kinds = 0;
@@ -174,7 +175,7 @@ impl Attacks {
         if reasons.is_empty() {
             return None;
         }
-        // ошибки сами по себе не опасны: это лимиты (429) и пропавшие картинки (404)
+        // errors alone are not dangerous: they are limits (429) and missing pictures (404)
         let hostile = key.attacks + key.logins;
         let threat = if kinds == 0 {
             Threat::Low
@@ -192,7 +193,7 @@ impl Attacks {
         })
     }
 
-    /// Все подозрительные клиенты: сначала опасные, затем у кого больше признаков.
+    /// All suspicious clients: dangerous ones first, then those with more signs.
     pub fn suspects(&self, clients: &Keys) -> Vec<Suspect> {
         let weight = |s: &Suspect| {
             let key = clients.get(s.client);

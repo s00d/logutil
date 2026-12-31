@@ -1,5 +1,5 @@
-//! Каждый файл корпуса читается без подсказок. Правильные ответы берутся не из программы,
-//! а из manifest.tsv и плана запросов, по которому журналы получены.
+//! Every file of the corpus is read without hints. The right answers are taken not from the program but from
+//! manifest.tsv and the plan of requests the logs were made by.
 
 mod common;
 
@@ -9,29 +9,29 @@ use logutil::format::meaning::NO_TIME;
 use logutil::format::percent_decode;
 use std::collections::BTreeMap;
 
-/// Где наш счёт записей отличается от счёта корпуса, и почему.
+/// Where our count of records differs from the count of the corpus, and why.
 const COUNTED_DIFFERENTLY: [(&str, u64, u64); 13] = [
-    // строки запуска Django до первого запроса записями не считаются
+    // lines of the start of Django before the first request do not count as records
     ("django.server-output.log", 71, 2),
-    // тело неверного запроса, попавшее на отдельную строку
+    // the body of a wrong request that got to a line of its own
     ("aiohttp.log", 149, 1),
-    // запрос Rails это одна запись, а не шесть; перед ними заставка одной строкой
+    // a request of Rails is one record, not six; a banner of one line stands before them
     ("puma.log", 10, 1),
-    // у заголовка файла тоже есть время
+    // the header of the file has a time too
     ("klog.log", 51, 0),
-    // время с пробелом вместо T у сообщений скрипта запуска: корпус их не считает
+    // messages of the start script have a time with a space instead of T: the corpus does not count them
     ("mysql.error.log", 150, 0),
-    // корпус посчитал строку с названиями столбцов
+    // the corpus counted the line with the names of columns
     ("nginx.tsv.log", 200, 0),
-    // первая запись приклеена к «waiting for server to start....»
+    // the first record is stuck to "waiting for server to start...."
     ("postgres.log", 57, 15),
-    // две записи Redis перебили друг друга, у куска есть своё время
+    // two records of Redis interrupted each other, the piece has a time of its own
     ("redis.log", 109, 0),
-    // внутри многострочной заставки есть строка со временем
+    // a line with a time is inside the banner of several lines
     ("rabbitmq.log", 178, 0),
-    // заставка CoreDNS до первой записи
+    // the banner of CoreDNS before the first record
     ("coredns.log", 10, 4),
-    // сообщения сценария запуска, у которых есть уровень, но нет времени
+    // messages of the start script that have a level but no time
     ("jetty.stderr.log", 34, 0),
     ("opensearch.log", 169, 2),
     ("kafka.log", 59, 6),
@@ -60,13 +60,14 @@ fn every_file_is_read_whole() {
             s[Column::Template].unique(),
         );
         println!("{line}");
-        // непонятными могут быть только строки до первой записи
+        // only lines before the first record may be unrecognised
         let banner = rows.iter().take_while(|r| r.kind == Kind::Unparsed).count() as u64;
         let known = COUNTED_DIFFERENTLY.iter().find(|x| x.0 == entry.file);
         let (records, unparsed) = known.map_or((entry.number("records"), banner), |x| (x.1, x.2));
         let mut good = s.records() == records && s.unparsed == unparsed;
         if entry.is_access() {
-            // строки самой программы между запросами: запуск nginx в контейнере и служебные сообщения rsyslog
+            // lines of the program itself between requests: the start of nginx in a container and service messages of
+            // rsyslog
             let own = match entry.file.as_str() {
                 "docker.json.log" | "docker.timestamps.log" => 9,
                 "syslog.rfc3164-nginx.log"
@@ -86,7 +87,7 @@ fn every_file_is_read_whole() {
     assert!(wrong.is_empty(), "\n{}", wrong.join("\n"));
 }
 
-/// Эти программы не пишут адрес клиента.
+/// These programs do not write the address of the client.
 const NO_CLIENT: [&str; 8] = [
     "php-fpm.access.log",
     "php-fpm.extended.log",
@@ -97,7 +98,7 @@ const NO_CLIENT: [&str; 8] = [
     "serilog.requests.log",
     "serilog.requests-json.log",
 ];
-/// А эти пишут адрес без запроса после `?`.
+/// And these write the address without the query after `?`.
 const NO_QUERY: [&str; 4] = [
     "php-fpm.access.log",
     "serilog.requests.log",
@@ -112,12 +113,12 @@ fn count<'a>(rows: impl Iterator<Item = &'a str>) -> BTreeMap<String, u64> {
     })
 }
 
-/// `%D1%82` и `т` это один адрес.
+/// `%D1%82` and `т` are one address.
 fn plain(path: &[u8]) -> String {
     let mut out = Vec::new();
     percent_decode(path, &mut out);
     let text = String::from_utf8_lossy(&out).into_owned();
-    // прокси пишут адрес с именем сервера
+    // proxies write the address with the name of the server
     match text.split_once("://") {
         Some((_, rest)) => rest
             .find('/')
@@ -141,7 +142,7 @@ fn keys(store: &Store, urls: bool) -> BTreeMap<String, u64> {
     out
 }
 
-/// Топы, статусы, атаки, боты и медленные запросы каждого журнала совпадают с планом.
+/// Tops, statuses, attacks, bots and slow requests of every log match the plan.
 #[test]
 fn numbers_match_the_plan() {
     let plan = std::fs::read_to_string(common::corpus().join("generate/plan.tsv")).unwrap();
@@ -172,7 +173,7 @@ fn numbers_match_the_plan() {
             .collect();
         let named: Vec<_> = rows.iter().filter(|r| !is_odd(r, "refused")).collect();
         let mut check = |what: &str, got: BTreeMap<String, u64>, want: BTreeMap<String, u64>| {
-            // лишнее допустимо (проверка здоровья, TLS в открытый порт), недостающее нет
+            // extra ones are allowed (a health check, TLS to an open port), missing ones are not
             let missing: Vec<_> = want
                 .iter()
                 .filter(|(k, v)| got.get(*k) != Some(v))
@@ -189,7 +190,7 @@ fn numbers_match_the_plan() {
             }
         };
         let urls = count(named.iter().map(|r| r[2].split('?').next().unwrap()));
-        // в aiohttp.log непонятый запрос записан с адресом /
+        // in aiohttp.log an unparsed request is written with the address /
         if entry.file != "aiohttp.log" {
             check(
                 "urls",
@@ -215,7 +216,7 @@ fn numbers_match_the_plan() {
             statuses_want.insert(code.to_string(), with(path));
         }
         if entry.file != "webrick.log" {
-            // приложение за WEBrick на всё это отвечает 404
+            // the application behind WEBrick answers all this with 404
             check("statuses", statuses_got, statuses_want);
         }
         if entry.number("has_duration") == 1 {
@@ -232,7 +233,8 @@ fn numbers_match_the_plan() {
                     .find(name.as_bytes())
                     .map_or(0, |id| store.stats[Column::Bot].get(id).count)
             };
-            // запрос с `..` nginx и Jetty отвергают, не прочитав заголовков: агента в строке нет, он есть только в плане
+            // nginx and Jetty reject a request with `..` without reading its headers: the line has no agent, only the
+            // plan has it
             let raw = std::fs::read_to_string(common::log(&entry.file)).unwrap_or_default();
             let unread = rows
                 .iter()

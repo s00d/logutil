@@ -1,4 +1,4 @@
-//! Счётчики по значениям: сколько записей, ошибок, байт и времени у каждого клиента, адреса или любого поля.
+//! Counters by value: how many records, errors, bytes and how much time each client, address or any field has.
 
 use super::chunks::Chunks;
 use super::names::Interner;
@@ -7,7 +7,7 @@ use super::{parallel, threads};
 use crate::format::meaning::{NO_DURATION, NO_SIZE, NO_TIME, micros, pack};
 use hashbrown::HashMap;
 
-/// Счётчики одного клиента, URL, источника и т. д.
+/// Counters of one client, URL, source and so on.
 #[derive(Clone, Copy, Debug)]
 pub struct Key {
     pub count: u64,
@@ -82,18 +82,18 @@ impl Key {
     }
 }
 
-/// Счётчики по номерам строк из `Interner`. Номер 0 («нет значения») считается только в `Groups`.
+/// Counters by the numbers of strings from `Interner`. Number 0 ("no value") is counted only in `Groups`.
 #[derive(Clone, Default)]
 pub struct Keys {
     list: Chunks<Key>,
-    /// У отбора: место счётчика по номеру и номер по месту. Когда разных строк миллионы, а отобрано немного,
-    /// массив на все номера в каждом потоке занял бы гигабайты.
+    /// For a selection: the place of a counter by its number and the number by the place. When there are millions of
+    /// different strings and few are selected, an array for all numbers in every thread would take gigabytes.
     places: Option<HashMap<u32, u32, foldhash::fast::FixedState>>,
     ids: Vec<u32>,
     unique: u64,
 }
 
-/// Больше счётчиков просматривается в несколько потоков.
+/// More counters are looked through in several threads.
 const MANY: usize = 1 << 18;
 
 impl Keys {
@@ -116,8 +116,8 @@ impl Keys {
         if self.list.get(place).is_none() {
             self.list.grow(place + 1, Key::default());
         }
-        let key = self.list.get_mut(place).expect("место есть");
-        // спрашивают счётчик, только чтобы что-то в него добавить
+        let key = self.list.get_mut(place).expect("the place exists");
+        // a counter is asked for only to add something to it
         self.unique += (key.count == 0) as u64;
         key
     }
@@ -129,7 +129,7 @@ impl Keys {
         }
     }
 
-    /// `map`: новые номера; без них номера общие.
+    /// `map`: new numbers; without them the numbers are common.
     pub fn merge(&mut self, other: &Keys, map: Option<&[u32]>) {
         for (id, key) in other.iter() {
             self.at(map.map_or(id, |map| map[id as usize])).merge(key);
@@ -147,7 +147,7 @@ impl Keys {
             .unwrap_or_default()
     }
 
-    /// Все, что встретились.
+    /// All that occurred.
     pub fn iter(&self) -> impl Iterator<Item = (u32, &Key)> {
         self.list
             .parts()
@@ -170,7 +170,7 @@ impl Keys {
             })
     }
 
-    /// Проходит по всем счётчикам. `trim` убирает лишнее и из каждой части, и из общего ответа.
+    /// Goes through all counters. `trim` removes the surplus both from each part and from the common answer.
     pub fn pick<T: Send>(
         &self,
         each: impl Fn(u32, &Key) -> Option<T> + Sync,
@@ -196,8 +196,8 @@ impl Keys {
         found
     }
 
-    /// Номера с наибольшим значением из тех, что подходят. При равенстве раньше тот, кто раньше встретился: номера
-    /// раздаются по порядку записей, поэтому порядок не прыгает ни между кадрами, ни между запусками.
+    /// The numbers with the largest value among those that fit. Of equals the one met earlier goes first: numbers are
+    /// given in the order of records, so the order jumps neither between frames nor between runs.
     pub fn sorted(
         &self,
         limit: usize,
@@ -228,13 +228,13 @@ impl Keys {
         found
     }
 
-    /// Сколько разных значений встретилось.
+    /// How many different values occurred.
     pub fn unique(&self) -> u64 {
         self.unique
     }
 }
 
-/// Оставляет `limit` первых, их порядок не важен.
+/// Keeps the first `limit`, their order does not matter.
 fn cut<T>(found: &mut Vec<T>, limit: usize, order: impl Fn(&T, &T) -> std::cmp::Ordering) {
     if limit > 0 && found.len() > limit {
         found.select_nth_unstable_by(limit - 1, order);
@@ -242,16 +242,16 @@ fn cut<T>(found: &mut Vec<T>, limit: usize, order: impl Fn(&T, &T) -> std::cmp::
     }
 }
 
-/// Счётчики по значениям одного поля: строятся по запросу, проходом по тексту записей.
+/// Counters by the values of one field: built on request, going through the text of the records.
 #[derive(Clone, Default)]
 pub struct Groups {
     pub names: Interner,
     pub keys: Keys,
-    /// Записи со значениями, которые уже не поместились, см. `MOST_BYTES`.
+    /// Records with values that did not fit any more, see `MOST_BYTES`.
     pub other: u64,
 }
 
-/// Больше текста значений не хранится: у поля вроде тела запроса они почти все разные.
+/// No more text of values is kept: a field like the request body has almost all of them different.
 const MOST_BYTES: usize = 512 << 20;
 
 impl Groups {
@@ -260,7 +260,7 @@ impl Groups {
         self.keys.at(id).add(row, row.is_error());
     }
 
-    /// Имя, которое встретилось в записи дважды, считается один раз. `seen`: номера имён этой записи.
+    /// A name that occurs in a record twice is counted once. `seen`: numbers of the names of this record.
     pub fn add_once(&mut self, name: &[u8], row: &Row, seen: &mut Vec<u32>) {
         let id = self.names.intern(name);
         if !seen.contains(&id) {
@@ -284,7 +284,7 @@ impl Groups {
         }
     }
 
-    /// Сколько разных значений, вместе с «нет значения».
+    /// How many different values, including "no value".
     pub fn count(&self) -> u64 {
         self.keys.unique()
     }

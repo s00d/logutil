@@ -1,4 +1,4 @@
-//! Открывает вход и превращает всё, что не обычный файл, в обычный: архивы, UTF-16, stdin, каналы.
+//! Opens the input and turns everything that is not an ordinary file into one: archives, UTF-16, stdin, pipes.
 
 use super::file::read_at;
 use crate::text;
@@ -11,7 +11,7 @@ use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, OnceLock};
 
-/// Откуда приходят строки.
+/// Where the lines come from.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Input {
     Path(PathBuf),
@@ -30,12 +30,12 @@ impl Input {
     }
 }
 
-/// Данные, которые дописываются во временный файл отдельным потоком.
+/// Data that a separate thread keeps writing to a temporary file.
 pub struct Spool {
     pub done: Arc<AtomicBool>,
-    /// Почему данных меньше, чем должно быть. Читать после `done`.
+    /// Why there is less data than there should be. Read after `done`.
     pub failed: Arc<OnceLock<String>>,
-    /// Конец данных это конец работы (архив), а не паузы между строками (stdin).
+    /// The end of the data is the end of the work (an archive), not of pauses between lines (stdin).
     pub archive: bool,
     stop: Arc<AtomicBool>,
 }
@@ -48,12 +48,12 @@ impl Drop for Spool {
 
 pub struct Opened {
     pub file: File,
-    /// Есть у обычных файлов: за ними можно следить.
+    /// Ordinary files have it: they can be followed.
     pub path: Option<PathBuf>,
     pub spool: Option<Spool>,
 }
 
-/// Открывает и проверяет вход. Ошибка здесь показывается до того, как занят экран.
+/// Opens and checks the input. An error here is shown before the screen is taken.
 pub fn open(input: &Input) -> Result<Opened> {
     let Input::Path(path) = input else {
         return spool(io::stdin(), false);
@@ -77,10 +77,10 @@ pub fn open(input: &Input) -> Result<Opened> {
     }
 }
 
-/// Начало файла для выбора: распакованное и перекодированное, только целые строки.
+/// The beginning of a file for choosing: unpacked and recoded, only whole lines.
 pub fn peek(path: &Path) -> Result<Vec<u8>> {
     const HEAD: u64 = 128 << 10;
-    // очередь или устройство при чтении могут не ответить никогда
+    // a queue or a device may never answer when read
     if !std::fs::metadata(path)?.is_file() {
         bail!("Not a regular file");
     }
@@ -89,7 +89,7 @@ pub fn peek(path: &Path) -> Result<Vec<u8>> {
         Decoded::Plain(file) => file.take(HEAD).read_to_end(&mut head),
         Decoded::Stream(reader) => reader.take(HEAD).read_to_end(&mut head),
     };
-    // у оборванного архива видно то, что прочиталось
+    // a broken archive shows what could be read
     if head.is_empty() {
         read?;
     }
@@ -131,7 +131,8 @@ fn decode(mut file: File, path: &Path) -> Result<Decoded> {
     })
 }
 
-/// Несколько архивов подряд и нули после последнего: ими файл дополняют ленты и `dd`, и сам gzip их пропускает.
+/// Several archives in a row and zeros after the last one: tapes and `dd` pad files with them, and gzip itself skips
+/// them.
 struct Gzip<R>(Option<GzDecoder<R>>);
 
 impl<R: BufRead> Read for Gzip<R> {
@@ -162,10 +163,10 @@ impl<R: BufRead> Read for Gzip<R> {
     }
 }
 
-/// Распаковывает программой, которая есть в системе.
+/// Unpacks with a program the system has.
 fn unpack(name: &'static str, path: &Path) -> Result<Decoded> {
     let shown = path.display();
-    // только из PATH: Windows сама искала бы и в текущем каталоге, рядом с чужими журналами
+    // only from PATH: Windows itself would also look in the current folder, beside foreign logs
     let file = format!("{name}{}", std::env::consts::EXE_SUFFIX);
     let folders = std::env::var_os("PATH").unwrap_or_default();
     let Some(program) = std::env::split_paths(&folders)
@@ -192,7 +193,8 @@ fn unpack(name: &'static str, path: &Path) -> Result<Decoded> {
     Ok(Decoded::Stream(Box::new(Unpacker { name, child })))
 }
 
-/// Вывод распаковщика. Он останавливается вместе с этим значением, а если закрылась вся программа, то на первой записи в закрытый канал.
+/// Output of the unpacker. It stops together with this value, and if the whole program closed, at the first write to
+/// the closed pipe.
 struct Unpacker {
     name: &'static str,
     child: Child,
@@ -252,7 +254,7 @@ fn spool(mut from: impl Read + Send + 'static, archive: bool) -> Result<Opened> 
     })
 }
 
-/// Переписывает всё; ошибка говорит, сколько успело переписаться.
+/// Copies everything; the error tells how much was copied.
 fn copy(from: &mut dyn Read, to: &mut dyn Write, stop: &AtomicBool) -> Result<(), String> {
     let mut buffer = vec![0; 1 << 18];
     let mut done = 0u64;
@@ -273,7 +275,7 @@ fn copy(from: &mut dyn Read, to: &mut dyn Write, stop: &AtomicBool) -> Result<()
     Ok(())
 }
 
-/// UTF-16 (журналы PowerShell и Windows) -> UTF-8.
+/// UTF-16 (logs of PowerShell and Windows) -> UTF-8.
 struct Utf16<R> {
     inner: R,
     big: bool,
@@ -303,7 +305,7 @@ impl<R: Read> Read for Utf16<R> {
                     }
                 }));
             let units: Vec<u16> = units.collect();
-            // половина символа на границе куска ждёт вторую
+            // half of a character at the border of a chunk waits for the other one
             let len = units.len()
                 - units
                     .last()
@@ -328,7 +330,7 @@ impl<R: Read> Read for Utf16<R> {
 mod tests {
     use super::*;
 
-    /// Архивы подряд и нули в конце читаются, мусор в конце это ошибка.
+    /// Archives in a row and zeros at the end are read, garbage at the end is an error.
     #[test]
     fn padded_gzip() {
         let pack = |text: &[u8]| {
@@ -339,7 +341,7 @@ mod tests {
         };
         let read = |data: Vec<u8>| {
             let mut out = Vec::new();
-            // маленький буфер: нули занимают несколько его заполнений
+            // a small buffer: the zeros fill it several times
             Gzip(Some(GzDecoder::new(io::BufReader::with_capacity(
                 64,
                 &data[..],
@@ -357,7 +359,7 @@ mod tests {
         assert!(read(whole[..whole.len() - 3].to_vec()).is_err());
     }
 
-    /// Диск кончился или архив оборван: сказано, что и сколько прочитано.
+    /// The disk is full or the archive is broken: it says what happened and how much was read.
     #[test]
     fn broken_copy() {
         struct Full(usize);

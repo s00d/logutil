@@ -1,8 +1,8 @@
-//! Большой журнал из заданного зерна и ответы, известные из того, как он составлен.
+//! A big log made from a given seed and the answers known from how it was made.
 //!
 //!     cargo run --release --example biglog -- --size 5G --format vhost --profile hard OUT
 //!
-//! Ответы пишутся рядом, в `OUT.expected.json`.
+//! The answers are written beside it, to `OUT.expected.json`.
 #![allow(dead_code)]
 
 use std::collections::HashMap;
@@ -20,12 +20,12 @@ pub enum Kind {
 pub struct Plan {
     pub size: u64,
     pub kind: Kind,
-    /// Почти все клиенты, адреса, ключи и агенты встречаются один раз.
+    /// Almost all clients, addresses, keys and agents occur once.
     pub hard: bool,
     pub seed: u64,
 }
 
-/// Что должно получиться при разборе.
+/// What parsing must give.
 #[derive(Default)]
 pub struct Tally {
     pub records: u64,
@@ -37,16 +37,16 @@ pub struct Tally {
     pub attacks: u64,
     pub first: i64,
     pub last: i64,
-    /// Повторяющиеся значения по полям и число тех, что встретились один раз.
+    /// Repeated values by field and the number of those that occurred once.
     pub top: [HashMap<String, u64>; 3],
     pub once: [u64; 3],
 }
 
 pub const FIELDS: [&str; 3] = ["client", "url", "apikey"];
 const BLOCK: usize = 4 << 20;
-/// 31 декабря 2026, 00:00 UTC.
+/// 31 December 2026, 00:00 UTC.
 const START: i64 = 1_798_675_200_000;
-/// Сколько времени журнала приходится на один кусок файла.
+/// How much time of the log one chunk of the file takes.
 const STEP: i64 = 10_000;
 
 struct Random(u64);
@@ -68,14 +68,14 @@ impl Random {
         self.below(1000) < of_1000
     }
 
-    /// Малые номера намного чаще больших.
+    /// Small numbers are much more frequent than big ones.
     fn popular(&mut self, n: u64) -> u64 {
         let u = self.below(1 << 24) as f64 / (1u64 << 24) as f64;
         (u.powi(4) * n as f64) as u64
     }
 }
 
-/// Взаимно однозначно: разные числа остаются разными.
+/// One to one: different numbers stay different.
 fn mix(x: u64) -> u64 {
     let x = (x ^ (x >> 31)).wrapping_mul(0x7FB5_D329_728E_A185);
     (x ^ (x >> 27)).wrapping_mul(0x81DA_DEF4_BC2D_D44D)
@@ -91,10 +91,10 @@ fn block(plan: &Plan, number: u64) -> (Vec<u8>, Tally) {
     };
     let mut line = 0u64;
     while out.len() < BLOCK {
-        // номер строки во всём файле, один и тот же не повторится
+        // the number of the line in the whole file, it never repeats
         let id = number << 17 | line;
         line += 1;
-        // строки куска занимают свой отрезок времени: каждая чуть позже прошлой
+        // lines of a chunk take their own span of time: each is a little later than the previous one
         let mut time =
             START + number as i64 * STEP + (out.len() as i64 * STEP / (BLOCK as i64 + (64 << 10)));
         if plan.hard && random.chance(50) {
@@ -102,7 +102,7 @@ fn block(plan: &Plan, number: u64) -> (Vec<u8>, Tally) {
         }
         if plan.hard && line > 1 && random.chance(10) {
             writeln!(out, "#### broken {:x} ####", mix(id)).unwrap();
-            // в журнале приложения это продолжение предыдущего сообщения
+            // in an application log this continues the previous message
             tally.unparsed += (plan.kind != Kind::App) as u64;
             continue;
         }
@@ -112,7 +112,7 @@ fn block(plan: &Plan, number: u64) -> (Vec<u8>, Tally) {
             tally.last = tally.last.max(time);
             app(&mut out, &mut random, &mut tally, plan.hard, id, time);
         } else {
-            // во многих форматах время с точностью до секунды
+            // many formats have time in whole seconds
             let shown = if plan.kind == Kind::Traefik {
                 time
             } else {
@@ -126,7 +126,7 @@ fn block(plan: &Plan, number: u64) -> (Vec<u8>, Tally) {
     (out, tally)
 }
 
-/// Повторяющееся значение считается по имени, единственное только числом.
+/// A repeated value is counted by name, a unique one only by number.
 fn value(tally: &mut Tally, field: usize, text: String, once: bool) -> String {
     if once {
         tally.once[field] += 1;
@@ -149,7 +149,7 @@ fn clock(time: i64) -> (i64, i64, i64, i64, i64) {
     )
 }
 
-/// 31 декабря и соседние дни: больше полутора месяцев кусками по десять секунд не набирается.
+/// 31 December and the days around it: chunks of ten seconds never add up to more than a month and a half.
 fn date(day: i64) -> (i64, usize, i64) {
     if day <= 0 {
         (2026, 11, 31 + day)
@@ -174,7 +174,7 @@ fn request(
     let (own_client, own_url, own_key, own_agent) = (once(850), once(850), once(850), once(850));
     let unique = mix(id);
     let client = if own_client {
-        // номера короче 32 бит, умножение на нечётное их не смешивает
+        // the numbers are shorter than 32 bits, multiplying by an odd one does not mix them up
         let v4 = (id as u32).wrapping_mul(0x9E37_79B1);
         if id & 1 == 0 {
             std::net::Ipv4Addr::from(v4).to_string()
@@ -282,7 +282,7 @@ fn request(
     }
 }
 
-/// Тело запроса, как его пишет nginx.
+/// A request body as nginx writes it.
 fn body(out: &mut Vec<u8>, random: &mut Random, hard: bool) {
     match random.below(10) {
         0..=4 => out.push(b'-'),
@@ -349,7 +349,7 @@ fn app(out: &mut Vec<u8>, random: &mut Random, tally: &mut Tally, hard: bool, id
     }
 }
 
-/// Пишет журнал и отдаёт ответы.
+/// Writes the log and returns the answers.
 pub fn write(plan: &Plan, to: &mut impl Write) -> std::io::Result<serde_json::Value> {
     let blocks = plan.size.div_ceil(BLOCK as u64).max(1);
     let threads = std::thread::available_parallelism().map_or(4, |n| n.get()) as u64;

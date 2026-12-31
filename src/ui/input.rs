@@ -1,4 +1,4 @@
-//! Клавиши: одна таблица, из которой берутся и действия, и подсказки внизу, и окно справки.
+//! Keys: one table that gives the actions, the hints at the bottom and the help window.
 
 use crate::blocks::list::List;
 use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
@@ -10,7 +10,7 @@ pub enum Action {
     Page(isize),
     Home,
     End,
-    /// Соседний блок, час, запись.
+    /// The neighbour block, hour, record.
     Side(isize),
     Open,
     Copy,
@@ -31,10 +31,11 @@ pub enum Action {
 
 pub struct Binding {
     keys: &'static [(Key, Action)],
-    /// Как клавиши названы в справке и что делают.
+    /// What the keys are called in the help and what they do.
     pub names: &'static str,
     pub about: &'static str,
-    /// Как названы внизу экрана. Чем больше число, тем раньше подсказка исчезает, когда места мало.
+    /// What they are called at the bottom of the screen. The larger the number, the sooner the hint disappears when
+    /// there is little space.
     pub hint: &'static str,
     pub rank: u8,
 }
@@ -236,7 +237,7 @@ pub fn action(event: &KeyEvent) -> Option<Action> {
         .map(|(_, action)| *action)
 }
 
-/// Правка одной строки текста. Ответ: взяло ли поле эту клавишу.
+/// Editing one line of text. Returns whether the field took this key.
 pub fn edit(text: &mut String, event: &KeyEvent) -> bool {
     let control = event.modifiers.contains(KeyModifiers::CONTROL);
     match event.code {
@@ -250,7 +251,7 @@ pub fn edit(text: &mut String, event: &KeyEvent) -> bool {
     true
 }
 
-/// Клавиши движения, одинаковые в любом списке. `false`: клавиша не из них.
+/// Keys of movement, the same in any list. `false`: it is not one of them.
 pub fn walk(list: &mut List, code: KeyCode) -> bool {
     match code {
         KeyCode::Up => list.step(-1),
@@ -264,7 +265,7 @@ pub fn walk(list: &mut List, code: KeyCode) -> bool {
     true
 }
 
-/// Последний щелчок: второй на том же месте вскоре после него двойной.
+/// The last click: a second one at the same place soon after it is a double click.
 #[derive(Default)]
 pub struct Clicks(Option<(Instant, u16, u16)>);
 

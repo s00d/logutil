@@ -1,23 +1,23 @@
-//! Форматы из настроек серверов: `log_format` nginx и `LogFormat` Apache, вместе с подключёнными файлами.
-//! Здесь же форматы Apache переводятся на язык `$имя`, единственный, который понимают шаблоны.
+//! Formats from server settings: `log_format` of nginx and `LogFormat` of Apache, together with included files. Here
+//! formats of Apache are also translated into the language of `$name`, the only one templates understand.
 
 use std::collections::{HashSet, VecDeque};
 use std::path::{Path, PathBuf};
 
-/// Формат, у которого есть имя в настройках.
+/// A format that has a name in the settings.
 #[derive(Clone, PartialEq, Debug)]
 pub struct Named {
     pub name: String,
     pub format: String,
-    /// Файл, с которого начиналось чтение.
+    /// The file the reading began with.
     pub path: PathBuf,
 }
 
-/// Больше файлов настроек не читается, и каждый не длиннее этого.
+/// No more settings files are read, and none is longer than this.
 const FILES: usize = 1000;
 const LONGEST: u64 = 1 << 20;
 
-/// Где серверы держат настройки.
+/// Where servers keep their settings.
 pub fn usual() -> Vec<PathBuf> {
     [
         "/etc/nginx/nginx.conf",
@@ -35,7 +35,7 @@ pub fn usual() -> Vec<PathBuf> {
     .to_vec()
 }
 
-/// Все форматы из этих настроек.
+/// All formats from these settings.
 pub fn found(places: &[PathBuf]) -> Vec<Named> {
     places.iter().flat_map(|path| read(path)).collect()
 }
@@ -43,18 +43,18 @@ pub fn found(places: &[PathBuf]) -> Vec<Named> {
 enum Directive {
     Format(String, String),
     Include(String),
-    /// От этого каталога Apache считает относительные пути.
+    /// Apache counts relative paths from this folder.
     Root(String),
 }
 
-/// Все форматы файла и того, что он подключает. Чего нельзя прочитать, того нет.
+/// All formats of the file and of what it includes. What cannot be read does not exist.
 pub fn read(main: &Path) -> Vec<Named> {
     let mut found: Vec<Named> = Vec::new();
     let mut seen = HashSet::new();
     let mut root = main.parent().map(Path::to_path_buf).unwrap_or_default();
     let mut queue = VecDeque::from([main.to_path_buf()]);
     while let Some(path) = queue.pop_front() {
-        // файл, подключивший сам себя, читается один раз
+        // a file that includes itself is read once
         let Ok(real) = path.canonicalize() else {
             continue;
         };
@@ -91,7 +91,8 @@ pub fn read(main: &Path) -> Vec<Named> {
     found
 }
 
-/// Значение `line`: сам формат, строка настроек с ним или целый кусок настроек. Ответ: форматы и их имена, если они названы.
+/// The value of `line`: the format itself, a line of settings with it or a whole piece of settings. Returns the
+/// formats and their names, if they are named.
 pub fn given(text: &str) -> Vec<(String, String)> {
     let found: Vec<_> = directives(text)
         .into_iter()
@@ -106,7 +107,7 @@ pub fn given(text: &str) -> Vec<(String, String)> {
     if !found.is_empty() {
         return found;
     }
-    // php-fpm: `access.format = "%R - ..."`; и просто куски в кавычках
+    // php-fpm: `access.format = "%R - ..."`; and just pieces in quotes
     let text = text.trim_matches(['\n', '\r']);
     let body = text
         .trim()
@@ -127,7 +128,7 @@ pub fn given(text: &str) -> Vec<(String, String)> {
     vec![(String::new(), translate(format))]
 }
 
-/// Формат Apache и php-fpm словами `$имя`; остальные возвращаются как есть.
+/// A format of Apache and php-fpm in words `$name`; the others are returned as they are.
 fn translate(format: String) -> String {
     if format.contains('$') || !format.contains('%') {
         format
@@ -138,7 +139,7 @@ fn translate(format: String) -> String {
 
 fn apache(format: &str) -> String {
     let mut out = String::new();
-    // в php-fpm %r это путь без метода и без скобок вокруг времени
+    // in php-fpm %r is a path without a method, and there are no brackets around the time
     let fpm = format.contains("%R") || format.contains("%Q");
     let addressed = format.contains("%h") || format.contains("%a");
     let mut chars = format.chars().peekable();
@@ -151,7 +152,7 @@ fn apache(format: &str) -> String {
                 continue;
             }
         }
-        // модификаторы: `%>s`, `%<s`, `%!200,304{Referer}i`
+        // modifiers: `%>s`, `%<s`, `%!200,304{Referer}i`
         while chars
             .next_if(|c| matches!(c, '>' | '<' | '!' | ',') || c.is_ascii_digit())
             .is_some()
@@ -163,7 +164,7 @@ fn apache(format: &str) -> String {
         };
         let Some(code) = chars.next() else { break };
         if code == '^' {
-            // `%^FB` и подобные
+            // `%^FB` and the like
             chars.nth(1);
         }
         let argument = argument.to_ascii_lowercase().replace('-', "_");
@@ -179,7 +180,7 @@ fn apache(format: &str) -> String {
                 continue;
             }
             ('t', _) => "time",
-            // `"%m %r%Q%q"` читается как `"$request"`
+            // `"%m %r%Q%q"` is read as `"$request"`
             ('r', _) if fpm => match out.strip_suffix("${method} ").map(str::len) {
                 Some(len) => {
                     out.truncate(len);
@@ -214,7 +215,7 @@ fn apache(format: &str) -> String {
             ('C', _) if argument.is_empty() => "cpu",
             ('H', _) => "protocol",
             ('A', _) => "server_ip",
-            // заголовок с любым именем: это своё поле, даже если имя знакомо
+            // a header with any name: this is the user's own field, even if the name is familiar
             (_, name) => {
                 let own = code.to_string();
                 out.push_str(&format!(
@@ -245,7 +246,7 @@ fn directives(text: &str) -> Vec<Directive> {
             _ => {}
         }
     }
-    // у Apache директива кончается вместе со строкой
+    // a directive of Apache ends together with the line
     for line in text
         .replace("\\\r\n", "")
         .replace("\\\n", "")
@@ -275,7 +276,7 @@ fn directives(text: &str) -> Vec<Directive> {
     found
 }
 
-/// Директивы настроек nginx по словам: кавычки и комментарии сняты, границы блоков не важны.
+/// Directives of nginx settings by words: quotes and comments are taken off, borders of blocks do not matter.
 fn statements(text: &str) -> Vec<Vec<String>> {
     let mut all = Vec::new();
     let mut words = Vec::new();
@@ -306,7 +307,7 @@ fn statements(text: &str) -> Vec<Vec<String>> {
                         },
                         c => word.push(c),
                     }
-                    // `{` после `$` это имя переменной
+                    // `{` after `$` is the name of a variable
                     if mark.is_none()
                         && chars
                             .peek()
@@ -325,7 +326,7 @@ fn statements(text: &str) -> Vec<Vec<String>> {
     all
 }
 
-/// Файлы по образцу со `*` и `?` в любой части пути.
+/// Files by a pattern with `*` and `?` in any part of the path.
 fn glob(root: &Path, pattern: &str) -> Vec<PathBuf> {
     let mut found = vec![root.to_path_buf()];
     for part in Path::new(pattern).components() {

@@ -1,5 +1,5 @@
-//! Разбор строк. Путь у всех один: `peel` снимает цвета и обёртки, `split` делит строку на названные куски,
-//! `meaning` превращает их в запись. Сами форматы это данные, см. `config/formats.toml`.
+//! Parsing lines. All go one way: `peel` takes off colours and envelopes, `split` divides a line into named pieces,
+//! `meaning` turns them into a record. The formats themselves are data, see `config/formats.toml`.
 
 mod columns;
 pub mod detect;
@@ -27,33 +27,35 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use time::Clock;
 
-/// Куда складываются поля строки: имя и раскодированное значение.
+/// Where the fields of a line go: a name and a decoded value.
 pub type Each<'f> = dyn FnMut(&str, &[u8]) + 'f;
-/// Какие имена нужны: остальные не раскодируются.
+/// Which names are needed: the others are not decoded.
 pub type Need<'f> = dyn Fn(&str) -> bool + 'f;
 
 pub enum Rule {
     Line(Template),
+    /// A line of an application log: the message is read further by its look.
+    Message(Box<(Template, guess::Guess)>),
     Lines(Box<Lines>),
     Json(Json),
     Pairs(Arc<Dictionary>),
     Table(Table),
-    /// Журнал приложения: время, уровень, источник и сообщение находятся по форме.
+    /// An application log: time, level, source and message are found by their looks.
     Text(guess::Guess),
 }
 
 #[derive(Clone, PartialEq, Debug)]
 pub enum Origin {
     BuiltIn,
-    /// Из файла пользователя.
+    /// From the user's file.
     User(PathBuf),
-    /// Из настроек сервера.
+    /// From the settings of a server.
     Server(PathBuf),
 }
 
 pub struct Format {
     pub name: String,
-    /// Программы, которые так пишут: их имена тоже годятся для `--preset`.
+    /// Programs that write this way: their names fit `--preset` too.
     pub programs: Vec<String>,
     pub about: String,
     pub origin: Origin,
@@ -62,7 +64,7 @@ pub struct Format {
 }
 
 impl Format {
-    /// Формат, найденный в самом файле.
+    /// A format found in the file itself.
     fn found(name: &str, rule: Rule) -> Arc<Format> {
         Arc::new(Format {
             name: name.into(),
@@ -90,6 +92,11 @@ impl Format {
         clock.follow(self.time.as_ref());
         match &self.rule {
             Rule::Line(rule) => rule.parse(line, clock),
+            Rule::Message(rule) => {
+                let mut record = rule.0.parse(line, clock)?;
+                rule.1.complete(line, &mut record, keys, clock);
+                Some(record)
+            }
             Rule::Lines(rule) => rule.parse(line, clock),
             Rule::Json(rule) => rule.parse(line, keys, clock),
             Rule::Pairs(dictionary) => pairs::parse(line, dictionary, clock),
@@ -98,15 +105,17 @@ impl Format {
         }
     }
 
-    /// Поля, которые программа называет по-своему.
+    /// Fields the program calls its own way.
     fn fields(&self, record: &Record, need: &Need, clock: &mut Clock, each: &mut Each) {
         let line = record.inner;
         match &self.rule {
             Rule::Line(rule) => rule.fields(line, record.wide, need, clock, each),
-            Rule::Lines(rule) => rule.fields(line, need, clock, each),
-            Rule::Json(_) => {
-                json::fields(line, each);
+            Rule::Message(rule) => {
+                rule.0.fields(line, record.wide, need, clock, each);
+                guess::inner_fields(line, each);
             }
+            Rule::Lines(rule) => rule.fields(line, need, clock, each),
+            Rule::Json(rule) => rule.fields(line, each),
             Rule::Pairs(_) => pairs::fields(line, each),
             Rule::Table(rule) => rule.fields(line, need, each),
             Rule::Text(rule) => rule.fields(record, clock, each),
@@ -114,19 +123,19 @@ impl Format {
     }
 }
 
-/// Поля, которые есть у записей любого формата.
+/// Fields that records of any format have.
 pub const COMMON: [&str; 11] = [
     "client", "method", "url", "query", "status", "host", "agent", "referer", "level", "source",
     "message",
 ];
 
-/// Тело запроса, как бы его ни назвали: `$request_body`, `requestBody`, `body`.
+/// The request body, whatever it is called: `$request_body`, `requestBody`, `body`.
 pub fn is_body(name: &str) -> bool {
     let name = name.as_bytes();
     name.len() >= 4 && name[name.len() - 4..].eq_ignore_ascii_case(b"body")
 }
 
-/// Пары `a=1&b=2` из адреса или тела, раскодированные. `want`: нужна только эта.
+/// Pairs `a=1&b=2` from an address or a body, decoded. `want`: only this one is needed.
 pub fn form(text: &[u8], want: Option<&str>, each: &mut Each) {
     let decode = |value: &[u8]| {
         let spaced: Vec<u8> = value
@@ -139,7 +148,7 @@ pub fn form(text: &[u8], want: Option<&str>, each: &mut Each) {
     };
     for pair in text.split(|c| *c == b'&') {
         let (name, value) = pair.split_at(memchr::memchr(b'=', pair).unwrap_or(pair.len()));
-        // двоичное тело и XML тоже содержат `=`, но имён в них нет
+        // a binary body and XML also contain `=`, but they have no names
         if name.is_empty() || name.len() > 200 || name.iter().any(|c| *c <= b' ' || *c == b'<') {
             continue;
         }
@@ -155,7 +164,7 @@ pub fn form(text: &[u8], want: Option<&str>, each: &mut Each) {
     }
 }
 
-/// Поля тела: JSON или пары формы.
+/// Fields of a body: JSON or pairs of a form.
 pub fn body(text: &[u8], want: Option<&str>, each: &mut Each) {
     let text = text.trim_ascii_start();
     if text.starts_with(b"{") {
@@ -169,7 +178,7 @@ pub fn body(text: &[u8], want: Option<&str>, each: &mut Each) {
     }
 }
 
-/// Путь без запроса: `/a?b` и `/a?c` это одна страница.
+/// The path without the query: `/a?b` and `/a?c` are one page.
 pub fn split_target<'a>(target: &'a Text) -> (&'a [u8], &'a [u8]) {
     match memchr::memchr2(b'?', b'#', target) {
         Some(at) => (&target[..at], &target[at + 1..]),
@@ -177,29 +186,30 @@ pub fn split_target<'a>(target: &'a Text) -> (&'a [u8], &'a [u8]) {
     }
 }
 
-/// Что получилось из строки. Живёт одно значение на поток, поэтому запись не в куче.
+/// What a line turned into. One value lives per thread, so the record is not in the heap.
 #[allow(clippy::large_enum_variant)]
 pub enum Parsed<'a> {
     Record(Record<'a>),
-    /// Заголовок таблицы, комментарий W3C, пустая строка: не запись и не ошибка.
+    /// A table header, a W3C comment, an empty line: neither a record nor an error.
     Service,
     Unknown,
 }
 
-/// Как читать конкретный файл: обёртки снаружи внутрь, затем форматы по порядку.
+/// How to read a particular file: envelopes from the outside in, then formats in order.
 #[derive(Default)]
 pub struct Reader {
     pub wraps: Vec<Wrap>,
     pub formats: Vec<Arc<Format>>,
-    /// Убирать цветовые коды терминала.
+    /// Remove the colour codes of a terminal.
     ansi: bool,
-    /// Имя сервера, с которого начинаются адреса почти всех запросов: в списке оно только мешает.
+    /// The name of the server the addresses of almost all requests begin with: in a list it is only in the way.
     site: Option<Vec<u8>>,
-    /// Номер формата для сообщений сценария запуска, `WARNING: ...`: они бывают только до первой записи со временем.
+    /// The number of the format for messages of a start script, `WARNING: ...`: they occur only before the first
+    /// record with a time.
     pub starting: Option<u8>,
 }
 
-/// Рабочая память одного потока.
+/// Working memory of one thread.
 #[derive(Default)]
 pub struct Scratch {
     unwrapped: [Vec<u8>; 4],
@@ -207,8 +217,8 @@ pub struct Scratch {
 }
 
 impl Reader {
-    /// Все поля записи с именами: общие для любого формата, свои поля формата, `arg.ИМЯ` из адреса и `body.ИМЯ` из тела запроса.
-    /// `want`: нужно только одно из них.
+    /// All fields of a record with their names: those common to any format, the format's own fields, `arg.NAME` from
+    /// the address and `body.NAME` from the request body. `want`: only one of them is needed.
     pub fn fields(&self, record: &Record, want: Option<&str>, clock: &mut Clock, each: &mut Each) {
         let number = match want {
             Some(want) if want.eq_ignore_ascii_case("size") && record.size != NO_SIZE => {
@@ -221,7 +231,7 @@ impl Reader {
             }
             _ => return self.texts(record, want, clock, each),
         };
-        // в журнале это поле обычно зовётся иначе (`$request_time`); если так же, то показывается, как написано
+        // in the log this field usually has another name (`$request_time`); if it is the same, it is shown as written
         let mut found = false;
         self.texts(record, want, clock, &mut |name, value| {
             found = true;
@@ -267,7 +277,7 @@ impl Reader {
                 each(name, value);
             }
         }
-        // часть имени после `arg.` или `body.`; `None`: эти поля не нужны
+        // the part of a name after `arg.` or `body.`; `None`: these fields are not needed
         let inside = |prefix: &str| match want {
             None => Some(None),
             Some(want) => want.strip_prefix(prefix).map(Some),
@@ -288,7 +298,7 @@ impl Reader {
         clock.follow(format.time.as_ref());
         let need = |name: &str| wanted(name) || body_want.is_some() && is_body(name);
         format.fields(record, &need, clock, &mut |name, value| {
-            // своё поле с тем же именем повторять не нужно, только если и значение то же
+            // an own field with the same name need not be repeated, but only if the value is the same too
             if wanted(name) && known(name).is_none_or(|v| !v.eq_ignore_ascii_case(value)) {
                 each(name, value);
             }
@@ -300,7 +310,7 @@ impl Reader {
         });
     }
 
-    /// То, что написано на обёртках.
+    /// What is written on the envelopes.
     fn outer_fields(
         &self,
         record: &Record,
@@ -330,7 +340,7 @@ impl Reader {
         }
     }
 
-    /// Почему строка не подошла шаблону.
+    /// Why the line did not fit the template.
     pub fn explain(&self, line: &[u8], clock: &mut Clock) -> Option<String> {
         let (format, template) = self.formats.iter().find_map(|f| {
             if let Rule::Line(t) = &f.rule {
@@ -347,10 +357,11 @@ impl Reader {
         }
     }
 
-    /// Есть ли у формата такое поле: только там, где поля перечислены заранее.
+    /// Whether the format has such a field: only where the fields are listed beforehand.
     pub fn has(&self, name: &str) -> bool {
         self.formats.iter().any(|f| match &f.rule {
             Rule::Line(rule) => rule.has(name),
+            Rule::Message(rule) => rule.0.has(name),
             Rule::Table(rule) => rule.has(name),
             _ => false,
         })
@@ -362,7 +373,7 @@ impl Reader {
         scratch: &'a mut Scratch,
         clock: &mut Clock,
     ) -> Parsed<'a> {
-        // copytruncate оставляет в начале файла дыру из нулей
+        // copytruncate leaves a hole of zeros at the beginning of the file
         let line = &line[line.iter().take_while(|&&c| c == 0).count()..];
         if line.iter().all(|c| c.is_ascii_whitespace())
             || matches!(self.formats.first().map(|f| &f.rule), Some(Rule::Table(table)) if table.is_service(line))
@@ -436,7 +447,7 @@ impl Reader {
         Parsed::Unknown
     }
 
-    /// Для шапки: «nginx combined · docker».
+    /// For the header: "nginx combined · docker".
     pub fn name(&self) -> String {
         let mut names: Vec<&str> = Vec::new();
         for format in &self.formats {
@@ -466,17 +477,18 @@ impl Reader {
         })
     }
 
-    /// Незаконченный кусок записи: продолжение в следующей строке файла.
+    /// An unfinished piece of a record: it continues in the next line of the file.
     fn is_partial(&self, line: &[u8]) -> bool {
         self.wraps.first().is_some_and(|wrap| wrap.is_partial(line))
     }
 
-    /// Бывают ли в этом журнале записи из нескольких строк файла, которые разбираются только целиком.
+    /// Whether this log has records of several lines of the file that are parsed only as a whole.
     pub fn is_long(&self) -> bool {
         self.lines().is_some() || self.wraps.first().is_some_and(|w| w.cuts())
     }
 
-    /// Проходит ли между этими строками граница записей. Больше нигде начало и конец записи не определяются.
+    /// Whether a border of records passes between these lines. The beginning and the end of a record are determined
+    /// nowhere else.
     pub fn is_border(&self, previous: &[u8], line: &[u8], clock: &mut Clock) -> bool {
         !self.is_partial(previous)
             && self
@@ -484,12 +496,12 @@ impl Reader {
                 .is_none_or(|lines| lines.starts(previous, line, clock))
     }
 
-    /// После этой строки запись ещё может продолжиться.
+    /// After this line the record may still go on.
     pub fn is_open(&self, line: &[u8]) -> bool {
         self.is_partial(line) || self.lines().is_some()
     }
 
-    /// Где кончается запись, которая начинается в `from`, без пустых строк в конце, и где начинается следующая.
+    /// Where the record that begins at `from` ends, without empty lines at the end, and where the next one begins.
     pub fn whole(&self, data: &[u8], from: usize, clock: &mut Clock) -> (usize, usize) {
         let (mut line, mut next) = line_at(data, from);
         let mut end = from + line.len();
@@ -506,7 +518,7 @@ impl Reader {
         (end, next)
     }
 
-    /// Запись, как её видит разбор: куски, на которые её разрезал Docker, склеены.
+    /// A record as the parser sees it: the pieces Docker cut it into are joined.
     pub fn logical<'a>(&self, raw: &'a [u8]) -> Text<'a> {
         let raw = raw.strip_prefix(b"\xef\xbb\xbf").unwrap_or(raw);
         let first = &raw[..memchr::memchr(b'\n', raw).unwrap_or(raw.len())];
@@ -521,14 +533,14 @@ impl Reader {
     }
 }
 
-/// Строка без перевода и начало следующей.
+/// The line without its line feed and the beginning of the next one.
 pub fn line_at(data: &[u8], at: usize) -> (&[u8], usize) {
     let end = memchr::memchr(b'\n', &data[at..]).map_or(data.len(), |len| at + len);
     let line = &data[at..end];
     (line.strip_suffix(b"\r").unwrap_or(line), end + 1)
 }
 
-/// Так серверы пишут, что значения нет.
+/// This is how servers write that there is no value.
 pub fn is_none(value: &[u8]) -> bool {
     value.is_empty() || value == b"-"
 }
@@ -550,7 +562,7 @@ pub fn percent_decode(value: &[u8], out: &mut Vec<u8>) {
     }
 }
 
-/// Обратное преобразование того, что серверы экранируют: `\xNN`, `\uNNNN`, `\"`, `\\`, `\n`.
+/// The reverse of what servers escape: `\xNN`, `\uNNNN`, `\"`, `\\`, `\n`.
 pub fn unescape(value: &[u8]) -> Text<'_> {
     let Some(first) = memchr::memchr(b'\\', value) else {
         return Cow::Borrowed(value);

@@ -1,4 +1,4 @@
-//! Сценарии: файл прочитан, разобран и показан. Проверяется то, что видит человек.
+//! Scenarios: a file is read, parsed and shown. What a person sees is checked.
 
 mod common;
 
@@ -16,7 +16,7 @@ use logutil::text::number;
 use ratatui::buffer::Buffer;
 use ratatui::layout::Rect;
 
-/// Каждый журнал на каждой вкладке и в каждом размере рисуется, вкладка видна, числа в шапке верны.
+/// Every log is drawn on every tab and in every size, the tab is visible, the numbers in the header are right.
 #[test]
 fn every_file_on_every_tab() {
     for entry in manifest() {
@@ -70,7 +70,7 @@ fn overview_shows_the_true_top() {
         .into_iter()
         .take(3)
         {
-            // к плану добавлен запрос TLS в открытый порт, адреса у него нет
+            // a TLS request to an open port is added to the plan, it has no address
             let row = |l: &str| {
                 l.split('│').any(|part| {
                     part.split_whitespace()
@@ -87,7 +87,7 @@ fn overview_shows_the_true_top() {
     }
     screen.has("LIVE");
     screen.has("nginx.combined.log");
-    // --top действует и на экране
+    // --top works on the screen too
     let mut screen = Screen::ready(Settings {
         top: Some(3),
         ..settings(&log("nginx.combined.log"))
@@ -104,7 +104,8 @@ fn search_takes_every_letter_and_finds_what_grep_finds() {
     screen.keys("2 /");
     for word in ["qtdT", "Googlebot", "union", "чай", "q", "нет такого"] {
         screen.write(word);
-        // на экране адрес раскодирован, в файле он в процентах: ищется то, что видно
+        // on the screen the address is decoded, in the file it is in per cent signs: what is visible is what is
+        // looked for
         let percent: String = word
             .to_lowercase()
             .bytes()
@@ -129,7 +130,7 @@ fn search_takes_every_letter_and_finds_what_grep_finds() {
     }
     let all = screen.store().data.len() as usize;
     assert_eq!(screen.rows().len(), all);
-    // Enter отпускает поле, буквы снова команды; Esc очищает поиск
+    // Enter leaves the field, letters are commands again; Esc clears the search
     screen.write("union").keys("Enter ? Esc");
     screen.has("/union");
     let (x, y) = find(&screen.buffer, "UNION")
@@ -165,7 +166,7 @@ fn copy_takes_exactly_the_selected_line() {
     screen.has("Cannot copy: no display");
 }
 
-/// Фильтр действует на все вкладки, и числа совпадают с подсчётом по записям.
+/// The filter works on all tabs, and the numbers match a count over the records.
 #[test]
 fn filter_changes_every_tab() {
     let mut screen = Screen::whole(&log("traefik.json.log"));
@@ -201,7 +202,7 @@ fn filter_changes_every_tab() {
     screen.has(&logutil::text::duration(slow));
     screen.keys("2");
     assert_eq!(screen.rows().len(), rows.len());
-    // второе условие сужает первое, Esc снимает их по одному
+    // the second condition narrows the first one, Esc removes them one by one
     screen.keys("1 Right f");
     assert_eq!(screen.app.filter.len(), 2);
     screen.keys("Esc");
@@ -211,7 +212,7 @@ fn filter_changes_every_tab() {
     assert_eq!(screen.app.stats().requests, screen.all().requests);
 }
 
-/// Запрос к записям даёт то же, что простой перебор.
+/// A query to the records gives the same as simply going through them.
 #[test]
 fn queries_match_brute_force() {
     let screen = Screen::whole(&log("caddy.json.log"));
@@ -305,11 +306,11 @@ fn details_show_every_field_and_go_deeper() {
     ] {
         screen.has(what);
     }
-    // следующая запись, не закрывая окна
+    // the next record, without closing the window
     let title = screen.line("Request ");
     screen.keys("Right");
     assert_ne!(screen.line("Request "), title);
-    // Enter на клиенте открывает клиента, оттуда ещё глубже; Esc возвращает по шагу
+    // Enter on a client opens the client, and further from there; Esc goes back step by step
     screen.keys("Home Down Enter");
     screen.has("client 10.77.");
     screen.has("sent");
@@ -361,7 +362,7 @@ fn mouse_works_everywhere() {
         .mouse(mouse(MouseEventKind::Down(MouseButton::Right), 1, 1));
     screen.settle();
     screen.hasnt("status 404");
-    // щелчок внутри подробностей их не закрывает
+    // a click inside the details does not close them
     screen.click(at).click(at);
     screen.has("status 404");
     for y in 2..36 {
@@ -370,7 +371,7 @@ fn mouse_works_everywhere() {
     }
     screen.keys("Esc");
     screen.hasnt("status 404");
-    // колесо двигает тот список, над которым мышь, и щелчок после прокрутки попадает в видимую строку
+    // the wheel moves the list under the mouse, and a click after scrolling gets into the visible line
     screen.keys("2");
     for _ in 0..30 {
         screen.app.mouse(mouse(MouseEventKind::ScrollDown, 20, 20));
@@ -387,7 +388,7 @@ fn mouse_works_everywhere() {
     );
 }
 
-/// Стрелки обходят все панели каждой вкладки в обе стороны при любой ширине, и каждое нажатие что-то меняет.
+/// Arrows go through all panels of every tab in both directions at any width, and every key changes something.
 #[test]
 fn arrows_reach_every_panel() {
     let vhost = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/console/vhost.log");
@@ -451,7 +452,7 @@ fn arrows_reach_every_panel() {
     }
 }
 
-/// График занимает всю свою ширину, сколько бы столбиков ни получилось.
+/// The chart takes its whole width, however many bars there are.
 #[test]
 fn chart_fills_its_width() {
     let dir = temp();
@@ -478,7 +479,8 @@ fn chart_fills_its_width() {
     }
 }
 
-/// Экран работает в окне любого размера: выбранная строка видна, пока есть место хотя бы под рамку и одну строку.
+/// The screen works in a window of any size: the chosen line is visible while there is space at least for a frame and
+/// one line.
 #[test]
 fn any_size() {
     let mut screen = Screen::whole(
@@ -500,7 +502,7 @@ fn any_size() {
         {
             screen.buffer = Buffer::empty(Rect::new(0, 0, width, height));
             screen.draw();
-            // набранное в поле ничего не находит, а у вкладки атак в этом журнале может не быть строк
+            // what is typed in the field finds nothing, and the tab of attacks may have no lines in this log
             if width >= 20
                 && height >= 5
                 && !state.contains(['F', '/'])
@@ -517,7 +519,7 @@ fn any_size() {
     }
 }
 
-/// Чего в журнале нет, то названо, а не показано нулём.
+/// What the log does not have is named, not shown as zero.
 #[test]
 fn missing_data_is_named() {
     let mut screen = Screen::whole(&log("nginx.combined.log"));
@@ -550,7 +552,7 @@ fn application_log_has_its_own_words() {
     }
 }
 
-/// На тепловой карте и графике видны даже одиночные записи, недели считаются по ISO.
+/// Even single records are visible in the heatmap and the chart, weeks are counted by ISO.
 #[test]
 fn time_is_shown_truly() {
     let dir = temp();
@@ -576,7 +578,7 @@ fn time_is_shown_truly() {
     ] {
         screen.has(what);
     }
-    // сразу выбран последний час с записями: 4 января, 10 часов
+    // the last hour with records is chosen at once: 4 January, 10 o'clock
     screen.has("2027-01-04 Mon 10:00–11:00   1 record, 0 errors, 5 B");
     screen.keys("Left");
     screen.has("2027-01-04 Mon 09:00–10:00   0 records, 0 errors");
@@ -588,7 +590,7 @@ fn time_is_shown_truly() {
     screen.has("over 3 d 10 h");
     screen.has("max 3,000, min 0");
     screen.keys("7");
-    // 3002 записи за 3 дня и 10 часов, а не «в секунду последней»
+    // 3002 records in 3 days and 10 hours, not "per second of the last one"
     screen.has("0.01/s");
 }
 
@@ -610,7 +612,7 @@ fn security_explains_itself() {
     screen.keys("Esc / 7 7 Enter y");
     let copied = screen.copied();
     assert!(copied.starts_with("10.77."), "{copied}");
-    // исходная строка, а не то, что поместилось
+    // the original line, not what fitted
     screen.keys("Right y");
     let copied = screen.copied();
     assert!(
@@ -621,7 +623,7 @@ fn security_explains_itself() {
     );
 }
 
-/// Странные файлы: сколько запросов и непонятых строк, и что в них главное.
+/// Strange files: how many requests and unrecognised lines, and what matters in them.
 #[test]
 fn hostile_files() {
     let check = |name: &str, requests: u64, unparsed: Option<u64>| {
@@ -651,7 +653,7 @@ fn hostile_files() {
     let mut raw = check("nginx-raw-bytes.log", 27, Some(0));
     assert_eq!(raw.all().errors(), bad.all().errors());
     raw.keys("3");
-    // IPv4 внутри IPv6 это тот же клиент
+    // IPv4 inside IPv6 is the same client
     raw.has("2001:db8:85a3::8a2e:370:7334");
     raw.has(" 192.0.2.128 ");
     check("empty.log", 0, Some(0));
@@ -694,7 +696,7 @@ fn hostile_files() {
         .map(|i| zones.store().data.row(i).time / 60_000 % 1440)
         .collect();
     assert!(hours.len() >= 6, "{hours:?}");
-    // год берётся по времени изменения файла: декабрь остаётся в прошлом году
+    // the year is taken from the modification time of the file: December stays in the previous year
     let dir = temp();
     let path = dir.path().join("year.log");
     std::fs::write(&path, "Dec 31 23:59:58 web01 app: one\nDec 31 23:59:59 web01 app: two\nJan  1 00:00:00 web01 app: three\nJan  1 00:00:02 web01 app: four\n").unwrap();
@@ -718,7 +720,7 @@ fn hostile_files() {
     assert!((0..glued.store().data.len()).any(|i| glued.store().data.row(i).len > 40_000));
     let weird = Screen::whole(&log("hostile/weird-json.log"));
     let data = &weird.store().data;
-    // пять строк, которые не объекты, остаются продолжением сообщения перед ними, ни один байт не теряется
+    // five lines that are not objects stay a continuation of the message before them, not a single byte is lost
     assert_eq!((data.len(), weird.all().unparsed), (9, 0));
     let covered: usize = (0..9).map(|i| data.row(i).len as usize + 1).sum();
     assert_eq!(
@@ -739,7 +741,8 @@ fn hostile_files() {
     assert!((0..garbage.store().data.len()).all(|i| garbage.store().data.row(i).time == NO_TIME));
 }
 
-/// Свой формат из `.logutil.toml` узнаётся сам, без параметров: именами nginx, Apache и короткими.
+/// An own format from `.logutil.toml` is recognised by itself, without options: with names of nginx, of Apache and
+/// short ones.
 #[test]
 fn own_formats() {
     let dir = temp();
@@ -797,7 +800,7 @@ fn own_formats() {
     }
 }
 
-/// Обычная нагрузка не выглядит атакой, подбор пароля выглядит.
+/// An ordinary load does not look like an attack, password guessing does.
 #[test]
 fn ordinary_traffic_is_not_alarming() {
     let dir = temp();
@@ -862,7 +865,7 @@ fn ordinary_traffic_is_not_alarming() {
     );
 }
 
-/// Сообщению достаётся ширина: убираются столбцы, без которых можно обойтись.
+/// The message gets the width: columns one can do without are removed.
 #[test]
 fn messages_can_be_told_apart() {
     let dir = temp();
@@ -884,10 +887,11 @@ fn messages_can_be_told_apart() {
     }
 }
 
-/// Языки: поиск, фильтр, обрезка столбцов и подсветка, каждый как есть и в процентах внутри адреса.
+/// Languages: search, filter, cutting of columns and highlighting, each as it is and in per cent signs inside an
+/// address.
 #[test]
 fn every_language() {
-    // слово в журнале и как его ищут; регистр не важен там, где у знаков он есть
+    // a word in the log and how it is looked for; the case does not matter where characters have one
     let words = [
         ("ΟΔΟΣ", "οδοσ"),
         ("λόγος", "ΛΌΓΟΣ"),
@@ -930,7 +934,7 @@ fn every_language() {
                 "192.0.2.{client} - - [31/Dec/2026:10:00:0{client} +0000] \"GET {url} HTTP/1.1\" 200 5 \"-\" \"ua\"\n"
             )
         };
-        // длинный адрес из этого же слова: его приходится обрезать
+        // a long address of the same word: it has to be cut
         let long = format!("/long/{}", word.repeat(60));
         let text: String = urls
             .iter()
@@ -948,7 +952,7 @@ fn every_language() {
             "{word} by {needle}\n{}",
             screen.text()
         );
-        // найденное выделено хотя бы в трёх коротких адресах
+        // the match is highlighted in at least three short addresses
         let marked = |screen: &Screen, y: u16| {
             (0..screen.buffer.area.width)
                 .filter(|x| screen.buffer[(*x, y)].bg != screen.buffer[(1, y)].bg)
@@ -967,7 +971,7 @@ fn every_language() {
             .collect();
         assert!(rows.len() >= 3, "{word}: {rows:?}\n{}", screen.text());
         screen.keys("Enter Esc");
-        // правая рамка стоит на своём месте, что бы ни было в строке
+        // the right frame stands at its place, whatever is in the line
         for width in [60, 77, 120, 141] {
             screen.size(width, 30);
             for y in 3..27 {
@@ -984,7 +988,7 @@ fn every_language() {
             .keys("F")
             .write(&format!("url contains {needle}"))
             .keys("Enter");
-        // четвёртый адрес содержит слово в параметрах, это отдельное поле
+        // the fourth address has the word in its parameters, this is a separate field
         assert_eq!(screen.app.stats().requests, 3, "{word}");
         screen
             .keys("Esc F")
@@ -994,12 +998,12 @@ fn every_language() {
     }
 }
 
-/// Набираемый фильтр и ответ на него видны и там, где для строки сведений нет места.
+/// The filter being typed and the answer to it are visible also where there is no space for the line of details.
 #[test]
 fn typing_is_seen_on_a_low_screen() {
     let mut screen = Screen::whole(&log("nginx.combined.log"));
     for (width, height) in [(24, 6), (30, 8), (100, 8), (100, 5)] {
-        // ответ на прошлую клавишу набору не мешает
+        // the answer to the previous key does not hinder the typing
         screen.size(width, height).keys("y F").write("status !=");
         screen.has("status !=");
         screen.keys("Enter");
@@ -1012,7 +1016,7 @@ fn typing_is_seen_on_a_low_screen() {
     }
 }
 
-/// В окне форматов нет одинаковых ответов.
+/// The window of formats has no equal answers.
 #[test]
 fn equal_formats_are_listed_once() {
     let mut screen = Screen::whole(&log("nginx.combined.log"));

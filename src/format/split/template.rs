@@ -1,4 +1,4 @@
-//! Строка по образцу: поля и тексты между ними, `$remote_addr - [$time_local] "$request"`.
+//! A line by a pattern: fields and the texts between them, `$remote_addr - [$time_local] "$request"`.
 
 use super::words;
 use crate::format::meaning::{
@@ -10,7 +10,7 @@ use memchr::memmem::{self, Finder};
 use std::borrow::Cow;
 
 enum Step {
-    /// Текст формата как есть, см. `literal`.
+    /// The text of the format as it is, see `literal`.
     Text(Vec<u8>),
     Field(Field),
 }
@@ -18,11 +18,11 @@ enum Step {
 struct Field {
     role: Role,
     unit: Unit,
-    /// Как поле называет пользователь, см. `plain`.
+    /// What the user calls the field, see `plain`.
     name: String,
-    /// В записи для этого значения места нет: оно доступно только по имени.
+    /// A record has no place for this value: it is available only by name.
     extra: bool,
-    /// Значений может быть несколько, через запятую или двоеточие с пробелом.
+    /// There may be several values, separated by a comma or a colon with a space.
     list: bool,
     only: Only,
     end: End,
@@ -31,26 +31,27 @@ struct Field {
 enum End {
     Line,
     Byte(u8),
-    /// Статус вплотную к следующему полю.
+    /// A status with the next field right after it.
     Digits(usize),
     Text(Vec<u8>),
-    /// Поле в кавычках; хранится всё, что стоит после закрывающей кавычки до следующего поля.
+    /// A field in quotes; everything between the closing quote and the next field is kept here.
     Quote(Vec<u8>),
 }
 
 pub struct Template {
-    /// Текст, с которого начинается строка.
+    /// The text a line begins with.
     pub lead: Finder<'static>,
     steps: Vec<Step>,
-    /// После этого шага недостающий или лишний хвост строке не мешает.
+    /// After this step a missing or an extra tail does not hinder the line.
     required: usize,
     has_request: bool,
     has_method: bool,
-    /// Формат из настроек сервера или от человека: смысл каждого поля известен. У готового он только предположение.
+    /// A format from server settings or from a person: the meaning of each field is known. In a ready format it is
+    /// only a guess.
     given: bool,
 }
 
-/// Поле в тексте формата.
+/// A field in the text of a format.
 struct Name<'t> {
     name: &'t str,
     role: Role,
@@ -58,13 +59,13 @@ struct Name<'t> {
     only: Only,
 }
 
-/// Чем может быть значение своего поля.
+/// What the value of an own field may be.
 #[derive(Clone, Copy, PartialEq)]
 enum Only {
     Any,
-    /// `${name:number}`: цифры или прочерк.
+    /// `${name:number}`: digits or a dash.
     Number,
-    /// `${name:word}`: буквы и пробелы.
+    /// `${name:word}`: letters and spaces.
     Word,
 }
 
@@ -73,7 +74,7 @@ enum Token<'t> {
     Field(Name<'t>),
 }
 
-/// Имя для того, что стоит в строке после последнего поля формата.
+/// The name for what stands in the line after the last field of the format.
 const REST: &str = "rest";
 const PROTOCOL: &str = "protocol";
 
@@ -152,14 +153,15 @@ impl Template {
                         Some(Token::Field(..)) => End::Byte(b'/'),
                         None => End::Line,
                     };
-                    // `escape=json`: поле названо ключом, под которым оно стоит в журнале
+                    // `escape=json`: the field is called by the key it stands under in the log
                     let mut own = json
                         .then(|| key_before(text))
                         .flatten()
                         .map_or_else(|| plain(name), String::from);
                     let extra = own != "_" && (*role == Role::Own || roles.contains(role));
                     roles.push(*role);
-                    // имя уже занято (`$request_time` второй раз): берётся подпись перед полем (`rt=`) или полное имя переменной
+                    // the name is taken already (`$request_time` for the second time): the label before the field
+                    // (`rt=`) or the full name of the variable is used
                     if extra && used.contains(&own) {
                         let label = text
                             .trim_end_matches(['=', ':', '"', ' '])
@@ -174,7 +176,7 @@ impl Template {
                             .find(|n| !n.is_empty() && !used.contains(n))
                             .unwrap_or(own);
                     } else if *role == Role::Client && own == "client" {
-                        // под этим именем показывается один адрес, а здесь может быть список или порт
+                        // one address is shown under this name, and here may be a list or a port
                         own = "client_address".into();
                     }
                     used.push(own.clone());
@@ -224,7 +226,7 @@ impl Template {
         self.named().any(|f| f.role == role)
     }
 
-    /// Сколько в формате постоянного текста.
+    /// How much constant text the format has.
     pub fn fixed(&self) -> usize {
         self.steps
             .iter()
@@ -244,7 +246,8 @@ impl Template {
         self.finish(record, line, clock)
     }
 
-    /// Дополняет запись значениями строки. Не подошедшая строка может оставить в ней те, что стоят до расхождения.
+    /// Adds the values of the line to the record. A line that did not fit may leave there those that stand before the
+    /// mismatch.
     pub fn fill<'a>(
         &self,
         line: &'a [u8],
@@ -260,16 +263,17 @@ impl Template {
         })
     }
 
-    /// Похожа ли строка на этот формат. Значения не читаются: граница записей ищется у каждой строки файла.
+    /// Whether the line looks like this format. Values are not read: the border of records is looked for at every
+    /// line of the file.
     pub fn fits(&self, line: &[u8], clock: &mut Clock) -> bool {
-        // слово на месте уровня должно быть уровнем: иначе это любой текст с двоеточием
+        // a word at the place of the level must be a level: otherwise it is any text with a colon
         let mut fits = |wide| {
             self.split(line, clock, wide, |field, value, _, _| {
                 field.role != Role::Level || meaning::level(value).is_some()
             })
             .is_some()
         };
-        // с отступом стоят продолжения
+        // continuations have an indent
         let start = if self.lead.needle().is_empty() {
             !line.starts_with(b" ")
         } else {
@@ -278,8 +282,8 @@ impl Template {
         start && (fits(true) || doubled(line) && fits(false))
     }
 
-    /// Ответ: совпала ли строка до последнего знака и как читались промежутки: два пробела подряд это или выравнивание
-    /// столбцов, или пустое поле между ними.
+    /// Returns whether the line matched to the last character and how the gaps were read: two spaces in a row are
+    /// either aligned columns or an empty field between them.
     #[inline]
     fn read<'a>(
         &self,
@@ -289,15 +293,21 @@ impl Template {
         record: &mut Record<'a>,
     ) -> Option<(bool, bool)> {
         self.split(line, clock, wide, |field, value, time, clock| {
-            take(record, field, value, time, clock)
+            // a word at the place of the level in a ready format: this is a line of another program
+            let alien = !self.given
+                && field.role == Role::Level
+                && !is_none(value)
+                && meaning::level(value).is_none();
+            !alien && take(record, field, value, time, clock)
         })
         .map(|(exact, _)| (exact, wide))
     }
 
-    /// Поля, которых нет в записи или которые вошли в неё не целиком. Дальше последнего нужного строка не читается.
+    /// Fields that the record does not have or that went into it only in part. The line is not read past the last one
+    /// needed.
     pub fn fields(&self, line: &[u8], wide: bool, need: &Need, clock: &mut Clock, each: &mut Each) {
         let wanted = |f: &Field| need(&f.name) || f.role == Role::Request && need(PROTOCOL);
-        // хвост нужен и тогда, когда спрошено имя, которого в формате нет: `field 7`
+        // the tail is needed also when a name was asked for that the format does not have: `field 7`
         let rest = need(REST) || !self.given && !self.named().any(wanted);
         let mut left = self.named().filter(|f| wanted(f)).count() + rest as usize;
         if left == 0 {
@@ -329,13 +339,13 @@ impl Template {
         }
     }
 
-    /// Значения не похожи на то, чем их называет готовый формат: столбцы в этом журнале другие.
+    /// The values do not look like what the ready format calls them: this log has other columns.
     pub fn is_doubtful(&self, sample: &[Vec<u8>], clock: &mut Clock) -> bool {
         if self.given {
             return false;
         }
         let (mut read, mut doubts) = (0, 0);
-        // `%D` в конце строки: целое без подписи, им мог бы быть и порт, и номер соединения
+        // `%D` at the end of a line: a whole number without a label could also be a port or a connection number
         let (mut last, mut zero) = (Vec::new(), false);
         for line in sample {
             let Some(record) = self.parse(line, clock) else {
@@ -350,22 +360,23 @@ impl Template {
                     (Role::Duration, End::Line) if field.unit == Unit::Micros => {
                         last.extend(meaning::number(value))
                     }
-                    // Apache пишет пустой ответ как `-`, а ноль пишет nginx, у которого микросекунд нет
+                    // Apache writes an empty response as `-`, and a zero is written by nginx, which has no
+                    // microseconds
                     (Role::Size, _) => zero |= value == b"0",
                     _ => {}
                 }
                 true
             });
             read += 1;
-            // у формата, прочитанного не до конца, есть более короткий и верный
+            // a format that was not read to the end has a shorter and correct one
             doubts += (doubt || passed < self.named().count()) as usize;
         }
-        // порт всегда один, номер соединения только растёт
+        // a port is always the same, a connection number only grows
         let counts = last.len() > 9 && last.is_sorted();
         doubts * 2 > read || !last.is_empty() && (zero || counts)
     }
 
-    /// Тексты формата и значения полей по порядку: вместе с хвостом это вся строка.
+    /// The texts of the format and the values of the fields in order: together with the tail this is the whole line.
     pub fn pieces<'a>(
         &self,
         line: &'a [u8],
@@ -380,7 +391,7 @@ impl Template {
         Some((values, &line[end..]))
     }
 
-    /// Где и почему строка не подошла; `None`: подошла.
+    /// Where and why the line did not fit; `None`: it did.
     pub fn explain(&self, line: &[u8], clock: &mut Clock) -> Option<String> {
         if self.parse(line, clock).is_some() {
             return None;
@@ -440,8 +451,9 @@ impl Template {
         })
     }
 
-    /// Проходит строку по шагам. `each` получает поле, его текст как есть и время, если часы уже прочитали его;
-    /// `false` от него прекращает разбор. Ответ: совпала ли строка до последнего знака и докуда она прочитана.
+    /// Goes along the line by steps. `each` gets a field, its text as it is and the time if the clock has read it
+    /// already; `false` from it stops the parsing. Returns whether the line matched to the last character and how far
+    /// it was read.
     #[inline(always)]
     fn split<'a>(
         &self,
@@ -452,7 +464,7 @@ impl Template {
     ) -> Option<(bool, usize)> {
         let mut exact = true;
         let mut at = 0;
-        // длина текста, который уже найден, когда искался конец поля перед ним
+        // the length of the text already found while looking for the end of the field before it
         let mut found_text = None;
         for (index, step) in self.steps.iter().enumerate() {
             let done = index >= self.required;
@@ -462,12 +474,12 @@ impl Template {
                     .or_else(|| literal(&line[at..], text, wide))
                 {
                     Some(len) => at += len,
-                    // строка кончилась раньше формата, но не разошлась с ним
+                    // the line ended before the format but did not differ from it
                     None if done && text.starts_with(line[at..].trim_ascii_end()) => {
                         exact = false;
                         break;
                     }
-                    // строка оборвана ровно перед закрывающим текстом
+                    // the line is broken off right before the closing text
                     None if index + 1 == self.required && at == line.len() => break,
                     None => return None,
                 },
@@ -476,7 +488,7 @@ impl Template {
                         role, list, end, ..
                     } = field;
                     let rest = &line[at..];
-                    // пробелы бывают и внутри времени: где оно кончается, знают только часы
+                    // there are spaces inside a time too: only the clock knows where it ends
                     if *role == Role::Time
                         && (matches!(end, End::Line | End::Byte(b' '))
                             || matches!(end, End::Text(t) if t[0] == b' '))
@@ -490,7 +502,7 @@ impl Template {
                     }
                     let found = match end {
                         End::Line if *list => Some(rest.len()),
-                        // после последнего поля могут стоять незнакомые
+                        // unknown fields may follow the last one
                         End::Line
                             if !matches!(
                                 role,
@@ -505,7 +517,7 @@ impl Template {
                         }
                         End::Line => Some(rest.len()),
                         End::Byte(byte) if *list => list_end(rest, *byte),
-                        // `$request` без кавычек
+                        // `$request` without quotes
                         End::Byte(b' ') if *role == Role::Request => memmem::find(rest, b" HTTP/")
                             .and_then(|http| {
                                 memchr::memchr(b' ', &rest[http + 1..]).map(|len| http + 1 + len)
@@ -524,7 +536,8 @@ impl Template {
                     };
                     let len = match found {
                         Some(len) => len,
-                        // последнее поле укороченной строки кончается вместе с ней; закрывающего текста уже нет
+                        // the last field of a shortened line ends together with it; the closing text is no longer
+                        // there
                         None if index + 1 >= self.required => match end {
                             End::Quote(_) if done => return Some((false, at)),
                             End::Quote(_) => return None,
@@ -542,7 +555,7 @@ impl Template {
         Some((exact && line[at..].trim_ascii().is_empty(), at))
     }
 
-    /// Последние проверки, когда все поля собраны.
+    /// The last checks, when all fields are collected.
     pub fn finish<'a>(
         &self,
         mut record: Record<'a>,
@@ -552,13 +565,13 @@ impl Template {
         record.join_time(clock, false);
         record.request = self.has_request;
         if !self.has_request && record.message.is_empty() {
-            // запроса в формате нет: показывается вся строка
+            // the format has no request: the whole line is shown
             record.message = Cow::Borrowed(line);
         } else if self.given {
-            // метод и адрес отдельными полями, и оба пусты: сервер не разобрал запрос
+            // the method and the address are separate fields and both are empty: the server did not parse the request
             record.settle();
         }
-        // пустой адрес у формата с запросом: это просто похожий текст
+        // an empty address in a format with a request: this is just a similar text
         (!self.has_request
             || record.is_request()
                 && (!self.has_method || record.bad_request || !record.method.is_empty()))
@@ -566,7 +579,7 @@ impl Template {
     }
 }
 
-/// Кладёт значение поля в запись. `false`: значение не может быть этим полем.
+/// Puts the value of a field into the record. `false`: the value cannot be this field.
 #[inline(always)]
 fn take<'a>(
     record: &mut Record<'a>,
@@ -585,7 +598,7 @@ fn take<'a>(
     }
     match field.role {
         Role::Own => return true,
-        // адресов бывает несколько: главный тот, что записан первым, остальные на случай, если он пуст
+        // there may be several addresses: the main one is written first, the others are for the case when it is empty
         Role::Client if !record.client.is_empty() => {}
         role if field.extra && role != Role::Client => {}
         Role::Time if time.is_some() => record.time = time.unwrap_or(NO_TIME),
@@ -599,7 +612,7 @@ fn take<'a>(
                 .map_or(NO_DURATION, pack);
         }
         role => {
-            // слово на месте размера или длительности: это похожая, но чужая строка
+            // a word at the place of the size or the duration: this is a similar but foreign line
             return record.set(role, field.unit, unescape(value), clock)
                 && (is_none(value)
                     || !(role == Role::Size && record.size == NO_SIZE
@@ -609,34 +622,34 @@ fn take<'a>(
     true
 }
 
-/// Значение не на своём месте. `after`: строка за ним.
+/// The value is not at its place. `after`: the line behind it.
 fn is_odd(field: &Field, value: &[u8], after: &[u8]) -> bool {
-    // кавычки там, где в формате их нет
+    // quotes where the format has none
     if value.starts_with(b"\"") && !matches!(field.end, End::Quote(_)) {
         return true;
     }
     let integer = value.iter().all(u8::is_ascii_digit);
     match field.role {
-        // `$request_time` всегда с дробью, `%D` всегда последнее
+        // `$request_time` always has a fraction, `%D` is always the last
         Role::Duration if field.unit == Unit::Seconds => integer,
         Role::Duration if matches!(field.end, End::Line) => {
             integer && !after.trim_ascii().is_empty()
         }
-        // из двух чисел подряд размером может быть любое
+        // of two numbers in a row any may be the size
         Role::Size if matches!(field.end, End::Line) => words::starts_with_integer(after),
         Role::Status => !meaning::number(value).is_some_and(|v| meaning::is_status(v as u16)),
         Role::Host => integer || meaning::is_ip(value),
-        // два адреса подряд
+        // two addresses in a row
         Role::Client if field.name == "forwarded_for" => !meaning::is_ip(value),
         Role::Client => value.contains(&b' ') && !value.contains(&b','),
-        // тело запроса: форма или JSON
+        // a request body: a form or JSON
         Role::Referer => {
             meaning::is_ip(value)
                 || words::is_agent(value)
                 || value.starts_with(b"{")
                 || value.contains(&b'=') && !value.contains(&b'/')
         }
-        // адрес страницы, имя сервера, тело запроса
+        // the address of a page, the name of a server, a request body
         Role::Agent => {
             value.starts_with(b"http") && value.contains(&b':')
                 || value.starts_with(b"{")
@@ -649,7 +662,7 @@ fn is_odd(field: &Field, value: &[u8], after: &[u8]) -> bool {
     }
 }
 
-/// В записи осталось не всё значение: список адресов, несколько длительностей, незнакомый уровень.
+/// The record did not keep the whole value: a list of addresses, several durations, an unknown level.
 fn is_lossy(field: &Field, value: &[u8]) -> bool {
     !is_none(value)
         && match field.role {
@@ -666,8 +679,8 @@ fn doubled(line: &[u8]) -> bool {
     memmem::find(line, b"  ").is_some()
 }
 
-/// Сколько байт строки занимает текст формата. `wide`: пробелам в нём соответствует любое число пробелов и табуляций,
-/// но не ноль; табуляция всегда ровно одна, иначе пустые столбцы TSV потерялись бы.
+/// How many bytes of the line the text of the format takes. `wide`: any number of spaces and tabs, but not zero,
+/// matches the spaces in it; a tab is always exactly one, otherwise empty columns of TSV would be lost.
 #[inline]
 fn literal(line: &[u8], text: &[u8], wide: bool) -> Option<usize> {
     if !wide {
@@ -680,7 +693,7 @@ fn literal(line: &[u8], text: &[u8], wide: bool) -> Option<usize> {
                 .iter()
                 .take_while(|c| matches!(c, b' ' | b'\t'))
                 .count();
-            // `\t $id`: после табуляции выравнивания может и не быть
+            // `\t $id`: after a tab there may be no alignment
             if run == 0 && (from == 0 || text[from - 1] != b'\t') {
                 return None;
             }
@@ -696,17 +709,18 @@ fn literal(line: &[u8], text: &[u8], wide: bool) -> Option<usize> {
     Some(at)
 }
 
-/// Где в `rest` начинается текст формата и сколько он занимает.
+/// Where in `rest` the text of the format begins and how much it takes.
 #[inline]
 fn find(rest: &[u8], text: &[u8], wide: bool) -> Option<(usize, usize)> {
     let first = text[0];
     if first == b' ' && wide {
-        // только начало каждого промежутка: иначе длинный ряд пробелов смотрелся бы заново с каждого из них
+        // only the beginning of each gap: otherwise a long row of spaces would be looked at again from every one of
+        // them
         return memchr::memchr2_iter(b' ', b'\t', rest)
             .filter(|&at| at == 0 || !matches!(rest[at - 1], b' ' | b'\t'))
             .find_map(|at| Some((at, literal(&rest[at..], text, wide)?)));
     }
-    // значения обычно короткие, вызов memchr для них дороже самого поиска
+    // values are usually short, calling memchr for them costs more than the search itself
     let mut at = 0;
     while at < rest.len() {
         if rest[at] == first
@@ -763,7 +777,7 @@ fn plain(name: &str) -> String {
     .to_string()
 }
 
-/// Склеивает соседние тексты и разбирается с полями, между которыми ничего нет.
+/// Joins neighbour texts and deals with fields that have nothing between them.
 fn merge<'t>(tokens: Vec<Token<'t>>, format: &str) -> Result<Vec<Token<'t>>> {
     let mut merged: Vec<Token> = Vec::new();
     for token in tokens {
@@ -785,13 +799,13 @@ fn merge<'t>(tokens: Vec<Token<'t>>, format: &str) -> Result<Vec<Token<'t>>> {
                 }),
             ) => {
                 let target = |role: &Role| matches!(role, Role::Url | Role::Request);
-                // `$uri$is_args$args`: это всё ещё адрес
+                // `$uri$is_args$args`: this is still the address
                 if target(a) && matches!(b, Role::Query | Role::Own)
                     || *a == Role::Own && *b == Role::Own
                 {
                     continue;
                 }
-                // `$host$request_uri`: адрес начинается с `/`; статус это всегда три цифры
+                // `$host$request_uri`: the address begins with `/`; a status is always three digits
                 let place =
                     format
                         .find(&format!("${first}${second}"))
@@ -813,7 +827,7 @@ fn merge<'t>(tokens: Vec<Token<'t>>, format: &str) -> Result<Vec<Token<'t>>> {
     Ok(merged)
 }
 
-/// Конец списка вида `10.0.0.1:80, 10.0.0.2:80 : 10.0.0.3:80`: разделитель внутри него не считается.
+/// The end of a list like `10.0.0.1:80, 10.0.0.2:80 : 10.0.0.3:80`: a separator inside it does not count.
 fn list_end(rest: &[u8], byte: u8) -> Option<usize> {
     memchr::memchr_iter(byte, rest).find(|&at| {
         let (before, after) = (&rest[..at], &rest[at + 1..]);
@@ -823,8 +837,8 @@ fn list_end(rest: &[u8], byte: u8) -> Option<usize> {
     })
 }
 
-/// Закрывающая кавычка: не экранированная и, если возможно, с правильным текстом после неё
-/// (`escape=none` пишет кавычки внутри значений как есть). Ответ: где она и сколько занимает текст, если он тот.
+/// The closing quote: not escaped and, if possible, with the right text after it (`escape=none` writes quotes inside
+/// values as they are). Returns where it is and how much the text takes, if it is the right one.
 fn quote(rest: &[u8], after: &[u8], wide: bool) -> Option<(usize, Option<usize>)> {
     let mut first = None;
     for at in memchr::memchr_iter(b'"', rest) {
@@ -840,7 +854,7 @@ fn quote(rest: &[u8], after: &[u8], wide: bool) -> Option<(usize, Option<usize>)
     first
 }
 
-/// Тексты и поля по порядку. Из нескольких имён с одним смыслом его получает лучшее.
+/// Texts and fields in order. Of several names with one meaning the best gets it.
 fn tokens<'t>(format: &'t str, variables: &Dictionary) -> Vec<Token<'t>> {
     let mut found = Vec::new();
     let mut ranks = Vec::new();
@@ -906,7 +920,7 @@ mod tests {
         Clock::new(Zone::new(jiff::tz::TimeZone::UTC), 0)
     }
 
-    /// Формат пользователя, прочитанный так же, как из его файла.
+    /// The user's format read the same way as from the user's file.
     fn template(format: &str) -> Result<Template, String> {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("own.toml");
@@ -938,7 +952,7 @@ mod tests {
 
     const LINE: &str = r#"192.0.2.7 - - [31/Dec/2026:05:06:40 +0000] "GET /a\"b?x=1 HTTP/1.1" 404 121 "-" "agent \x22x\x22" 1500"#;
 
-    /// Одна и та же строка по конфигурациям разных серверов.
+    /// One and the same line by the configurations of different servers.
     #[test]
     fn server_configs() {
         for format in [
@@ -956,7 +970,7 @@ mod tests {
         }
     }
 
-    /// После запроса строка может кончиться где угодно, до него нет.
+    /// After the request a line may end anywhere, before it may not.
     #[test]
     fn short_tail() {
         let format = r#"$remote_addr - $remote_user [$time_local] "$request" $status $body_bytes_sent "$http_referer""#;
@@ -972,7 +986,7 @@ mod tests {
         assert!(read(format, "hello world").is_none());
     }
 
-    /// Поля вплотную, списки вышестоящих серверов и запрос без кавычек.
+    /// Fields with nothing between them, lists of upstreams and a request without quotes.
     #[test]
     fn neighbours_and_lists() {
         let line = "10.0.0.1, 10.9.9.9 - 192.0.2.7 31/Dec/2026:05:06:40 +0000 GET /a?b=1 HTTP/1.1 40412 10.1.1.1:80, 10.1.1.2:80 : 10.1.1.3:80 0.001, 0.002 : 0.003 https://shop.example/a?b=1";
@@ -990,7 +1004,7 @@ mod tests {
             error("$remote_addr$request_time $request").contains("$remote_addr from $request_time")
         );
         assert!(error("%h%u %r").contains("from"));
-        // время с пробелом в самом конце
+        // a time with a space at the very end
         let record = read(
             "$status|$request|$time_iso8601",
             "200|GET / HTTP/1.1|2026-12-31 05:06:40",
@@ -999,7 +1013,8 @@ mod tests {
         assert_eq!(record.time, 1_798_693_600_000);
     }
 
-    /// Каждое поле формата доступно по имени, повторное, склеенное и хвост после последнего тоже.
+    /// Every field of a format is available by name, also a repeated one, a joined one and the tail after the last
+    /// one.
     #[test]
     fn names() {
         let format = r#"$remote_addr - "$arg_apikey|$arg_user_id" [$time_local] $request_time "$request" $server_port $status "$http_x_forwarded_for" "$req_body_start$req_body_pwd" rt=$request_time "$http_x_cdn_request""#;
@@ -1037,7 +1052,7 @@ mod tests {
         assert_eq!(read(&|n| n == "rt", &mut clock), ["rt=0.300"]);
     }
 
-    /// Свой журнал короткими именами: столбцы выровнены, время с пробелом, незнакомые имена это поля.
+    /// A log of one's own in short names: aligned columns, a time with a space, unknown names are fields.
     #[test]
     fn own_log() {
         let format = "$time $level [$module] $_ took=$duration_ms $message";
@@ -1068,7 +1083,7 @@ mod tests {
             &mut |name, value| found.push((name.to_string(), value.to_vec())),
         );
         assert_eq!(found, [("module".to_string(), b"billing".to_vec())]);
-        // пустой столбец TSV остаётся пустым
+        // an empty column of TSV stays empty
         let record = read("$status\t$url\t$referer\t$ua", "200\t/a\t\tcurl/8").unwrap();
         assert_eq!(
             (&*record.referer, &*record.agent),

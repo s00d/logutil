@@ -1,20 +1,20 @@
-//! Одна запись журнала в памяти: числа и номера строк. Текст читается из файла по смещению.
+//! One record of the log in memory: numbers and numbers of strings. The text is read from the file by offset.
 
 use crate::format::meaning::{Level, METHODS, NO_DURATION, NO_SIZE, NO_TIME, POST};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[repr(u8)]
 pub enum Kind {
-    /// HTTP-запрос (или соединение прокси): клиент и адрес.
+    /// An HTTP request (or a connection of a proxy): client and address.
     Request,
-    /// Строка журнала приложения: источник и сообщение.
+    /// A line of an application log: source and message.
     Message,
-    /// Строка, которую не понял ни один формат.
+    /// A line that no format understood.
     Unparsed,
 }
 
 impl Kind {
-    /// Что означают `who` и `what`.
+    /// What `who` and `what` mean.
     #[inline]
     pub fn columns(self) -> [Column; 2] {
         if self == Kind::Request {
@@ -25,7 +25,7 @@ impl Kind {
     }
 }
 
-/// Повторяющиеся тексты записи: у каждого столбца свои номера и свои счётчики.
+/// Repeated texts of a record: each column has its own numbers and its own counters.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 #[repr(u8)]
 pub enum Column {
@@ -50,7 +50,7 @@ impl Column {
         Column::Bot,
     ];
 
-    /// Как поле зовут в фильтре и вкладках.
+    /// What the field is called in the filter and tabs.
     pub fn name(self) -> &'static str {
         match self {
             Column::Client => "client",
@@ -64,11 +64,11 @@ impl Column {
     }
 }
 
-/// Биты `Row::flags`: сначала виды атак по порядку из настроек, затем эти.
+/// Bits of `Row::flags`: first the kinds of attacks in the order of the settings, then these.
 pub const SCANNER: u16 = 1 << 13;
-/// Само по себе не атака: важно только их количество.
+/// Not an attack by itself: only their number matters.
 pub const LOGIN: u16 = 1 << 14;
-/// Сюда отправляют пароль: здесь подозрителен и сам POST, а в админке только отказ.
+/// A password is sent here: here a POST is suspicious by itself, and in an admin area only a refusal.
 pub const FORM: u16 = 1 << 15;
 pub const ATTACKS: u16 = LOGIN - 1;
 
@@ -78,18 +78,18 @@ pub struct Row {
     pub time: i64,
     pub size: u64,
     pub len: u32,
-    /// Клиент или источник сообщения, см. `Kind::columns`.
+    /// The client or the source of the message, see `Kind::columns`.
     pub who: u32,
-    /// Адрес без запроса или шаблон сообщения.
+    /// The address without the query or the template of the message.
     pub what: u32,
     pub agent: u32,
     pub host: u32,
-    /// См. `meaning::pack`.
+    /// See `meaning::pack`.
     pub duration: u32,
     pub status: u16,
     pub flags: u16,
     pub bot: u16,
-    /// Метод запроса или уровень сообщения.
+    /// The method of the request or the level of the message.
     pub verb: u8,
     pub kind: Kind,
 }
@@ -97,7 +97,7 @@ pub struct Row {
 const _: () = assert!(size_of::<Row>() <= 56);
 
 impl Row {
-    /// Запись, о которой ещё ничего не известно.
+    /// A record nothing is known about yet.
     pub fn new(offset: u64, len: usize, kind: Kind) -> Row {
         Row {
             offset,
@@ -129,7 +129,7 @@ impl Row {
         ]
     }
 
-    /// Номер значения в столбце; 0: его нет.
+    /// The number of the value in the column; 0: there is none.
     #[inline]
     pub fn column(&self, column: Column) -> u32 {
         match column {
@@ -164,7 +164,7 @@ impl Row {
         self.status >= 400 || self.kind == Kind::Message && self.verb >= Level::Error as u8
     }
 
-    /// Попытка входа: отправка формы или отказ. Открытая страница входа это обычный пользователь.
+    /// A login attempt: sending the form or a refusal. An opened login page is an ordinary user.
     #[inline]
     pub fn is_attempt(&self) -> bool {
         self.flags & LOGIN != 0
@@ -172,7 +172,7 @@ impl Row {
                 || matches!(self.status, 401 | 403 | 429))
     }
 
-    /// Продлевает многострочную запись до конца этой строки.
+    /// Extends a record of several lines to the end of this line.
     pub fn extend(&mut self, end: u64) -> bool {
         let len = end - self.offset;
         let fits = self.kind == Kind::Message && len <= u32::MAX as u64;

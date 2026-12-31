@@ -1,5 +1,5 @@
-//! Журнал запросов незнакомого вида. Назван только тот столбец, смысл которого доказан: статусы во всех строках,
-//! единица или дробные секунды у времени, вид User-Agent. Остальные остаются с номером: `field 7`.
+//! A request log of an unknown kind. Only the column whose meaning is proven is named: statuses in all lines, a unit
+//! or fractional seconds of a time, the looks of a User-Agent. The others keep a number: `field 7`.
 
 use super::meaning::{
     self, Dictionary, NO_DURATION, NO_SIZE, Record, Role, Unit, authority, method_id, unit,
@@ -9,19 +9,19 @@ use super::{Each, is_none, unescape};
 use std::borrow::Cow;
 use std::ops::Range;
 
-/// Столбцы, которые смотрятся до и после запроса.
+/// Columns that are looked at before and after the request.
 const AROUND: isize = 24;
-/// Меньше строк ничего не говорят о столбце целиком.
+/// Fewer lines say nothing about a column as a whole.
 const ENOUGH: usize = 10;
 
-/// Где в строке запрос: одно слово в кавычках или метод, адрес и протокол отдельно.
+/// Where the request is in the line: one word in quotes, or the method, the address and the protocol apart.
 #[derive(Clone, Copy)]
 struct Http<'a> {
     method: &'a [u8],
     target: &'a [u8],
     from: usize,
     to: usize,
-    /// Назван протокол, как это делают только серверы.
+    /// The protocol is named, as only servers do.
     whole: bool,
 }
 
@@ -44,7 +44,7 @@ fn http_at<'a>(words: &[Word<'a>], from: usize) -> Option<Http<'a>> {
             .strip_prefix(b"\"")
             .and_then(|t| t.strip_suffix(b"\""))
             .unwrap_or(target);
-        // без протокола это могут быть и слова сообщения
+        // without a protocol these may also be the words of a message
         let good = if protocol.is_some() {
             is_target(target) || target == b"*"
         } else {
@@ -82,7 +82,7 @@ fn no_status(text: &[u8]) -> bool {
     is_none(text) || matches!(text, b"0" | b"000")
 }
 
-/// После этих слов называют статус.
+/// These words are followed by a status.
 fn is_label(text: &[u8]) -> bool {
     matches!(
         text,
@@ -97,7 +97,8 @@ fn has_unit(text: &[u8]) -> bool {
         && meaning::duration(text, Unit::Seconds).is_some()
 }
 
-/// Дробные секунды: три знака после точки и больше. Два знака бывают у степени сжатия, а миллиард это время суток.
+/// Fractional seconds: three digits after the point or more. A compression ratio has two, and a billion is a time of
+/// the calendar.
 fn fraction(text: &[u8]) -> Option<f64> {
     let dot = memchr::memchr(b'.', text)?;
     let good =
@@ -109,16 +110,16 @@ fn fraction(text: &[u8]) -> Option<f64> {
         .ok()
 }
 
-/// Полный адрес страницы; у заголовка Origin пути нет.
+/// The full address of a page; the Origin header has no path.
 fn is_page(text: &[u8]) -> bool {
     authority(text).is_some_and(|(_, path)| path != usize::MAX)
         || text.starts_with(b"android-app://")
 }
 
-/// Места столбцов: сколько слов от запроса, назад или вперёд.
+/// Places of the columns: how many words from the request, back or forward.
 #[derive(Clone, Copy, Default, Debug)]
 pub struct Layout {
-    /// Номер слова с запросом. Есть, только если в журнале почти одни запросы.
+    /// The number of the word with the request. Present only if the log is almost all requests.
     request: Option<usize>,
     status: Option<isize>,
     size: Option<isize>,
@@ -134,7 +135,7 @@ struct Line<'a> {
 }
 
 impl<'a> Line<'a> {
-    /// `request`: номер слова, где запрос стоит в остальных строках.
+    /// `request`: the number of the word where the request stands in the other lines.
     fn new(words: Vec<Word<'a>>, request: Option<usize>) -> Result<Self, Vec<Word<'a>>> {
         let found: Vec<Http> = (0..words.len())
             .filter_map(|at| http_at(&words, at))
@@ -143,7 +144,7 @@ impl<'a> Line<'a> {
         let http = found
             .iter()
             .find(|h| Some(h.from) == request)
-            // тело запроса само бывает похоже на запрос, но статус стоит не за ним
+            // a request body may look like a request itself, but no status follows it
             .or_else(|| {
                 found
                     .iter()
@@ -176,7 +177,7 @@ impl<'a> Line<'a> {
         self.word(place).map_or(b"", |w| w.text)
     }
 
-    /// Между запросом и этим местом только столбцы. `strict`: и ни одного числа, которое само могло бы им быть.
+    /// Only columns stand between the request and this place. `strict`: and not a single number that could be it.
     fn is_near(&self, place: isize, strict: bool) -> bool {
         let between = if place > 0 { 1..place } else { place + 1..0 };
         between.filter_map(|at| self.word(at)).all(|w| {
@@ -188,10 +189,10 @@ impl<'a> Line<'a> {
 
 type Test<'t> = &'t dyn Fn(&[u8]) -> bool;
 
-/// Находит столбцы по всем строкам сразу.
+/// Finds the columns by all lines at once.
 fn learn(lines: &[Line]) -> Layout {
     let mut layout = Layout::default();
-    // в девяти строках из десяти
+    // in nine lines out of ten
     let most = |test: &dyn Fn(&Line) -> bool| {
         lines.iter().filter(|r| test(r)).count() * 10 >= lines.len() * 9
     };
@@ -219,16 +220,16 @@ fn learn(lines: &[Line]) -> Layout {
         once(place, &is_status)
             && lines.iter().filter(|r| suits(r)).count() * 20 >= lines.len() * 19
     };
-    // ближние раньше, при равном расстоянии тот, что после запроса
+    // the nearer ones first, at an equal distance the one after the request
     let near = || (1..=AROUND).flat_map(|d| [d, -d]);
-    // свой статус есть всегда, а статус соседнего сервера бывает пустым
+    // the server's own status is always there, and the status of the upstream may be empty
     layout.status = near()
         .find(|p| statuses(*p, false))
         .or_else(|| near().find(|p| statuses(*p, true)));
 
     let bytes = |text: &[u8]| text.strip_suffix(b"B").is_some_and(is_integer);
     layout.size = along().find(|p| column(*p, &bytes)).or_else(|| {
-        // за статусом стоит размер, если это единственное целое: два подряд не различить
+        // the size follows the status if it is the only whole number: two in a row cannot be told apart
         let place = layout.status.filter(|s| *s > 0)? + 1;
         let named = |place| {
             lines
@@ -268,7 +269,7 @@ fn learn(lines: &[Line]) -> Layout {
             .filter(|p| column(*p, &|text| fraction(text).is_some()) && !named(*p))
             .collect();
         let value = |r: &Line, p: isize| fraction(r.text(p)).unwrap_or(0.0);
-        // время ответа не меньше любой своей части: подключения, ожидания соседнего сервера
+        // the response time is not less than any of its parts: connecting, waiting for the upstream
         layout.duration = timed
             .iter()
             .find(|p| most(&|r| timed.iter().all(|other| value(r, **p) >= value(r, *other))))
@@ -276,7 +277,7 @@ fn learn(lines: &[Line]) -> Layout {
     }
 
     let addresses: Vec<isize> = along().filter(|p| column(*p, &meaning::is_ip)).collect();
-    // адрес самого сервера во всех строках один
+    // the address of the server itself is the same in all lines
     let varies = |p: &&isize| lines.iter().any(|r| r.text(**p) != lines[0].text(**p));
     layout.client = addresses.iter().find(varies).or(addresses.first()).copied();
 
@@ -311,19 +312,19 @@ impl Layout {
             request: Some(place).filter(|p| at(*p) * 10 >= sample.len() * 9),
             ..learn(&lines)
         };
-        // строки разного вида: каждая читается сама
+        // lines of different kinds: each is read on its own
         (layout.request.is_some() || layout.status.is_some()).then_some(layout)
     }
 }
 
-/// Может ли строка быть запросом: в ней метод рядом с адресом, или все строки журнала это запросы.
-/// Дешёвая проверка до деления на слова.
+/// Whether the line may be a request: it has a method beside an address, or all lines of the log are requests. A
+/// cheap check before splitting into words.
 pub fn is_possible(line: &[u8], layout: Option<&Layout>) -> bool {
     if layout.is_some_and(|l| l.request.is_some()) {
         return true;
     }
     let edge = |c: u8| matches!(c, b' ' | b'"' | b'|' | b'\t');
-    // `at` это всегда начало слова: каждое слово смотрится один раз, сколько бы в нём ни было `/`
+    // `at` is always the beginning of a word: each word is looked at once, however many `/` it has
     let mut at = 0;
     while let Some(slash) =
         memchr::memchr(b'/', line.get(at..).unwrap_or_default()).map(|len| at + len)
@@ -332,7 +333,7 @@ pub fn is_possible(line: &[u8], layout: Option<&Layout>) -> bool {
             .iter()
             .rposition(|c| edge(*c))
             .map_or(at, |i| at + i + 1);
-        // метод стоит рядом: дальше назад смотреть незачем
+        // the method stands beside it: no need to look further back
         let near = from.saturating_sub(40);
         if (from == slash || line[from..].starts_with(b"http"))
             && let Some(end) = line[near..from]
@@ -355,14 +356,14 @@ pub fn is_possible(line: &[u8], layout: Option<&Layout>) -> bool {
     false
 }
 
-/// Прочитанная строка и биты слов, у которых нашлось имя.
+/// A line that was read and the bits of the words that got a name.
 struct Read<'a> {
     words: Vec<Word<'a>>,
     record: Record<'a>,
     used: u64,
 }
 
-/// `leveled`: у строки есть уровень, значит, это запись приложения, если только рядом с запросом нет статуса.
+/// `leveled`: the line has a level, so it is a record of an application, unless a status stands beside the request.
 fn read<'a>(
     line: &'a [u8],
     layout: Option<&Layout>,
@@ -376,7 +377,7 @@ fn read<'a>(
     };
     let line = match Line::new(words::split(line), request) {
         Ok(line) => line,
-        // сервер не разобрал запрос: на его месте в кавычках мусор
+        // the server did not parse the request: there is garbage in quotes at its place
         Err(words) => {
             let from = request.filter(|at| words.get(*at).is_some_and(|w| !w.bare))?;
             record.bad_request = true;
@@ -392,7 +393,8 @@ fn read<'a>(
             }
         }
     };
-    // статус не в одном и том же столбце: пустые значения между ними не видны, и строка читается сама
+    // the status is not in the same column: empty values between them are not visible, and the line is read on its
+    // own
     let layout = match layout {
         Some(layout) if layout.status.is_some() => *layout,
         layout => {
@@ -439,7 +441,7 @@ fn read<'a>(
     }
     if let Some((at, text)) = take(layout.client, &meaning::is_ip) {
         record.client = meaning::client(Cow::Borrowed(text));
-        // из списка адресов взят только первый
+        // only the first one of a list of addresses is taken
         used |= !text.contains(&b',') as u64 * (1 << at);
     }
     for (place, field) in [
@@ -451,7 +453,7 @@ fn read<'a>(
             used |= 1 << at;
         }
     }
-    // имя рядом со значением надёжнее места
+    // a name beside the value is more reliable than its place
     for (at, word) in line
         .words
         .iter()
@@ -480,7 +482,7 @@ fn read<'a>(
         }
         used |= 1 << at;
     }
-    // полный адрес без протокола в строке с уровнем: приложение само ходило по этому адресу
+    // a full address without a protocol in a line with a level: the application itself went to this address
     let outgoing = leveled && !line.http.whole && !line.http.target.starts_with(b"/");
     (record.status != 0 && !outgoing || request.is_some() && !leveled && line.http.whole).then_some(
         Read {
@@ -500,7 +502,8 @@ pub fn parse<'a>(
     read(line, layout, dictionary, leveled).map(|r| r.record)
 }
 
-/// Столбцы, которым имя не нашлось: под именем рядом со значением или под номером. `time`: где в строке время.
+/// Columns that got no name: under the name beside the value or under a number. `time`: where the time is in the
+/// line.
 pub fn fields(
     line: &[u8],
     layout: Option<&Layout>,

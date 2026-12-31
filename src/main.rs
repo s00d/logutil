@@ -8,7 +8,7 @@ use std::process::ExitCode;
 fn main() -> ExitCode {
     match Mode::new(Cli::read()).and_then(run) {
         Ok(()) => ExitCode::SUCCESS,
-        // `logutil ... | head`: читатель получил, что хотел
+        // `logutil ... | head`: the reader got what it wanted
         Err(error) if is_closed(&error) => ExitCode::SUCCESS,
         Err(error) => {
             eprintln!("logutil: {error:#}");
@@ -25,7 +25,7 @@ fn run(mode: Mode) -> Result<()> {
             .create(true)
             .append(true)
             .open("app.log")?;
-        // второй раз сюда попадает выбранное на экране: журнал уже ведётся
+        // what is chosen on the screen gets here for the second time: the log is being kept already
         let _ = env_logger::Builder::new()
             .filter_level(log::LevelFilter::Info)
             .target(env_logger::Target::Pipe(Box::new(file)))

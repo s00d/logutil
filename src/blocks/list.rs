@@ -1,15 +1,15 @@
-//! Выделение, прокрутка, порядок и поиск в списке. Как он выглядит, здесь не известно.
+//! Selection, scrolling, order and search in a list. How it looks is not known here.
 
 use crate::data::condition::Condition;
 use serde::Deserialize;
 
-/// То, что можно выделить, открыть, скопировать или сделать фильтром.
+/// What can be selected, opened, copied or made a filter.
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Item {
-    /// Запись по номеру.
+    /// A record by its number.
     Row(u32),
     Group(Condition),
-    /// Строка окна или файл: просто по порядку.
+    /// A line of a window or a file: simply by order.
     Line(usize),
 }
 
@@ -24,28 +24,28 @@ pub enum Sort {
     Slowest,
     Last,
     Name,
-    /// Записи от самой долгой.
+    /// Records from the longest one.
     Duration,
 }
 
 #[derive(Default)]
 pub struct List {
-    /// Выделенное: при обновлении данных оно остаётся выделенным, даже если сдвинулось.
+    /// What is selected: when the data is updated it stays selected even if it has moved.
     pub selected: Option<Item>,
     pub at: usize,
     pub offset: usize,
-    /// Пользователь сам выбрал строку. До этого выделена первая, какой бы она ни была.
+    /// The user chose the line. Before that the first one is selected, whatever it is.
     pub touched: bool,
     pub sort: Sort,
-    /// Что искать: в таблице по названию, в записях по тексту.
+    /// What to look for: by name in a table, by text in records.
     pub find: String,
     pub len: usize,
-    /// Сколько строк видно; до первого рисования неизвестно.
+    /// How many lines are visible; not known before the first drawing.
     pub page: usize,
 }
 
 impl List {
-    /// Ставит выделение после того, как список изменился. `position` ищет прежнюю строку на новом месте.
+    /// Puts the selection back after the list has changed. `position` finds the old line at its new place.
     pub fn settle(
         &mut self,
         len: usize,
@@ -56,7 +56,7 @@ impl List {
         if !self.touched {
             self.at = 0;
         } else if let Some(at) = self.selected.and_then(position) {
-            // строка остаётся на том же месте экрана
+            // the line stays at the same place of the screen
             self.offset = (self.offset + at).saturating_sub(self.at);
             self.at = at;
         }
@@ -64,7 +64,7 @@ impl List {
         self.selected = item(self.at);
     }
 
-    /// Список, строки которого не двигаются.
+    /// A list whose lines do not move.
     pub fn settle_lines(&mut self, len: usize) {
         self.settle(
             len,
@@ -113,11 +113,11 @@ impl List {
         self.offset = 0;
     }
 
-    /// Прокрутка идёт за выделением. Ответ: какая строка сверху.
+    /// Scrolling follows the selection. Returns the line at the top.
     pub fn scroll(&mut self, page: usize) -> usize {
         self.page = page;
         self.offset = self.offset.min(self.len.saturating_sub(page));
-        // за концом списка: ничего не выделено
+        // past the end of the list: nothing is selected
         if self.at < self.len {
             self.offset = self
                 .offset

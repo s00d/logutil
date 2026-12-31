@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.21.0
+
+### Formats
+
+- A JSON format says what is taken from where: `json = true` and `fields = { client = "ClientHost", status = "DownstreamStatus" }`.
+  The order of the keys does not matter, `request.uri` leads inside an object, any other name on the left becomes a field of your own.
+  All built-in JSON formats are written this way. It replaces `json = ["..."]`, the list of texts to recognise a program by.
+- MySQL, MariaDB, PostgreSQL, Redis, ClickHouse, RabbitMQ, Kafka, php-fpm and the error logs of nginx and Apache have real line
+  formats instead of `text = true`: they are named on the screen and give more fields (`pid`, `thread`, `code`, `query_id`).
+  `text = true` is removed, a log without a format is read by its look as before.
+- The duration in JSON of logrus is read as nanoseconds: 73 ms was shown as 20 hours.
+- One log with lines of a JSON program and other JSON lines keeps the meaning of the program's fields.
+
+### Settings
+
+- `.logutil.toml` is found from any subfolder of a project: the nearest one is taken, from the current folder up through its parents.
+  When there is none, it is looked for from the folder of the log and up.
+- The screen, the picker and printing in a terminal name the `.logutil.toml` in use. `--no-config` ignores it.
+- A relative `file` in `[options]` is counted from the folder of the `.logutil.toml` it is written in, not from the current folder.
+
 ## 0.20.0
 
 The program is rewritten: engine, interface and tests.

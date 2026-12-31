@@ -1,4 +1,4 @@
-//! Время кадра на большом логе, запускается вручную:
+//! The time of a frame on a big log, started by hand:
 //! `LOG=big.log cargo test --release --test frames -- --ignored --nocapture`
 mod common;
 
@@ -7,7 +7,7 @@ use logutil::data::view::{Query, View, Want};
 use std::time::Instant;
 
 #[test]
-#[ignore = "замер, нужен большой лог в LOG"]
+#[ignore = "a measurement, needs a big log in LOG"]
 fn frames() {
     let log = std::env::var("LOG").expect("LOG=file");
     let mut screen = Screen::whole(std::path::Path::new(&log));
@@ -34,7 +34,7 @@ fn frames() {
             start.elapsed().as_secs_f64() * 1000.0
         );
     }
-    // поиск и группировка по всему журналу: середина из пяти
+    // a search and a grouping over the whole log: the middle one of five
     let store = screen.store();
     let search = |text: &str| Query {
         text: text.into(),

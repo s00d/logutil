@@ -1,22 +1,22 @@
-# Вкладки. Блок это либо таблица (`table`: по какому полю сложить записи), либо то, что названо в `show`.
+# Tabs. A block is either a table (`table`: the field to group records by) or what is named in `show`.
 #
-# table    любое поле журнала: client, status, apikey, arg.page, body.id. Ещё: who (клиент или источник сообщения),
-#          what (адрес или текст сообщения), class (2xx или уровни), problem (коды ошибок), attack, suspect,
-#          time, day, week. Из нескольких берётся первое, которое в журнале есть
+# table    any field of the log: client, status, apikey, arg.page, body.id. Also: who (the client or the source of a message),
+#          what (the address or the text of a message), class (2xx or levels), problem (error codes), attack, suspect,
+#          time, day, week. Of several the first one the log has is taken
 # show     records, chart, heatmap, numbers, summary
-# of       блок показывает только то, что выбрано в другом (в том из названных, где были последним)
-# where    условие на языке клавиши F: "status >= 500"
-# sort     count, errors, traffic, average, slowest, last, name; у records ещё duration
-# columns  какие столбцы и в каком порядке
-# layout   строки экрана; внутри строки блоки стоят рядом, в скобках внутри неё снова друг под другом
-# Выбрана сразу та таблица, которая описана первой.
+# of       the block shows only what is selected in another one (of those named, the one used last)
+# where    a condition in the language of the F key: "status >= 500"
+# sort     count, errors, traffic, average, slowest, last, name; records also have duration
+# columns  which columns and in what order
+# layout   rows of the screen; blocks in a row stand side by side, in brackets inside it one under another again
+#          The table described first is the one selected at the start.
 #
-# width, height   размер блока: число знаков или "40%"; wide, tall: на меньшем экране блок не показан
-# regroup  клавиша b складывает эту таблицу по другому полю
+# width, height   size of the block: a number of characters or "40%"; wide, tall: on a smaller screen the block is not shown
+# regroup  the b key groups this table by another field
 #
-# В названиях {who}, {what} и {records} значат то, что есть в журнале, {of}: выбранное в другом блоке, {step}: шаг времени.
+# In titles {who}, {what} and {records} mean what the log has, {of} what is selected in another block, {step} the step of time.
 
-# Какие ещё поля показывает `-f` в каждой строке, если они в журнале есть.
+# Which other fields `-f` shows in each line, if the log has them.
 stream = ["apikey", "user_id"]
 
 [[tab]]
@@ -179,7 +179,7 @@ table = "who"
 title = "Addresses of {of}"
 of = "bots"
 
-# Окно подробностей: всё о выбранном клиенте, адресе, коде, промежутке. Таблица по самому выбранному полю не нужна.
+# The details window: everything about the selected client, address, code or span. A table by the selected field itself is not needed.
 [details]
 name = "Details"
 layout = ["about", "chart", ["what", "who"], "records"]
@@ -196,7 +196,7 @@ table = "who"
 [details.records]
 show = "records"
 
-# Что значат коды ответов. Своих серверов тоже можно назвать.
+# What response codes mean. Those of your own servers can be named too.
 [codes]
 101 = "Switching Protocols"
 200 = "OK"

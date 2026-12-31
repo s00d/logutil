@@ -1,5 +1,5 @@
-//! Любое поле журнала: подробности, группировка, фильтр, консоль. Ключи, пользователи и тела запросов выдуманы здесь,
-//! ответы посчитаны по ним, а не программой.
+//! Any field of a log: details, grouping, filter, console. Keys, users and request bodies are made up here, the
+//! answers are computed from them and not by the program.
 
 mod common;
 
@@ -21,7 +21,7 @@ struct Call {
     body: String,
 }
 
-/// 240 запросов в формате `vhost`.
+/// 240 requests in the format `vhost`.
 fn calls() -> Vec<Call> {
     (0..240u64)
         .map(|i| Call {
@@ -65,13 +65,13 @@ fn log(dir: &tempfile::TempDir, calls: &[Call]) -> PathBuf {
     )
 }
 
-/// Открывает список полей и выбирает одно, набирая его название.
+/// Opens the list of fields and chooses one by typing its name.
 fn group_by(screen: &mut Screen, field: &str) {
     screen.keys("b").write(field).keys("Enter");
     screen.has(&format!("By {field}"));
 }
 
-/// Строка списка слева: имя и число запросов рядом.
+/// A line of the list at the left: the name and the number of requests beside it.
 #[track_caller]
 fn listed(screen: &Screen, name: &str, count: u64) {
     let found = screen.text().lines().any(|l| {
@@ -98,7 +98,7 @@ fn group_by_key_and_go_deeper() {
     screen.size(200, 50);
     screen.settle();
     screen.has("vhost");
-    // сверху на Overview: самые частые ключи рядом с клиентами
+    // at the top of Overview: the most frequent keys beside the clients
     let top = counts(calls.iter().map(|c| {
         if c.key == "-" {
             "(none)".into()
@@ -119,14 +119,14 @@ fn group_by_key_and_go_deeper() {
         line.contains(&logutil::text::percent(errors as u64, of.len() as u64)),
         "{errors} errors: {line}"
     );
-    // Enter: клиенты, адреса и статусы этого ключа
+    // Enter: clients, addresses and statuses of this key
     assert_eq!(screen.list().at, 0);
     screen.keys("Enter");
     screen.has("apikey KEY1");
     screen.has(&format!("{} requests", of.len()));
     let clients = counts(of.iter().map(|c| c.client.clone()));
     listed(&screen, &clients[0].0, clients[0].1);
-    // f: этот ключ на всех вкладках; вместе со статусом
+    // f: this key on all tabs; together with a status
     screen.keys("Esc f");
     screen.has("Filter ");
     screen.has("apikey = KEY1");
@@ -145,14 +145,14 @@ fn group_by_key_and_go_deeper() {
     }
     screen.keys("Esc Esc");
     screen.hasnt("Filter ");
-    // обратно к клиентам
+    // back to the clients
     screen.keys("b").write("client").keys("Enter");
     screen.hasnt("By apikey");
     let all = counts(calls.iter().map(|c| c.client.clone()));
     listed(&screen, &all[0].0, all[0].1);
 }
 
-/// Аргументы адреса, поля тела в виде формы и JSON, без значения и с кириллицей.
+/// Arguments of the address, fields of a body as a form and as JSON, without a value and with Cyrillic.
 #[test]
 fn arguments_and_bodies() {
     let dir = temp();
@@ -189,7 +189,7 @@ fn arguments_and_bodies() {
     }
     group_by(&mut screen, "body.order.id");
     listed(&screen, "2", 1);
-    // тело в подробностях раскодировано и показано целиком
+    // in the details the body is decoded and shown whole
     let got = fields(screen.store(), 2);
     assert_eq!(
         (
@@ -222,7 +222,7 @@ fn arguments_and_bodies() {
     ] {
         screen.has(what);
     }
-    // значение копируется целиком, Enter на поле открывает его группу
+    // a value is copied whole, Enter on a field opens its group
     screen.keys("Home");
     let Some(Window::Record(record)) = screen.app.windows.last() else {
         panic!("no window")
@@ -241,7 +241,7 @@ fn arguments_and_bodies() {
     assert_eq!(screen.app.filter.len(), 2);
 }
 
-/// Условия, набранные словами.
+/// Conditions typed in words.
 #[test]
 fn typed_filters() {
     let dir = temp();
@@ -302,10 +302,10 @@ fn typed_filters() {
         screen.keys("Esc");
     }
     assert!(screen.app.filter.is_empty());
-    // поиск внутри тела
+    // a search inside the body
     screen.keys("2 /").write("привет");
     assert_eq!(screen.rows().len(), count(&|i, _| i % 4 == 3));
-    // группировка пополняется новыми строками
+    // the grouping grows with new lines
     screen.keys("Esc Esc");
     group_by(&mut screen, "apikey");
     let line = std::fs::read_to_string(&path)
@@ -407,7 +407,7 @@ fn printed_by_any_field() {
     );
 }
 
-/// Свои поля приложения и разных видов журналов: группировка везде одна.
+/// Own fields of an application and of logs of different kinds: grouping is the same everywhere.
 #[test]
 fn other_formats() {
     let dir = temp();
@@ -463,7 +463,8 @@ fn other_formats() {
     }
 }
 
-/// Столбцы, смысл которых не доказан, остаются под номером, а чужой вызов в журнале приложения не становится запросом.
+/// Columns whose meaning is not proven stay under a number, and a foreign call in an application log does not become
+/// a request.
 #[test]
 fn nothing_is_guessed() {
     let dir = temp();
@@ -485,7 +486,7 @@ fn nothing_is_guessed() {
     });
     let out = console(&path, &["--show", "field 8", "--top", "1"]);
     assert!(out.contains("| ") && out.contains("10"), "{out}");
-    // размеров в этом журнале нет, и ноль за них не выдаётся
+    // this log has no sizes, and a zero is not passed off as them
     assert!(!out.contains("0 B"), "{out}");
     let path = write("body.log", &|i| {
         format!(
