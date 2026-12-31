@@ -1,0 +1,87 @@
+Dec 31 05:41:42 unix : password for 'alice' changed
+Dec 31 05:41:42 unix crontab[61]: (root) REPLACE (root)
+Dec 31 05:41:42 unix crond[63]: (CRON) STARTUP (1.7.2)
+Dec 31 05:41:42 unix crond[63]: (CRON) INFO (RANDOM_DELAY will be scaled with factor 77% if used.)
+Dec 31 05:41:42 unix crond[63]: (CRON) INFO (running with inotify support)
+Dec 31 05:41:43 unix : warning during parsing file (null), on or before line 10: input-bound ruleset 'net' has no dedicated non-direct queue; input processing will share the main queue or run synchronously [v8.2610.0 try https://www.rsyslog.com/e/2357 ]
+Dec 31 05:41:43 unix : [origin software="rsyslogd" swVersion="8.2610.0" x-pid="48" x-info="https://www.rsyslog.com"] start
+Dec 31 05:41:44 unix named[161]: starting BIND 9.20.30 (Stable Release) <id:769c3fb>
+Dec 31 05:41:44 unix named[161]: running on Linux aarch64 7.0.14-linuxkit #1 SMP PREEMPT Fri Oct 30 13:45:20 UTC 2026 (Alpine Linux v3.25)
+Dec 31 05:41:44 unix named[161]: built with  '--build=aarch64-alpine-linux-musl' '--host=aarch64-alpine-linux-musl' '--prefix=/usr' '--sysconfdir=/etc/bind' '--localstatedir=/var' '--mandir=/usr/share/man' '--infodir=/usr/share/info' '--with-gssapi=yes' '--with-libxml2' '--with-json-c' '--with-jemalloc' '--with-openssl=yes' '--enable-dnstap' '--enable-largefile' '--enable-shared' '--disable-static' 'build_alias=aarch64-alpine-linux-musl' 'host_alias=aarch64-alpine-linux-musl' 'CC=cc' 'CFLAGS=-Os -fstack-clash-protection -Wformat -Werror=format-security -g -D_GNU_SOURCE' 'LDFLAGS=-Wl,--as-needed,-O1,--sort-common -Wl,-z,pack-relative-relocs'
+Dec 31 05:41:44 unix named[161]: running as: named -c /gen/conf/named.conf
+Dec 31 05:41:44 unix named[161]: compiled by GCC 15.2.0
+Dec 31 05:41:44 unix named[161]: compiled with OpenSSL version: OpenSSL 3.5.9 29 Sep 2026
+Dec 31 05:41:44 unix named[161]: linked to OpenSSL version: OpenSSL 3.5.10 1 Dec 2026
+Dec 31 05:41:44 unix named[161]: compiled with libuv version: 1.52.1
+Dec 31 05:41:44 unix named[161]: linked to libuv version: 1.52.1
+Dec 31 05:41:44 unix named[161]: compiled with liburcu version: 0.15.3
+Dec 31 05:41:44 unix named[161]: compiled with jemalloc version: 5.3.0
+Dec 31 05:41:44 unix named[161]: compiled with libnghttp2 version: 1.70.0
+Dec 31 05:41:44 unix named[161]: linked to libnghttp2 version: 1.71.0
+Dec 31 05:41:44 unix named[161]: compiled with libxml2 version: 2.13.9
+Dec 31 05:41:44 unix named[161]: linked to libxml2 version: 21309
+Dec 31 05:41:44 unix named[161]: compiled with json-c version: 0.19
+Dec 31 05:41:44 unix named[161]: linked to json-c version: 0.19
+Dec 31 05:41:44 unix named[161]: compiled with zlib version: 1.4
+Dec 31 05:41:44 unix named[161]: linked to zlib version: 1.4
+Dec 31 05:41:44 unix named[161]: compiled with protobuf-c version: 1.5.2
+Dec 31 05:41:44 unix named[161]: linked to protobuf-c version: 1.5.2
+Dec 31 05:41:44 unix named[161]: ----------------------------------------------------
+Dec 31 05:41:44 unix named[161]: BIND 9 is maintained by Internet Systems Consortium,
+Dec 31 05:41:44 unix named[161]: Inc. (ISC), a non-profit 501(c)(3) public-benefit 
+Dec 31 05:41:44 unix named[161]: corporation.  Support and training for BIND 9 are 
+Dec 31 05:41:44 unix named[161]: available at https://www.isc.org/support
+Dec 31 05:41:44 unix named[161]: ----------------------------------------------------
+Dec 31 05:41:44 unix named[161]: the limit on open files is already at the maximum allowed value: 1048576
+Dec 31 05:41:44 unix named[161]: found 4 CPUs, using 4 worker threads
+Dec 31 05:41:44 unix named[161]: DNSSEC algorithms: RSASHA1 NSEC3RSASHA1 RSASHA256 RSASHA512 ECDSAP256SHA256 ECDSAP384SHA384 ED25519 ED448
+Dec 31 05:41:44 unix named[161]: DS algorithms: SHA-1 SHA-256 SHA-384
+Dec 31 05:41:44 unix named[161]: HMAC algorithms: HMAC-MD5 HMAC-SHA1 HMAC-SHA224 HMAC-SHA256 HMAC-SHA384 HMAC-SHA512
+Dec 31 05:41:44 unix named[161]: TKEY mode 2 support (Diffie-Hellman): no
+Dec 31 05:41:44 unix named[161]: TKEY mode 3 support (GSS-API): yes
+Dec 31 05:41:44 unix named[161]: the initial working directory is '/'
+Dec 31 05:41:44 unix named[161]: loading configuration from '/gen/conf/named.conf'
+Dec 31 05:41:44 unix named[161]: the working directory is now '/var/bind'
+Dec 31 05:41:44 unix named[161]: using default UDP/IPv4 port range: [32768, 60999]
+Dec 31 05:41:44 unix named[161]: using default UDP/IPv6 port range: [32768, 60999]
+Dec 31 05:41:44 unix named[161]: listening on IPv4 interface lo, 127.0.0.1#53
+Dec 31 05:41:44 unix named[161]: listening on IPv4 interface eth0, 10.77.200.3#53
+Dec 31 05:41:44 unix named[161]: Disabling periodic interface re-scans timer
+Dec 31 05:41:44 unix named[161]: generating session key for dynamic DNS
+Dec 31 05:41:44 unix named[161]: using built-in root key for view _default
+Dec 31 05:41:44 unix named[161]: set up managed keys zone for view _default, file 'managed-keys.bind'
+Dec 31 05:41:59 unix shop: order 1 created
+Dec 31 05:41:59 unix shop: order 2 created
+Dec 31 05:41:59 unix shop: order 3 created
+Dec 31 05:41:59 unix shop: order 4 created
+Dec 31 05:41:59 unix shop: order 5 created
+Dec 31 05:41:59 unix shop: order 6 created
+Dec 31 05:41:59 unix shop: order 7 created
+Dec 31 05:41:59 unix shop: order 8 created
+Dec 31 05:41:59 unix shop: order 9 created
+Dec 31 05:41:59 unix shop: order 10 created
+Dec 31 05:41:59 unix shop: order 11 created
+Dec 31 05:41:59 unix shop: order 12 created
+Dec 31 05:41:59 unix shop: order 13 created
+Dec 31 05:41:59 unix shop: order 14 created
+Dec 31 05:41:59 unix shop: order 15 created
+Dec 31 05:41:59 unix shop: order 16 created
+Dec 31 05:41:59 unix shop: order 17 created
+Dec 31 05:41:59 unix shop: order 18 created
+Dec 31 05:41:59 unix shop: order 19 created
+Dec 31 05:41:59 unix shop: order 20 created
+Dec 31 05:41:59 unix shop: order 21 created
+Dec 31 05:41:59 unix shop: order 22 created
+Dec 31 05:41:59 unix shop: order 23 created
+Dec 31 05:41:59 unix shop: order 24 created
+Dec 31 05:41:59 unix shop: order 25 created
+Dec 31 05:41:59 unix shop: order 26 created
+Dec 31 05:41:59 unix shop: order 27 created
+Dec 31 05:41:59 unix shop: order 28 created
+Dec 31 05:41:59 unix shop: order 29 created
+Dec 31 05:41:59 unix shop: order 30 created
+Dec 31 05:41:59 unix shop[256]: charge failed: payment declined
+Dec 31 05:42:00 unix crond[297]: (root) CMD (/bin/true)
+Dec 31 05:42:00 unix crond[296]: (root) CMDEND (/bin/true)
+Dec 31 05:43:00 unix crond[299]: (root) CMD (/bin/true)
+Dec 31 05:43:00 unix crond[298]: (root) CMDEND (/bin/true)

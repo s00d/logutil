@@ -1,0 +1,180 @@
+[0mGET / [32m200[0m 1.793 ms - 1[0m
+[0mGET /status/404 [33m404[0m 1.482 ms - 11[0m
+[0mGET /status/404 [33m404[0m 1.433 ms - 11[0m
+[0mHEAD / [32m200[0m 1.376 ms - 1[0m
+[0mGET /api/users?page=1 [32m200[0m 1.366 ms - 10[0m
+[0mGET /robots.txt [32m200[0m 1.474 ms - 11[0m
+[0mGET /api/users?page=1 [32m200[0m 1.399 ms - 10[0m
+[0mGET /api/users?page=1 [32m200[0m 1.390 ms - 10[0m
+[0mGET /search?q=1%27%20union%20select%20password%20from%20users-- [32m200[0m 1.423 ms - 7[0m
+[0mGET /status/500 [31m500[0m 1.388 ms - 11[0m
+[0mGET /item/39 [32m200[0m 1.251 ms - 8[0m
+[0mGET /status/404 [33m404[0m 1.254 ms - 11[0m
+[0mGET /item/0 [32m200[0m 1.344 ms - 7[0m
+[0mGET /item/33 [32m200[0m 1.508 ms - 8[0m
+[0mGET /status/404 [33m404[0m 1.337 ms - 11[0m
+[0mGET /item/4 [32m200[0m 1.210 ms - 7[0m
+[0mGET / [32m200[0m 1.427 ms - 1[0m
+[0mGET /api/users?page=1 [32m200[0m 1.221 ms - 10[0m
+[0mGET /robots.txt [32m200[0m 1.639 ms - 11[0m
+[0mGET /item/9 [32m200[0m 1.307 ms - 7[0m
+[0mGET /item/23 [32m200[0m 1.293 ms - 8[0m
+[0mGET / [32m200[0m 1.318 ms - 1[0m
+[0mGET / [32m200[0m 1.282 ms - 1[0m
+[0mGET /api/users?page=1 [32m200[0m 1.281 ms - 10[0m
+[0mPOST /api/orders [32m200[0m 1.654 ms - 11[0m
+[0mPOST /api/orders [32m200[0m 1.385 ms - 11[0m
+[0mGET /api/users?page=1 [32m200[0m 1.586 ms - 10[0m
+[0mGET / [32m200[0m 1.477 ms - 1[0m
+[0mGET / [32m200[0m 1.596 ms - 1[0m
+[0mDELETE /api/users/7 [32m200[0m 1.312 ms - 12[0m
+[0mGET /item/16 [32m200[0m 1.348 ms - 8[0m
+[0mGET /item/25 [32m200[0m 1.283 ms - 8[0m
+[0mGET / [32m200[0m 1.344 ms - 1[0m
+[0mGET / [32m200[0m 1.286 ms - 1[0m
+[0mGET /search?q=1%27%20union%20select%20password%20from%20users-- [32m200[0m 1.292 ms - 7[0m
+[0mGET /item/16 [32m200[0m 1.389 ms - 8[0m
+[0mGET / [32m200[0m 1.338 ms - 1[0m
+[0mPOST /api/orders [32m200[0m 1.458 ms - 11[0m
+[0mPOST /api/orders [32m200[0m 1.663 ms - 11[0m
+[0mGET /item/30 [32m200[0m 0.071 ms - 8[0m
+[0mGET / [32m200[0m 0.047 ms - 1[0m
+[0mGET /robots.txt [32m200[0m 1.231 ms - 11[0m
+[0mGET /robots.txt [32m200[0m 1.470 ms - 11[0m
+[0mGET /item/33 [32m200[0m 1.358 ms - 8[0m
+[0mGET /api/users?page=2 [32m200[0m 1.162 ms - 10[0m
+[0mGET /status/404 [33m404[0m 1.252 ms - 11[0m
+[0mGET /item/28 [32m200[0m 1.440 ms - 8[0m
+[0mGET /item/20 [32m200[0m 1.163 ms - 8[0m
+[0mGET /item/24 [32m200[0m 1.435 ms - 8[0m
+[0mGET /item/5 [32m200[0m 1.297 ms - 7[0m
+[0mGET /item/0 [32m200[0m 1.201 ms - 7[0m
+[0mGET /item/3 [32m200[0m 1.279 ms - 7[0m
+[0mGET / [32m200[0m 1.569 ms - 1[0m
+[0mGET /item/27 [32m200[0m 1.459 ms - 8[0m
+[0mGET / [32m200[0m 1.247 ms - 1[0m
+[0mGET /item/29 [32m200[0m 1.298 ms - 8[0m
+[0mGET /api/users?page=2 [32m200[0m 1.181 ms - 10[0m
+[0mGET /api/users?page=1 [32m200[0m 1.558 ms - 10[0m
+[0mGET /api/users?page=2 [32m200[0m 1.361 ms - 10[0m
+[0mGET /item/2 [32m200[0m 1.306 ms - 7[0m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 1 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 2 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 3 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 4 created[39m
+[33m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [33m   WARN[39m [38;5;3m[OrdersService] [39m[33mstock is low: 5 left[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 6 created[39m
+[95m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [95m  DEBUG[39m [38;5;3m[OrdersService] [39m[95mcache miss key=order:7[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 8 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 9 created[39m
+[31m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [31m  ERROR[39m [38;5;3m[OrdersService] [39m[31mcharge failed[39m
+Error: payment 10 declined
+    at pay (/app/events.js:2:26)
+    at events (/app/events.js:6:31)
+    at Object.<anonymous> (/app/events.js:27:1)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+    at node:internal/main/run_main_module:33:47
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 11 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 12 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 13 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 14 created[39m
+[33m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [33m   WARN[39m [38;5;3m[OrdersService] [39m[33mstock is low: 15 left[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 16 created[39m
+[95m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [95m  DEBUG[39m [38;5;3m[OrdersService] [39m[95mcache miss key=order:17[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 18 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 19 created[39m
+[31m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [31m  ERROR[39m [38;5;3m[OrdersService] [39m[31mcharge failed[39m
+Error: payment 20 declined
+    at pay (/app/events.js:2:26)
+    at events (/app/events.js:6:31)
+    at Object.<anonymous> (/app/events.js:27:1)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+    at node:internal/main/run_main_module:33:47
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 21 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 22 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 23 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 24 created[39m
+[33m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [33m   WARN[39m [38;5;3m[OrdersService] [39m[33mstock is low: 25 left[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 26 created[39m
+[95m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [95m  DEBUG[39m [38;5;3m[OrdersService] [39m[95mcache miss key=order:27[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 28 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 29 created[39m
+[31m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [31m  ERROR[39m [38;5;3m[OrdersService] [39m[31mcharge failed[39m
+Error: payment 30 declined
+    at pay (/app/events.js:2:26)
+    at events (/app/events.js:6:31)
+    at Object.<anonymous> (/app/events.js:27:1)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+[2m2026-12-31T05:15:57.166390Z[0m [[32m[1minfo     [0m] [1morder 1 created               [0m [36mamount[0m=[35m12.5[0m [36mcustomer[0m=[35m'café №1'[0m [36mduration_ms[0m=[35m3[0m [36morder[0m=[35m1[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.166503Z[0m [[32m[1minfo     [0m] [1morder 2 created               [0m [36mamount[0m=[35m25.0[0m [36mcustomer[0m=[35m'café №2'[0m [36mduration_ms[0m=[35m6[0m [36morder[0m=[35m2[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.166578Z[0m [[32m[1minfo     [0m] [1morder 3 created               [0m [36mamount[0m=[35m37.5[0m [36mcustomer[0m=[35m'café №3'[0m [36mduration_ms[0m=[35m9[0m [36morder[0m=[35m3[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.166637Z[0m [[32m[1minfo     [0m] [1morder 4 created               [0m [36mamount[0m=[35m50.0[0m [36mcustomer[0m=[35m'café №4'[0m [36mduration_ms[0m=[35m12[0m [36morder[0m=[35m4[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.166690Z[0m [[33m[1mwarning  [0m] [1mstock is low: 5 left          [0m [36mamount[0m=[35m62.5[0m [36mcustomer[0m=[35m'café №5'[0m [36mduration_ms[0m=[35m15[0m [36morder[0m=[35m5[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.166758Z[0m [[32m[1minfo     [0m] [1morder 6 created               [0m [36mamount[0m=[35m75.0[0m [36mcustomer[0m=[35m'café №6'[0m [36mduration_ms[0m=[35m18[0m [36morder[0m=[35m6[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.166830Z[0m [[32m[1mdebug    [0m] [1mcache miss key=order:7        [0m [36mamount[0m=[35m87.5[0m [36mcustomer[0m=[35m'café №7'[0m [36mduration_ms[0m=[35m21[0m [36morder[0m=[35m7[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.166897Z[0m [[32m[1minfo     [0m] [1morder 8 created               [0m [36mamount[0m=[35m100.0[0m [36mcustomer[0m=[35m'café №8'[0m [36mduration_ms[0m=[35m24[0m [36morder[0m=[35m8[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.166975Z[0m [[32m[1minfo     [0m] [1morder 9 created               [0m [36mamount[0m=[35m112.5[0m [36mcustomer[0m=[35m'café №9'[0m [36mduration_ms[0m=[35m27[0m [36morder[0m=[35m9[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.167063Z[0m [[31m[1merror    [0m] [1mcharge failed                 [0m [36mamount[0m=[35m125.0[0m [36mcustomer[0m=[35m'café №10'[0m [36mduration_ms[0m=[35m30[0m [36morder[0m=[35m10[0m [36muser[0m=[35malice[0m
+Traceback (most recent call last):
+  File "/srv/events.py", line 7, in events
+    try: pay(n)
+         ~~~^^^
+  File "/srv/events.py", line 2, in pay
+    def pay(n): raise RuntimeError(f'payment {n} declined')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: payment 10 declined
+[2m2026-12-31T05:15:57.167527Z[0m [[32m[1minfo     [0m] [1morder 11 created              [0m [36mamount[0m=[35m137.5[0m [36mcustomer[0m=[35m'café №11'[0m [36mduration_ms[0m=[35m33[0m [36morder[0m=[35m11[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.167710Z[0m [[32m[1minfo     [0m] [1morder 12 created              [0m [36mamount[0m=[35m150.0[0m [36mcustomer[0m=[35m'café №12'[0m [36mduration_ms[0m=[35m36[0m [36morder[0m=[35m12[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.167846Z[0m [[32m[1minfo     [0m] [1morder 13 created              [0m [36mamount[0m=[35m162.5[0m [36mcustomer[0m=[35m'café №13'[0m [36mduration_ms[0m=[35m39[0m [36morder[0m=[35m13[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.167961Z[0m [[32m[1minfo     [0m] [1morder 14 created              [0m [36mamount[0m=[35m175.0[0m [36mcustomer[0m=[35m'café №14'[0m [36mduration_ms[0m=[35m42[0m [36morder[0m=[35m14[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.168050Z[0m [[33m[1mwarning  [0m] [1mstock is low: 15 left         [0m [36mamount[0m=[35m187.5[0m [36mcustomer[0m=[35m'café №15'[0m [36mduration_ms[0m=[35m45[0m [36morder[0m=[35m15[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.168127Z[0m [[32m[1minfo     [0m] [1morder 16 created              [0m [36mamount[0m=[35m200.0[0m [36mcustomer[0m=[35m'café №16'[0m [36mduration_ms[0m=[35m48[0m [36morder[0m=[35m16[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.168190Z[0m [[32m[1mdebug    [0m] [1mcache miss key=order:17       [0m [36mamount[0m=[35m212.5[0m [36mcustomer[0m=[35m'café №17'[0m [36mduration_ms[0m=[35m51[0m [36morder[0m=[35m17[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.168251Z[0m [[32m[1minfo     [0m] [1morder 18 created              [0m [36mamount[0m=[35m225.0[0m [36mcustomer[0m=[35m'café №18'[0m [36mduration_ms[0m=[35m54[0m [36morder[0m=[35m18[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.168313Z[0m [[32m[1minfo     [0m] [1morder 19 created              [0m [36mamount[0m=[35m237.5[0m [36mcustomer[0m=[35m'café №19'[0m [36mduration_ms[0m=[35m57[0m [36morder[0m=[35m19[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.168376Z[0m [[31m[1merror    [0m] [1mcharge failed                 [0m [36mamount[0m=[35m250.0[0m [36mcustomer[0m=[35m'café №20'[0m [36mduration_ms[0m=[35m60[0m [36morder[0m=[35m20[0m [36muser[0m=[35malice[0m
+Traceback (most recent call last):
+  File "/srv/events.py", line 7, in events
+    try: pay(n)
+         ~~~^^^
+  File "/srv/events.py", line 2, in pay
+    def pay(n): raise RuntimeError(f'payment {n} declined')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: payment 20 declined
+[2m2026-12-31T05:15:57.168633Z[0m [[32m[1minfo     [0m] [1morder 21 created              [0m [36mamount[0m=[35m262.5[0m [36mcustomer[0m=[35m'café №21'[0m [36mduration_ms[0m=[35m63[0m [36morder[0m=[35m21[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.168699Z[0m [[32m[1minfo     [0m] [1morder 22 created              [0m [36mamount[0m=[35m275.0[0m [36mcustomer[0m=[35m'café №22'[0m [36mduration_ms[0m=[35m66[0m [36morder[0m=[35m22[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.168766Z[0m [[32m[1minfo     [0m] [1morder 23 created              [0m [36mamount[0m=[35m287.5[0m [36mcustomer[0m=[35m'café №23'[0m [36mduration_ms[0m=[35m69[0m [36morder[0m=[35m23[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.168834Z[0m [[32m[1minfo     [0m] [1morder 24 created              [0m [36mamount[0m=[35m300.0[0m [36mcustomer[0m=[35m'café №24'[0m [36mduration_ms[0m=[35m72[0m [36morder[0m=[35m24[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.168889Z[0m [[33m[1mwarning  [0m] [1mstock is low: 25 left         [0m [36mamount[0m=[35m312.5[0m [36mcustomer[0m=[35m'café №25'[0m [36mduration_ms[0m=[35m75[0m [36morder[0m=[35m25[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.168968Z[0m [[32m[1minfo     [0m] [1morder 26 created              [0m [36mamount[0m=[35m325.0[0m [36mcustomer[0m=[35m'café №26'[0m [36mduration_ms[0m=[35m78[0m [36morder[0m=[35m26[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.169058Z[0m [[32m[1mdebug    [0m] [1mcache miss key=order:27       [0m [36mamount[0m=[35m337.5[0m [36mcustomer[0m=[35m'café №27'[0m [36mduration_ms[0m=[35m81[0m [36morder[0m=[35m27[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.169129Z[0m [[32m[1minfo     [0m] [1morder 28 created              [0m [36mamount[0m=[35m350.0[0m [36mcustomer[0m=[35m'café №28'[0m [36mduration_ms[0m=[35m84[0m [36morder[0m=[35m28[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.169193Z[0m [[32m[1minfo     [0m] [1morder 29 created              [0m [36mamount[0m=[35m362.5[0m [36mcustomer[0m=[35m'café №29'[0m [36mduration_ms[0m=[35m87[0m [36morder[0m=[35m29[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.169247Z[0m [[31m[1merror    [0m] [1mcharge failed                 [0m [36mamount[0m=[35m375.0[0m [36mcustomer[0m=[35m'café №30'[0m [36mduration_ms[0m=[35m90[0m [36morder[0m=[35m30[0m [36muser[0m=[35malice[0m
+Traceback (most recent call last):
+  File "/srv/events.py", line 7, in events
+    try: pay(n)
+         ~~~^^^
+  File "/srv/events.py", line 2, in pay
+    def pay(n): raise RuntimeError(f'payment {n} declined')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: payment 30 declined
+[2m2026-12-31T05:15:57.169495Z[0m [[32m[1minfo     [0m] [1morder 31 created              [0m [36mamount[0m=[35m387.5[0m [36mcustomer[0m=[35m'café №31'[0m [36mduration_ms[0m=[35m93[0m [36morder[0m=[35m31[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.169550Z[0m [[32m[1minfo     [0m] [1morder 32 created              [0m [36mamount[0m=[35m400.0[0m [36mcustomer[0m=[35m'café №32'[0m [36mduration_ms[0m=[35m96[0m [36morder[0m=[35m32[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.169611Z[0m [[32m[1minfo     [0m] [1mfirst line
+second line        [0m [36mamount[0m=[35m412.5[0m [36mcustomer[0m=[35m'café №33'[0m [36mduration_ms[0m=[35m99[0m [36morder[0m=[35m33[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.169667Z[0m [[32m[1minfo     [0m] [1morder 34 created              [0m [36mamount[0m=[35m425.0[0m [36mcustomer[0m=[35m'café №34'[0m [36mduration_ms[0m=[35m102[0m [36morder[0m=[35m34[0m [36muser[0m=[35malice[0m
+[2m2026-12-31T05:15:57.169728Z[0m [[33m[1mwarning  [0m] [1mstock is low: 35 left         [0m [36mamount[0m=[35m437.5[0m [36mcustomer[0m=[35m'café №35'[0m [36mduration_ms[0m=[35m105[0m [36morder[0m=[35m35[0m [36muser[0m=[35malice[0m

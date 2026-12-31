@@ -1,0 +1,48 @@
+# Signs of attacks, checked 2026-12-31. A short list on purpose: general signs that catch many attacks each, and the probes
+# that scanners send to every site. Rare ones and those of your own products belong in .logutil.toml.
+#
+# They are searched in the address of a request and in the User-Agent, as written and decoded (%27 is a quote, also when encoded
+# twice), in any case. `*` stands for any characters of the same path. An ordinary request must not contain a sign: better to miss
+# a rare attack than to call a customer a hacker. The order of sections is the order on the screen.
+#
+# In .logutil.toml the same sections add words, a new section is a new kind of attack.
+
+[attacks]
+"SQL injection" = [
+    "union select", "union all select", "/**/select", "/*!50000", "information_schema", " or 1=1", " and 1=1", "' or '", "' or 1", "\" or \"", "'--", "' --",
+    "sleep(", "benchmark(", "waitfor delay", "(select ", "select * from", "; drop table", "extractvalue(", "updatexml(", "load_file(", "into outfile", "group_concat(", "xp_cmdshell",
+]
+"XSS" = ["<script", "</script", "<svg", "<iframe", "<img src=x", "javascript:", "data:text/html", " onerror=", "/onerror=", " onload=", "/onload=", " onmouseover=", " onfocus=", "document.cookie", "document.domain", "alert(", "string.fromcharcode"]
+"Path traversal" = ["../", "..\\", "/..;/", "..%2f", "..%5c", "%c0%ae", "%u002e", "/etc/passwd", "/etc/shadow", "/proc/self", "win.ini", "/web-inf/", "php://", "phar://", "expect://", "allow_url_include", "auto_prepend_file", "pearcmd"]
+"Command injection" = [
+    "$(", "${ifs}", "`id`", "`whoami`", "/bin/sh", "/bin/bash", "cmd.exe", "powershell.exe", "/dev/tcp/", "chmod 777", "base64 -d", "cd /tmp", ";id;", ";cat ", "|cat ", "| cat ", "&&cat ",
+    "&&whoami", "|whoami", ";whoami", ";wget ", "; wget ", "|wget ", "&&wget ", ";curl ", "; curl ", "|curl ", "&&curl ",
+]
+"Code injection" = ["{{7*7", "${7*7", "<?php", "phpinfo(", "shell_exec(", "base64_decode(", "call_user_func", "invokefunction", "__proto__", "__globals__", "child_process", "java.lang.", "class.module.classloader", "%{(#", "phprc=", "<!entity"]
+"Log4Shell" = ["${jndi:", "${lower:", "${upper:", "${env:", "${::-"]
+"SSRF" = ["169.254.169.254", "metadata.google.internal", "100.100.100.200", "gopher://", "dict://", "file:///", ".oast.", ".interact.sh"]
+"Sensitive files" = [
+    "/.env", "/.git/", "/.svn/", "/.aws/", "/.ssh/", "/.kube/", "/.docker/", "/.npmrc", "/.htpasswd", "/.git-credentials", "/.ds_store", "/.vscode/", "/.bash_history", "/.claude/", "/.cursor/", "/id_rsa",
+    "/wp-config", "/credentials.json", "/secrets.json", "/database.yml", "/web.config", "/appsettings.json", "/application.properties", "/docker-compose.y", "/debug.log",
+    ".sql.gz", "/dump.sql", "/backup.sql", "/database.sql", "/db.sql", "/backup.zip", "/backup.tar",
+    "phpinfo", "/_profiler/", "/_ignition/", "/actuator/env", "/actuator/heapdump", "/actuator/gateway", "/server-status",
+]
+# Doors that scanners try on every address, and files that exist only on a server already broken into.
+"Web shells and CMS probes" = [
+    "/wp-includes/*.php", "/wp-content/uploads/*.php", "/wp-content/plugins/index.php", "/wp-admin/css/*.php", "/wp-admin/js/*.php", "/wp-admin/images/*.php", "/wp-admin/install.php", "/wp-admin/setup-config.php", "/.well-known/*.php", "/cgi-bin/*.php",
+    "/wlwmanifest.xml", "/xmlrpc.php", "autoload_classmap.php", "classwithtostring.php", "/wso.php", "/alfa.php", "/alfa_data", "/c99.php", "/shell.php", "/gecko.php", "phpmyadmin", "/pma/", "/adminer",
+]
+# Holes of known programs that are used in real attacks and are met most often.
+"Known exploits" = [
+    "/vendor/phpunit", "eval-stdin.php", "/think\\app", "/wls-wsat/", "/solr/admin", "/struts2", "/jmx-console", "/manager/html", "/jenkins/script", "/functionrouter", "/geoserver/web", "/metadatauploader", "/_layouts/15/toolpane", "/ecp/current/",
+    "/remote/fgt_lang", "/global-protect/", "/dana-na/", "/+cscoe+/", "/mgmt/tm/", "/cfide/", "/cgi-bin/luci", "/boaform/", "/hnap1", "/goform/", "/setup.cgi", "/gponform/", "/sdk/weblanguage", "/cgi-bin/nas_sharing", "/containers/json",
+]
+
+# Pages where people sign in. Many attempts from one client are a password search.
+[logins]
+# Here a sent form is an attempt.
+form = ["/login", "/signin", "/sign_in", "/sign-in", "/logon", "/auth", "/wp-login"]
+# Here only a refusal is.
+inside = ["/admin", "/administrator", "/wp-admin"]
+# Every open page renews its key by itself.
+except = ["/refresh"]

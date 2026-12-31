@@ -1,0 +1,48 @@
+{"time":"2026-12-31T05:50:19.801582626Z","level":"INFO","source":"main.go:1730","msg":"updated GOGC","old":100,"new":75}
+{"time":"2026-12-31T05:50:19.802945501Z","level":"INFO","source":"main.go:789","msg":"Leaving GOMAXPROCS=4: CPU quota undefined","component":"automaxprocs"}
+{"time":"2026-12-31T05:50:19.803169126Z","level":"INFO","source":"memlimit.go:198","msg":"GOMEMLIMIT is updated","component":"automemlimit","package":"github.com/KimMachineGun/automemlimit/memlimit","GOMEMLIMIT":15299828121,"previous":9223372036854775807}
+{"time":"2026-12-31T05:50:19.803236709Z","level":"INFO","source":"main.go:896","msg":"Starting Prometheus Server","mode":"server","version":"(version=3.13.5, branch=master, revision=AlpineLinux)"}
+{"time":"2026-12-31T05:50:19.803319376Z","level":"INFO","source":"main.go:901","msg":"operational information","build_context":"(go=go1.27.4, platform=linux/arm64, user=buildozer@build-3-25-aarch64, date=20261111-16:25:59, tags=netgo,builtinassets)","host_details":"(Linux 7.0.14-linuxkit #1 SMP PREEMPT Fri Oct 30 13:45:20 UTC 2026 aarch64 daemons (none))","fd_limits":"(soft=1048576, hard=1048576)","vm_limits":"(soft=unlimited, hard=unlimited)"}
+{"time":"2026-12-31T05:50:19.967090501Z","level":"INFO","source":"web.go:727","msg":"Start listening for connections","component":"web","address":"0.0.0.0:9090"}
+{"time":"2026-12-31T05:50:19.975854209Z","level":"INFO","source":"main.go:1462","msg":"Starting TSDB ..."}
+{"time":"2026-12-31T05:50:19.977415418Z","level":"INFO","source":"head.go:709","msg":"Replaying on-disk memory mappable chunks if any","component":"tsdb"}
+{"time":"2026-12-31T05:50:19.977978001Z","level":"INFO","source":"head.go:795","msg":"On-disk memory mappable chunks replay completed","component":"tsdb","duration":"1.416µs"}
+{"time":"2026-12-31T05:50:19.978100584Z","level":"INFO","source":"head.go:803","msg":"Replaying WAL, this may take a while","component":"tsdb"}
+{"time":"2026-12-31T05:50:19.977952959Z","level":"INFO","source":"tls_config.go:354","msg":"Listening on","component":"web","address":"[::]:9090"}
+{"time":"2026-12-31T05:50:19.978431834Z","level":"INFO","source":"tls_config.go:357","msg":"TLS is disabled.","component":"web","http2":false,"address":"[::]:9090"}
+{"time":"2026-12-31T05:50:19.978457668Z","level":"INFO","source":"head.go:898","msg":"WAL segment loaded","component":"tsdb","segment":0,"maxSegment":1,"duration":"168.5µs"}
+{"time":"2026-12-31T05:50:19.978703459Z","level":"INFO","source":"head.go:898","msg":"WAL segment loaded","component":"tsdb","segment":1,"maxSegment":1,"duration":"73.583µs"}
+{"time":"2026-12-31T05:50:19.978796834Z","level":"INFO","source":"head.go:935","msg":"WAL replay completed","component":"tsdb","checkpoint_replay_duration":"27.291µs","wal_replay_duration":"505.625µs","wbl_replay_duration":"208ns","chunk_snapshot_load_duration":"0s","mmap_chunk_replay_duration":"1.416µs","total_replay_duration":"818.125µs"}
+{"time":"2026-12-31T05:50:19.979675251Z","level":"INFO","source":"main.go:1483","msg":"filesystem information","fs_type":"OVERLAYFS_SUPER_MAGIC"}
+{"time":"2026-12-31T05:50:19.979785293Z","level":"INFO","source":"main.go:1486","msg":"TSDB started"}
+{"time":"2026-12-31T05:50:19.979860168Z","level":"DEBUG","source":"main.go:1487","msg":"TSDB options","MinBlockDuration":"2h","MaxBlockDuration":"1d12h","MaxBytes":"0B","MaxPercentage":0,"NoLockfile":false,"RetentionDuration":"15d","WALSegmentSize":"0B","WALCompressionType":"snappy","BlockReloadInterval":"1m","EnableSTAsZeroSample":false,"EnableSTStorage":false}
+{"time":"2026-12-31T05:50:19.979942084Z","level":"INFO","source":"main.go:1684","msg":"Loading configuration file","filename":"/tmp/p.yml"}
+{"time":"2026-12-31T05:50:19.980118959Z","level":"INFO","source":"main.go:1100","msg":"TSDB retention updated","duration":"15d","size":"0B","percentage":0}
+{"time":"2026-12-31T05:50:19.980292168Z","level":"DEBUG","source":"manager.go:351","msg":"Starting provider","component":"discovery manager scrape","provider":"static/0","subs":"map[self:{}]"}
+{"time":"2026-12-31T05:50:19.980366376Z","level":"INFO","source":"main.go:1723","msg":"Completed loading of configuration file","db_storage":"46.5µs","remote_storage":"1.917µs","web_handler":"292ns","query_engine":"833ns","scrape":"109.542µs","scrape_sd":"65.708µs","notify":"1.167µs","notify_sd":"500ns","rules":"1.541µs","tracing":"4.333µs","filename":"/tmp/p.yml","totalDuration":"428.208µs"}
+{"time":"2026-12-31T05:50:19.980520501Z","level":"DEBUG","source":"manager.go:391","msg":"Discoverer channel closed","component":"discovery manager scrape","provider":"static/0"}
+{"time":"2026-12-31T05:50:19.980597959Z","level":"INFO","source":"main.go:1447","msg":"Server is ready to receive web requests."}
+{"time":"2026-12-31T05:50:19.980636668Z","level":"INFO","source":"manager.go:211","msg":"Starting rule manager...","component":"rule manager"}
+{"time":"2026-12-31T05:50:20.77899446Z","level":"WARN","source":"main.go:1243","msg":"Received an OS signal, exiting gracefully...","signal":"interrupt"}
+{"time":"2026-12-31T05:50:20.779175043Z","level":"INFO","source":"main.go:1268","msg":"Stopping scrape discovery manager..."}
+{"time":"2026-12-31T05:50:20.77920921Z","level":"INFO","source":"main.go:1282","msg":"Stopping notify discovery manager..."}
+{"time":"2026-12-31T05:50:20.779282293Z","level":"INFO","source":"main.go:1313","msg":"Scrape manager stopped"}
+{"time":"2026-12-31T05:50:20.779298335Z","level":"INFO","source":"main.go:1297","msg":"Stopping rule manager manager..."}
+{"time":"2026-12-31T05:50:20.779353501Z","level":"INFO","source":"manager.go:225","msg":"Stopping rule manager...","component":"rule manager"}
+{"time":"2026-12-31T05:50:20.779384418Z","level":"INFO","source":"manager.go:241","msg":"Rule manager stopped","component":"rule manager"}
+{"time":"2026-12-31T05:50:20.77942321Z","level":"INFO","source":"main.go:1321","msg":"Stopping scrape manager..."}
+{"time":"2026-12-31T05:50:20.779448876Z","level":"INFO","source":"main.go:1336","msg":"Stopping tracing manager..."}
+{"time":"2026-12-31T05:50:20.779481335Z","level":"INFO","source":"main.go:1421","msg":"Stopping reloaders..."}
+{"time":"2026-12-31T05:50:20.779505626Z","level":"INFO","source":"main.go:1510","msg":"Stopping storage..."}
+{"time":"2026-12-31T05:50:20.779537918Z","level":"INFO","source":"main.go:1332","msg":"Tracing manager stopped"}
+{"time":"2026-12-31T05:50:20.779302835Z","level":"INFO","source":"main.go:1278","msg":"Notify discovery manager stopped"}
+{"time":"2026-12-31T05:50:20.77956971Z","level":"INFO","source":"main.go:1413","msg":"Reloaders stopped"}
+{"time":"2026-12-31T05:50:20.779245501Z","level":"INFO","source":"main.go:1264","msg":"Scrape discovery manager stopped"}
+{"time":"2026-12-31T05:50:20.77941546Z","level":"INFO","source":"main.go:1293","msg":"Rule manager stopped"}
+{"time":"2026-12-31T05:50:20.780690418Z","level":"INFO","source":"main.go:1588","msg":"Stopping web handler..."}
+{"time":"2026-12-31T05:50:20.780813335Z","level":"INFO","source":"main.go:1611","msg":"Stopping notifier manager..."}
+{"time":"2026-12-31T05:50:20.780919126Z","level":"INFO","source":"main.go:1584","msg":"Web handler stopped"}
+{"time":"2026-12-31T05:50:20.780767543Z","level":"INFO","source":"main.go:1506","msg":"TSDB stopped"}
+{"time":"2026-12-31T05:50:20.780937335Z","level":"INFO","source":"manager.go:326","msg":"Stopping notification manager...","component":"notifier"}
+{"time":"2026-12-31T05:50:20.781097751Z","level":"INFO","source":"main.go:1607","msg":"Notifier manager stopped"}
+{"time":"2026-12-31T05:50:20.781174126Z","level":"INFO","source":"main.go:1622","msg":"See you next time!"}

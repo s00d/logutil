@@ -1,0 +1,381 @@
+[05:15:13.238] INFO (27): order 1 created
+    order: 1
+    user: "alice"
+    customer: "café №1"
+    amount: 12.5
+    duration_ms: 3
+[05:15:13.241] INFO (27): order 2 created
+    order: 2
+    user: "alice"
+    customer: "café №2"
+    amount: 25
+    duration_ms: 6
+[05:15:13.241] INFO (27): order 3 created
+    order: 3
+    user: "alice"
+    customer: "café №3"
+    amount: 37.5
+    duration_ms: 9
+[05:15:13.242] INFO (27): order 4 created
+    order: 4
+    user: "alice"
+    customer: "café №4"
+    amount: 50
+    duration_ms: 12
+[05:15:13.242] WARN (27): stock is low: 5 left
+    order: 5
+    user: "alice"
+    customer: "café №5"
+    amount: 62.5
+    duration_ms: 15
+[05:15:13.242] INFO (27): order 6 created
+    order: 6
+    user: "alice"
+    customer: "café №6"
+    amount: 75
+    duration_ms: 18
+[05:15:13.242] DEBUG (27): cache miss key=order:7
+    order: 7
+    user: "alice"
+    customer: "café №7"
+    amount: 87.5
+    duration_ms: 21
+[05:15:13.242] INFO (27): order 8 created
+    order: 8
+    user: "alice"
+    customer: "café №8"
+    amount: 100
+    duration_ms: 24
+[05:15:13.242] INFO (27): order 9 created
+    order: 9
+    user: "alice"
+    customer: "café №9"
+    amount: 112.5
+    duration_ms: 27
+[05:15:13.243] ERROR (27): charge failed
+    order: 10
+    user: "alice"
+    customer: "café №10"
+    amount: 125
+    duration_ms: 30
+    err: {
+      "type": "Error",
+      "message": "payment 10 declined",
+      "stack":
+          Error: payment 10 declined
+              at pay (/app/events.js:2:26)
+              at events (/app/events.js:6:31)
+              at viaPino (/app/events.js:13:22)
+              at Object.<anonymous> (/app/events.js:15:1)
+              at Module._compile (node:internal/modules/cjs/loader:1968:14)
+              at Object..js (node:internal/modules/cjs/loader:2108:10)
+              at Module.load (node:internal/modules/cjs/loader:1690:32)
+              at Module._load (node:internal/modules/cjs/loader:1480:12)
+              at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+              at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+    }
+[05:15:13.243] INFO (27): order 11 created
+    order: 11
+    user: "alice"
+    customer: "café №11"
+    amount: 137.5
+    duration_ms: 33
+[05:15:13.244] INFO (27): order 12 created
+    order: 12
+    user: "alice"
+    customer: "café №12"
+    amount: 150
+    duration_ms: 36
+[05:15:13.244] INFO (27): order 13 created
+    order: 13
+    user: "alice"
+    customer: "café №13"
+    amount: 162.5
+    duration_ms: 39
+[05:15:13.244] INFO (27): order 14 created
+    order: 14
+    user: "alice"
+    customer: "café №14"
+    amount: 175
+    duration_ms: 42
+[05:15:13.244] WARN (27): stock is low: 15 left
+    order: 15
+    user: "alice"
+    customer: "café №15"
+    amount: 187.5
+    duration_ms: 45
+[05:15:13.244] INFO (27): order 16 created
+    order: 16
+    user: "alice"
+    customer: "café №16"
+    amount: 200
+    duration_ms: 48
+[05:15:13.244] DEBUG (27): cache miss key=order:17
+    order: 17
+    user: "alice"
+    customer: "café №17"
+    amount: 212.5
+    duration_ms: 51
+[05:15:13.244] INFO (27): order 18 created
+    order: 18
+    user: "alice"
+    customer: "café №18"
+    amount: 225
+    duration_ms: 54
+[05:15:13.244] INFO (27): order 19 created
+    order: 19
+    user: "alice"
+    customer: "café №19"
+    amount: 237.5
+    duration_ms: 57
+[05:15:13.244] ERROR (27): charge failed
+    order: 20
+    user: "alice"
+    customer: "café №20"
+    amount: 250
+    duration_ms: 60
+    err: {
+      "type": "Error",
+      "message": "payment 20 declined",
+      "stack":
+          Error: payment 20 declined
+              at pay (/app/events.js:2:26)
+              at events (/app/events.js:6:31)
+              at viaPino (/app/events.js:13:22)
+              at Object.<anonymous> (/app/events.js:15:1)
+              at Module._compile (node:internal/modules/cjs/loader:1968:14)
+              at Object..js (node:internal/modules/cjs/loader:2108:10)
+              at Module.load (node:internal/modules/cjs/loader:1690:32)
+              at Module._load (node:internal/modules/cjs/loader:1480:12)
+              at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+              at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+    }
+[05:15:13.245] INFO (27): order 21 created
+    order: 21
+    user: "alice"
+    customer: "café №21"
+    amount: 262.5
+    duration_ms: 63
+[05:15:13.245] INFO (27): order 22 created
+    order: 22
+    user: "alice"
+    customer: "café №22"
+    amount: 275
+    duration_ms: 66
+[05:15:13.245] INFO (27): order 23 created
+    order: 23
+    user: "alice"
+    customer: "café №23"
+    amount: 287.5
+    duration_ms: 69
+[05:15:13.245] INFO (27): order 24 created
+    order: 24
+    user: "alice"
+    customer: "café №24"
+    amount: 300
+    duration_ms: 72
+[05:15:13.245] WARN (27): stock is low: 25 left
+    order: 25
+    user: "alice"
+    customer: "café №25"
+    amount: 312.5
+    duration_ms: 75
+[05:15:13.245] INFO (27): order 26 created
+    order: 26
+    user: "alice"
+    customer: "café №26"
+    amount: 325
+    duration_ms: 78
+[05:15:13.245] DEBUG (27): cache miss key=order:27
+    order: 27
+    user: "alice"
+    customer: "café №27"
+    amount: 337.5
+    duration_ms: 81
+[05:15:13.245] INFO (27): order 28 created
+    order: 28
+    user: "alice"
+    customer: "café №28"
+    amount: 350
+    duration_ms: 84
+[05:15:13.245] INFO (27): order 29 created
+    order: 29
+    user: "alice"
+    customer: "café №29"
+    amount: 362.5
+    duration_ms: 87
+[05:15:13.246] ERROR (27): charge failed
+    order: 30
+    user: "alice"
+    customer: "café №30"
+    amount: 375
+    duration_ms: 90
+    err: {
+      "type": "Error",
+      "message": "payment 30 declined",
+      "stack":
+          Error: payment 30 declined
+              at pay (/app/events.js:2:26)
+              at events (/app/events.js:6:31)
+              at viaPino (/app/events.js:13:22)
+              at Object.<anonymous> (/app/events.js:15:1)
+              at Module._compile (node:internal/modules/cjs/loader:1968:14)
+              at Object..js (node:internal/modules/cjs/loader:2108:10)
+              at Module.load (node:internal/modules/cjs/loader:1690:32)
+              at Module._load (node:internal/modules/cjs/loader:1480:12)
+              at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+              at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+    }
+[05:15:13.246] INFO (27): order 31 created
+    order: 31
+    user: "alice"
+    customer: "café №31"
+    amount: 387.5
+    duration_ms: 93
+[05:15:13.246] INFO (27): order 32 created
+    order: 32
+    user: "alice"
+    customer: "café №32"
+    amount: 400
+    duration_ms: 96
+[05:15:13.246] INFO (27): first line
+second line
+    order: 33
+    user: "alice"
+    customer: "café №33"
+    amount: 412.5
+    duration_ms: 99
+[05:15:13.246] INFO (27): order 34 created
+    order: 34
+    user: "alice"
+    customer: "café №34"
+    amount: 425
+    duration_ms: 102
+[05:15:13.246] WARN (27): stock is low: 35 left
+    order: 35
+    user: "alice"
+    customer: "café №35"
+    amount: 437.5
+    duration_ms: 105
+[05:15:13.247] INFO (27): order 36 created
+    order: 36
+    user: "alice"
+    customer: "café №36"
+    amount: 450
+    duration_ms: 108
+[05:15:13.247] DEBUG (27): cache miss key=order:37
+    order: 37
+    user: "alice"
+    customer: "café №37"
+    amount: 462.5
+    duration_ms: 111
+[05:15:13.247] INFO (27): order 38 created
+    order: 38
+    user: "alice"
+    customer: "café №38"
+    amount: 475
+    duration_ms: 114
+[05:15:13.247] INFO (27): order 39 created
+    order: 39
+    user: "alice"
+    customer: "café №39"
+    amount: 487.5
+    duration_ms: 117
+[05:15:13.247] ERROR (27): charge failed
+    order: 40
+    user: "alice"
+    customer: "café №40"
+    amount: 500
+    duration_ms: 120
+    err: {
+      "type": "Error",
+      "message": "payment 40 declined",
+      "stack":
+          Error: payment 40 declined
+              at pay (/app/events.js:2:26)
+              at events (/app/events.js:6:31)
+              at viaPino (/app/events.js:13:22)
+              at Object.<anonymous> (/app/events.js:15:1)
+              at Module._compile (node:internal/modules/cjs/loader:1968:14)
+              at Object..js (node:internal/modules/cjs/loader:2108:10)
+              at Module.load (node:internal/modules/cjs/loader:1690:32)
+              at Module._load (node:internal/modules/cjs/loader:1480:12)
+              at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+              at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+    }
+[05:15:13.247] INFO (27): order 41 created
+    order: 41
+    user: "alice"
+    customer: "café №41"
+    amount: 512.5
+    duration_ms: 123
+[05:15:13.247] INFO (27): order 42 created
+    order: 42
+    user: "alice"
+    customer: "café №42"
+    amount: 525
+    duration_ms: 126
+[05:15:13.247] INFO (27): order 43 created
+    order: 43
+    user: "alice"
+    customer: "café №43"
+    amount: 537.5
+    duration_ms: 129
+[05:15:13.248] INFO (27): order 44 created
+    order: 44
+    user: "alice"
+    customer: "café №44"
+    amount: 550
+    duration_ms: 132
+[05:15:13.248] WARN (27): stock is low: 45 left
+    order: 45
+    user: "alice"
+    customer: "café №45"
+    amount: 562.5
+    duration_ms: 135
+[05:15:13.248] INFO (27): order 46 created
+    order: 46
+    user: "alice"
+    customer: "café №46"
+    amount: 575
+    duration_ms: 138
+[05:15:13.248] DEBUG (27): cache miss key=order:47
+    order: 47
+    user: "alice"
+    customer: "café №47"
+    amount: 587.5
+    duration_ms: 141
+[05:15:13.248] INFO (27): order 48 created
+    order: 48
+    user: "alice"
+    customer: "café №48"
+    amount: 600
+    duration_ms: 144
+[05:15:13.248] INFO (27): order 49 created
+    order: 49
+    user: "alice"
+    customer: "café №49"
+    amount: 612.5
+    duration_ms: 147
+[05:15:13.248] ERROR (27): charge failed
+    order: 50
+    user: "alice"
+    customer: "café №50"
+    amount: 625
+    duration_ms: 150
+    err: {
+      "type": "Error",
+      "message": "payment 50 declined",
+      "stack":
+          Error: payment 50 declined
+              at pay (/app/events.js:2:26)
+              at events (/app/events.js:6:31)
+              at viaPino (/app/events.js:13:22)
+              at Object.<anonymous> (/app/events.js:15:1)
+              at Module._compile (node:internal/modules/cjs/loader:1968:14)
+              at Object..js (node:internal/modules/cjs/loader:2108:10)
+              at Module.load (node:internal/modules/cjs/loader:1690:32)
+              at Module._load (node:internal/modules/cjs/loader:1480:12)
+              at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+              at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+    }

@@ -1,0 +1,77 @@
+mariadbd, Version: 10.6.28-MariaDB-ubu2204 (mariadb.org binary distribution). started with:
+Tcp port: 3306  Unix socket: /run/mysqld/mysqld.sock
+Time		    Id Command	Argument
+# Time: 261231  5:52:18
+# User@Host: root[root] @  [127.0.0.1]
+# Thread_id: 5  Schema:   QC_hit: No
+# Query_time: 0.000338  Lock_time: 0.000000  Rows_sent: 0  Rows_examined: 0
+# Rows_affected: 1  Bytes_sent: 11
+SET timestamp=1798696338;
+create database if not exists shop;
+# User@Host: root[root] @  [127.0.0.1]
+# Thread_id: 5  Schema:   QC_hit: No
+# Query_time: 0.000154  Lock_time: 0.000000  Rows_sent: 1  Rows_examined: 0
+# Rows_affected: 0  Bytes_sent: 66
+SET timestamp=1798696338;
+SELECT DATABASE();
+# User@Host: root[root] @  [127.0.0.1]
+# Thread_id: 5  Schema: shop  QC_hit: No
+# Query_time: 0.003791  Lock_time: 0.000094  Rows_sent: 0  Rows_examined: 0
+# Rows_affected: 0  Bytes_sent: 11
+use `shop`;
+SET timestamp=1798696338;
+create table orders(id int primary key, customer varchar(64)) engine=innodb;
+# User@Host: root[root] @  [127.0.0.1]
+# Thread_id: 5  Schema: shop  QC_hit: No
+# Query_time: 0.000505  Lock_time: 0.000290  Rows_sent: 0  Rows_examined: 0
+# Rows_affected: 3  Bytes_sent: 50
+SET timestamp=1798696338;
+insert into orders values (1,'alice'),(2,'bob'),(3,'café №3');
+# User@Host: root[root] @  [127.0.0.1]
+# Thread_id: 5  Schema: shop  QC_hit: No
+# Query_time: 0.000407  Lock_time: 0.000160  Rows_sent: 1  Rows_examined: 2
+# Rows_affected: 0  Bytes_sent: 140
+SET timestamp=1798696338;
+select *
+  from orders
+ where id > 1
+   and customer like '%b%';
+# User@Host: root[root] @  [127.0.0.1]
+# Thread_id: 5  Schema: shop  QC_hit: No
+# Query_time: 0.000417  Lock_time: 0.000000  Rows_sent: 0  Rows_examined: 0
+# Rows_affected: 0  Bytes_sent: 47
+SET timestamp=1798696338;
+select * from missing;
+# User@Host: root[root] @  [127.0.0.1]
+# Thread_id: 5  Schema: shop  QC_hit: No
+# Query_time: 0.000322  Lock_time: 0.000263  Rows_sent: 0  Rows_examined: 0
+# Rows_affected: 0  Bytes_sent: 50
+SET timestamp=1798696338;
+insert into orders values (1,'duplicate');
+# User@Host: root[root] @  [127.0.0.1]
+# Thread_id: 5  Schema: shop  QC_hit: No
+# Query_time: 0.745291  Lock_time: 0.000000  Rows_sent: 1  Rows_examined: 0
+# Rows_affected: 0  Bytes_sent: 91
+SET timestamp=1798696338;
+select benchmark(3000000, sha2('x', 512));
+# Time: 261231  5:52:19
+# User@Host: root[root] @  [127.0.0.1]
+# Thread_id: 5  Schema: shop  QC_hit: No
+# Query_time: 1.465634  Lock_time: 0.000209  Rows_sent: 3  Rows_examined: 6
+# Rows_affected: 0  Bytes_sent: 145
+SET timestamp=1798696339;
+select o.id, benchmark(1000000, md5('y')) from orders o
+ order by o.customer desc;
+# Time: 261231  5:52:20
+# User@Host: root[root] @  [127.0.0.1]
+# Thread_id: 5  Schema: shop  QC_hit: No
+# Query_time: 0.000680  Lock_time: 0.000229  Rows_sent: 0  Rows_examined: 1
+# Rows_affected: 1  Bytes_sent: 52
+SET timestamp=1798696340;
+update orders set customer='carol' where id=2;
+# User@Host: root[root] @  [127.0.0.1]
+# Thread_id: 5  Schema: shop  QC_hit: No
+# Query_time: 0.000409  Lock_time: 0.000076  Rows_sent: 0  Rows_examined: 3
+# Rows_affected: 3  Bytes_sent: 11
+SET timestamp=1798696340;
+delete from orders;

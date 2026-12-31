@@ -1,0 +1,50 @@
+{"time":"2026-12-31T05:47:28.945333964Z","level":"INFO","msg":"order 1 created","order":1,"customer":"café №1","duration":3000000}
+{"time":"2026-12-31T05:47:28.945415714Z","level":"INFO","msg":"order 2 created","order":2,"customer":"café №2","duration":6000000}
+{"time":"2026-12-31T05:47:28.945465755Z","level":"INFO","msg":"order 3 created","order":3,"customer":"café №3","duration":9000000}
+{"time":"2026-12-31T05:47:28.94551263Z","level":"INFO","msg":"order 4 created","order":4,"customer":"café №4","duration":12000000}
+{"time":"2026-12-31T05:47:28.94561313Z","level":"WARN","msg":"stock is low: 5 left","order":5,"customer":"café №5","duration":15000000}
+{"time":"2026-12-31T05:47:28.945652464Z","level":"INFO","msg":"order 6 created","order":6,"customer":"café №6","duration":18000000}
+{"time":"2026-12-31T05:47:28.945751672Z","level":"DEBUG","msg":"cache miss key=order:7","order":7,"customer":"café №7","duration":21000000}
+{"time":"2026-12-31T05:47:28.945798297Z","level":"INFO","msg":"order 8 created","order":8,"customer":"café №8","duration":24000000}
+{"time":"2026-12-31T05:47:28.945887089Z","level":"INFO","msg":"order 9 created","order":9,"customer":"café №9","duration":27000000}
+{"time":"2026-12-31T05:47:28.945954339Z","level":"ERROR","msg":"charge failed","order":10,"customer":"café №10","duration":30000000,"err":"charge: payment declined"}
+{"time":"2026-12-31T05:47:28.94601888Z","level":"INFO","msg":"order 11 created","order":11,"customer":"café №11","duration":33000000}
+{"time":"2026-12-31T05:47:28.946079797Z","level":"INFO","msg":"order 12 created","order":12,"customer":"café №12","duration":36000000}
+{"time":"2026-12-31T05:47:28.946457047Z","level":"INFO","msg":"order 13 created","order":13,"customer":"café №13","duration":39000000}
+{"time":"2026-12-31T05:47:28.946646214Z","level":"INFO","msg":"order 14 created","order":14,"customer":"café №14","duration":42000000}
+{"time":"2026-12-31T05:47:28.946742172Z","level":"WARN","msg":"stock is low: 15 left","order":15,"customer":"café №15","duration":45000000}
+{"time":"2026-12-31T05:47:28.946834505Z","level":"INFO","msg":"order 16 created","order":16,"customer":"café №16","duration":48000000}
+{"time":"2026-12-31T05:47:28.946881839Z","level":"DEBUG","msg":"cache miss key=order:17","order":17,"customer":"café №17","duration":51000000}
+{"time":"2026-12-31T05:47:28.946941755Z","level":"INFO","msg":"order 18 created","order":18,"customer":"café №18","duration":54000000}
+{"time":"2026-12-31T05:47:28.94700413Z","level":"INFO","msg":"order 19 created","order":19,"customer":"café №19","duration":57000000}
+{"time":"2026-12-31T05:47:28.947114464Z","level":"ERROR","msg":"charge failed","order":20,"customer":"café №20","duration":60000000,"err":"charge: payment declined"}
+{"time":"2026-12-31T05:47:28.947167464Z","level":"INFO","msg":"order 21 created","order":21,"customer":"café №21","duration":63000000}
+{"time":"2026-12-31T05:47:28.947268839Z","level":"INFO","msg":"order 22 created","order":22,"customer":"café №22","duration":66000000}
+{"time":"2026-12-31T05:47:28.947324505Z","level":"INFO","msg":"order 23 created","order":23,"customer":"café №23","duration":69000000}
+{"time":"2026-12-31T05:47:28.947418839Z","level":"INFO","msg":"order 24 created","order":24,"customer":"café №24","duration":72000000}
+{"time":"2026-12-31T05:47:28.947478714Z","level":"WARN","msg":"stock is low: 25 left","order":25,"customer":"café №25","duration":75000000}
+{"time":"2026-12-31T05:47:28.94757588Z","level":"INFO","msg":"order 26 created","order":26,"customer":"café №26","duration":78000000}
+{"time":"2026-12-31T05:47:28.947700505Z","level":"DEBUG","msg":"cache miss key=order:27","order":27,"customer":"café №27","duration":81000000}
+{"time":"2026-12-31T05:47:28.947835089Z","level":"INFO","msg":"order 28 created","order":28,"customer":"café №28","duration":84000000}
+{"time":"2026-12-31T05:47:28.947960589Z","level":"INFO","msg":"order 29 created","order":29,"customer":"café №29","duration":87000000}
+{"time":"2026-12-31T05:47:28.948092922Z","level":"ERROR","msg":"charge failed","order":30,"customer":"café №30","duration":90000000,"err":"charge: payment declined"}
+{"time":"2026-12-31T05:47:28.948224797Z","level":"INFO","msg":"order 31 created","order":31,"customer":"café №31","duration":93000000}
+{"time":"2026-12-31T05:47:28.948362339Z","level":"INFO","msg":"order 32 created","order":32,"customer":"café №32","duration":96000000}
+{"time":"2026-12-31T05:47:28.948411047Z","level":"INFO","msg":"first line\nsecond line","order":33,"customer":"café №33","duration":99000000}
+{"time":"2026-12-31T05:47:28.948456005Z","level":"INFO","msg":"order 34 created","order":34,"customer":"café №34","duration":102000000}
+{"time":"2026-12-31T05:47:28.94853488Z","level":"WARN","msg":"stock is low: 35 left","order":35,"customer":"café №35","duration":105000000}
+{"time":"2026-12-31T05:47:28.948580839Z","level":"INFO","msg":"order 36 created","order":36,"customer":"café №36","duration":108000000}
+{"time":"2026-12-31T05:47:28.948687589Z","level":"DEBUG","msg":"cache miss key=order:37","order":37,"customer":"café №37","duration":111000000}
+{"time":"2026-12-31T05:47:28.949079172Z","level":"INFO","msg":"order 38 created","order":38,"customer":"café №38","duration":114000000}
+{"time":"2026-12-31T05:47:28.949171255Z","level":"INFO","msg":"order 39 created","order":39,"customer":"café №39","duration":117000000}
+{"time":"2026-12-31T05:47:28.949277047Z","level":"ERROR","msg":"charge failed","order":40,"customer":"café №40","duration":120000000,"err":"charge: payment declined"}
+{"time":"2026-12-31T05:47:28.949372922Z","level":"INFO","msg":"order 41 created","order":41,"customer":"café №41","duration":123000000}
+{"time":"2026-12-31T05:47:28.949456922Z","level":"INFO","msg":"order 42 created","order":42,"customer":"café №42","duration":126000000}
+{"time":"2026-12-31T05:47:28.94957363Z","level":"INFO","msg":"order 43 created","order":43,"customer":"café №43","duration":129000000}
+{"time":"2026-12-31T05:47:28.949654922Z","level":"INFO","msg":"order 44 created","order":44,"customer":"café №44","duration":132000000}
+{"time":"2026-12-31T05:47:28.94975063Z","level":"WARN","msg":"stock is low: 45 left","order":45,"customer":"café №45","duration":135000000}
+{"time":"2026-12-31T05:47:28.949837089Z","level":"INFO","msg":"order 46 created","order":46,"customer":"café №46","duration":138000000}
+{"time":"2026-12-31T05:47:28.949939172Z","level":"DEBUG","msg":"cache miss key=order:47","order":47,"customer":"café №47","duration":141000000}
+{"time":"2026-12-31T05:47:28.950022047Z","level":"INFO","msg":"order 48 created","order":48,"customer":"café №48","duration":144000000}
+{"time":"2026-12-31T05:47:28.95011338Z","level":"INFO","msg":"order 49 created","order":49,"customer":"café №49","duration":147000000}
+{"time":"2026-12-31T05:47:28.950197339Z","level":"ERROR","msg":"charge failed","order":50,"customer":"café №50","duration":150000000,"err":"charge: payment declined"}

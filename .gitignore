@@ -7,3 +7,10 @@ app.log
 node_modules
 todo.md
 .idea
+docs/.nuxt
+docs/.output
+docs/.data
+docs/dist
+docs/public/demo.gif
+docs/content/3.reference/2.formats.md
+docs/content/9.changelog.md

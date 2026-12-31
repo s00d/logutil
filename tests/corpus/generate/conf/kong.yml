@@ -1,0 +1,2 @@
+_format_version: "3.0"
+services: [{ name: shop, url: "http://app:8081", routes: [{ name: all, paths: ["/"], strip_path: false }] }]

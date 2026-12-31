@@ -1,0 +1,201 @@
+  2026-12-31T05:20:29.411248Z  INFO corpus: order 1 created, order: 1, customer: "café №1", duration_ms: 3
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.411344Z  INFO corpus: order 2 created, order: 2, customer: "café №2", duration_ms: 6
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.411406Z  INFO corpus: order 3 created, order: 3, customer: "café №3", duration_ms: 9
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.411460Z  INFO corpus: order 4 created, order: 4, customer: "café №4", duration_ms: 12
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.411491Z  WARN corpus: stock is low: 5 left, order: 5
+    at src/main.rs:12
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.411581Z  INFO corpus: order 6 created, order: 6, customer: "café №6", duration_ms: 18
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.411651Z DEBUG corpus: cache miss key=order:7, order: 7
+    at src/main.rs:13
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.411733Z  INFO corpus: order 8 created, order: 8, customer: "café №8", duration_ms: 24
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.411785Z  INFO corpus: order 9 created, order: 9, customer: "café №9", duration_ms: 27
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.411852Z ERROR corpus: charge failed, order: 10, error: "payment declined"
+    at src/main.rs:11
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.411911Z  INFO corpus: order 11 created, order: 11, customer: "café №11", duration_ms: 33
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.411957Z  INFO corpus: order 12 created, order: 12, customer: "café №12", duration_ms: 36
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.412010Z  INFO corpus: order 13 created, order: 13, customer: "café №13", duration_ms: 39
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.412051Z  INFO corpus: order 14 created, order: 14, customer: "café №14", duration_ms: 42
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.412081Z  WARN corpus: stock is low: 15 left, order: 15
+    at src/main.rs:12
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.412153Z  INFO corpus: order 16 created, order: 16, customer: "café №16", duration_ms: 48
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.412212Z DEBUG corpus: cache miss key=order:17, order: 17
+    at src/main.rs:13
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.412291Z  INFO corpus: order 18 created, order: 18, customer: "café №18", duration_ms: 54
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.412341Z  INFO corpus: order 19 created, order: 19, customer: "café №19", duration_ms: 57
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.412404Z ERROR corpus: charge failed, order: 20, error: "payment declined"
+    at src/main.rs:11
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.412438Z  INFO corpus: order 21 created, order: 21, customer: "café №21", duration_ms: 63
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.412485Z  INFO corpus: order 22 created, order: 22, customer: "café №22", duration_ms: 66
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.412534Z  INFO corpus: order 23 created, order: 23, customer: "café №23", duration_ms: 69
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.412596Z  INFO corpus: order 24 created, order: 24, customer: "café №24", duration_ms: 72
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.412661Z  WARN corpus: stock is low: 25 left, order: 25
+    at src/main.rs:12
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.412730Z  INFO corpus: order 26 created, order: 26, customer: "café №26", duration_ms: 78
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.412795Z DEBUG corpus: cache miss key=order:27, order: 27
+    at src/main.rs:13
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.412859Z  INFO corpus: order 28 created, order: 28, customer: "café №28", duration_ms: 84
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.412926Z  INFO corpus: order 29 created, order: 29, customer: "café №29", duration_ms: 87
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.413019Z ERROR corpus: charge failed, order: 30, error: "payment declined"
+    at src/main.rs:11
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.413075Z  INFO corpus: order 31 created, order: 31, customer: "café №31", duration_ms: 93
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.413151Z  INFO corpus: order 32 created, order: 32, customer: "café №32", duration_ms: 96
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.413195Z  INFO corpus: first line
+second line, order: 33
+    at src/main.rs:14
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.413244Z  INFO corpus: order 34 created, order: 34, customer: "café №34", duration_ms: 102
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.413340Z  WARN corpus: stock is low: 35 left, order: 35
+    at src/main.rs:12
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.413386Z  INFO corpus: order 36 created, order: 36, customer: "café №36", duration_ms: 108
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.413443Z DEBUG corpus: cache miss key=order:37, order: 37
+    at src/main.rs:13
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.413493Z  INFO corpus: order 38 created, order: 38, customer: "café №38", duration_ms: 114
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.413540Z  INFO corpus: order 39 created, order: 39, customer: "café №39", duration_ms: 117
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.413607Z ERROR corpus: charge failed, order: 40, error: "payment declined"
+    at src/main.rs:11
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.413650Z  INFO corpus: order 41 created, order: 41, customer: "café №41", duration_ms: 123
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.413689Z  INFO corpus: order 42 created, order: 42, customer: "café №42", duration_ms: 126
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.413831Z  INFO corpus: order 43 created, order: 43, customer: "café №43", duration_ms: 129
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.413879Z  INFO corpus: order 44 created, order: 44, customer: "café №44", duration_ms: 132
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.413913Z  WARN corpus: stock is low: 45 left, order: 45
+    at src/main.rs:12
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.413952Z  INFO corpus: order 46 created, order: 46, customer: "café №46", duration_ms: 138
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.413989Z DEBUG corpus: cache miss key=order:47, order: 47
+    at src/main.rs:13
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.414026Z  INFO corpus: order 48 created, order: 48, customer: "café №48", duration_ms: 144
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.414067Z  INFO corpus: order 49 created, order: 49, customer: "café №49", duration_ms: 147
+    at src/main.rs:15
+    in corpus::checkout with user: "alice"
+
+  2026-12-31T05:20:29.414120Z ERROR corpus: charge failed, order: 50, error: "payment declined"
+    at src/main.rs:11
+    in corpus::checkout with user: "alice"
+

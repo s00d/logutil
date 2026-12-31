@@ -1,0 +1,50 @@
+[31-Dec-2026 05:45:09 UTC] PHP Warning:  Undefined variable $missing in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] PHP Warning:  Undefined array key "key" in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] plain message from error_log()
+[31-Dec-2026 05:45:09 UTC] PHP Deprecated:  old API in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] PHP Warning:  file_get_contents(/no/such/file): Failed to open stream: No such file or directory in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] PHP Fatal error:  Uncaught RuntimeException: payment 10 declined in /srv/errors.php:2
+Stack trace:
+#0 /srv/errors.php(4): charge()
+#1 {main}
+  thrown in /srv/errors.php on line 2
+[31-Dec-2026 05:45:09 UTC] PHP Warning:  Undefined variable $missing in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] PHP Warning:  Undefined array key "key" in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] plain message from error_log()
+[31-Dec-2026 05:45:09 UTC] PHP Deprecated:  old API in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] PHP Warning:  file_get_contents(/no/such/file): Failed to open stream: No such file or directory in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] PHP Fatal error:  Uncaught RuntimeException: payment 10 declined in /srv/errors.php:2
+Stack trace:
+#0 /srv/errors.php(4): charge()
+#1 {main}
+  thrown in /srv/errors.php on line 2
+[31-Dec-2026 05:45:09 UTC] PHP Warning:  Undefined variable $missing in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] PHP Warning:  Undefined array key "key" in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] plain message from error_log()
+[31-Dec-2026 05:45:09 UTC] PHP Deprecated:  old API in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] PHP Warning:  file_get_contents(/no/such/file): Failed to open stream: No such file or directory in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] PHP Fatal error:  Uncaught RuntimeException: payment 10 declined in /srv/errors.php:2
+Stack trace:
+#0 /srv/errors.php(4): charge()
+#1 {main}
+  thrown in /srv/errors.php on line 2
+[31-Dec-2026 05:45:09 UTC] PHP Warning:  Undefined variable $missing in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] PHP Warning:  Undefined array key "key" in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] plain message from error_log()
+[31-Dec-2026 05:45:09 UTC] PHP Deprecated:  old API in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] PHP Warning:  file_get_contents(/no/such/file): Failed to open stream: No such file or directory in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] PHP Fatal error:  Uncaught RuntimeException: payment 10 declined in /srv/errors.php:2
+Stack trace:
+#0 /srv/errors.php(4): charge()
+#1 {main}
+  thrown in /srv/errors.php on line 2
+[31-Dec-2026 05:45:09 UTC] PHP Warning:  Undefined variable $missing in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] PHP Warning:  Undefined array key "key" in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] plain message from error_log()
+[31-Dec-2026 05:45:09 UTC] PHP Deprecated:  old API in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] PHP Warning:  file_get_contents(/no/such/file): Failed to open stream: No such file or directory in /srv/errors.php on line 3
+[31-Dec-2026 05:45:09 UTC] PHP Fatal error:  Uncaught RuntimeException: payment 10 declined in /srv/errors.php:2
+Stack trace:
+#0 /srv/errors.php(4): charge()
+#1 {main}
+  thrown in /srv/errors.php on line 2

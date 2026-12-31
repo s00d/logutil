@@ -1,0 +1,300 @@
+=> Booting Puma
+=> Rails 8.1.4.1 application starting in production 
+=> Run `bin/rails server --help` for more startup options
+Puma starting in single mode...
+* Puma version: 8.2.1 ("Windows 96")
+* Ruby version: ruby 4.0.10 (2026-11-19 revision a704b7cd95) +YJIT +PRISM [aarch64-linux-musl]
+*  Min threads: 3
+*  Max threads: 3
+*  Environment: production
+*          PID: 900
+* Listening on http://0.0.0.0:81
+Use Ctrl-C to stop
+[028b6264-0900-4ba4-86e6-7507d92bf0ef] Started GET "/healthz" for 10.77.200.1 at 2026-12-31 05:28:53 +0000
+[f3a3074e-b310-4276-adfd-5839f9bf52a8] Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:53 +0000
+[f3a3074e-b310-4276-adfd-5839f9bf52a8] Processing by ShopController#all as */*
+[f3a3074e-b310-4276-adfd-5839f9bf52a8] Completed 200 OK in 2ms (Views: 0.4ms | GC: 0.0ms)
+[558a393f-3a8a-4221-937f-5f782ec77286] Started GET "/status/404" for 10.77.1.4 at 2026-12-31 05:28:53 +0000
+[558a393f-3a8a-4221-937f-5f782ec77286] Processing by ShopController#all as */*
+[558a393f-3a8a-4221-937f-5f782ec77286]   Parameters: {"path" => "status/404"}
+[558a393f-3a8a-4221-937f-5f782ec77286] Completed 404 Not Found in 0ms (Views: 0.1ms | GC: 0.0ms)
+[9fe3e1a5-3900-49fd-a572-6b994b7378aa] Started GET "/status/404" for 10.77.1.4 at 2026-12-31 05:28:53 +0000
+[9fe3e1a5-3900-49fd-a572-6b994b7378aa] Processing by ShopController#all as */*
+[9fe3e1a5-3900-49fd-a572-6b994b7378aa]   Parameters: {"path" => "status/404"}
+[9fe3e1a5-3900-49fd-a572-6b994b7378aa] Completed 404 Not Found in 1ms (Views: 0.9ms | GC: 0.0ms)
+[362e2a07-cf0b-4b4a-93cf-260b5e85d731] Started HEAD "/" for 10.77.1.13 at 2026-12-31 05:28:53 +0000
+[362e2a07-cf0b-4b4a-93cf-260b5e85d731] Processing by ShopController#all as */*
+[362e2a07-cf0b-4b4a-93cf-260b5e85d731] Completed 200 OK in 0ms (Views: 0.2ms | GC: 0.0ms)
+[f5e013fa-33d6-4337-a18e-da67d2b7cfcd] Started GET "/api/users?page=1" for 10.77.1.2 at 2026-12-31 05:28:53 +0000
+[f5e013fa-33d6-4337-a18e-da67d2b7cfcd] Processing by ShopController#all as */*
+[f5e013fa-33d6-4337-a18e-da67d2b7cfcd]   Parameters: {"page" => "1", "path" => "api/users"}
+[f5e013fa-33d6-4337-a18e-da67d2b7cfcd] Completed 200 OK in 1ms (Views: 0.1ms | GC: 0.0ms)
+[7b8066af-bfdc-4421-bf44-542acbdc068c] Started GET "/api/users?page=1" for 10.77.1.2 at 2026-12-31 05:28:53 +0000
+[7b8066af-bfdc-4421-bf44-542acbdc068c] Processing by ShopController#all as */*
+[7b8066af-bfdc-4421-bf44-542acbdc068c]   Parameters: {"page" => "1", "path" => "api/users"}
+[7b8066af-bfdc-4421-bf44-542acbdc068c] Completed 200 OK in 1ms (Views: 0.1ms | GC: 0.0ms)
+[8333207c-3951-4311-8129-32eed4a8e9eb] Started GET "/api/users?page=1" for 10.77.1.2 at 2026-12-31 05:28:53 +0000
+[8333207c-3951-4311-8129-32eed4a8e9eb] Processing by ShopController#all as */*
+[8333207c-3951-4311-8129-32eed4a8e9eb]   Parameters: {"page" => "1", "path" => "api/users"}
+[8333207c-3951-4311-8129-32eed4a8e9eb] Completed 200 OK in 3ms (Views: 0.1ms | GC: 0.0ms)
+[0df7ca3e-5e0f-4ce1-82dc-37e98fe16065] Started GET "/search?q=1%27%20union%20select%20password%20from%20users--" for 10.77.1.9 at 2026-12-31 05:28:53 +0000
+[0df7ca3e-5e0f-4ce1-82dc-37e98fe16065] Processing by ShopController#all as */*
+[0df7ca3e-5e0f-4ce1-82dc-37e98fe16065]   Parameters: {"q" => "1' union select password from users--", "path" => "search"}
+[0df7ca3e-5e0f-4ce1-82dc-37e98fe16065] Completed 200 OK in 6ms (Views: 3.7ms | GC: 0.0ms)
+[5fa79166-9c6b-4977-83e9-f5cacabdd7e5] Started GET "/status/500" for 10.77.1.4 at 2026-12-31 05:28:53 +0000
+[5fa79166-9c6b-4977-83e9-f5cacabdd7e5] Processing by ShopController#all as */*
+[5fa79166-9c6b-4977-83e9-f5cacabdd7e5]   Parameters: {"path" => "status/500"}
+[5fa79166-9c6b-4977-83e9-f5cacabdd7e5] Completed 500 Internal Server Error in 4ms (Views: 0.1ms | GC: 0.0ms)
+[39562ef2-26fb-4d8e-b691-c10198cd57d9] Started GET "/item/39" for 10.77.2.80 at 2026-12-31 05:28:54 +0000
+[39562ef2-26fb-4d8e-b691-c10198cd57d9] Processing by ShopController#all as */*
+[39562ef2-26fb-4d8e-b691-c10198cd57d9]   Parameters: {"path" => "item/39"}
+[39562ef2-26fb-4d8e-b691-c10198cd57d9] Completed 200 OK in 4ms (Views: 1.2ms | GC: 0.0ms)
+[bc406a32-5f37-4004-9def-c5a3aa518bcf] Started GET "/status/404" for 10.77.1.4 at 2026-12-31 05:28:54 +0000
+[bc406a32-5f37-4004-9def-c5a3aa518bcf] Processing by ShopController#all as */*
+[bc406a32-5f37-4004-9def-c5a3aa518bcf]   Parameters: {"path" => "status/404"}
+[bc406a32-5f37-4004-9def-c5a3aa518bcf] Completed 404 Not Found in 2ms (Views: 1.5ms | GC: 0.0ms)
+[7a9abca6-5cb4-44d9-baee-bac217b77ceb] Started GET "/item/0" for 10.77.2.1 at 2026-12-31 05:28:54 +0000
+[7a9abca6-5cb4-44d9-baee-bac217b77ceb] Processing by ShopController#all as */*
+[7a9abca6-5cb4-44d9-baee-bac217b77ceb]   Parameters: {"path" => "item/0"}
+[7a9abca6-5cb4-44d9-baee-bac217b77ceb] Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+[e97675a2-06c1-42f4-ab02-f009f6d4c56c] Started GET "/item/33" for 10.77.2.74 at 2026-12-31 05:28:54 +0000
+[e97675a2-06c1-42f4-ab02-f009f6d4c56c] Processing by ShopController#all as */*
+[e97675a2-06c1-42f4-ab02-f009f6d4c56c]   Parameters: {"path" => "item/33"}
+[e97675a2-06c1-42f4-ab02-f009f6d4c56c] Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+[d19a3d04-9967-4390-b9f5-493ef8f6f67f] Started GET "/status/404" for 10.77.1.4 at 2026-12-31 05:28:54 +0000
+[d19a3d04-9967-4390-b9f5-493ef8f6f67f] Processing by ShopController#all as */*
+[d19a3d04-9967-4390-b9f5-493ef8f6f67f]   Parameters: {"path" => "status/404"}
+[d19a3d04-9967-4390-b9f5-493ef8f6f67f] Completed 404 Not Found in 0ms (Views: 0.1ms | GC: 0.0ms)
+[89b8b8ca-a440-438f-8e76-b747ff2df53a] Started GET "/item/4" for 10.77.2.5 at 2026-12-31 05:28:54 +0000
+[89b8b8ca-a440-438f-8e76-b747ff2df53a] Processing by ShopController#all as */*
+[89b8b8ca-a440-438f-8e76-b747ff2df53a]   Parameters: {"path" => "item/4"}
+[89b8b8ca-a440-438f-8e76-b747ff2df53a] Completed 200 OK in 12ms (Views: 7.1ms | GC: 0.0ms)
+[9b4dc68e-7544-4abd-8ab7-b6e7d0142b91] Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:54 +0000
+[9b4dc68e-7544-4abd-8ab7-b6e7d0142b91] Processing by ShopController#all as */*
+[9b4dc68e-7544-4abd-8ab7-b6e7d0142b91] Completed 200 OK in 1ms (Views: 0.1ms | GC: 0.0ms)
+[f65dc83e-227a-4081-b534-46145d04869f] Started GET "/api/users?page=1" for 10.77.1.2 at 2026-12-31 05:28:54 +0000
+[f65dc83e-227a-4081-b534-46145d04869f] Processing by ShopController#all as */*
+[f65dc83e-227a-4081-b534-46145d04869f]   Parameters: {"page" => "1", "path" => "api/users"}
+[f65dc83e-227a-4081-b534-46145d04869f] Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+[2d93d3f2-71ec-4ca6-8235-b089c114c59f] Started GET "/item/9" for 10.77.2.90 at 2026-12-31 05:28:54 +0000
+[2d93d3f2-71ec-4ca6-8235-b089c114c59f] Processing by ShopController#all as */*
+[2d93d3f2-71ec-4ca6-8235-b089c114c59f]   Parameters: {"path" => "item/9"}
+[2d93d3f2-71ec-4ca6-8235-b089c114c59f] Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+[a1e5cd6d-ce95-44fb-acd9-3e792dc468e3] Started GET "/item/23" for 10.77.2.104 at 2026-12-31 05:28:54 +0000
+[a1e5cd6d-ce95-44fb-acd9-3e792dc468e3] Processing by ShopController#all as */*
+[a1e5cd6d-ce95-44fb-acd9-3e792dc468e3]   Parameters: {"path" => "item/23"}
+[a1e5cd6d-ce95-44fb-acd9-3e792dc468e3] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[df244265-9125-4597-955c-3fe5d51377b7] Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:54 +0000
+[df244265-9125-4597-955c-3fe5d51377b7] Processing by ShopController#all as */*
+[df244265-9125-4597-955c-3fe5d51377b7] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[13725b8a-2563-41b4-8629-c11ec6b7b377] Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:54 +0000
+[13725b8a-2563-41b4-8629-c11ec6b7b377] Processing by ShopController#all as */*
+[13725b8a-2563-41b4-8629-c11ec6b7b377] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[35312b58-163e-497e-b713-3fa9ee7c38e4] Started GET "/api/users?page=1" for 10.77.1.2 at 2026-12-31 05:28:54 +0000
+[35312b58-163e-497e-b713-3fa9ee7c38e4] Processing by ShopController#all as */*
+[35312b58-163e-497e-b713-3fa9ee7c38e4]   Parameters: {"page" => "1", "path" => "api/users"}
+[35312b58-163e-497e-b713-3fa9ee7c38e4] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[c2dafd81-47c4-4100-b227-95434752cab9] Started POST "/api/orders" for 10.77.1.3 at 2026-12-31 05:28:54 +0000
+[c2dafd81-47c4-4100-b227-95434752cab9] Processing by ShopController#all as */*
+[c2dafd81-47c4-4100-b227-95434752cab9]   Parameters: {"a" => "1", "path" => "api/orders"}
+[c2dafd81-47c4-4100-b227-95434752cab9] stock is low
+[c2dafd81-47c4-4100-b227-95434752cab9] Completed 200 OK in 1ms (Views: 0.1ms | GC: 0.0ms)
+[49047d33-5dc1-49e9-9c95-5e9117eacded] Started POST "/api/orders" for 10.77.1.3 at 2026-12-31 05:28:54 +0000
+[49047d33-5dc1-49e9-9c95-5e9117eacded] Processing by ShopController#all as */*
+[49047d33-5dc1-49e9-9c95-5e9117eacded]   Parameters: {"a" => "1", "path" => "api/orders"}
+[49047d33-5dc1-49e9-9c95-5e9117eacded] stock is low
+[49047d33-5dc1-49e9-9c95-5e9117eacded] Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+[2e9fd0ca-806b-4639-9477-917fd012e90a] Started GET "/api/users?page=1" for 10.77.1.2 at 2026-12-31 05:28:54 +0000
+[2e9fd0ca-806b-4639-9477-917fd012e90a] Processing by ShopController#all as */*
+[2e9fd0ca-806b-4639-9477-917fd012e90a]   Parameters: {"page" => "1", "path" => "api/users"}
+[2e9fd0ca-806b-4639-9477-917fd012e90a] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[3f6aea5c-09cd-4e8e-83aa-d1a72704f0f2] Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:54 +0000
+[3f6aea5c-09cd-4e8e-83aa-d1a72704f0f2] Processing by ShopController#all as */*
+[3f6aea5c-09cd-4e8e-83aa-d1a72704f0f2] Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+[9f178107-d78b-4a29-98b3-9b85c00772d6] Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:54 +0000
+[9f178107-d78b-4a29-98b3-9b85c00772d6] Processing by ShopController#all as */*
+[9f178107-d78b-4a29-98b3-9b85c00772d6] Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+[9f9f3538-7947-442a-8321-03f6e21ad805] Started DELETE "/api/users/7" for 10.77.1.13 at 2026-12-31 05:28:54 +0000
+[9f9f3538-7947-442a-8321-03f6e21ad805] Processing by ShopController#all as */*
+[9f9f3538-7947-442a-8321-03f6e21ad805]   Parameters: {"path" => "api/users/7"}
+[9f9f3538-7947-442a-8321-03f6e21ad805] Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+[5c24e006-14f9-4eea-a6f6-020af2945226] Started GET "/item/16" for 10.77.2.97 at 2026-12-31 05:28:54 +0000
+[5c24e006-14f9-4eea-a6f6-020af2945226] Processing by ShopController#all as */*
+[5c24e006-14f9-4eea-a6f6-020af2945226]   Parameters: {"path" => "item/16"}
+[5c24e006-14f9-4eea-a6f6-020af2945226] Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+[437b041d-b0f3-4151-b6c6-be880c1d3e58] Started GET "/item/25" for 10.77.2.106 at 2026-12-31 05:28:54 +0000
+[437b041d-b0f3-4151-b6c6-be880c1d3e58] Processing by ShopController#all as */*
+[437b041d-b0f3-4151-b6c6-be880c1d3e58]   Parameters: {"path" => "item/25"}
+[437b041d-b0f3-4151-b6c6-be880c1d3e58] Completed 200 OK in 60ms (Views: 28.6ms | GC: 0.0ms)
+[e4f8958f-147b-498d-89c4-c621bd8d7c7c] Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:54 +0000
+[e4f8958f-147b-498d-89c4-c621bd8d7c7c] Processing by ShopController#all as */*
+[e4f8958f-147b-498d-89c4-c621bd8d7c7c] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[e7706d34-3ec6-4412-b66f-11aa5b23fbc7] Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:54 +0000
+[e7706d34-3ec6-4412-b66f-11aa5b23fbc7] Processing by ShopController#all as */*
+[e7706d34-3ec6-4412-b66f-11aa5b23fbc7] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[b75e53ad-e014-4e22-9b4a-1d9518c8c371] Started GET "/search?q=1%27%20union%20select%20password%20from%20users--" for 10.77.1.9 at 2026-12-31 05:28:54 +0000
+[b75e53ad-e014-4e22-9b4a-1d9518c8c371] Processing by ShopController#all as */*
+[b75e53ad-e014-4e22-9b4a-1d9518c8c371]   Parameters: {"q" => "1' union select password from users--", "path" => "search"}
+[b75e53ad-e014-4e22-9b4a-1d9518c8c371] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[5a201865-c624-4b1d-8d70-f0fb808466ed] Started GET "/item/16" for 10.77.2.17 at 2026-12-31 05:28:54 +0000
+[5a201865-c624-4b1d-8d70-f0fb808466ed] Processing by ShopController#all as */*
+[5a201865-c624-4b1d-8d70-f0fb808466ed]   Parameters: {"path" => "item/16"}
+[5a201865-c624-4b1d-8d70-f0fb808466ed] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[ee88fb8c-9512-46d3-890c-07b2875658e8] Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:54 +0000
+[ee88fb8c-9512-46d3-890c-07b2875658e8] Processing by ShopController#all as */*
+[ee88fb8c-9512-46d3-890c-07b2875658e8] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[6fa09489-bb6e-41df-ba1e-7d8fee6e80fa] Started POST "/api/orders" for 10.77.1.3 at 2026-12-31 05:28:54 +0000
+[6fa09489-bb6e-41df-ba1e-7d8fee6e80fa] Processing by ShopController#all as */*
+[6fa09489-bb6e-41df-ba1e-7d8fee6e80fa]   Parameters: {"a" => "1", "path" => "api/orders"}
+[6fa09489-bb6e-41df-ba1e-7d8fee6e80fa] stock is low
+[6fa09489-bb6e-41df-ba1e-7d8fee6e80fa] Completed 200 OK in 6ms (Views: 1.4ms | GC: 0.0ms)
+[2a4d7ce8-bfdd-48b3-b14b-e467c921e0ea] Started POST "/api/orders" for 10.77.1.3 at 2026-12-31 05:28:54 +0000
+[2a4d7ce8-bfdd-48b3-b14b-e467c921e0ea] Processing by ShopController#all as */*
+[2a4d7ce8-bfdd-48b3-b14b-e467c921e0ea]   Parameters: {"a" => "1", "path" => "api/orders"}
+[2a4d7ce8-bfdd-48b3-b14b-e467c921e0ea] stock is low
+[2a4d7ce8-bfdd-48b3-b14b-e467c921e0ea] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[6621b498-8c53-433b-b5bd-134785b24af0] Started GET "/item/30" for 10.77.2.111 at 2026-12-31 05:28:54 +0000
+[6621b498-8c53-433b-b5bd-134785b24af0] Processing by ShopController#all as */*
+[6621b498-8c53-433b-b5bd-134785b24af0]   Parameters: {"path" => "item/30"}
+[6621b498-8c53-433b-b5bd-134785b24af0] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[39577463-ebfd-49a5-8ad7-fad48862bffb] Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:54 +0000
+[39577463-ebfd-49a5-8ad7-fad48862bffb] Processing by ShopController#all as */*
+[39577463-ebfd-49a5-8ad7-fad48862bffb] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[625f14ef-0a14-4090-9726-5a3b2bf4ca34] Started GET "/item/33" for 10.77.2.34 at 2026-12-31 05:28:54 +0000
+[625f14ef-0a14-4090-9726-5a3b2bf4ca34] Processing by ShopController#all as */*
+[625f14ef-0a14-4090-9726-5a3b2bf4ca34]   Parameters: {"path" => "item/33"}
+[625f14ef-0a14-4090-9726-5a3b2bf4ca34] Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+[0c5d29f6-4445-4f17-9c7d-455601476a01] Started GET "/api/users?page=2" for 10.77.1.2 at 2026-12-31 05:28:54 +0000
+[0c5d29f6-4445-4f17-9c7d-455601476a01] Processing by ShopController#all as */*
+[0c5d29f6-4445-4f17-9c7d-455601476a01]   Parameters: {"page" => "2", "path" => "api/users"}
+[0c5d29f6-4445-4f17-9c7d-455601476a01] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[dcb7ec9e-cdfd-4381-b8c5-ffbb2fed5a43] Started GET "/status/404" for 10.77.1.4 at 2026-12-31 05:28:54 +0000
+[dcb7ec9e-cdfd-4381-b8c5-ffbb2fed5a43] Processing by ShopController#all as */*
+[dcb7ec9e-cdfd-4381-b8c5-ffbb2fed5a43]   Parameters: {"path" => "status/404"}
+[dcb7ec9e-cdfd-4381-b8c5-ffbb2fed5a43] Completed 404 Not Found in 0ms (Views: 0.0ms | GC: 0.0ms)
+[ae22c51d-af9d-454b-b2b5-8a5253bfa66f] Started GET "/item/28" for 10.77.2.109 at 2026-12-31 05:28:54 +0000
+[ae22c51d-af9d-454b-b2b5-8a5253bfa66f] Processing by ShopController#all as */*
+[ae22c51d-af9d-454b-b2b5-8a5253bfa66f]   Parameters: {"path" => "item/28"}
+[ae22c51d-af9d-454b-b2b5-8a5253bfa66f] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[7b607306-f856-45d2-8d21-1878e3659ac4] Started GET "/item/20" for 10.77.2.101 at 2026-12-31 05:28:54 +0000
+[7b607306-f856-45d2-8d21-1878e3659ac4] Processing by ShopController#all as */*
+[7b607306-f856-45d2-8d21-1878e3659ac4]   Parameters: {"path" => "item/20"}
+[7b607306-f856-45d2-8d21-1878e3659ac4] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[505f3c66-f845-4c3b-b852-3d3c9aea72ef] Started GET "/item/24" for 10.77.2.105 at 2026-12-31 05:28:54 +0000
+[505f3c66-f845-4c3b-b852-3d3c9aea72ef] Processing by ShopController#all as */*
+[505f3c66-f845-4c3b-b852-3d3c9aea72ef]   Parameters: {"path" => "item/24"}
+[505f3c66-f845-4c3b-b852-3d3c9aea72ef] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[4d644348-1e14-4d7e-b572-ff083e96ac07] Started GET "/item/5" for 10.77.2.6 at 2026-12-31 05:28:54 +0000
+[4d644348-1e14-4d7e-b572-ff083e96ac07] Processing by ShopController#all as */*
+[4d644348-1e14-4d7e-b572-ff083e96ac07]   Parameters: {"path" => "item/5"}
+[4d644348-1e14-4d7e-b572-ff083e96ac07] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[9b80450f-39da-4022-b582-297e8f195999] Started GET "/item/0" for 10.77.2.41 at 2026-12-31 05:28:54 +0000
+[9b80450f-39da-4022-b582-297e8f195999] Processing by ShopController#all as */*
+[9b80450f-39da-4022-b582-297e8f195999]   Parameters: {"path" => "item/0"}
+[9b80450f-39da-4022-b582-297e8f195999] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[1308bdb1-4a70-424e-bb74-05007c779c6d] Started GET "/item/3" for 10.77.2.4 at 2026-12-31 05:28:54 +0000
+[1308bdb1-4a70-424e-bb74-05007c779c6d] Processing by ShopController#all as */*
+[1308bdb1-4a70-424e-bb74-05007c779c6d]   Parameters: {"path" => "item/3"}
+[1308bdb1-4a70-424e-bb74-05007c779c6d] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[92f9fb83-1b86-4adb-87a0-ceb55871b6ce] Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:54 +0000
+[92f9fb83-1b86-4adb-87a0-ceb55871b6ce] Processing by ShopController#all as */*
+[92f9fb83-1b86-4adb-87a0-ceb55871b6ce] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[e221260c-5d3f-4871-b517-b60776531ce2] Started GET "/item/27" for 10.77.2.68 at 2026-12-31 05:28:54 +0000
+[e221260c-5d3f-4871-b517-b60776531ce2] Processing by ShopController#all as */*
+[e221260c-5d3f-4871-b517-b60776531ce2]   Parameters: {"path" => "item/27"}
+[e221260c-5d3f-4871-b517-b60776531ce2] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[02123345-12b7-4c72-9fca-3c90994d4fb9] Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:54 +0000
+[02123345-12b7-4c72-9fca-3c90994d4fb9] Processing by ShopController#all as */*
+[02123345-12b7-4c72-9fca-3c90994d4fb9] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[4c27fd8d-f7e0-433e-a6ac-d03401def78b] Started GET "/item/29" for 10.77.2.30 at 2026-12-31 05:28:54 +0000
+[4c27fd8d-f7e0-433e-a6ac-d03401def78b] Processing by ShopController#all as */*
+[4c27fd8d-f7e0-433e-a6ac-d03401def78b]   Parameters: {"path" => "item/29"}
+[4c27fd8d-f7e0-433e-a6ac-d03401def78b] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[8409bcbf-cfa8-4874-94a2-d9f89a831506] Started GET "/api/users?page=2" for 10.77.1.2 at 2026-12-31 05:28:54 +0000
+[8409bcbf-cfa8-4874-94a2-d9f89a831506] Processing by ShopController#all as */*
+[8409bcbf-cfa8-4874-94a2-d9f89a831506]   Parameters: {"page" => "2", "path" => "api/users"}
+[8409bcbf-cfa8-4874-94a2-d9f89a831506] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[1b2cb880-5a3b-4789-b974-85d6d1de313d] Started GET "/api/users?page=1" for 10.77.1.2 at 2026-12-31 05:28:54 +0000
+[1b2cb880-5a3b-4789-b974-85d6d1de313d] Processing by ShopController#all as */*
+[1b2cb880-5a3b-4789-b974-85d6d1de313d]   Parameters: {"page" => "1", "path" => "api/users"}
+[1b2cb880-5a3b-4789-b974-85d6d1de313d] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[1a4b141f-bd45-4e79-a703-cbd2603ecb4e] Started GET "/api/users?page=2" for 10.77.1.2 at 2026-12-31 05:28:54 +0000
+[1a4b141f-bd45-4e79-a703-cbd2603ecb4e] Processing by ShopController#all as */*
+[1a4b141f-bd45-4e79-a703-cbd2603ecb4e]   Parameters: {"page" => "2", "path" => "api/users"}
+[1a4b141f-bd45-4e79-a703-cbd2603ecb4e] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[e6412dbf-35e4-4fd0-a7b6-6d42ab36cb0b] Started GET "/item/2" for 10.77.2.43 at 2026-12-31 05:28:54 +0000
+[e6412dbf-35e4-4fd0-a7b6-6d42ab36cb0b] Processing by ShopController#all as */*
+[e6412dbf-35e4-4fd0-a7b6-6d42ab36cb0b]   Parameters: {"path" => "item/2"}
+[e6412dbf-35e4-4fd0-a7b6-6d42ab36cb0b] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[b6885c26-d448-40a6-9809-0c8e69db4656] Started GET "/api/users?page=1" for 10.77.1.2 at 2026-12-31 05:28:54 +0000
+[b6885c26-d448-40a6-9809-0c8e69db4656] Processing by ShopController#all as */*
+[b6885c26-d448-40a6-9809-0c8e69db4656]   Parameters: {"page" => "1", "path" => "api/users"}
+[b6885c26-d448-40a6-9809-0c8e69db4656] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[ebcff139-2798-485e-bef8-18ac18d3c8b9] Started POST "/api/orders" for 10.77.1.3 at 2026-12-31 05:28:54 +0000
+[ebcff139-2798-485e-bef8-18ac18d3c8b9] Processing by ShopController#all as */*
+[ebcff139-2798-485e-bef8-18ac18d3c8b9]   Parameters: {"a" => "1", "path" => "api/orders"}
+[ebcff139-2798-485e-bef8-18ac18d3c8b9] stock is low
+[ebcff139-2798-485e-bef8-18ac18d3c8b9] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[02aed39a-fb11-463c-8684-340f0ee82688] Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:54 +0000
+[02aed39a-fb11-463c-8684-340f0ee82688] Processing by ShopController#all as */*
+[02aed39a-fb11-463c-8684-340f0ee82688] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[40963d17-2d40-444a-993b-022a262bb364] Started GET "/status/301" for 10.77.1.5 at 2026-12-31 05:28:54 +0000
+[40963d17-2d40-444a-993b-022a262bb364] Processing by ShopController#all as */*
+[40963d17-2d40-444a-993b-022a262bb364]   Parameters: {"path" => "status/301"}
+[40963d17-2d40-444a-993b-022a262bb364] Completed 301 Moved Permanently in 0ms (Views: 0.0ms | GC: 0.0ms)
+[a477746c-a0ed-43f8-93e3-fa3a17af7661] Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:54 +0000
+[a477746c-a0ed-43f8-93e3-fa3a17af7661] Processing by ShopController#all as */*
+[a477746c-a0ed-43f8-93e3-fa3a17af7661] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[c5a3f7db-3f7d-4805-b481-909eb5638bd8] Started GET "/api/users?page=2" for 10.77.1.2 at 2026-12-31 05:28:54 +0000
+[c5a3f7db-3f7d-4805-b481-909eb5638bd8] Processing by ShopController#all as */*
+[c5a3f7db-3f7d-4805-b481-909eb5638bd8]   Parameters: {"page" => "2", "path" => "api/users"}
+[c5a3f7db-3f7d-4805-b481-909eb5638bd8] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[c48e7a9a-067d-40ac-948e-794a2432e535] Started POST "/wp-admin/login" for 10.77.1.8 at 2026-12-31 05:28:54 +0000
+[c48e7a9a-067d-40ac-948e-794a2432e535] Processing by ShopController#all as */*
+[c48e7a9a-067d-40ac-948e-794a2432e535]   Parameters: {"a" => "1", "path" => "wp-admin/login"}
+[c48e7a9a-067d-40ac-948e-794a2432e535] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[ae2a14a0-d935-412b-af10-c54e1cce293b] Started POST "/api/orders" for 10.77.1.3 at 2026-12-31 05:28:54 +0000
+[ae2a14a0-d935-412b-af10-c54e1cce293b] Processing by ShopController#all as */*
+[ae2a14a0-d935-412b-af10-c54e1cce293b]   Parameters: {"a" => "1", "path" => "api/orders"}
+[ae2a14a0-d935-412b-af10-c54e1cce293b] stock is low
+[ae2a14a0-d935-412b-af10-c54e1cce293b] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[60467ad5-65e9-43f5-92df-5c078ab144db] Started GET "/status/301" for 10.77.1.5 at 2026-12-31 05:28:54 +0000
+[60467ad5-65e9-43f5-92df-5c078ab144db] Processing by ShopController#all as */*
+[60467ad5-65e9-43f5-92df-5c078ab144db]   Parameters: {"path" => "status/301"}
+[60467ad5-65e9-43f5-92df-5c078ab144db] Completed 301 Moved Permanently in 0ms (Views: 0.0ms | GC: 0.0ms)
+[8c63215b-520d-41fb-9db2-6332ef74a9ea] Started GET "/item/27" for 10.77.2.108 at 2026-12-31 05:28:54 +0000
+[8c63215b-520d-41fb-9db2-6332ef74a9ea] Processing by ShopController#all as */*
+[8c63215b-520d-41fb-9db2-6332ef74a9ea]   Parameters: {"path" => "item/27"}
+[8c63215b-520d-41fb-9db2-6332ef74a9ea] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[7769690d-ac61-405b-8473-2ba4877cd6c3] Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:54 +0000
+[7769690d-ac61-405b-8473-2ba4877cd6c3] Processing by ShopController#all as */*
+[7769690d-ac61-405b-8473-2ba4877cd6c3] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[c8ee62f9-59cd-4895-828e-ebe827e37424] Started GET "/item/0" for 10.77.2.81 at 2026-12-31 05:28:54 +0000
+[c8ee62f9-59cd-4895-828e-ebe827e37424] Processing by ShopController#all as */*
+[c8ee62f9-59cd-4895-828e-ebe827e37424]   Parameters: {"path" => "item/0"}
+[c8ee62f9-59cd-4895-828e-ebe827e37424] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[442c723e-83ba-49f8-9c86-fa59c95982d5] Started GET "/api/users?page=2" for 10.77.1.2 at 2026-12-31 05:28:54 +0000
+[442c723e-83ba-49f8-9c86-fa59c95982d5] Processing by ShopController#all as */*
+[442c723e-83ba-49f8-9c86-fa59c95982d5]   Parameters: {"page" => "2", "path" => "api/users"}
+[442c723e-83ba-49f8-9c86-fa59c95982d5] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[d7820f45-ccb9-4315-bda0-a293bd1a2c27] Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:54 +0000
+[d7820f45-ccb9-4315-bda0-a293bd1a2c27] Processing by ShopController#all as */*
+[d7820f45-ccb9-4315-bda0-a293bd1a2c27] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[8cb82fc8-59c0-4499-bac2-6c6402660f2e] Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:54 +0000
+[8cb82fc8-59c0-4499-bac2-6c6402660f2e] Processing by ShopController#all as */*
+[8cb82fc8-59c0-4499-bac2-6c6402660f2e] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[4d44b58e-27c4-4465-a8a2-7e5c785cb945] Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:54 +0000
+[4d44b58e-27c4-4465-a8a2-7e5c785cb945] Processing by ShopController#all as */*
+[4d44b58e-27c4-4465-a8a2-7e5c785cb945] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[a492b064-719d-4292-9acc-1aa60b44c214] Started GET "/api/users?page=1" for 10.77.1.2 at 2026-12-31 05:28:54 +0000
+[a492b064-719d-4292-9acc-1aa60b44c214] Processing by ShopController#all as */*
+[a492b064-719d-4292-9acc-1aa60b44c214]   Parameters: {"page" => "1", "path" => "api/users"}
+[a492b064-719d-4292-9acc-1aa60b44c214] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[263423ec-6c71-4c41-a879-529dd8589f20] Started GET "/item/38" for 10.77.2.39 at 2026-12-31 05:28:54 +0000
+[263423ec-6c71-4c41-a879-529dd8589f20] Processing by ShopController#all as */*
+[263423ec-6c71-4c41-a879-529dd8589f20]   Parameters: {"path" => "item/38"}
+[263423ec-6c71-4c41-a879-529dd8589f20] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[185721ea-67b8-4e44-90be-502f58910672] Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:54 +0000
+[185721ea-67b8-4e44-90be-502f58910672] Processing by ShopController#all as */*
+[185721ea-67b8-4e44-90be-502f58910672] Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+[0ef83081-ba38-4775-a702-30a949c4b7f5] Started GET "/api/users?page=2" for 10.77.1.2 at 2026-12-31 05:28:54 +0000

@@ -129,7 +129,7 @@ jobs:
       - name: Get version
         if: runner.os != 'Windows'
         id: version
-        run: echo "version=$(grep '^version =' Cargo.toml | sed 's/version = \"\(.*\)\"/\1/')" >> $GITHUB_ENV
+        run: echo "version=$(grep '^version =' Cargo.toml | sed 's/version = \"\(.*\)\"/\1/')" >> "$GITHUB_ENV"
 
       - name: Get version (Windows)
         if: runner.os == 'Windows'

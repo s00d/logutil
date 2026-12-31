@@ -1,0 +1,20 @@
+{
+	auto_https off
+	admin off
+}
+(shop) {
+	respond /healthz 200
+	root * /gen/conf
+	rewrite * /index.php
+	php
+}
+:8081 { # the backend of every proxy capture
+	import shop
+}
+:80 { # the same, with an access log: used by capture/frankenphp.sh
+	log {
+		output file /logs/frankenphp.json.log
+	}
+	log_skip /healthz
+	import shop
+}

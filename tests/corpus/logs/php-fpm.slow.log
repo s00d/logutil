@@ -1,0 +1,16 @@
+
+[31-Dec-2026 05:53:31]  [pool www] pid 9
+script_filename = /app/index.php
+[0x0000ffffa2a130b0] usleep() /app/index.php:4
+
+[31-Dec-2026 05:53:32]  [pool www] pid 9
+script_filename = /app/index.php
+[0x0000ffffa2a130b0] usleep() /app/index.php:4
+
+[31-Dec-2026 05:53:45]  [pool www] pid 8
+script_filename = /app/index.php
+[0x0000ffffa2a130b0] usleep() /app/index.php:4
+
+[31-Dec-2026 05:53:48]  [pool www] pid 6
+script_filename = /app/index.php
+[0x0000ffffa2a130b0] usleep() /app/index.php:4

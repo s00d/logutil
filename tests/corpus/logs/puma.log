@@ -1,0 +1,60 @@
+=> Booting Puma
+=> Rails 8.1.4.1 application starting in development 
+=> Run `bin/rails server --help` for more startup options
+Puma starting in single mode...
+* Puma version: 8.2.1 ("Windows 96")
+* Ruby version: ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [aarch64-linux-musl]
+*  Min threads: 3
+*  Max threads: 3
+*  Environment: development
+*          PID: 895
+* Listening on http://0.0.0.0:80
+Use Ctrl-C to stop
+Started GET "/healthz" for 10.77.200.1 at 2026-12-31 05:28:46 +0000
+Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+Completed 200 OK in 5ms (Views: 0.1ms | GC: 0.0ms)
+
+
+Started GET "/status/404" for 10.77.1.4 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"path" => "status/404"}
+Completed 404 Not Found in 0ms (Views: 0.1ms | GC: 0.0ms)
+
+
+Started GET "/status/404" for 10.77.1.4 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"path" => "status/404"}
+Completed 404 Not Found in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started HEAD "/" for 10.77.1.13 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+
+
+Started GET "/api/users?page=1" for 10.77.1.2 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"page" => "1", "path" => "api/users"}
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/api/users?page=1" for 10.77.1.2 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"page" => "1", "path" => "api/users"}
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/api/users?page=1" for 10.77.1.2 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"page" => "1", "path" => "api/users"}
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/search?q=1%27%20union%20select%20password%20from%20users--" for 10.77.1.9 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"q" => "1' union select password from users--", "path" => "search"}
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/status/500" for 10.77.1.4 at 2026-12-31 05:28:46 +0000

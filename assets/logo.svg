@@ -1,0 +1,29 @@
+<!-- cp assets/logo.svg target/demo/ && rsvg-convert target/demo/logo.svg -o assets/logo.png; still.png is a picture of the screen, see demo.tape -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="640" viewBox="0 0 1600 640">
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c2533"/><stop offset="1" stop-color="#0c0f14"/></linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.35" r="0.6"><stop offset="0" stop-color="#56b6f0" stop-opacity="0.28"/><stop offset="1" stop-color="#56b6f0" stop-opacity="0"/></radialGradient>
+    <clipPath id="page"><rect width="1600" height="640" rx="28"/></clipPath>
+    <clipPath id="window"><rect x="640" y="76" width="1060" height="700" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#page)">
+    <rect width="1600" height="640" fill="url(#back)"/>
+    <rect width="1600" height="640" fill="url(#glow)"/>
+    <!-- the mark: lines of a log that become a chart -->
+    <g transform="translate(80 128)">
+      <rect y="52" width="16" height="28" rx="4" fill="#57ab5a"/><rect x="24" y="30" width="16" height="50" rx="4" fill="#56b6f0"/>
+      <rect x="48" y="0" width="16" height="80" rx="4" fill="#56b6f0"/><rect x="72" y="40" width="16" height="40" rx="4" fill="#e5534b"/>
+      <rect x="96" y="18" width="16" height="62" rx="4" fill="#56b6f0"/>
+    </g>
+    <text x="76" y="318" font-family="Menlo" font-weight="bold" font-size="104" fill="#ffffff" letter-spacing="-3">logutil</text>
+    <text font-family="Helvetica Neue" font-size="35" fill="#d5d9e0"><tspan x="80" y="386">Gigabytes of logs,</tspan><tspan x="80" y="430">read in seconds.</tspan></text>
+    <text font-family="Helvetica Neue" font-size="22" fill="#7d8590"><tspan x="80" y="500">nginx · Apache · Traefik · Caddy · HAProxy</tspan><tspan x="80" y="532">JSON · logfmt · application logs</tspan></text>
+    <rect x="639" y="75" width="1062" height="702" rx="17" fill="#3a4454"/>
+    <g clip-path="url(#window)">
+      <rect x="640" y="76" width="1060" height="700" fill="#14171d"/>
+      <rect x="640" y="76" width="1060" height="40" fill="#1f2530"/>
+      <circle cx="666" cy="96" r="7" fill="#e5534b"/><circle cx="690" cy="96" r="7" fill="#daaa3f"/><circle cx="714" cy="96" r="7" fill="#57ab5a"/>
+      <image x="640" y="116" width="1060" height="658.3" xlink:href="still.png"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+[sshd]
+enabled = true
+backend = polling
+logpath = /logs/auth.log
+maxretry = 3
+banaction = dummy

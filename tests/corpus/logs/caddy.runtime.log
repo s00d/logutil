@@ -1,0 +1,26 @@
+{"level":"info","ts":1798694240.0688431,"msg":"maxprocs: Leaving GOMAXPROCS=4: CPU quota undefined"}
+{"level":"info","ts":1798694240.068855,"msg":"GOMEMLIMIT is updated","GOMEMLIMIT":15299828121,"previous":9223372036854775807}
+{"level":"info","ts":1798694240.0688577,"msg":"using config from file","file":"/etc/caddy/Caddyfile"}
+{"level":"info","ts":1798694240.0688589,"msg":"adapted config to JSON","adapter":"caddyfile"}
+{"level":"warn","ts":1798694240.070012,"logger":"admin","msg":"admin endpoint disabled"}
+{"level":"info","ts":1798694240.0701632,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0x6713acdcb280"}
+{"level":"info","ts":1798694240.0703433,"logger":"http.auto_https","msg":"automatic HTTPS is completely disabled for server","server_name":"srv0"}
+{"level":"info","ts":1798694240.0703611,"logger":"http.auto_https","msg":"automatic HTTPS is completely disabled for server","server_name":"srv1"}
+{"level":"warn","ts":1798694240.0731692,"logger":"http","msg":"HTTP/2 skipped because it requires TLS","network":"tcp","addr":":80"}
+{"level":"warn","ts":1798694240.0732071,"logger":"http","msg":"HTTP/3 skipped because it requires TLS","network":"tcp","addr":":80"}
+{"level":"info","ts":1798694240.0732145,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+{"level":"warn","ts":1798694240.07339,"logger":"http","msg":"HTTP/2 skipped because it requires TLS","network":"tcp","addr":":81"}
+{"level":"warn","ts":1798694240.0734005,"logger":"http","msg":"HTTP/3 skipped because it requires TLS","network":"tcp","addr":":81"}
+{"level":"info","ts":1798694240.0734062,"logger":"http.log","msg":"server running","name":"srv1","protocols":["h1","h2","h3"]}
+{"level":"info","ts":1798694240.0739908,"msg":"autosaved config (load with --resume flag)","file":"/config/caddy/autosave.json"}
+{"level":"info","ts":1798694240.0739958,"msg":"serving initial configuration"}
+{"level":"info","ts":1798694240.0754244,"logger":"tls","msg":"cleaning storage unit","storage":"FileStorage:/data/caddy"}
+{"level":"info","ts":1798694240.0770648,"logger":"tls","msg":"finished cleaning storage units"}
+{"level":"error","ts":1798694254.2562342,"logger":"http.log.error.log0","msg":"dial tcp 127.0.0.1:1: connect: connection refused","request":{"remote_ip":"10.77.200.1","remote_port":"35474","client_ip":"10.77.200.1","proto":"HTTP/1.1","method":"GET","host":"caddy","uri":"/down","headers":{"Accept":["*/*"],"User-Agent":["curl/8.24.0"]}},"duration":0.000198375,"status":502,"err_id":"3i254xxc2","err_trace":"reverseproxy.statusError (reverseproxy.go:1776)"}
+{"level":"error","ts":1798694254.2599375,"logger":"http.log.error.log0","msg":"dial tcp 127.0.0.1:1: connect: connection refused","request":{"remote_ip":"10.77.200.1","remote_port":"35490","client_ip":"10.77.200.1","proto":"HTTP/1.1","method":"GET","host":"caddy","uri":"/down","headers":{"User-Agent":["curl/8.24.0"],"Accept":["*/*"]}},"duration":0.000107834,"status":502,"err_id":"a8isizzrq","err_trace":"reverseproxy.statusError (reverseproxy.go:1776)"}
+{"level":"error","ts":1798694254.2634892,"logger":"http.log.error.log0","msg":"dial tcp 127.0.0.1:1: connect: connection refused","request":{"remote_ip":"10.77.200.1","remote_port":"35506","client_ip":"10.77.200.1","proto":"HTTP/1.1","method":"GET","host":"caddy","uri":"/down","headers":{"User-Agent":["curl/8.24.0"],"Accept":["*/*"]}},"duration":0.00019175,"status":502,"err_id":"pvf3mxh84","err_trace":"reverseproxy.statusError (reverseproxy.go:1776)"}
+{"level":"info","ts":1798694254.3629992,"msg":"shutting down apps, then terminating","signal":"SIGTERM"}
+{"level":"warn","ts":1798694254.3630412,"msg":"exiting; byeee!! 👋","signal":"SIGTERM"}
+{"level":"info","ts":1798694254.3630562,"logger":"http","msg":"servers shutting down with eternal grace period"}
+{"level":"info","ts":1798694254.3631642,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0x6713acdcb280"}
+{"level":"info","ts":1798694254.3631966,"msg":"shutdown complete","signal":"SIGTERM","exit_code":0}

@@ -1,0 +1,51 @@
+2026-12-31T05:20:29.400188Z  INFO checkout{user="alice"}: corpus: order 1 created order=1 customer="café №1" duration_ms=3
+2026-12-31T05:20:29.400312Z  INFO checkout{user="alice"}: corpus: order 2 created order=2 customer="café №2" duration_ms=6
+2026-12-31T05:20:29.400386Z  INFO checkout{user="alice"}: corpus: order 3 created order=3 customer="café №3" duration_ms=9
+2026-12-31T05:20:29.400464Z  INFO checkout{user="alice"}: corpus: order 4 created order=4 customer="café №4" duration_ms=12
+2026-12-31T05:20:29.400546Z  WARN checkout{user="alice"}: corpus: stock is low: 5 left order=5
+2026-12-31T05:20:29.400614Z  INFO checkout{user="alice"}: corpus: order 6 created order=6 customer="café №6" duration_ms=18
+2026-12-31T05:20:29.400674Z DEBUG checkout{user="alice"}: corpus: cache miss key=order:7 order=7
+2026-12-31T05:20:29.400753Z  INFO checkout{user="alice"}: corpus: order 8 created order=8 customer="café №8" duration_ms=24
+2026-12-31T05:20:29.400810Z  INFO checkout{user="alice"}: corpus: order 9 created order=9 customer="café №9" duration_ms=27
+2026-12-31T05:20:29.400859Z ERROR checkout{user="alice"}: corpus: charge failed order=10 error="payment declined"
+2026-12-31T05:20:29.400918Z  INFO checkout{user="alice"}: corpus: order 11 created order=11 customer="café №11" duration_ms=33
+2026-12-31T05:20:29.401000Z  INFO checkout{user="alice"}: corpus: order 12 created order=12 customer="café №12" duration_ms=36
+2026-12-31T05:20:29.401038Z  INFO checkout{user="alice"}: corpus: order 13 created order=13 customer="café №13" duration_ms=39
+2026-12-31T05:20:29.401074Z  INFO checkout{user="alice"}: corpus: order 14 created order=14 customer="café №14" duration_ms=42
+2026-12-31T05:20:29.401118Z  WARN checkout{user="alice"}: corpus: stock is low: 15 left order=15
+2026-12-31T05:20:29.401175Z  INFO checkout{user="alice"}: corpus: order 16 created order=16 customer="café №16" duration_ms=48
+2026-12-31T05:20:29.401234Z DEBUG checkout{user="alice"}: corpus: cache miss key=order:17 order=17
+2026-12-31T05:20:29.401282Z  INFO checkout{user="alice"}: corpus: order 18 created order=18 customer="café №18" duration_ms=54
+2026-12-31T05:20:29.401314Z  INFO checkout{user="alice"}: corpus: order 19 created order=19 customer="café №19" duration_ms=57
+2026-12-31T05:20:29.401382Z ERROR checkout{user="alice"}: corpus: charge failed order=20 error="payment declined"
+2026-12-31T05:20:29.401435Z  INFO checkout{user="alice"}: corpus: order 21 created order=21 customer="café №21" duration_ms=63
+2026-12-31T05:20:29.401485Z  INFO checkout{user="alice"}: corpus: order 22 created order=22 customer="café №22" duration_ms=66
+2026-12-31T05:20:29.401517Z  INFO checkout{user="alice"}: corpus: order 23 created order=23 customer="café №23" duration_ms=69
+2026-12-31T05:20:29.401562Z  INFO checkout{user="alice"}: corpus: order 24 created order=24 customer="café №24" duration_ms=72
+2026-12-31T05:20:29.401602Z  WARN checkout{user="alice"}: corpus: stock is low: 25 left order=25
+2026-12-31T05:20:29.401674Z  INFO checkout{user="alice"}: corpus: order 26 created order=26 customer="café №26" duration_ms=78
+2026-12-31T05:20:29.401851Z DEBUG checkout{user="alice"}: corpus: cache miss key=order:27 order=27
+2026-12-31T05:20:29.401925Z  INFO checkout{user="alice"}: corpus: order 28 created order=28 customer="café №28" duration_ms=84
+2026-12-31T05:20:29.401977Z  INFO checkout{user="alice"}: corpus: order 29 created order=29 customer="café №29" duration_ms=87
+2026-12-31T05:20:29.402030Z ERROR checkout{user="alice"}: corpus: charge failed order=30 error="payment declined"
+2026-12-31T05:20:29.402083Z  INFO checkout{user="alice"}: corpus: order 31 created order=31 customer="café №31" duration_ms=93
+2026-12-31T05:20:29.402133Z  INFO checkout{user="alice"}: corpus: order 32 created order=32 customer="café №32" duration_ms=96
+2026-12-31T05:20:29.402326Z  INFO checkout{user="alice"}: corpus: first line
+second line order=33
+2026-12-31T05:20:29.402369Z  INFO checkout{user="alice"}: corpus: order 34 created order=34 customer="café №34" duration_ms=102
+2026-12-31T05:20:29.402428Z  WARN checkout{user="alice"}: corpus: stock is low: 35 left order=35
+2026-12-31T05:20:29.402488Z  INFO checkout{user="alice"}: corpus: order 36 created order=36 customer="café №36" duration_ms=108
+2026-12-31T05:20:29.402533Z DEBUG checkout{user="alice"}: corpus: cache miss key=order:37 order=37
+2026-12-31T05:20:29.402622Z  INFO checkout{user="alice"}: corpus: order 38 created order=38 customer="café №38" duration_ms=114
+2026-12-31T05:20:29.402690Z  INFO checkout{user="alice"}: corpus: order 39 created order=39 customer="café №39" duration_ms=117
+2026-12-31T05:20:29.402728Z ERROR checkout{user="alice"}: corpus: charge failed order=40 error="payment declined"
+2026-12-31T05:20:29.402777Z  INFO checkout{user="alice"}: corpus: order 41 created order=41 customer="café №41" duration_ms=123
+2026-12-31T05:20:29.402841Z  INFO checkout{user="alice"}: corpus: order 42 created order=42 customer="café №42" duration_ms=126
+2026-12-31T05:20:29.402914Z  INFO checkout{user="alice"}: corpus: order 43 created order=43 customer="café №43" duration_ms=129
+2026-12-31T05:20:29.403004Z  INFO checkout{user="alice"}: corpus: order 44 created order=44 customer="café №44" duration_ms=132
+2026-12-31T05:20:29.403064Z  WARN checkout{user="alice"}: corpus: stock is low: 45 left order=45
+2026-12-31T05:20:29.403100Z  INFO checkout{user="alice"}: corpus: order 46 created order=46 customer="café №46" duration_ms=138
+2026-12-31T05:20:29.403202Z DEBUG checkout{user="alice"}: corpus: cache miss key=order:47 order=47
+2026-12-31T05:20:29.403261Z  INFO checkout{user="alice"}: corpus: order 48 created order=48 customer="café №48" duration_ms=144
+2026-12-31T05:20:29.403318Z  INFO checkout{user="alice"}: corpus: order 49 created order=49 customer="café №49" duration_ms=147
+2026-12-31T05:20:29.403402Z ERROR checkout{user="alice"}: corpus: charge failed order=50 error="payment declined"

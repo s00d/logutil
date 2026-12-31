@@ -1,0 +1,11 @@
+[Thu Dec 31 05:17:11.259153 2026] [mpm_event:notice] [pid 1:tid 1] AH00489: Apache/2.4.72 (Unix) configured -- resuming normal operations
+[Thu Dec 31 05:17:11.259913 2026] [mpm_event:info] [pid 1:tid 1] AH00490: Server built: Dec 16 2026 02:14:40
+[Thu Dec 31 05:17:11.260599 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'httpd -D FOREGROUND'
+[Thu Dec 31 05:17:18.467051 2026] [proxy:error] [pid 91:tid 116] (111)Connection refused: AH00957: http: attempt to connect to 127.0.0.1:1 (127.0.0.1:1) failed
+[Thu Dec 31 05:17:18.467178 2026] [proxy_http:error] [pid 91:tid 116] [client 10.77.200.1:38212] AH01114: HTTP: failed to make connection to backend: 127.0.0.1
+[Thu Dec 31 05:17:18.470753 2026] [proxy:error] [pid 9:tid 69] (111)Connection refused: AH00957: http: attempt to connect to 127.0.0.1:1 (127.0.0.1:1) failed
+[Thu Dec 31 05:17:18.470872 2026] [proxy_http:error] [pid 9:tid 69] [client 10.77.200.1:38218] AH01114: HTTP: failed to make connection to backend: 127.0.0.1
+[Thu Dec 31 05:17:18.474652 2026] [proxy:error] [pid 8:tid 13] (111)Connection refused: AH00957: http: attempt to connect to 127.0.0.1:1 (127.0.0.1:1) failed
+[Thu Dec 31 05:17:18.474768 2026] [proxy_http:error] [pid 8:tid 13] [client 10.77.200.1:38228] AH01114: HTTP: failed to make connection to backend: 127.0.0.1
+[Thu Dec 31 05:17:18.582638 2026] [core:info] [pid 1:tid 1] AH00096: removed PID file /usr/local/apache2/logs/httpd.pid (pid=1)
+[Thu Dec 31 05:17:18.582855 2026] [mpm_event:notice] [pid 1:tid 1] AH00492: caught SIGWINCH, shutting down gracefully

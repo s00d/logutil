@@ -1,0 +1,150 @@
+level=info ts=2026-12-31T05:50:28.112601922Z caller=main.go:146 msg="Starting Loki" version="(version=3.7.10, branch=, revision=unknown)"
+level=info ts=2026-12-31T05:50:28.11264438Z caller=main.go:147 msg="Loading configuration file" filename=/etc/loki/loki-local-config.yaml
+level=debug ts=2026-12-31T05:50:28.11272388Z caller=modules.go:2191 msg="initializing ingester query tags interceptors"
+level=info ts=2026-12-31T05:50:28.117132213Z caller=server.go:414 msg="server listening on addresses" http=[::]:3100 grpc=[::]:9096
+level=info ts=2026-12-31T05:50:28.11973313Z caller=table_manager.go:300 index-store=tsdb-2020-10-24 msg="query readiness setup completed" duration=1.708µs distinct_users_len=0 distinct_users=
+level=info ts=2026-12-31T05:50:28.119797047Z caller=shipper.go:165 index-store=tsdb-2020-10-24 msg="starting index shipper in RW mode"
+level=info ts=2026-12-31T05:50:28.119883547Z caller=table_manager.go:136 index-store=tsdb-2020-10-24 msg="uploading tables"
+level=info ts=2026-12-31T05:50:28.12026063Z caller=head_manager.go:324 index-store=tsdb-2020-10-24 component=tsdb-head-manager msg="loaded wals by period" groups=0
+level=debug ts=2026-12-31T05:50:28.120289422Z caller=manager.go:263 index-store=tsdb-2020-10-24 component=tsdb-manager msg="building WALs" n=0 ts=2026-12-31T05:50:28.120287797Z
+level=debug ts=2026-12-31T05:50:28.120305172Z caller=manager.go:287 index-store=tsdb-2020-10-24 component=tsdb-manager msg="recovering tenant heads"
+level=info ts=2026-12-31T05:50:28.120319463Z caller=manager.go:86 index-store=tsdb-2020-10-24 component=tsdb-manager msg="loaded leftover local indices" err=null successful=true buckets=0 indices=0 failures=0
+level=info ts=2026-12-31T05:50:28.12033463Z caller=head_manager.go:324 index-store=tsdb-2020-10-24 component=tsdb-head-manager msg="loaded wals by period" groups=0
+level=debug ts=2026-12-31T05:50:28.120337505Z caller=manager.go:263 index-store=tsdb-2020-10-24 component=tsdb-manager msg="building WALs" n=0 ts=2026-12-31T05:50:28.120337047Z
+level=debug ts=2026-12-31T05:50:28.120340047Z caller=manager.go:287 index-store=tsdb-2020-10-24 component=tsdb-manager msg="recovering tenant heads"
+level=debug ts=2026-12-31T05:50:28.12090713Z caller=modules.go:1152 msg="initializing query frontend tripperware"
+level=debug ts=2026-12-31T05:50:28.12205363Z caller=modules.go:829 msg="initializing pattern ingester tee service..."
+level=debug ts=2026-12-31T05:50:28.126498088Z caller=modules.go:1256 msg="initializing query frontend" config="{Handler:{LogQueriesLongerThan:0s LogQueryRequestHeaders: MaxBodySize:10485760 QueryStatsEnabled:false} FrontendV1:{MaxOutstandingPerTenant:2048 QuerierForgetDelay:0s} FrontendV2:{SchedulerAddress: DNSLookupPeriod:10s WorkerConcurrency:5 GRPCClientConfig:{MaxRecvMsgSize:104857600 MaxSendMsgSize:104857600 GRPCCompression: RateLimit:0 RateLimitBurst:0 BackoffOnRatelimits:false BackoffConfig:{MinBackoff:100ms MaxBackoff:10s MaxRetries:10} InitialStreamWindowSize:65535 InitialConnectionWindowSize:65535 TLSEnabled:false TLS:{CertPath: KeyPath: CAPath: ServerName: InsecureSkipVerify:false CipherSuites: MinVersion: Reader:<nil>} ConnectTimeout:5s ConnectBackoffBaseDelay:1s ConnectBackoffMaxDelay:5s KeepaliveTime:20s KeepaliveTimeout:10s Middleware:[] StreamMiddleware:[] CustomCompressors:[] ClusterValidation:{Label: registeredFlags:{Prefix:frontend.grpc-client-config.cluster-validation. Flags:map[label:0x437600bcbb80]}}} GracefulShutdownTimeout:5m0s InfNames:[eth0 lo] EnableIPv6:false Addr:127.0.0.1 Port:0 Encoding:protobuf} CompressResponses:false DownstreamURL: TailProxyURL: TLS:{CertPath: KeyPath: CAPath: ServerName: InsecureSkipVerify:false CipherSuites: MinVersion: Reader:<nil>} SupportParquetEncoding:false}"
+level=debug ts=2026-12-31T05:50:28.126587088Z caller=modules.go:1285 msg="using query frontend" version=v2
+level=debug ts=2026-12-31T05:50:28.127766005Z caller=worker_service.go:32 msg="determining if querier is running as standalone target" runningStandalone=false queryFrontendEnabled=false queryScheduleEnabled=false readEnabled=false allEnabled=true
+level=debug ts=2026-12-31T05:50:28.127855838Z caller=worker_service.go:32 msg="determining if querier is running as standalone target" runningStandalone=false queryFrontendEnabled=false queryScheduleEnabled=false readEnabled=false allEnabled=true
+level=info ts=2026-12-31T05:50:28.127898838Z caller=worker.go:134 component=querier msg="Starting querier worker using query-scheduler and scheduler ring for addresses"
+level=info ts=2026-12-31T05:50:28.128534422Z caller=mapper.go:47 msg="cleaning up mapped rules directory" path=/tmp/loki/rules-temp
+level=debug ts=2026-12-31T05:50:28.146548547Z caller=module_service.go:72 msg="module waiting for initialization" module=ruler waiting_for=analytics
+level=debug ts=2026-12-31T05:50:28.146593963Z caller=module_service.go:72 msg="module waiting for initialization" module=ingester-querier waiting_for=memberlist-kv
+level=debug ts=2026-12-31T05:50:28.146602047Z caller=module_service.go:72 msg="module waiting for initialization" module=pattern-ingester waiting_for=analytics
+level=debug ts=2026-12-31T05:50:28.146688797Z caller=module_service.go:72 msg="module waiting for initialization" module=rule-evaluator waiting_for=ring
+level=debug ts=2026-12-31T05:50:28.146704547Z caller=module_service.go:72 msg="module waiting for initialization" module=query-frontend waiting_for=memberlist-kv
+level=debug ts=2026-12-31T05:50:28.146711255Z caller=module_service.go:72 msg="module waiting for initialization" module=ring waiting_for=memberlist-kv
+level=debug ts=2026-12-31T05:50:28.146717505Z caller=module_service.go:72 msg="module waiting for initialization" module=ingester waiting_for=analytics
+level=info ts=2026-12-31T05:50:28.146709672Z caller=module_service.go:82 msg=starting module=cache-generation-loader
+level=debug ts=2026-12-31T05:50:28.146726422Z caller=module_service.go:72 msg="module waiting for initialization" module=query-scheduler-ring waiting_for=memberlist-kv
+level=debug ts=2026-12-31T05:50:28.146732338Z caller=module_service.go:72 msg="module waiting for initialization" module=store waiting_for=memberlist-kv
+level=debug ts=2026-12-31T05:50:28.146734338Z caller=module_service.go:72 msg="module waiting for initialization" module=query-scheduler waiting_for=query-scheduler-ring
+level=debug ts=2026-12-31T05:50:28.146738255Z caller=module_service.go:72 msg="module waiting for initialization" module=query-frontend-tripperware waiting_for=server
+level=info ts=2026-12-31T05:50:28.146740505Z caller=module_service.go:82 msg=starting module=server
+level=debug ts=2026-12-31T05:50:28.146763255Z caller=module_service.go:72 msg="module waiting for initialization" module=pattern-ring-client waiting_for=server
+level=debug ts=2026-12-31T05:50:28.146770297Z caller=module_service.go:72 msg="module waiting for initialization" module=memberlist-kv waiting_for=server
+level=info ts=2026-12-31T05:50:28.146777088Z caller=module_service.go:82 msg=starting module=memberlist-kv
+level=debug ts=2026-12-31T05:50:28.146783297Z caller=module_service.go:72 msg="module waiting for initialization" module=pattern-ring-client waiting_for=analytics
+level=info ts=2026-12-31T05:50:28.146785547Z caller=module_service.go:82 msg=starting module=query-frontend-tripperware
+level=debug ts=2026-12-31T05:50:28.146807588Z caller=module_service.go:72 msg="module waiting for initialization" module=store waiting_for=server
+level=info ts=2026-12-31T05:50:28.146810838Z caller=module_service.go:82 msg=starting module=store
+level=debug ts=2026-12-31T05:50:28.14681638Z caller=module_service.go:72 msg="module waiting for initialization" module=query-scheduler-ring waiting_for=server
+level=info ts=2026-12-31T05:50:28.146818838Z caller=module_service.go:82 msg=starting module=query-scheduler-ring
+level=debug ts=2026-12-31T05:50:28.146845755Z caller=module_service.go:72 msg="module waiting for initialization" module=querier waiting_for=analytics
+level=debug ts=2026-12-31T05:50:28.146862047Z caller=mock.go:153 msg=Get key=collectors/scheduler wait_index=0
+level=debug ts=2026-12-31T05:50:28.146886505Z caller=mock.go:160 msg="Get - not found" key=collectors/scheduler
+level=debug ts=2026-12-31T05:50:28.146901463Z caller=module_service.go:72 msg="module waiting for initialization" module=pattern-ingester-tee waiting_for=ring
+level=info ts=2026-12-31T05:50:28.146908338Z caller=ring.go:390 msg="ring doesn't exist in KV store yet"
+level=debug ts=2026-12-31T05:50:28.146923088Z caller=module_service.go:72 msg="module waiting for initialization" module=compactor waiting_for=analytics
+level=debug ts=2026-12-31T05:50:28.146932172Z caller=mock.go:153 msg=Get key=collectors/scheduler wait_index=0
+level=debug ts=2026-12-31T05:50:28.146936297Z caller=mock.go:160 msg="Get - not found" key=collectors/scheduler
+level=debug ts=2026-12-31T05:50:28.146939213Z caller=client.go:256 msg="value is nil" key=collectors/scheduler index=1
+level=debug ts=2026-12-31T05:50:28.14694488Z caller=mock.go:153 msg=Get key=collectors/scheduler wait_index=1
+level=debug ts=2026-12-31T05:50:28.14694863Z caller=module_service.go:72 msg="module waiting for initialization" module=ring waiting_for=server
+level=info ts=2026-12-31T05:50:28.146951463Z caller=module_service.go:82 msg=starting module=ring
+level=debug ts=2026-12-31T05:50:28.146958963Z caller=mock.go:153 msg=Get key=collectors/ring wait_index=0
+level=debug ts=2026-12-31T05:50:28.146965422Z caller=mock.go:160 msg="Get - not found" key=collectors/ring
+level=debug ts=2026-12-31T05:50:28.146964547Z caller=module_service.go:72 msg="module waiting for initialization" module=query-frontend waiting_for=query-frontend-tripperware
+level=info ts=2026-12-31T05:50:28.146970255Z caller=ring.go:390 msg="ring doesn't exist in KV store yet"
+level=debug ts=2026-12-31T05:50:28.146973505Z caller=module_service.go:72 msg="module waiting for initialization" module=query-frontend waiting_for=query-scheduler
+level=debug ts=2026-12-31T05:50:28.146980922Z caller=module_service.go:72 msg="module waiting for initialization" module=ingester-querier waiting_for=ring
+level=debug ts=2026-12-31T05:50:28.14698313Z caller=mock.go:153 msg=Get key=collectors/ring wait_index=0
+level=debug ts=2026-12-31T05:50:28.146986922Z caller=mock.go:160 msg="Get - not found" key=collectors/ring
+level=debug ts=2026-12-31T05:50:28.146991547Z caller=client.go:256 msg="value is nil" key=collectors/ring index=1
+level=debug ts=2026-12-31T05:50:28.146996213Z caller=mock.go:153 msg=Get key=collectors/ring wait_index=1
+level=debug ts=2026-12-31T05:50:28.147013338Z caller=mock.go:153 msg=Get key=collectors/scheduler wait_index=0
+level=debug ts=2026-12-31T05:50:28.147023255Z caller=mock.go:160 msg="Get - not found" key=collectors/scheduler
+level=info ts=2026-12-31T05:50:28.14702688Z caller=basic_lifecycler.go:324 msg="instance not found in the ring" instance=daemons ring=scheduler
+level=info ts=2026-12-31T05:50:28.147036797Z caller=basic_lifecycler_delegates.go:63 msg="not loading tokens from file, tokens file path is empty"
+level=debug ts=2026-12-31T05:50:28.147079713Z caller=mock.go:126 msg=CAS key=collectors/scheduler modify_index=0 value="\";\\xe8\\n9\\n\\adaemons\\x12.\\n\\x0e127.0.0.1:9096\\x10\\xa4\\xda\\xd7\\xd9\\x06\\x18\\x032\""
+level=debug ts=2026-12-31T05:50:28.147084755Z caller=module_service.go:72 msg="module waiting for initialization" module=analytics waiting_for=memberlist-kv
+level=debug ts=2026-12-31T05:50:28.147093672Z caller=module_service.go:72 msg="module waiting for initialization" module=analytics waiting_for=ring
+level=debug ts=2026-12-31T05:50:28.14710388Z caller=module_service.go:72 msg="module waiting for initialization" module=ingester-querier waiting_for=server
+level=info ts=2026-12-31T05:50:28.147108005Z caller=module_service.go:82 msg=starting module=ingester-querier
+level=debug ts=2026-12-31T05:50:28.14711438Z caller=module_service.go:72 msg="module waiting for initialization" module=pattern-ingester-tee waiting_for=server
+level=debug ts=2026-12-31T05:50:28.14711688Z caller=module_service.go:72 msg="module waiting for initialization" module=pattern-ingester-tee waiting_for=analytics
+level=debug ts=2026-12-31T05:50:28.147120172Z caller=module_service.go:72 msg="module waiting for initialization" module=rule-evaluator waiting_for=server
+level=debug ts=2026-12-31T05:50:28.147119005Z caller=module_service.go:72 msg="module waiting for initialization" module=analytics waiting_for=server
+level=debug ts=2026-12-31T05:50:28.147127047Z caller=mock.go:199 msg=Get key=collectors/scheduler modify_index=2 value="\";\\xe8\\n9\\n\\adaemons\\x12.\\n\\x0e127.0.0.1:9096\\x10\\xa4\\xda\\xd7\\xd9\\x06\\x18\\x032\""
+level=info ts=2026-12-31T05:50:28.147129547Z caller=module_service.go:82 msg=starting module=analytics
+level=debug ts=2026-12-31T05:50:28.147136797Z caller=module_service.go:72 msg="module waiting for initialization" module=distributor waiting_for=ring
+level=debug ts=2026-12-31T05:50:28.147145838Z caller=module_service.go:72 msg="module waiting for initialization" module=distributor waiting_for=server
+level=debug ts=2026-12-31T05:50:28.147148672Z caller=module_service.go:72 msg="module waiting for initialization" module=distributor waiting_for=analytics
+level=debug ts=2026-12-31T05:50:28.14712238Z caller=module_service.go:72 msg="module waiting for initialization" module=rule-evaluator waiting_for=store
+level=debug ts=2026-12-31T05:50:28.147152547Z caller=mock.go:153 msg=Get key=collectors/scheduler wait_index=2
+level=debug ts=2026-12-31T05:50:28.147155922Z caller=module_service.go:72 msg="module waiting for initialization" module=rule-evaluator waiting_for=analytics
+level=info ts=2026-12-31T05:50:28.147158547Z caller=ringmanager.go:186 msg="waiting until scheduler is JOINING in the ring"
+level=info ts=2026-12-31T05:50:28.147164297Z caller=ringmanager.go:190 msg="scheduler is JOINING in the ring"
+level=debug ts=2026-12-31T05:50:28.147171047Z caller=mock.go:153 msg=Get key=collectors/scheduler wait_index=0
+level=debug ts=2026-12-31T05:50:28.14717488Z caller=mock.go:199 msg=Get key=collectors/scheduler modify_index=2 value="\";\\xe8\\n9\\n\\adaemons\\x12.\\n\\x0e127.0.0.1:9096\\x10\\xa4\\xda\\xd7\\xd9\\x06\\x18\\x032\""
+level=debug ts=2026-12-31T05:50:28.147183005Z caller=mock.go:126 msg=CAS key=collectors/scheduler modify_index=2 value="\"9\\xe0\\n7\\n\\adaemons\\x12,\\n\\x0e127.0.0.1:9096\\x10\\xa4\\xda\\xd7\\xd9\\x062\\x05\\xf0\""
+level=info ts=2026-12-31T05:50:28.147189005Z caller=ringmanager.go:199 msg="waiting until scheduler is ACTIVE in the ring"
+level=debug ts=2026-12-31T05:50:28.147197213Z caller=mock.go:199 msg=Get key=collectors/scheduler modify_index=3 value="\"9\\xe0\\n7\\n\\adaemons\\x12,\\n\\x0e127.0.0.1:9096\\x10\\xa4\\xda\\xd7\\xd9\\x062\\x05\\xf0\""
+level=debug ts=2026-12-31T05:50:28.14720213Z caller=mock.go:153 msg=Get key=collectors/scheduler wait_index=3
+level=debug ts=2026-12-31T05:50:28.147214838Z caller=mock.go:153 msg=Get key=collectors/usagestats_token wait_index=0
+level=debug ts=2026-12-31T05:50:28.147226255Z caller=mock.go:160 msg="Get - not found" key=collectors/usagestats_token
+level=debug ts=2026-12-31T05:50:28.14729688Z caller=module_service.go:72 msg="module waiting for initialization" module=rule-evaluator waiting_for=ingester-querier
+level=debug ts=2026-12-31T05:50:28.147304088Z caller=module_service.go:72 msg="module waiting for initialization" module=rule-evaluator waiting_for=memberlist-kv
+level=info ts=2026-12-31T05:50:28.14730688Z caller=module_service.go:82 msg=starting module=rule-evaluator
+level=debug ts=2026-12-31T05:50:28.147324713Z caller=module_service.go:72 msg="module waiting for initialization" module=distributor waiting_for=memberlist-kv
+level=debug ts=2026-12-31T05:50:28.147327547Z caller=module_service.go:72 msg="module waiting for initialization" module=distributor waiting_for=pattern-ingester-tee
+level=debug ts=2026-12-31T05:50:28.147330422Z caller=module_service.go:72 msg="module waiting for initialization" module=pattern-ingester-tee waiting_for=memberlist-kv
+level=debug ts=2026-12-31T05:50:28.147332172Z caller=module_service.go:72 msg="module waiting for initialization" module=pattern-ingester-tee waiting_for=pattern-ring-client
+level=debug ts=2026-12-31T05:50:28.147334797Z caller=module_service.go:72 msg="module waiting for initialization" module=compactor waiting_for=memberlist-kv
+level=debug ts=2026-12-31T05:50:28.147336505Z caller=module_service.go:72 msg="module waiting for initialization" module=compactor waiting_for=ring
+level=debug ts=2026-12-31T05:50:28.147338213Z caller=module_service.go:72 msg="module waiting for initialization" module=compactor waiting_for=server
+level=info ts=2026-12-31T05:50:28.147339713Z caller=module_service.go:82 msg=starting module=compactor
+level=debug ts=2026-12-31T05:50:28.147358505Z caller=mock.go:153 msg=Get key=collectors/compactor wait_index=0
+level=debug ts=2026-12-31T05:50:28.147371838Z caller=mock.go:160 msg="Get - not found" key=collectors/compactor
+level=info ts=2026-12-31T05:50:28.147382838Z caller=ring.go:390 msg="ring doesn't exist in KV store yet"
+level=debug ts=2026-12-31T05:50:28.147392797Z caller=mock.go:153 msg=Get key=collectors/compactor wait_index=0
+level=debug ts=2026-12-31T05:50:28.14739538Z caller=mock.go:160 msg="Get - not found" key=collectors/compactor
+level=debug ts=2026-12-31T05:50:28.147397838Z caller=client.go:256 msg="value is nil" key=collectors/compactor index=3
+level=debug ts=2026-12-31T05:50:28.147401713Z caller=mock.go:153 msg=Get key=collectors/compactor wait_index=3
+level=debug ts=2026-12-31T05:50:28.147405713Z caller=module_service.go:72 msg="module waiting for initialization" module=querier waiting_for=cache-generation-loader
+level=debug ts=2026-12-31T05:50:28.147409547Z caller=module_service.go:72 msg="module waiting for initialization" module=querier waiting_for=memberlist-kv
+level=debug ts=2026-12-31T05:50:28.147409547Z caller=mock.go:126 msg=CAS key=collectors/usagestats_token modify_index=0 value="\"{\\\"UID\\\":\\\"d6f88a91-b550-4bec-a39c-7b975746\""
+level=debug ts=2026-12-31T05:50:28.147411922Z caller=module_service.go:72 msg="module waiting for initialization" module=querier waiting_for=query-scheduler
+level=debug ts=2026-12-31T05:50:28.147415505Z caller=module_service.go:72 msg="module waiting for initialization" module=pattern-ring-client waiting_for=memberlist-kv
+level=debug ts=2026-12-31T05:50:28.147417713Z caller=module_service.go:72 msg="module waiting for initialization" module=pattern-ring-client waiting_for=ring
+level=info ts=2026-12-31T05:50:28.147419963Z caller=module_service.go:82 msg=starting module=pattern-ring-client
+level=debug ts=2026-12-31T05:50:28.147427672Z caller=module_service.go:72 msg="module waiting for initialization" module=ingester waiting_for=memberlist-kv
+level=debug ts=2026-12-31T05:50:28.147431797Z caller=module_service.go:72 msg="module waiting for initialization" module=ingester waiting_for=ring
+level=debug ts=2026-12-31T05:50:28.147427755Z caller=mock.go:153 msg=Get key=collectors/pattern-ring wait_index=0
+level=debug ts=2026-12-31T05:50:28.147434213Z caller=module_service.go:72 msg="module waiting for initialization" module=ingester waiting_for=server
+level=debug ts=2026-12-31T05:50:28.14743663Z caller=module_service.go:72 msg="module waiting for initialization" module=ingester waiting_for=store
+level=debug ts=2026-12-31T05:50:28.147436172Z caller=mock.go:160 msg="Get - not found" key=collectors/pattern-ring
+level=info ts=2026-12-31T05:50:28.147438797Z caller=module_service.go:82 msg=starting module=ingester
+level=info ts=2026-12-31T05:50:28.147441713Z caller=ring.go:390 component=pattern-ring-client msg="ring doesn't exist in KV store yet"
+level=debug ts=2026-12-31T05:50:28.147449505Z caller=mock.go:153 msg=Get key=collectors/pattern-ring wait_index=0
+level=debug ts=2026-12-31T05:50:28.147451422Z caller=mock.go:160 msg="Get - not found" key=collectors/pattern-ring
+level=debug ts=2026-12-31T05:50:28.147453047Z caller=client.go:256 msg="value is nil" key=collectors/pattern-ring index=4
+level=info ts=2026-12-31T05:50:28.147452463Z caller=ingester.go:581 component=ingester msg="recovering from checkpoint"
+level=debug ts=2026-12-31T05:50:28.14745588Z caller=mock.go:153 msg=Get key=collectors/pattern-ring wait_index=4
+level=info ts=2026-12-31T05:50:28.147457422Z caller=checkpoint.go:549 msg="tmp checkpoint cleanup starting"
+level=debug ts=2026-12-31T05:50:28.147467047Z caller=mock.go:153 msg=Get key=collectors/compactor wait_index=0
+level=debug ts=2026-12-31T05:50:28.147473588Z caller=mock.go:160 msg="Get - not found" key=collectors/compactor
+level=info ts=2026-12-31T05:50:28.14747713Z caller=basic_lifecycler.go:324 msg="instance not found in the ring" instance=daemons ring=compactor
+level=info ts=2026-12-31T05:50:28.14748213Z caller=basic_lifecycler_delegates.go:63 msg="not loading tokens from file, tokens file path is empty"
+level=debug ts=2026-12-31T05:50:28.147511338Z caller=mock.go:126 msg=CAS key=collectors/compactor modify_index=0 value="\";\\xe8\\n9\\n\\adaemons\\x12.\\n\\x0e127.0.0.1:9096\\x10\\xa4\\xda\\xd7\\xd9\\x06\\x18\\x032\""
+level=info ts=2026-12-31T05:50:28.147524297Z caller=module_service.go:82 msg=starting module=pattern-ingester-tee
+level=info ts=2026-12-31T05:50:28.147535463Z caller=checkpoint.go:554 msg="tmp checkpoint cleanup done" duration=64.834µs success=true
+level=info ts=2026-12-31T05:50:28.147552213Z caller=recovery.go:45 component=ingester msg="no checkpoint found, treating as no-op"
+level=debug ts=2026-12-31T05:50:28.147570172Z caller=module_service.go:72 msg="module waiting for initialization" module=pattern-ingester waiting_for=memberlist-kv
+level=debug ts=2026-12-31T05:50:28.14757313Z caller=module_service.go:72 msg="module waiting for initialization" module=pattern-ingester waiting_for=pattern-ingester-tee
+level=debug ts=2026-12-31T05:50:28.14757638Z caller=module_service.go:72 msg="module waiting for initialization" module=ruler waiting_for=ingester-querier
+level=debug ts=2026-12-31T05:50:28.14757938Z caller=module_service.go:72 msg="module waiting for initialization" module=ruler waiting_for=memberlist-kv
+level=debug ts=2026-12-31T05:50:28.147581797Z caller=module_service.go:72 msg="module waiting for initialization" module=ruler waiting_for=ring
+level=debug ts=2026-12-31T05:50:28.14758513Z caller=module_service.go:72 msg="module waiting for initialization" module=ruler waiting_for=rule-evaluator

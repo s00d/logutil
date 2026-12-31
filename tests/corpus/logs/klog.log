@@ -1,0 +1,55 @@
+Log file created at: 2026/12/31 05:47:28
+Running on machine: go
+Binary: Built with gc go1.27.5 for linux/arm64
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+I1231 05:47:28.991012       1 main.go:134] order 1 created
+I1231 05:47:28.992475       1 main.go:134] order 2 created
+I1231 05:47:28.992479       1 main.go:134] order 3 created
+I1231 05:47:28.992480       1 main.go:134] order 4 created
+W1231 05:47:28.992481       1 main.go:130] stock is low: 5 left
+I1231 05:47:28.992483       1 main.go:134] order 6 created
+I1231 05:47:28.992495       1 main.go:132] "Cache miss" order=7 duration="21ms"
+I1231 05:47:28.992500       1 main.go:134] order 8 created
+I1231 05:47:28.992501       1 main.go:134] order 9 created
+E1231 05:47:28.992506       1 main.go:128] "Charge failed" err="charge: payment declined" order=10 pod="shop/worker-0"
+I1231 05:47:28.992508       1 main.go:134] order 11 created
+I1231 05:47:28.992509       1 main.go:134] order 12 created
+I1231 05:47:28.992510       1 main.go:134] order 13 created
+I1231 05:47:28.992511       1 main.go:134] order 14 created
+W1231 05:47:28.992667       1 main.go:130] stock is low: 15 left
+I1231 05:47:28.992673       1 main.go:134] order 16 created
+I1231 05:47:28.992678       1 main.go:132] "Cache miss" order=17 duration="51ms"
+I1231 05:47:28.992680       1 main.go:134] order 18 created
+I1231 05:47:28.992682       1 main.go:134] order 19 created
+E1231 05:47:28.992685       1 main.go:128] "Charge failed" err="charge: payment declined" order=20 pod="shop/worker-0"
+I1231 05:47:28.992686       1 main.go:134] order 21 created
+I1231 05:47:28.992690       1 main.go:134] order 22 created
+I1231 05:47:28.992690       1 main.go:134] order 23 created
+I1231 05:47:28.992691       1 main.go:134] order 24 created
+W1231 05:47:28.992693       1 main.go:130] stock is low: 25 left
+I1231 05:47:28.992694       1 main.go:134] order 26 created
+I1231 05:47:28.992696       1 main.go:132] "Cache miss" order=27 duration="81ms"
+I1231 05:47:28.992697       1 main.go:134] order 28 created
+I1231 05:47:28.992698       1 main.go:134] order 29 created
+E1231 05:47:28.992700       1 main.go:128] "Charge failed" err="charge: payment declined" order=30 pod="shop/worker-0"
+I1231 05:47:28.992701       1 main.go:134] order 31 created
+I1231 05:47:28.992702       1 main.go:134] order 32 created
+I1231 05:47:28.992703       1 main.go:134] first line
+second line
+I1231 05:47:28.992704       1 main.go:134] order 34 created
+W1231 05:47:28.992705       1 main.go:130] stock is low: 35 left
+I1231 05:47:28.992706       1 main.go:134] order 36 created
+I1231 05:47:28.992708       1 main.go:132] "Cache miss" order=37 duration="111ms"
+I1231 05:47:28.992709       1 main.go:134] order 38 created
+I1231 05:47:28.992710       1 main.go:134] order 39 created
+E1231 05:47:28.992765       1 main.go:128] "Charge failed" err="charge: payment declined" order=40 pod="shop/worker-0"
+I1231 05:47:28.992775       1 main.go:134] order 41 created
+I1231 05:47:28.992776       1 main.go:134] order 42 created
+I1231 05:47:28.992777       1 main.go:134] order 43 created
+I1231 05:47:28.992778       1 main.go:134] order 44 created
+W1231 05:47:28.992779       1 main.go:130] stock is low: 45 left
+I1231 05:47:28.992781       1 main.go:134] order 46 created
+I1231 05:47:28.992784       1 main.go:132] "Cache miss" order=47 duration="141ms"
+I1231 05:47:28.992786       1 main.go:134] order 48 created
+I1231 05:47:28.992787       1 main.go:134] order 49 created
+E1231 05:47:28.992791       1 main.go:128] "Charge failed" err="charge: payment declined" order=50 pod="shop/worker-0"

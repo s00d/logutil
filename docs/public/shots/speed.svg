@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" font-family="ui-sans-serif,system-ui,sans-serif" font-size="17">
+<text x="82" y="46" text-anchor="end" fill="#8b8b94">1 GB</text>
+<rect x="98" y="10" width="69" height="25" rx="5" fill="#0ea5e9"/><text x="179" y="29" fill="#8b8b94"><tspan font-weight="700" fill="#0ea5e9">0.6 s</tspan>  from the disk</text>
+<rect x="98" y="39" width="34" height="25" rx="5" fill="#57ab5a"/><text x="144" y="58" fill="#8b8b94"><tspan font-weight="700" fill="#57ab5a">0.3 s</tspan>  already in memory</text>
+<text x="82" y="126" text-anchor="end" fill="#8b8b94">5 GB</text>
+<rect x="98" y="90" width="288" height="25" rx="5" fill="#0ea5e9"/><text x="398" y="109" fill="#8b8b94"><tspan font-weight="700" fill="#0ea5e9">2.5 s</tspan>  from the disk</text>
+<rect x="98" y="119" width="230" height="25" rx="5" fill="#57ab5a"/><text x="340" y="138" fill="#8b8b94"><tspan font-weight="700" fill="#57ab5a">2.0 s</tspan>  already in memory</text>
+<text x="82" y="206" text-anchor="end" fill="#8b8b94">10 GB</text>
+<rect x="98" y="170" width="540" height="25" rx="5" fill="#0ea5e9"/><text x="650" y="189" fill="#8b8b94"><tspan font-weight="700" fill="#0ea5e9">4.7 s</tspan>  from the disk</text>
+<rect x="98" y="199" width="414" height="25" rx="5" fill="#57ab5a"/><text x="524" y="218" fill="#8b8b94"><tspan font-weight="700" fill="#57ab5a">3.6 s</tspan>  already in memory</text>
+</svg>

@@ -1,0 +1,150 @@
+[90m2026-12-31T05:26:04Z[0m [33mWRN[0m [1mgithub.com/traefik/traefik/v3/cmd/traefik/traefik.go:109[0m[36m >[0m [1mTraefik can reject some encoded characters in the request path. When your backend is not fully compliant with [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986), it is recommended to set these options to `false` to avoid split-view situation. Refer to the documentation for more details: https://doc.traefik.io/traefik/v3.8/migrate/v3/#encoded-characters-configuration-default-values[0m
+[90m2026-12-31T05:26:04Z[0m [32mINF[0m [1mgithub.com/traefik/traefik/v3/cmd/traefik/traefik.go:120[0m[36m >[0m [1mTraefik version 3.8.3 built on 2026-12-17T14:07:56Z[0m [36mversion=[0m3.8.3
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/cmd/traefik/traefik.go:126[0m[36m >[0m Static configuration loaded [json] [36mstaticConfiguration=[0m{"accessLog":{"fields":{"defaultMode":"keep","headers":{"defaultMode":"drop","names":{"Referer":"keep","User-Agent":"keep"}},"queryParameters":{"defaultMode":"keep"}},"filePath":"/logs/traefik.clf.log","filters":{},"format":"common"},"entryPoints":{"web":{"address":":80","forwardedHeaders":{},"http":{"maxHeaderBytes":1048576,"maxHeaderValueCount":500,"sanitizePath":true},"http2":{"maxConcurrentStreams":250,"maxDecoderHeaderTableSize":4096,"maxEncoderHeaderTableSize":4096},"transport":{"lifeCycle":{"graceTimeOut":"10s"},"respondingTimeouts":{"idleTimeout":"3m0s","readTimeout":"1m0s"}},"udp":{"timeout":"3s"}}},"global":{"checkNewVersion":true},"log":{"format":"common","level":"DEBUG"},"providers":{"file":{"filename":"/gen/conf/traefik.yml","watch":true},"providersThrottleDuration":"2s"},"serversTransport":{"maxIdleConnsPerHost":200},"tcpServersTransport":{"dialKeepAlive":"15s","dialTimeout":"30s"}}
+[90m2026-12-31T05:26:04Z[0m [32mINF[0m [1mgithub.com/traefik/traefik/v3/cmd/traefik/traefik.go:633[0m[36m >[0m [1mVersion check is enabled.[0m
+[90m2026-12-31T05:26:04Z[0m [32mINF[0m [1mgithub.com/traefik/traefik/v3/cmd/traefik/traefik.go:634[0m[36m >[0m [1mTraefik checks for new releases to notify you if your version is out of date.[0m
+[90m2026-12-31T05:26:04Z[0m [32mINF[0m [1mgithub.com/traefik/traefik/v3/cmd/traefik/traefik.go:635[0m[36m >[0m [1mIt also collects usage data during this process.[0m
+[90m2026-12-31T05:26:04Z[0m [32mINF[0m [1mgithub.com/traefik/traefik/v3/cmd/traefik/traefik.go:636[0m[36m >[0m [1mCheck the documentation to get more info: https://doc.traefik.io/traefik/contributing/data-collection/[0m
+[90m2026-12-31T05:26:04Z[0m [32mINF[0m [1mgithub.com/traefik/traefik/v3/cmd/traefik/traefik.go:663[0m[36m >[0m [1m
+Stats collection is disabled.
+Help us improve Traefik by turning this feature on :)
+More details on: https://doc.traefik.io/traefik/contributing/data-collection/
+[0m
+[90m2026-12-31T05:26:04Z[0m [33mWRN[0m [1mgithub.com/traefik/traefik/v3/pkg/server/server_entrypoint_tcp.go:248[0m[36m >[0m [1maliasHeadersStrategy is not configured: the request headers whose name aliases another header name (e.g. X_Auth_User or X.Auth.User for X-Auth-User) are forwarded as is. The backends deriving variable names from the header names (CGI, WSGI, PHP, NGINX, ...) read them as the header they alias, which allows a client to spoof the headers Traefik manages. Please set it to delete or reject on the entry points fronting such backends.[0m [36mentryPointName=[0mweb
+[90m2026-12-31T05:26:04Z[0m [32mINF[0m [1mgithub.com/traefik/traefik/v3/pkg/server/configurationwatcher.go:81[0m[36m >[0m [1mStarting provider aggregator *aggregator.ProviderAggregator[0m
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/server_entrypoint_tcp.go:258[0m[36m >[0m Starting TCP Server [36mentryPointName=[0mweb
+[90m2026-12-31T05:26:04Z[0m [32mINF[0m [1mgithub.com/traefik/traefik/v3/pkg/provider/aggregator/aggregator.go:219[0m[36m >[0m [1mStarting provider *file.Provider[0m
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/provider/aggregator/aggregator.go:220[0m[36m >[0m *file.Provider provider configuration [36mconfig=[0m{"filename":"/gen/conf/traefik.yml","watch":true}
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/provider/file/file.go:176[0m[36m >[0m add watcher on: /gen/conf
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/provider/file/file.go:176[0m[36m >[0m add watcher on: /gen/conf/traefik.yml
+[90m2026-12-31T05:26:04Z[0m [32mINF[0m [1mgithub.com/traefik/traefik/v3/pkg/provider/aggregator/aggregator.go:219[0m[36m >[0m [1mStarting provider *traefik.Provider[0m
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/provider/aggregator/aggregator.go:220[0m[36m >[0m *traefik.Provider provider configuration [36mconfig=[0m{}
+[90m2026-12-31T05:26:04Z[0m [32mINF[0m [1mgithub.com/traefik/traefik/v3/pkg/provider/aggregator/aggregator.go:219[0m[36m >[0m [1mStarting provider *acme.ChallengeTLSALPN[0m
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/provider/aggregator/aggregator.go:220[0m[36m >[0m *acme.ChallengeTLSALPN provider configuration [36mconfig=[0m{}
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/configurationwatcher.go:244[0m[36m >[0m Configuration received [36mconfig=[0m{"http":{"routers":{"all":{"rule":"PathPrefix(`/`)","service":"app"}},"services":{"app":{"loadBalancer":{"passHostHeader":true,"responseForwarding":{"flushInterval":"100ms"},"servers":[{"url":"http://app:8081"}],"strategy":"wrr"}}}},"tcp":{},"tls":{},"udp":{}} [36mproviderName=[0mfile
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/configurationwatcher.go:244[0m[36m >[0m Configuration received [36mconfig=[0m{"http":{"serversTransports":{"default":{"maxIdleConnsPerHost":200}},"services":{"noop":{}}},"tcp":{"serversTransports":{"default":{"dialKeepAlive":"15s","dialTimeout":"30s"}}},"tls":{},"udp":{}} [36mproviderName=[0minternal
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/aggregator.go:68[0m[36m >[0m No entryPoint defined for this router, using the default one(s) instead [36mentryPointName=[0m["web"] [36mrouterName=[0mall
+[90m2026-12-31T05:26:04Z[0m [33mWRN[0m [1mgithub.com/traefik/traefik/v3/pkg/tls/tlsmanager.go:110[0m[36m >[0m [1mTLS options "default": the connections can use a key exchange that is not post-quantum, and is exposed to "harvest now, decrypt later" attacks. To only allow post-quantum key exchanges, set minVersion to VersionTLS13, and only use X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024 or MLKEM1024 in curvePreferences.[0m
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/tls/tlsmanager.go:424[0m[36m >[0m No default certificate, fallback to the internal generated certificate [36mtlsStoreName=[0mdefault
+[90m2026-12-31T05:26:04Z[0m [33mWRN[0m [1mgithub.com/traefik/traefik/v3/pkg/server/service/transport.go:87[0m[36m >[0m [1mServers transport "default@internal": the connections can use a key exchange that is not post-quantum, and is exposed to "harvest now, decrypt later" attacks. To only allow post-quantum key exchanges, set minVersion to VersionTLS13, and only use X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024 or MLKEM1024 in curvePreferences.[0m
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/middlewares/observability/semconv.go:40[0m[36m >[0m Creating middleware [36mentryPointName=[0mweb [36mmiddlewareName=[0mtracing [36mmiddlewareType=[0mSemConvServerMetrics
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/middlewares/observability/entrypoint.go:37[0m[36m >[0m Creating middleware [36mentryPointName=[0mweb [36mmiddlewareName=[0mtracing [36mmiddlewareType=[0mTracingEntryPoint
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/service.go:439[0m[36m >[0m Creating load-balancer [36mentryPointName=[0mweb [36mrouterName=[0mall@file [36mserviceName=[0mapp@file
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/service.go:497[0m[36m >[0m Creating server [36mURL=[0mhttp://app:8081 [36mentryPointName=[0mweb [36mrouterName=[0mall@file [36mserverIndex=[0m0 [36mserviceName=[0mapp@file
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/middlewares/observability/service.go:26[0m[36m >[0m Added outgoing tracing middleware [36mentryPointName=[0mweb [36mmiddlewareName=[0mtracing [36mmiddlewareType=[0mTracingService [36mrouterName=[0mall@file [36mserviceName=[0mapp@file
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/middlewares/observability/router.go:37[0m[36m >[0m Added outgoing tracing middleware [36mentryPointName=[0mweb [36mmiddlewareName=[0mtracing [36mmiddlewareType=[0mTracingRouter [36mrouterName=[0mall@file [36mserviceName=[0mapp@file
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/middlewares/observability/semconv.go:40[0m[36m >[0m Creating middleware [36mentryPointName=[0mweb [36mmiddlewareName=[0mtracing [36mmiddlewareType=[0mSemConvServerMetrics [36mrouterName=[0mall@file
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/middlewares/observability/entrypoint.go:37[0m[36m >[0m Creating middleware [36mentryPointName=[0mweb [36mmiddlewareName=[0mtracing [36mmiddlewareType=[0mTracingEntryPoint [36mrouterName=[0mall@file
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/middlewares/recovery/recovery.go:22[0m[36m >[0m Creating middleware [36mentryPointName=[0mweb [36mmiddlewareName=[0mtraefik-internal-recovery [36mmiddlewareType=[0mRecovery
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/middlewares/observability/semconv.go:40[0m[36m >[0m Creating middleware [36mentryPointName=[0mweb [36mmiddlewareName=[0mtracing [36mmiddlewareType=[0mSemConvServerMetrics
+[90m2026-12-31T05:26:04Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/middlewares/observability/entrypoint.go:37[0m[36m >[0m Creating middleware [36mentryPointName=[0mweb [36mmiddlewareName=[0mtracing [36mmiddlewareType=[0mTracingEntryPoint
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081
+[90m2026-12-31T05:26:05Z[0m DBG [1mgithub.com/traefik/traefik/v3/pkg/server/service/loadbalancer/wrr/wrr.go:251[0m[36m >[0m Service selected by WRR: http://app:8081

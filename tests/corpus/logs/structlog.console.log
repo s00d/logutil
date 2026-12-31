@@ -1,0 +1,91 @@
+2026-12-31T05:15:57.158459Z [info     ] order 1 created                amount=12.5 customer='café №1' duration_ms=3 order=1 user=alice
+2026-12-31T05:15:57.158557Z [info     ] order 2 created                amount=25.0 customer='café №2' duration_ms=6 order=2 user=alice
+2026-12-31T05:15:57.158622Z [info     ] order 3 created                amount=37.5 customer='café №3' duration_ms=9 order=3 user=alice
+2026-12-31T05:15:57.158672Z [info     ] order 4 created                amount=50.0 customer='café №4' duration_ms=12 order=4 user=alice
+2026-12-31T05:15:57.158733Z [warning  ] stock is low: 5 left           amount=62.5 customer='café №5' duration_ms=15 order=5 user=alice
+2026-12-31T05:15:57.158799Z [info     ] order 6 created                amount=75.0 customer='café №6' duration_ms=18 order=6 user=alice
+2026-12-31T05:15:57.158850Z [debug    ] cache miss key=order:7         amount=87.5 customer='café №7' duration_ms=21 order=7 user=alice
+2026-12-31T05:15:57.158898Z [info     ] order 8 created                amount=100.0 customer='café №8' duration_ms=24 order=8 user=alice
+2026-12-31T05:15:57.158945Z [info     ] order 9 created                amount=112.5 customer='café №9' duration_ms=27 order=9 user=alice
+2026-12-31T05:15:57.158993Z [error    ] charge failed                  amount=125.0 customer='café №10' duration_ms=30 order=10 user=alice
+Traceback (most recent call last):
+  File "/srv/events.py", line 7, in events
+    try: pay(n)
+         ~~~^^^
+  File "/srv/events.py", line 2, in pay
+    def pay(n): raise RuntimeError(f'payment {n} declined')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: payment 10 declined
+2026-12-31T05:15:57.159175Z [info     ] order 11 created               amount=137.5 customer='café №11' duration_ms=33 order=11 user=alice
+2026-12-31T05:15:57.159225Z [info     ] order 12 created               amount=150.0 customer='café №12' duration_ms=36 order=12 user=alice
+2026-12-31T05:15:57.159271Z [info     ] order 13 created               amount=162.5 customer='café №13' duration_ms=39 order=13 user=alice
+2026-12-31T05:15:57.159317Z [info     ] order 14 created               amount=175.0 customer='café №14' duration_ms=42 order=14 user=alice
+2026-12-31T05:15:57.159361Z [warning  ] stock is low: 15 left          amount=187.5 customer='café №15' duration_ms=45 order=15 user=alice
+2026-12-31T05:15:57.159406Z [info     ] order 16 created               amount=200.0 customer='café №16' duration_ms=48 order=16 user=alice
+2026-12-31T05:15:57.159451Z [debug    ] cache miss key=order:17        amount=212.5 customer='café №17' duration_ms=51 order=17 user=alice
+2026-12-31T05:15:57.159495Z [info     ] order 18 created               amount=225.0 customer='café №18' duration_ms=54 order=18 user=alice
+2026-12-31T05:15:57.159541Z [info     ] order 19 created               amount=237.5 customer='café №19' duration_ms=57 order=19 user=alice
+2026-12-31T05:15:57.159593Z [error    ] charge failed                  amount=250.0 customer='café №20' duration_ms=60 order=20 user=alice
+Traceback (most recent call last):
+  File "/srv/events.py", line 7, in events
+    try: pay(n)
+         ~~~^^^
+  File "/srv/events.py", line 2, in pay
+    def pay(n): raise RuntimeError(f'payment {n} declined')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: payment 20 declined
+2026-12-31T05:15:57.159760Z [info     ] order 21 created               amount=262.5 customer='café №21' duration_ms=63 order=21 user=alice
+2026-12-31T05:15:57.159802Z [info     ] order 22 created               amount=275.0 customer='café №22' duration_ms=66 order=22 user=alice
+2026-12-31T05:15:57.159842Z [info     ] order 23 created               amount=287.5 customer='café №23' duration_ms=69 order=23 user=alice
+2026-12-31T05:15:57.159881Z [info     ] order 24 created               amount=300.0 customer='café №24' duration_ms=72 order=24 user=alice
+2026-12-31T05:15:57.159919Z [warning  ] stock is low: 25 left          amount=312.5 customer='café №25' duration_ms=75 order=25 user=alice
+2026-12-31T05:15:57.159965Z [info     ] order 26 created               amount=325.0 customer='café №26' duration_ms=78 order=26 user=alice
+2026-12-31T05:15:57.160002Z [debug    ] cache miss key=order:27        amount=337.5 customer='café №27' duration_ms=81 order=27 user=alice
+2026-12-31T05:15:57.160039Z [info     ] order 28 created               amount=350.0 customer='café №28' duration_ms=84 order=28 user=alice
+2026-12-31T05:15:57.160075Z [info     ] order 29 created               amount=362.5 customer='café №29' duration_ms=87 order=29 user=alice
+2026-12-31T05:15:57.160113Z [error    ] charge failed                  amount=375.0 customer='café №30' duration_ms=90 order=30 user=alice
+Traceback (most recent call last):
+  File "/srv/events.py", line 7, in events
+    try: pay(n)
+         ~~~^^^
+  File "/srv/events.py", line 2, in pay
+    def pay(n): raise RuntimeError(f'payment {n} declined')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: payment 30 declined
+2026-12-31T05:15:57.160258Z [info     ] order 31 created               amount=387.5 customer='café №31' duration_ms=93 order=31 user=alice
+2026-12-31T05:15:57.160298Z [info     ] order 32 created               amount=400.0 customer='café №32' duration_ms=96 order=32 user=alice
+2026-12-31T05:15:57.160336Z [info     ] first line
+second line         amount=412.5 customer='café №33' duration_ms=99 order=33 user=alice
+2026-12-31T05:15:57.160372Z [info     ] order 34 created               amount=425.0 customer='café №34' duration_ms=102 order=34 user=alice
+2026-12-31T05:15:57.160408Z [warning  ] stock is low: 35 left          amount=437.5 customer='café №35' duration_ms=105 order=35 user=alice
+2026-12-31T05:15:57.160444Z [info     ] order 36 created               amount=450.0 customer='café №36' duration_ms=108 order=36 user=alice
+2026-12-31T05:15:57.160482Z [debug    ] cache miss key=order:37        amount=462.5 customer='café №37' duration_ms=111 order=37 user=alice
+2026-12-31T05:15:57.160519Z [info     ] order 38 created               amount=475.0 customer='café №38' duration_ms=114 order=38 user=alice
+2026-12-31T05:15:57.160557Z [info     ] order 39 created               amount=487.5 customer='café №39' duration_ms=117 order=39 user=alice
+2026-12-31T05:15:57.160630Z [error    ] charge failed                  amount=500.0 customer='café №40' duration_ms=120 order=40 user=alice
+Traceback (most recent call last):
+  File "/srv/events.py", line 7, in events
+    try: pay(n)
+         ~~~^^^
+  File "/srv/events.py", line 2, in pay
+    def pay(n): raise RuntimeError(f'payment {n} declined')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: payment 40 declined
+2026-12-31T05:15:57.161091Z [info     ] order 41 created               amount=512.5 customer='café №41' duration_ms=123 order=41 user=alice
+2026-12-31T05:15:57.161137Z [info     ] order 42 created               amount=525.0 customer='café №42' duration_ms=126 order=42 user=alice
+2026-12-31T05:15:57.161176Z [info     ] order 43 created               amount=537.5 customer='café №43' duration_ms=129 order=43 user=alice
+2026-12-31T05:15:57.161213Z [info     ] order 44 created               amount=550.0 customer='café №44' duration_ms=132 order=44 user=alice
+2026-12-31T05:15:57.161268Z [warning  ] stock is low: 45 left          amount=562.5 customer='café №45' duration_ms=135 order=45 user=alice
+2026-12-31T05:15:57.161332Z [info     ] order 46 created               amount=575.0 customer='café №46' duration_ms=138 order=46 user=alice
+2026-12-31T05:15:57.161447Z [debug    ] cache miss key=order:47        amount=587.5 customer='café №47' duration_ms=141 order=47 user=alice
+2026-12-31T05:15:57.161517Z [info     ] order 48 created               amount=600.0 customer='café №48' duration_ms=144 order=48 user=alice
+2026-12-31T05:15:57.161585Z [info     ] order 49 created               amount=612.5 customer='café №49' duration_ms=147 order=49 user=alice
+2026-12-31T05:15:57.161647Z [error    ] charge failed                  amount=625.0 customer='café №50' duration_ms=150 order=50 user=alice
+Traceback (most recent call last):
+  File "/srv/events.py", line 7, in events
+    try: pay(n)
+         ~~~^^^
+  File "/srv/events.py", line 2, in pay
+    def pay(n): raise RuntimeError(f'payment {n} declined')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: payment 50 declined

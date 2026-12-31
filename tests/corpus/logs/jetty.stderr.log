@@ -1,0 +1,139 @@
+INFO  : http already enabled by [${jetty.base}/start.d/http.ini]
+INFO  : sessions        transitively enabled, ini template available with --add-modules=sessions
+INFO  : ee10-security   transitively enabled
+INFO  : requestlog      initialized in ${jetty.base}/start.d/requestlog.ini
+INFO  : ee-webapp       transitively enabled, ini template available with --add-modules=ee-webapp
+INFO  : plus            transitively enabled
+INFO  : deploy          transitively enabled
+INFO  : security        transitively enabled
+INFO  : ee10-apache-jsp transitively enabled
+INFO  : ee10-deploy     initialized in ${jetty.base}/start.d/ee10-deploy.ini
+INFO  : ee10-webapp     transitively enabled, ini template available with --add-modules=ee10-webapp
+INFO  : ee10-plus       transitively enabled
+INFO  : jndi            transitively enabled
+INFO  : ee10-servlet    transitively enabled
+INFO  : ee10-jsp        initialized in ${jetty.base}/start.d/ee10-jsp.ini
+INFO  : ee10-annotations transitively enabled
+INFO  : mkdir ${jetty.base}/logs
+INFO  : mkdir ${jetty.base}/webapps
+INFO  : Base directory was modified
+2026-12-31 05:14:48.923:INFO :oejs.Server:main: jetty-12.0.25; built: 2025-08-11T23:52:37.219Z; git: a862b76d8372e24205765182d9ae1d1d333ce2ea; jvm 21.0.8+9-LTS
+2026-12-31 05:14:48.937:INFO :oejdp.ScanningAppProvider:main: Deployment monitor ee10 in [file:///var/lib/jetty/webapps/] at intervals 0s
+2026-12-31 05:14:48.942:INFO :oejd.DeploymentManager:main: addApp: App@17497425[ee10,null,/var/lib/jetty/webapps/ROOT]
+2026-12-31 05:14:49.143:WARN :oatud.DigesterFactory:main: The XML schema [XMLSchema.dtd] could not be found. This is very likely to break XML validation if XML validation is enabled.
+2026-12-31 05:14:49.144:WARN :oatud.DigesterFactory:main: The XML schema [datatypes.dtd] could not be found. This is very likely to break XML validation if XML validation is enabled.
+2026-12-31 05:14:49.144:WARN :oatud.DigesterFactory:main: The XML schema [xml.xsd] could not be found. This is very likely to break XML validation if XML validation is enabled.
+2026-12-31 05:14:49.170:INFO :oejsh.ContextHandler:main: Started oeje10w.WebAppContext@48c76607{ROOT,/,b=file:///var/lib/jetty/webapps/ROOT/,a=AVAILABLE,h=oeje10s.SessionHandler@545b995e{STARTED}}{file:///var/lib/jetty/webapps/ROOT/}
+2026-12-31 05:14:49.195:INFO :oejes.ServletContextHandler:main: Started oeje10w.WebAppContext@48c76607{ROOT,/,b=file:///var/lib/jetty/webapps/ROOT/,a=AVAILABLE,h=oeje10s.SessionHandler@545b995e{STARTED}}{file:///var/lib/jetty/webapps/ROOT/}
+2026-12-31 05:14:49.196:INFO :oejs.DefaultSessionIdManager:main: Session workerName=node0
+2026-12-31 05:14:49.204:INFO :oejs.RequestLogWriter:main: Opened /var/lib/jetty/logs/2026_12_31.request.log
+2026-12-31 05:14:49.209:INFO :oejs.AbstractConnector:main: Started ServerConnector@46944ca9{HTTP/1.1, (http/1.1)}{0.0.0.0:8080}
+2026-12-31 05:14:49.214:INFO :oejs.Server:main: Started oejs.Server@4e7912d8{STARTING}[12.0.25,sto=0] @869ms
+2026-12-31 05:14:49.732:WARN :oejshC.ROOT:qtp1884122755-32: order failed
+java.lang.IllegalStateException: payment gateway said no
+	at org.apache.jsp.index_jsp._jspService(index_jsp.java:123)
+	at org.apache.jasper.runtime.HttpJspBase.service(HttpJspBase.java:64)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:614)
+	at org.apache.jasper.servlet.JspServletWrapper.service(JspServletWrapper.java:436)
+	at org.apache.jasper.servlet.JspServlet.serviceJspFile(JspServlet.java:357)
+	at org.apache.jasper.servlet.JspServlet.service(JspServlet.java:308)
+	at org.eclipse.jetty.ee10.jsp.JettyJspServlet.service(JettyJspServlet.java:101)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:614)
+	at org.eclipse.jetty.ee10.servlet.ServletHolder$NotAsync.service(ServletHolder.java:1385)
+	at org.eclipse.jetty.ee10.servlet.ServletHolder.handle(ServletHolder.java:751)
+	at org.eclipse.jetty.ee10.servlet.ServletHandler$ChainEnd.doFilter(ServletHandler.java:1622)
+	at org.eclipse.jetty.ee10.servlet.ServletHandler$MappedServlet.handle(ServletHandler.java:1555)
+	at org.eclipse.jetty.ee10.servlet.ServletChannel.dispatch(ServletChannel.java:823)
+	at org.eclipse.jetty.ee10.servlet.ServletChannel.handle(ServletChannel.java:440)
+	at org.eclipse.jetty.ee10.servlet.ServletHandler.handle(ServletHandler.java:470)
+	at org.eclipse.jetty.security.SecurityHandler.handle(SecurityHandler.java:575)
+	at org.eclipse.jetty.ee10.servlet.SessionHandler.handle(SessionHandler.java:717)
+	at org.eclipse.jetty.server.handler.ContextHandler.handle(ContextHandler.java:1071)
+	at org.eclipse.jetty.server.handler.ContextHandlerCollection.handle(ContextHandlerCollection.java:151)
+	at org.eclipse.jetty.server.Server.handle(Server.java:182)
+	at org.eclipse.jetty.server.internal.HttpChannelState$HandlerInvoker.run(HttpChannelState.java:677)
+	at org.eclipse.jetty.server.internal.HttpConnection.onFillable(HttpConnection.java:416)
+	at org.eclipse.jetty.io.AbstractConnection$ReadCallback.succeeded(AbstractConnection.java:322)
+	at org.eclipse.jetty.io.FillInterest.fillable(FillInterest.java:99)
+	at org.eclipse.jetty.io.SelectableChannelEndPoint$1.run(SelectableChannelEndPoint.java:53)
+	at org.eclipse.jetty.util.thread.strategy.AdaptiveExecutionStrategy.runTask(AdaptiveExecutionStrategy.java:480)
+	at org.eclipse.jetty.util.thread.strategy.AdaptiveExecutionStrategy.consumeTask(AdaptiveExecutionStrategy.java:443)
+	at org.eclipse.jetty.util.thread.strategy.AdaptiveExecutionStrategy.tryProduce(AdaptiveExecutionStrategy.java:293)
+	at org.eclipse.jetty.util.thread.strategy.AdaptiveExecutionStrategy.run(AdaptiveExecutionStrategy.java:201)
+	at org.eclipse.jetty.util.thread.ReservedThreadExecutor$ReservedThread.run(ReservedThreadExecutor.java:311)
+	at org.eclipse.jetty.util.thread.QueuedThreadPool.runJob(QueuedThreadPool.java:981)
+	at org.eclipse.jetty.util.thread.QueuedThreadPool$Runner.doRunJob(QueuedThreadPool.java:1211)
+	at org.eclipse.jetty.util.thread.QueuedThreadPool$Runner.run(QueuedThreadPool.java:1166)
+	at java.base/java.lang.Thread.run(Unknown Source)
+2026-12-31 05:14:50.353:WARN :oejshC.ROOT:qtp1884122755-32: order failed
+java.lang.IllegalStateException: payment gateway said no
+	at org.apache.jsp.index_jsp._jspService(index_jsp.java:123)
+	at org.apache.jasper.runtime.HttpJspBase.service(HttpJspBase.java:64)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:614)
+	at org.apache.jasper.servlet.JspServletWrapper.service(JspServletWrapper.java:436)
+	at org.apache.jasper.servlet.JspServlet.serviceJspFile(JspServlet.java:357)
+	at org.apache.jasper.servlet.JspServlet.service(JspServlet.java:308)
+	at org.eclipse.jetty.ee10.jsp.JettyJspServlet.service(JettyJspServlet.java:101)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:614)
+	at org.eclipse.jetty.ee10.servlet.ServletHolder$NotAsync.service(ServletHolder.java:1385)
+	at org.eclipse.jetty.ee10.servlet.ServletHolder.handle(ServletHolder.java:751)
+	at org.eclipse.jetty.ee10.servlet.ServletHandler$ChainEnd.doFilter(ServletHandler.java:1622)
+	at org.eclipse.jetty.ee10.servlet.ServletHandler$MappedServlet.handle(ServletHandler.java:1555)
+	at org.eclipse.jetty.ee10.servlet.ServletChannel.dispatch(ServletChannel.java:823)
+	at org.eclipse.jetty.ee10.servlet.ServletChannel.handle(ServletChannel.java:440)
+	at org.eclipse.jetty.ee10.servlet.ServletHandler.handle(ServletHandler.java:470)
+	at org.eclipse.jetty.security.SecurityHandler.handle(SecurityHandler.java:575)
+	at org.eclipse.jetty.ee10.servlet.SessionHandler.handle(SessionHandler.java:717)
+	at org.eclipse.jetty.server.handler.ContextHandler.handle(ContextHandler.java:1071)
+	at org.eclipse.jetty.server.handler.ContextHandlerCollection.handle(ContextHandlerCollection.java:151)
+	at org.eclipse.jetty.server.Server.handle(Server.java:182)
+	at org.eclipse.jetty.server.internal.HttpChannelState$HandlerInvoker.run(HttpChannelState.java:677)
+	at org.eclipse.jetty.server.internal.HttpConnection.onFillable(HttpConnection.java:416)
+	at org.eclipse.jetty.io.AbstractConnection$ReadCallback.succeeded(AbstractConnection.java:322)
+	at org.eclipse.jetty.io.FillInterest.fillable(FillInterest.java:99)
+	at org.eclipse.jetty.io.SelectableChannelEndPoint$1.run(SelectableChannelEndPoint.java:53)
+	at org.eclipse.jetty.util.thread.strategy.AdaptiveExecutionStrategy.runTask(AdaptiveExecutionStrategy.java:480)
+	at org.eclipse.jetty.util.thread.strategy.AdaptiveExecutionStrategy.consumeTask(AdaptiveExecutionStrategy.java:443)
+	at org.eclipse.jetty.util.thread.strategy.AdaptiveExecutionStrategy.tryProduce(AdaptiveExecutionStrategy.java:293)
+	at org.eclipse.jetty.util.thread.strategy.AdaptiveExecutionStrategy.run(AdaptiveExecutionStrategy.java:201)
+	at org.eclipse.jetty.util.thread.ReservedThreadExecutor$ReservedThread.run(ReservedThreadExecutor.java:311)
+	at org.eclipse.jetty.util.thread.QueuedThreadPool.runJob(QueuedThreadPool.java:981)
+	at org.eclipse.jetty.util.thread.QueuedThreadPool$Runner.doRunJob(QueuedThreadPool.java:1211)
+	at org.eclipse.jetty.util.thread.QueuedThreadPool$Runner.run(QueuedThreadPool.java:1166)
+	at java.base/java.lang.Thread.run(Unknown Source)
+2026-12-31 05:14:50.405:WARN :oejshC.ROOT:qtp1884122755-32: order failed
+java.lang.IllegalStateException: payment gateway said no
+	at org.apache.jsp.index_jsp._jspService(index_jsp.java:123)
+	at org.apache.jasper.runtime.HttpJspBase.service(HttpJspBase.java:64)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:614)
+	at org.apache.jasper.servlet.JspServletWrapper.service(JspServletWrapper.java:436)
+	at org.apache.jasper.servlet.JspServlet.serviceJspFile(JspServlet.java:357)
+	at org.apache.jasper.servlet.JspServlet.service(JspServlet.java:308)
+	at org.eclipse.jetty.ee10.jsp.JettyJspServlet.service(JettyJspServlet.java:101)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:614)
+	at org.eclipse.jetty.ee10.servlet.ServletHolder$NotAsync.service(ServletHolder.java:1385)
+	at org.eclipse.jetty.ee10.servlet.ServletHolder.handle(ServletHolder.java:751)
+	at org.eclipse.jetty.ee10.servlet.ServletHandler$ChainEnd.doFilter(ServletHandler.java:1622)
+	at org.eclipse.jetty.ee10.servlet.ServletHandler$MappedServlet.handle(ServletHandler.java:1555)
+	at org.eclipse.jetty.ee10.servlet.ServletChannel.dispatch(ServletChannel.java:823)
+	at org.eclipse.jetty.ee10.servlet.ServletChannel.handle(ServletChannel.java:440)
+	at org.eclipse.jetty.ee10.servlet.ServletHandler.handle(ServletHandler.java:470)
+	at org.eclipse.jetty.security.SecurityHandler.handle(SecurityHandler.java:575)
+	at org.eclipse.jetty.ee10.servlet.SessionHandler.handle(SessionHandler.java:717)
+	at org.eclipse.jetty.server.handler.ContextHandler.handle(ContextHandler.java:1071)
+	at org.eclipse.jetty.server.handler.ContextHandlerCollection.handle(ContextHandlerCollection.java:151)
+	at org.eclipse.jetty.server.Server.handle(Server.java:182)
+	at org.eclipse.jetty.server.internal.HttpChannelState$HandlerInvoker.run(HttpChannelState.java:677)
+	at org.eclipse.jetty.server.internal.HttpConnection.onFillable(HttpConnection.java:416)
+	at org.eclipse.jetty.io.AbstractConnection$ReadCallback.succeeded(AbstractConnection.java:322)
+	at org.eclipse.jetty.io.FillInterest.fillable(FillInterest.java:99)
+	at org.eclipse.jetty.io.SelectableChannelEndPoint$1.run(SelectableChannelEndPoint.java:53)
+	at org.eclipse.jetty.util.thread.strategy.AdaptiveExecutionStrategy.runTask(AdaptiveExecutionStrategy.java:480)
+	at org.eclipse.jetty.util.thread.strategy.AdaptiveExecutionStrategy.consumeTask(AdaptiveExecutionStrategy.java:443)
+	at org.eclipse.jetty.util.thread.strategy.AdaptiveExecutionStrategy.tryProduce(AdaptiveExecutionStrategy.java:293)
+	at org.eclipse.jetty.util.thread.strategy.AdaptiveExecutionStrategy.run(AdaptiveExecutionStrategy.java:201)
+	at org.eclipse.jetty.util.thread.ReservedThreadExecutor$ReservedThread.run(ReservedThreadExecutor.java:311)
+	at org.eclipse.jetty.util.thread.QueuedThreadPool.runJob(QueuedThreadPool.java:981)
+	at org.eclipse.jetty.util.thread.QueuedThreadPool$Runner.doRunJob(QueuedThreadPool.java:1211)
+	at org.eclipse.jetty.util.thread.QueuedThreadPool$Runner.run(QueuedThreadPool.java:1166)
+	at java.base/java.lang.Thread.run(Unknown Source)

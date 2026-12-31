@@ -1,488 +1,184 @@
 <div align="center">
 
-![Logo](https://github.com/s00d/logutil/blob/main/assets/logo.png?raw=true)
+![logutil](https://github.com/s00d/logutil/blob/main/assets/logo.png?raw=true)
+
+<a href="https://crates.io/crates/logutil" target="_blank"><img src="https://img.shields.io/crates/v/logutil?style=for-the-badge" alt="crates.io version"></a>
+<a href="https://crates.io/crates/logutil" target="_blank"><img src="https://img.shields.io/crates/d/logutil?style=for-the-badge" alt="crates.io downloads"></a>
+<a href="https://github.com/s00d/logutil/blob/main/LICENSE" target="_blank"><img src="https://img.shields.io/crates/l/logutil?style=for-the-badge" alt="crates.io license"></a>
+<a href="https://github.com/s00d/logutil" target="_blank"><img src="https://img.shields.io/github/stars/s00d/logutil?style=for-the-badge" alt="GitHub stars"></a>
+
+**A terminal analyser for logs of any size.**<br>
+It detects the format by itself, reads gigabytes in seconds and keeps following the file.
+
+[Install](#install) · [Quick start](#quick-start) · [Speed](#speed) · [Screen](#screen) · [Console](#console) · [Formats](#formats) · [Documentation](https://s00d.github.io/logutil/)
 
 </div>
-# LogUtil - Real-time Nginx Log Analyzer
 
-<div align="center">
-    <a href="https://crates.io/crates/logutil" target="_blank">
-        <img src="https://img.shields.io/crates/v/logutil?style=for-the-badge" alt="crates.io version">
-    </a>
-    <a href="https://crates.io/crates/logutil" target="_blank">
-        <img src="https://img.shields.io/crates/d/logutil?style=for-the-badge" alt="crates.io downloads">
-    </a>
-    <a href="https://github.com/s00d/logutil/blob/master/LICENSE" target="_blank">
-        <img src="https://img.shields.io/crates/l/logutil?style=for-the-badge" alt="crates.io license">
-    </a>
-    <a href="https://github.com/s00d/logutil" target="_blank">
-        <img src="https://img.shields.io/github/stars/s00d/logutil?style=for-the-badge" alt="GitHub stars">
-    </a>
-</div>
+![The screen of logutil](https://github.com/s00d/logutil/blob/main/assets/img.gif?raw=true)
 
-## Overview
+- **Any log.** Web servers, proxies, clouds, databases, JSON, logfmt, ordinary application logs, archives and streams. Nothing to set up.
+- **Any field.** API key, user, host, an argument of the address, a value in the body: group by it, filter by it, print its top. Nothing is
+  hidden or masked.
+- **Answers, not lines.** Top clients and URLs, errors, percentiles, slow requests, attacks, bots, activity by hours.
+- **Screen or console.** The same numbers in an interactive screen, in a printed table, or live like `tail -f`.
+- **One small binary.** No server, no database, no index files.
 
-**LogUtil** is a powerful, real-time log analysis tool written in Rust that provides an interactive terminal interface for monitoring and analyzing Nginx access logs. It offers comprehensive log parsing, real-time monitoring, and detailed analytics with a beautiful TUI (Terminal User Interface).
+## Install
 
-![LogUtil in action](https://github.com/s00d/logutil/blob/main/assets/img.gif?raw=true)
+macOS, Linux, FreeBSD:
 
-## Key Features
-
-### 🔍 **Real-time Log Monitoring**
-- Live tail functionality that monitors log files as they grow
-- Automatic detection and processing of new log entries
-- Real-time updates without manual refresh
-
-### 📊 **Comprehensive Analytics**
-- **IP Address Analysis**: Track requests by IP addresses with detailed statistics
-- **URL Analysis**: Monitor most accessed URLs and their patterns
-- **Request Type Tracking**: Categorize requests by HTTP methods (GET, POST, etc.)
-- **Domain Analysis**: Track requests by domain names
-- **Time-based Analytics**: Analyze request patterns over time
-
-### 🎨 **Interactive TUI Interface**
-- **9 Main Tabs**: Overview, Requests, Detailed, Sparkline, Heatmap, Security, Performance, Errors, and Bots
-- **Overview Tab**: Shows top IPs and URLs with real-time statistics
-- **Requests Tab**: Searchable log entries with pagination
-- **Detailed Tab**: Drill-down view for specific IP addresses
-- **Sparkline Tab**: Real-time request timeline visualization
-- **Heatmap Tab**: Hourly request patterns across multiple days
-- **Security Tab**: Detection of suspicious IPs and attack patterns
-- **Performance Tab**: Response time analysis and slow request identification
-- **Errors Tab**: HTTP error code analysis and categorization
-- **Bots Tab**: Bot and crawler detection and classification
-
-### ⚡ **Performance Optimizations**
-- Efficient memory management with automatic cleanup
-- Optimized for large log files (handles 10,000+ entries)
-- Minimal CPU usage during real-time monitoring
-- Configurable cleanup policies
-
-### 🔧 **Flexible Configuration**
-- Customizable regex patterns for different log formats
-- Support for various date formats
-- Configurable top N entries display
-- Optional automatic cleanup of outdated entries
-
-### 📁 **Interactive File Selection Mode**
-When you run LogUtil without specifying a log file, it launches an interactive file selection mode:
-
-**File Selector Features:**
-- **📂 Directory Navigation**: Browse through folders with intuitive navigation
-- **📄 File Browser**: View all files with clear icons (📁 for folders, 📄 for files, ⬆️ for parent directory)
-- **🔍 Visual Selection**: Highlighted current selection with clear visual feedback
-- **⚡ Quick Access**: Navigate with arrow keys and select with Enter
-
-**Settings Configuration:**
-After selecting a log file, you'll see an interactive settings screen where you can configure:
-- **📊 Analysis Parameters**: Enable/disable specific analysis tabs (Security, Performance, Errors, Bots, Sparkline, Heatmap)
-- **🔧 Processing Options**: Set count limits, regex patterns, date formats
-- **⚙️ Real-time Settings**: Configure cleanup policies and monitoring options
-- **▶️ Start Analysis**: Launch the analysis with your custom configuration
-
-**Usage:**
 ```bash
-# Launch interactive mode
-logutil
-
-# Or specify a file directly
-logutil /path/to/access.log
+curl -fsSL https://raw.githubusercontent.com/s00d/logutil/main/install.sh | sh
 ```
 
-### 🎮 **Keyboard Shortcuts**
+Windows, in PowerShell:
 
-**Navigation:**
-- **Tab** / **T**: Switch to next tab
-- **Shift+Tab** / **Shift+T**: Switch to previous tab
-- **↑/↓**: Navigate through lists and options
-- **←/→**: Switch between panels (in tabs with multiple panels)
-- **Enter**: Select item or toggle boolean values
-- **Esc**: Go back or cancel
+```powershell
+irm https://raw.githubusercontent.com/s00d/logutil/main/install.ps1 | iex
+```
 
-**File Selector:**
-- **↑/↓**: Navigate through files and folders
-- **Enter**: Select file or enter folder
-- **Esc**: Go back to parent directory or exit
+The same line updates an installed one. The script takes the file for your system from the
+[latest release](https://github.com/s00d/logutil/releases/latest) and adds its folder to `PATH`; `LOGUTIL_DIR` chooses another folder.
 
-**Settings:**
-- **↑/↓**: Navigate through settings
-- **Enter**: Edit setting or toggle boolean values
-- **Esc**: Cancel editing or go back
+With Rust: `cargo install --git https://github.com/s00d/logutil`.
 
-**TUI Controls:**
-- **Q** / **Ctrl+C**: Quit application
-- **Enter**: Copy selected item to clipboard (Overview tab)
+## Quick start
 
-### 📋 **Command Line Examples**
-
-**Interactive mode with pre-configured parameters:**
 ```bash
-# Launch file selector with all analysis tabs enabled
-cargo run "" --enable-security --enable-performance --enable-errors --enable-bots --enable-sparkline --enable-heatmap --count=1000
+logutil                              # choose a file
+logutil access.log                   # new lines only, as they come
+logutil access.log --count -1        # the whole file, then new lines
+logutil access.log.1.gz --count -1   # an archive
+docker logs -f web 2>&1 | logutil    # a stream
 
-# Launch with custom settings
-cargo run "" --enable-security --enable-performance --top=20 --count=500
-
-# Launch with specific analysis tabs only
-cargo run "" --enable-security --enable-errors --count=2000
+logutil access.log --show ip,url     # print the tops and exit
+logutil access.log -f                # follow in the console
 ```
 
-**Direct file analysis with all features:**
+## Speed
+
+**The speed depends on the disk.** These numbers are from a fast one: an Apple M1 Max with 10 cores, 64 GB of memory and an internal SSD
+that reads about 5 GB/s. It is an nginx log, the middle of three runs, everything the tabs show is counted.
+
+| Log | Records | From the disk | Already in the memory of the system | Memory used |
+| --- | ---: | ---: | ---: | ---: |
+| 1 GB | 2.2 million | 0.6 s | 0.3 s | 0.2 GB |
+| 5 GB | 10.9 million | 2.5 s | 2.0 s | 0.7 GB |
+| 10 GB | 21.9 million | 4.7 s | 3.6 s | 1.4 GB |
+
+On a slower disk the disk is the limit, and no program can read a file faster than that: 5 GB take at least 10 s from an SSD of 500 MB/s
+and at least 33 s from a hard disk of 150 MB/s. A file that was read recently may still be in the memory of the system, then the disk does not matter.
+
+More in [Speed](https://s00d.github.io/logutil/reference/speed).
+
+## Screen
+
+| Tab | What is there |
+|---|---|
+| `1` Overview | graph, statuses, top clients and URLs |
+| `2` Requests | all lines, newest first, with search |
+| `3` Clients | every client and its requests; `b` puts any other field in its place |
+| `4` Timeline | requests, errors and traffic by time |
+| `5` Heatmap | hours by days, totals of days and weeks |
+| `6` Security | signs of attacks, suspicious clients and the reasons |
+| `7` Performance | percentiles, slowest requests and URLs |
+| `8` Errors | codes, URLs and clients with errors |
+| `9` Bots | search engines, AI crawlers, scanners, monitors, tools |
+
+In application logs clients become sources and URLs become messages; equal messages with different numbers are counted together.
+Panels rearrange to fit a window of any size.
+
+| Key | Action |
+|---|---|
+| `1`-`9`, `Tab` | tabs |
+| `↑` `↓` `←` `→` | move, go to another panel |
+| `Enter` / `Esc` | everything about the selected / back |
+| `f` | show only the selected on all tabs; conditions add up |
+| `F` | type a filter: `status >= 500`, `apikey = KEY`, `duration > 1s`, `url contains /api`, `error` |
+| `b` | group by any field |
+| `/` | search |
+| `s`, `+` `-` | sorting, time step |
+| `y` | copy, over SSH too |
+| `p` | read the log as another format |
+| `Space` | pause |
+| `?` / `q` | all keys / quit |
+
+The mouse works as well: click, double click, wheel, right click to go back.
+
+## Console
+
+`--show` prints any tab, any field, or `all`:
+
 ```bash
-# Analyze with all tabs enabled
-logutil access.log --enable-security --enable-performance --enable-errors --enable-bots --enable-sparkline --enable-heatmap --count=1000
-
-# Security-focused analysis
-logutil access.log --enable-security --enable-errors --top=50
-
-# Performance monitoring
-logutil access.log --enable-performance --enable-sparkline --enable-heatmap
+logutil access.log --show ips,urls --top 20
+logutil access.log --show apikey
+logutil access.log --show security,bots
+logutil access.log --show errors --filter 'url contains /api'
+logutil access.log --show arg.page --count 100000
 ```
 
-## Installation
+`-f` follows the file and survives its rotation:
 
-### Quick Install (Recommended)
-
-Download the latest release for your platform:
-
-**Linux (x86_64):**
 ```bash
-curl -L -o /usr/local/bin/logutil https://github.com/s00d/logutil/releases/latest/download/logutil-x86_64-unknown-linux-gnu
-chmod +x /usr/local/bin/logutil
+logutil access.log -f --filter 'status >= 500'
+logutil access.log -f --show ip,status             # tables, redrawn in place
+logutil access.log -f --filter error | grep api    # a pipe gets the original lines
 ```
 
-**Linux (ARM64):**
+| Option | Meaning | Default |
+|---|---|---|
+| `[FILE]` | log file, `-` for standard input, or a folder to choose a file in | a file picker |
+| `-c`, `--count N` | last lines to read: `0` only new ones, `-1` the whole file | `0` on the screen, `-1` with `--show`, `10` with `-f` |
+| `--show NAME` | print tabs and fields and exit | |
+| `-f`, `--follow` | print new records as they come | |
+| `--filter EXPR` | only matching records; repeat to add conditions | |
+| `-t`, `--top N` | rows in the tables | `10` when printing |
+| `--preset NAME` | force a format | detected |
+| `--list-presets` | list known formats and the files that were read | |
+| `--log-to-file` | write a diagnostic log to `app.log` | |
+
+Any of them can be written down once in [`.logutil.toml`](https://s00d.github.io/logutil/guides/options); then plain `logutil` is enough.
+
+## Formats
+
+| Kind | What |
+|---|---|
+| Web servers and proxies | nginx, ingress-nginx, Apache, Traefik, Caddy, HAProxy, lighttpd, Tomcat, IIS, Squid, Envoy, Istio |
+| Clouds | AWS ALB, ELB, S3, CloudFront, VPC Flow Logs, Google Cloud load balancer, Cloudflare |
+| Applications | php-fpm, Django, aiohttp, morgan, pino, bunyan, zap, slog, Spring Boot, logback, log4j, Laravel, Symfony, Rails, .NET, Python logging |
+| Databases and queues | PostgreSQL, MySQL, MariaDB, MongoDB, Redis, ClickHouse, Kafka, RabbitMQ |
+| By structure | JSON lines, logfmt, CSV and TSV with a header, W3C, any text with a time |
+
+- Docker, compose, Kubernetes, syslog and journald wrappers are taken off first.
+- One file may mix formats, and a stack trace stays with its message.
+- gzip is unpacked by the program itself; zstd, xz, bzip2 and lz4 by the tools of the same name.
+- What is not recognised is counted and shown, and what a log does not have is named as missing, not shown as zero.
+- On a server your own `log_format` is read from the nginx and Apache configs.
+
+Everything else is one entry in `.logutil.toml`, for example a format copied from `nginx.conf` as it is:
+
+```toml
+[[format]]
+name = "shop"
+line = '''
+log_format shop '$remote_addr - "$arg_apikey" [$time_local] $request_time '
+                '"$host" "$request" $status $body_bytes_sent "$http_user_agent"';
+'''
+```
+
+The same file adds bots, signs of attacks, names of fields and whole tabs: see the [documentation](https://s00d.github.io/logutil/guides/own-format). Longer lists of
+bots and attacks, renewed every day, are in [extra](extra).
+
+## Development
+
 ```bash
-curl -L -o /usr/local/bin/logutil https://github.com/s00d/logutil/releases/latest/download/logutil-aarch64-unknown-linux-gnu
-chmod +x /usr/local/bin/logutil
-```
-
-**macOS:**
-```bash
-curl -L -o /usr/local/bin/logutil https://github.com/s00d/logutil/releases/latest/download/logutil-x86_64-apple-darwin
-chmod +x /usr/local/bin/logutil
-```
-
-### Build from Source
-
-1. **Install Rust:**
-```bash
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rust-lang.org | sh
-```
-
-2. **Clone and Build:**
-```bash
-git clone https://github.com/s00d/logutil.git
-cd logutil
-cargo build --release
-```
-
-3. **Install:**
-```bash
-sudo cp target/release/logutil /usr/local/bin/
-```
-
-## Usage
-
-### Basic Usage
-
-**Monitor a log file in real-time:**
-```bash
-logutil /var/log/nginx/access.log
-```
-
-**Analyze the entire log file:**
-```bash
-logutil /var/log/nginx/access.log --count=-1
-```
-
-**Show only the last 1000 lines:**
-```bash
-logutil /var/log/nginx/access.log --count=1000
-```
-
-### Advanced Usage
-
-**Custom regex pattern:**
-```bash
-logutil /var/log/nginx/access.log --regex='^(\S+) - - \[(.*?)\] "(\S+) (\S+) HTTP/\d+\.\d+" (\d+) (\d+) "([^"]*)" "([^"]*)"$'
-```
-
-**Show top 20 entries:**
-```bash
-logutil /var/log/nginx/access.log --top=20
-```
-
-**Disable automatic cleanup:**
-```bash
-logutil /var/log/nginx/access.log --no-clear
-```
-
-**Custom date format:**
-```bash
-logutil /var/log/nginx/access.log --date-format="%d/%b/%Y:%H:%M:%S %z"
-```
-
-**Load regex from file:**
-```bash
-logutil /var/log/nginx/access.log --regex=/path/to/regex.txt
-```
-
-### Tab Management
-
-By default, only the core tabs (Overview, Requests, Detailed) are enabled. Additional tabs can be enabled using command-line flags:
-
-**Enable Security tab (detect suspicious activity, attacks, etc.):**
-```bash
-logutil /var/log/nginx/access.log --enable-security
-```
-
-**Enable Performance tab (monitor response times, slow requests):**
-```bash
-logutil /var/log/nginx/access.log --enable-performance
-```
-
-**Enable Errors tab (track error codes and failed requests):**
-```bash
-logutil /var/log/nginx/access.log --enable-errors
-```
-
-**Enable Bots tab (detect bot traffic and crawlers):**
-```bash
-logutil /var/log/nginx/access.log --enable-bots
-```
-
-**Enable Sparkline tab (real-time request rate visualization):**
-```bash
-logutil /var/log/nginx/access.log --enable-sparkline
-```
-
-**Enable Heatmap tab (hourly traffic patterns visualization):**
-```bash
-logutil /var/log/nginx/access.log --enable-heatmap
-```
-
-**Enable all tabs:**
-```bash
-logutil /var/log/nginx/access.log --enable-security --enable-performance --enable-errors --enable-bots --enable-sparkline --enable-heatmap
-```
-
-### Console Output Mode
-
-**Show top URLs in console:**
-```bash
-logutil /var/log/nginx/access.log --show-urls --top=10
-```
-
-**Show top IPs in console:**
-```bash
-logutil /var/log/nginx/access.log --show-ips --top=10
-```
-
-## Interactive Interface
-
-### Navigation
-
-- **`Tab` or `t`**: Switch between tabs (Overview → Requests → Detailed → Sparkline → Heatmap)
-- **`↑/↓`**: Navigate through lists
-- **`←/→`**: Switch between panels or pages
-- **`Enter`**: Copy selected item to clipboard (in Overview tab)
-- **`q` or `Ctrl+C`**: Quit the application
-
-### Tabs Overview
-
-#### 1. **Overview Tab**
-- **Left Panel**: Top IP addresses with request counts and last update times
-- **Right Panel**: Top URLs with request types, domains, and statistics
-- **Bottom Panel**: Full URL display for selected URL
-- **Navigation**: Use arrow keys to switch between panels
-
-#### 2. **Requests Tab**
-- **Search Functionality**: Type to filter log entries
-- **Pagination**: Navigate through large result sets
-- **Real-time Updates**: New requests appear automatically
-
-#### 3. **Detailed Tab**
-- **IP List**: Select an IP address to view its details
-- **Request Details**: View all requests from the selected IP
-- **Drill-down Analysis**: Understand traffic patterns per IP
-
-#### 4. **Sparkline Tab**
-- **Real-time Timeline**: Visual representation of request patterns
-- **Statistics**: Min, max, average, and current request counts
-- **Time Range**: Shows the time span of the data
-
-#### 5. **Heatmap Tab**
-- **Hourly Patterns**: Color-coded request intensity by hour
-- **Multi-day View**: Track patterns across multiple days
-- **Legend**: Blue (low) → Green → Red (high) intensity
-
-#### 6. **Security Tab**
-- **Advanced Threat Detection**: SQL Injection, XSS, Path Traversal, Command Injection, Brute Force
-- **Log Analysis**: View highlighted suspicious patterns in log entries with visual indicators
-- **IP Blocking**: Block/unblock suspicious IP addresses with Enter key
-- **Threat Levels**: Visual indicators (🔴🟡🟢) for threat severity assessment
-- **Pattern Highlighting**: Suspicious patterns are highlighted with icons in log details
-- **Security Summary**: Comprehensive overview of all security threats and violations
-- **Log Detail View**: Press Enter to view detailed logs with highlighted suspicious patterns
-- **Real-time Monitoring**: Continuous monitoring and detection of security threats
-
-#### 7. **Performance Tab**
-- **Response Time Analysis**: Tracks average, min, and max response times
-- **Slow Request Identification**: Highlights requests taking longer than 1 second
-- **Requests Per Second**: Real-time RPS calculation and monitoring
-- **Performance Tracking**: Detailed tracking of slow requests with timestamps
-- **Performance Metrics**: Real-time performance statistics
-- **Resource Usage**: Total response size and throughput analysis
-
-#### 8. **Errors Tab**
-- **HTTP Error Analysis**: Categorizes and counts error codes (4xx, 5xx)
-- **Error Pattern Detection**: Identifies common error sources
-- **Error Distribution**: Shows which URLs and IPs generate most errors
-- **Error Trends**: Tracks error patterns over time
-
-#### 9. **Bots Tab**
-- **Bot Detection**: Identifies crawlers, scrapers, and automated traffic
-- **Bot Classification**: Categorizes different types of bots (Googlebot, Bingbot, etc.)
-- **Bot Activity Analysis**: Tracks bot behavior patterns
-- **Bot Traffic Statistics**: Quantifies bot vs human traffic
-
-## Configuration
-
-### Command Line Options
-
-| Option | Description | Default |
-|--------|-------------|---------|
-| `file` | Path to the log file | Required |
-| `--count` | Lines to read from end (0=tail, -1=all) | `0` |
-| `--regex` | Regex pattern or file path | Nginx default |
-| `--date-format` | Date parsing format | `%d/%b/%Y:%H:%M:%S %z` |
-| `--top` | Number of top entries to show | `10` |
-| `--no-clear` | Disable automatic cleanup | `false` |
-| `--show-urls` | Output top URLs to console | `false` |
-| `--show-ips` | Output top IPs to console | `false` |
-| `--log-to-file` | Enable logging to app.log | `false` |
-| `--enable-security` | Enable Security tab | `false` |
-| `--enable-performance` | Enable Performance tab | `false` |
-| `--enable-errors` | Enable Errors tab | `false` |
-| `--enable-bots` | Enable Bots tab | `false` |
-| `--enable-sparkline` | Enable Sparkline tab | `false` |
-| `--enable-heatmap` | Enable Heatmap tab | `false` |
-
-### Supported Log Formats
-
-#### 1. **Nginx Access Log (Default)**
-```regex
-^(\S+) - ".+" \[(.*?)\] \d+\.\d+ "(\S+)" "(\S+) (\S+?)(?:\?.*?)? "
-```
-**Date Format:** `%d/%b/%Y:%H:%M:%S %z`
-
-#### 2. **Apache Access Log**
-```regex
-^(\S+) \S+ \S+ \[.*?\] "\S+ (\S+?)(?:\?.*?)? \S+" \d+ \d+
-```
-**Date Format:** `%d/%b/%Y:%H:%M:%S %z`
-
-#### 3. **Custom Format Example**
-```regex
-^(\S+) - - \[(.*?)\] "(\S+) (\S+) HTTP/\d+\.\d+" (\d+) (\d+) "([^"]*)" "([^"]*)"$
-```
-**Date Format:** `%d/%b/%Y:%H:%M:%S %z`
-
-## Examples
-
-### Basic Monitoring
-```bash
-# Monitor nginx access logs in real-time
-logutil /var/log/nginx/access.log
-
-# Analyze entire log file
-logutil /var/log/nginx/access.log --count=-1 --top=20
-```
-
-### Custom Log Formats
-```bash
-# Apache access logs
-logutil /var/log/apache2/access.log --regex='^(\S+) \S+ \S+ \[.*?\] "\S+ (\S+?)(?:\?.*?)? \S+" \d+ \d+'
-
-# Custom application logs
-logutil /var/log/app/access.log --regex='^(\S+) \[(.*?)\] (\S+) (\S+)'
-```
-
-### Console Output
-```bash
-# Get top URLs for reporting
-logutil /var/log/nginx/access.log --show-urls --top=10
-
-# Get top IPs for security analysis
-logutil /var/log/nginx/access.log --show-ips --top=20
-```
-
-### Advanced Configuration
-```bash
-# Custom regex from file
-logutil /var/log/nginx/access.log --regex=/etc/logutil/patterns.txt
-
-# Disable cleanup for long-term analysis
-logutil /var/log/nginx/access.log --no-clear --count=-1
-
-# Custom date format
-logutil /var/log/nginx/access.log --date-format="%Y-%m-%d %H:%M:%S"
-```
-
-## Performance Considerations
-
-### Memory Management
-- **Automatic Cleanup**: Removes entries older than 20 minutes when over 10,000 entries
-- **Configurable**: Use `--no-clear` to disable automatic cleanup
-- **Efficient**: Minimal memory footprint even with large log files
-
-### Processing Speed
-- **Real-time**: Processes new lines as they appear
-- **Optimized**: Efficient regex matching and data structures
-- **Scalable**: Handles high-traffic logs without performance degradation
-
-### File Handling
-- **Smart Reading**: Only processes new lines when tailing
-- **Error Recovery**: Gracefully handles file rotation and truncation
-- **Progress Tracking**: Shows loading progress for large files
-
-## Troubleshooting
-
-### Common Issues
-
-**1. "No match for line" errors**
-- Check your regex pattern with `--regex` option
-- Verify log format matches the expected pattern
-- Use `--log-to-file` to debug parsing issues
-
-**2. High memory usage**
-- Enable automatic cleanup (default behavior)
-- Use `--count` to limit initial processing
-- Consider using `--no-clear` only for short-term analysis
-
-**3. Slow performance with large files**
-- Use `--count=1000` to limit initial processing
-- Ensure regex pattern is optimized
-- Check system resources (CPU, memory)
-
-### Debug Mode
-```bash
-# Enable debug logging
-logutil /var/log/nginx/access.log --log-to-file
-
-# Check the generated app.log file for errors
-tail -f app.log
-```
-
-## Contributing
-
-We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.md) for details.
-
-### Development Setup
-```bash
-git clone https://github.com/s00d/logutil.git
-cd logutil
-cargo build
 cargo test
+cargo bench                  # speed of the parser per format
+vhs assets/demo.tape         # the animation above, see the file
 ```
+
+`tests/corpus` holds logs of real programs. Changes are listed in the [changelog](CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE)

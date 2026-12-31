@@ -1,0 +1,76 @@
+2026-12-31 05:24:30.185 [main] INFO  shop.Main - order 1 created for café №1
+2026-12-31 05:24:30.189 [main] INFO  shop.Main - order 2 created for café №2
+2026-12-31 05:24:30.189 [main] INFO  shop.Main - order 3 created for café №3
+2026-12-31 05:24:30.189 [main] INFO  shop.Main - order 4 created for café №4
+2026-12-31 05:24:30.189 [main] WARN  shop.Main - stock is low: 5 left
+2026-12-31 05:24:30.190 [main] INFO  shop.Main - order 6 created for café №6
+2026-12-31 05:24:30.190 [main] DEBUG shop.Main - cache miss key=order:7
+2026-12-31 05:24:30.190 [main] INFO  shop.Main - order 8 created for café №8
+2026-12-31 05:24:30.191 [main] INFO  shop.Main - order 9 created for café №9
+2026-12-31 05:24:30.193 [main] ERROR shop.Main - charge failed
+java.lang.IllegalStateException: payment 10 declined
+	at shop.Main.pay(Main.java:7) ~[log4j2-1.0.jar:?]
+	at shop.Main.main(Main.java:10) [log4j2-1.0.jar:?]
+Caused by: java.io.IOException: connection reset
+	... 2 more
+2026-12-31 05:24:30.200 [main] INFO  shop.Main - order 11 created for café №11
+2026-12-31 05:24:30.201 [main] INFO  shop.Main - order 12 created for café №12
+2026-12-31 05:24:30.201 [main] INFO  shop.Main - order 13 created for café №13
+2026-12-31 05:24:30.201 [main] INFO  shop.Main - order 14 created for café №14
+2026-12-31 05:24:30.202 [main] WARN  shop.Main - stock is low: 15 left
+2026-12-31 05:24:30.202 [main] INFO  shop.Main - order 16 created for café №16
+2026-12-31 05:24:30.202 [main] DEBUG shop.Main - cache miss key=order:17
+2026-12-31 05:24:30.203 [main] INFO  shop.Main - order 18 created for café №18
+2026-12-31 05:24:30.203 [main] INFO  shop.Main - order 19 created for café №19
+2026-12-31 05:24:30.204 [main] ERROR shop.Main - charge failed
+java.lang.IllegalStateException: payment 20 declined
+	at shop.Main.pay(Main.java:7) ~[log4j2-1.0.jar:?]
+	at shop.Main.main(Main.java:10) [log4j2-1.0.jar:?]
+Caused by: java.io.IOException: connection reset
+	... 2 more
+2026-12-31 05:24:30.204 [main] INFO  shop.Main - order 21 created for café №21
+2026-12-31 05:24:30.205 [main] INFO  shop.Main - order 22 created for café №22
+2026-12-31 05:24:30.205 [main] INFO  shop.Main - order 23 created for café №23
+2026-12-31 05:24:30.205 [main] INFO  shop.Main - order 24 created for café №24
+2026-12-31 05:24:30.206 [main] WARN  shop.Main - stock is low: 25 left
+2026-12-31 05:24:30.206 [main] INFO  shop.Main - order 26 created for café №26
+2026-12-31 05:24:30.206 [main] DEBUG shop.Main - cache miss key=order:27
+2026-12-31 05:24:30.207 [main] INFO  shop.Main - order 28 created for café №28
+2026-12-31 05:24:30.207 [main] INFO  shop.Main - order 29 created for café №29
+2026-12-31 05:24:30.207 [main] ERROR shop.Main - charge failed
+java.lang.IllegalStateException: payment 30 declined
+	at shop.Main.pay(Main.java:7) ~[log4j2-1.0.jar:?]
+	at shop.Main.main(Main.java:10) [log4j2-1.0.jar:?]
+Caused by: java.io.IOException: connection reset
+	... 2 more
+2026-12-31 05:24:30.208 [main] INFO  shop.Main - order 31 created for café №31
+2026-12-31 05:24:30.208 [main] INFO  shop.Main - order 32 created for café №32
+2026-12-31 05:24:30.208 [main] INFO  shop.Main - first line
+second line
+2026-12-31 05:24:30.209 [main] INFO  shop.Main - order 34 created for café №34
+2026-12-31 05:24:30.209 [main] WARN  shop.Main - stock is low: 35 left
+2026-12-31 05:24:30.209 [main] INFO  shop.Main - order 36 created for café №36
+2026-12-31 05:24:30.209 [main] DEBUG shop.Main - cache miss key=order:37
+2026-12-31 05:24:30.209 [main] INFO  shop.Main - order 38 created for café №38
+2026-12-31 05:24:30.210 [main] INFO  shop.Main - order 39 created for café №39
+2026-12-31 05:24:30.210 [main] ERROR shop.Main - charge failed
+java.lang.IllegalStateException: payment 40 declined
+	at shop.Main.pay(Main.java:7) ~[log4j2-1.0.jar:?]
+	at shop.Main.main(Main.java:10) [log4j2-1.0.jar:?]
+Caused by: java.io.IOException: connection reset
+	... 2 more
+2026-12-31 05:24:30.211 [main] INFO  shop.Main - order 41 created for café №41
+2026-12-31 05:24:30.211 [main] INFO  shop.Main - order 42 created for café №42
+2026-12-31 05:24:30.212 [main] INFO  shop.Main - order 43 created for café №43
+2026-12-31 05:24:30.213 [main] INFO  shop.Main - order 44 created for café №44
+2026-12-31 05:24:30.213 [main] WARN  shop.Main - stock is low: 45 left
+2026-12-31 05:24:30.213 [main] INFO  shop.Main - order 46 created for café №46
+2026-12-31 05:24:30.213 [main] DEBUG shop.Main - cache miss key=order:47
+2026-12-31 05:24:30.214 [main] INFO  shop.Main - order 48 created for café №48
+2026-12-31 05:24:30.214 [main] INFO  shop.Main - order 49 created for café №49
+2026-12-31 05:24:30.214 [main] ERROR shop.Main - charge failed
+java.lang.IllegalStateException: payment 50 declined
+	at shop.Main.pay(Main.java:7) ~[log4j2-1.0.jar:?]
+	at shop.Main.main(Main.java:10) [log4j2-1.0.jar:?]
+Caused by: java.io.IOException: connection reset
+	... 2 more

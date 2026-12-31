@@ -1,0 +1,8 @@
+
+Top 5 URLs (total unique: 4):
+URL                                                | Requests  
+---------------------------------------------------+-----------
+/cabinet                                           | 17        
+/a                                                 | 15        
+/login                                             | 15        
+/api/v1/items                                      | 13        

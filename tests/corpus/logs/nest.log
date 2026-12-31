@@ -1,0 +1,106 @@
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 1 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 2 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 3 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 4 created[39m
+[33m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [33m   WARN[39m [38;5;3m[OrdersService] [39m[33mstock is low: 5 left[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 6 created[39m
+[95m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [95m  DEBUG[39m [38;5;3m[OrdersService] [39m[95mcache miss key=order:7[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 8 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 9 created[39m
+[31m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [31m  ERROR[39m [38;5;3m[OrdersService] [39m[31mcharge failed[39m
+Error: payment 10 declined
+    at pay (/app/events.js:2:26)
+    at events (/app/events.js:6:31)
+    at Object.<anonymous> (/app/events.js:27:1)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+    at node:internal/main/run_main_module:33:47
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 11 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 12 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 13 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 14 created[39m
+[33m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [33m   WARN[39m [38;5;3m[OrdersService] [39m[33mstock is low: 15 left[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 16 created[39m
+[95m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [95m  DEBUG[39m [38;5;3m[OrdersService] [39m[95mcache miss key=order:17[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 18 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 19 created[39m
+[31m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [31m  ERROR[39m [38;5;3m[OrdersService] [39m[31mcharge failed[39m
+Error: payment 20 declined
+    at pay (/app/events.js:2:26)
+    at events (/app/events.js:6:31)
+    at Object.<anonymous> (/app/events.js:27:1)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+    at node:internal/main/run_main_module:33:47
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 21 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 22 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 23 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 24 created[39m
+[33m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [33m   WARN[39m [38;5;3m[OrdersService] [39m[33mstock is low: 25 left[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 26 created[39m
+[95m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [95m  DEBUG[39m [38;5;3m[OrdersService] [39m[95mcache miss key=order:27[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 28 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 29 created[39m
+[31m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [31m  ERROR[39m [38;5;3m[OrdersService] [39m[31mcharge failed[39m
+Error: payment 30 declined
+    at pay (/app/events.js:2:26)
+    at events (/app/events.js:6:31)
+    at Object.<anonymous> (/app/events.js:27:1)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+    at node:internal/main/run_main_module:33:47
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 31 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 32 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32mfirst line
+second line[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 34 created[39m
+[33m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [33m   WARN[39m [38;5;3m[OrdersService] [39m[33mstock is low: 35 left[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 36 created[39m
+[95m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [95m  DEBUG[39m [38;5;3m[OrdersService] [39m[95mcache miss key=order:37[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 38 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 39 created[39m
+[31m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [31m  ERROR[39m [38;5;3m[OrdersService] [39m[31mcharge failed[39m
+Error: payment 40 declined
+    at pay (/app/events.js:2:26)
+    at events (/app/events.js:6:31)
+    at Object.<anonymous> (/app/events.js:27:1)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+    at node:internal/main/run_main_module:33:47
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 41 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 42 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 43 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 44 created[39m
+[33m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [33m   WARN[39m [38;5;3m[OrdersService] [39m[33mstock is low: 45 left[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 46 created[39m
+[95m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [95m  DEBUG[39m [38;5;3m[OrdersService] [39m[95mcache miss key=order:47[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 48 created[39m
+[32m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [32m    LOG[39m [38;5;3m[OrdersService] [39m[32morder 49 created[39m
+[31m[Nest] 27  - [39m12/31/2026, 5:15:13 AM [31m  ERROR[39m [38;5;3m[OrdersService] [39m[31mcharge failed[39m
+Error: payment 50 declined
+    at pay (/app/events.js:2:26)
+    at events (/app/events.js:6:31)
+    at Object.<anonymous> (/app/events.js:27:1)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+    at node:internal/main/run_main_module:33:47

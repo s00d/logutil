@@ -1,0 +1,7 @@
+Every events.* writes the same 50 events with each logger of its language, so the expected record count is always 50:
+  n % 10 == 0  error with a real exception / stack trace
+  n % 10 == 5  warning
+  n % 10 == 7  debug
+  n == 33      a message with a line break inside
+  otherwise    info with structured fields and a non-ASCII customer name
+Every server.* answers like conf/index.php: /status/N -> N, /slow -> 1.1 s, everything else 200.

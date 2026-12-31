@@ -1,0 +1,401 @@
+# Known formats. The program tries them all on the first lines of a file and takes the one that reads more lines and
+# finds more fields; at equal results the upper one wins, so exact formats stand first.
+#
+# To add yours, write the same thing into .logutil.toml in the home folder or next to the logs:
+#   [[format]]
+#   name = "shop"
+#   line = '$remote_addr [$time_local] "$request" $status $request_time $http_x_shop_id'
+#
+# program   names for --preset, one format may belong to several programs
+# name      how it is called on the screen; an entry of .logutil.toml with a known name replaces it
+# about     text for the list of formats
+# line      the line: nginx variables, Apache %-directives, short names (see `variables` in fields.toml) or any own $name;
+#           a whole `log_format main '...';` or `LogFormat "..."` may be pasted as is.
+#           ${name:number} is a field of digits only, ${name:word} of letters and spaces, {base} inserts a text from [base]
+# lines     a record of several lines: the first one begins it, the others are looked for in any order inside it
+# before    a line that may stand before the first one and belongs to the same record
+# json      texts by which JSON of this program is recognised
+# logfmt    key=value pairs
+# text      any application log
+# from      a server config: all formats from it
+# duration  unit of the field called just `duration`: s, ms, us, ns
+# time      how the time is written (strftime), when it is not understood by itself
+
+# Meaning is also taken from inside messages of application logs, wherever such a text stands.
+inside = ['client: $client', ' from $client', 'Completed $status $_ in $duration_ms ($timing)', 'Completed $status $_ in $duration_ms', 'duration: $duration_ms ms']
+
+[base]
+common = '$remote_addr - $remote_user [$time_local] "$request" $status $body_bytes_sent'
+combined = '{common} "$http_referer" "$http_user_agent"'
+main = '{combined} "$http_x_forwarded_for"'
+
+[[format]]
+name = "vhost"
+about = "nginx: API key and user first, request time, host, port, content type, body"
+line = '$remote_addr - "$arg_apikey|$arg_user_id" [$time_local] $request_time "$host" "$request" $server_port $status $body_bytes_sent "$http_referer" "$http_user_agent" "$http_x_forwarded_for" $sent_http_content_type "$request_body" rt=$request_time "$http_x_cdn_request"'
+
+[[format]]
+program = ["nginx"]
+name = "host + upstream + body"
+about = "nginx: host, to: upstream, labelled st: ref: agent: forw: body:"
+line = '$remote_addr - $remote_user [$time_local] "$host" to: "$upstream_addr" "$request" st: $status $body_bytes_sent ref: "$http_referer" agent: "$http_user_agent" forw: "$http_x_forwarded_for" body: "$request_body"'
+
+[[format]]
+program = ["nginx"]
+name = "host + upstream"
+about = "nginx: host, to: upstream, then combined"
+line = '$remote_addr - $remote_user [$time_local] "$host" to: "$upstream_addr" "$request" $status $body_bytes_sent "$http_referer" "$http_user_agent" "$http_x_forwarded_for"'
+
+[[format]]
+name = "ingress-nginx"
+about = "Kubernetes ingress-nginx, upstreaminfo"
+line = '{combined} $request_length $request_time [$proxy_upstream_name] [$proxy_alternative] $upstream_addr'
+
+[[format]]
+name = "traefik"
+about = "Traefik access log, common"
+line = '{combined} $count "$router" "$server" $duration_ms'
+
+[[format]]
+name = "haproxy"
+about = "HAProxy, option httplog clf"
+line = '$remote_addr - $user [$time_local] "$request" $status $body_bytes_sent "" "" $port $millis "$frontend" "$backend" "$server" $tq $tw $tc $tr $duration_ms $flags $a $f $b $s $r $q $p "$in" "$out" '
+
+[[format]]
+program = ["nginx"]
+name = "combined + rt"
+about = "combined + rt=$request_time"
+line = '{combined} rt=$request_time'
+
+[[format]]
+program = ["nginx"]
+name = "main + rt"
+about = "main + rt=$request_time"
+line = '{main} rt=$request_time'
+
+[[format]]
+program = ["nginx", "apache"]
+name = "combined"
+about = "combined (nginx, Apache, Kong, Varnish, gunicorn and many others)"
+line = '{combined}'
+
+[[format]]
+program = ["nginx"]
+name = "main"
+about = "main: combined + $http_x_forwarded_for"
+line = '{main}'
+
+[[format]]
+program = ["apache"]
+name = "combined + us"
+about = "combined + %D, microseconds"
+line = '{combined} $duration_us'
+
+[[format]]
+program = ["nginx"]
+name = "combined + s"
+about = "combined + $request_time"
+line = '{combined} $request_time'
+
+[[format]]
+program = ["nginx"]
+name = "main + s"
+about = "main + $request_time"
+line = '{main} $request_time'
+
+[[format]]
+name = "apache"
+about = "vhost_combined: host:port first"
+line = '$host:$port {combined}'
+
+[[format]]
+program = ["nginx"]
+name = "host + combined"
+about = "nginx: the host first, then combined"
+line = '$host {combined}'
+
+[[format]]
+name = "lighttpd"
+about = "lighttpd: the host in the second field"
+line = '$remote_addr $host $remote_user [$time_local] "$request" $status $body_bytes_sent "$http_referer" "$http_user_agent"'
+
+[[format]]
+program = ["apache", "nginx"]
+name = "common"
+about = "common (Apache, Tomcat, werkzeug and others)"
+line = '{common}'
+
+[[format]]
+name = "tomcat"
+about = "common + %D %F %I: microseconds, then the thread"
+line = '{common} $duration_us $commit_ms $connector-exec-$thread'
+
+[[format]]
+name = "php-fpm"
+about = "php-fpm access.log"
+line = '$remote_addr - $remote_user $time_local "$request" $status'
+
+[[format]]
+name = "php-fpm"
+about = "php-fpm access.log with %f %{mili}d"
+line = '$remote_addr - $remote_user $time_local "$request" $status $script $duration_ms $memory'
+
+[[format]]
+name = "haproxy"
+about = "HAProxy, option httplog"
+line = '$remote_addr [$time] $frontend $backend $tq/$tw/$tc/$tr/$duration_ms $status $size $cc $cs $flags $connections $queues "$request"'
+
+[[format]]
+name = "haproxy"
+about = "HAProxy, httplog with captured Host and User-Agent"
+line = '$remote_addr [$time] $frontend $backend $tq/$tw/$tc/$tr/$duration_ms $status $size $cc $cs $flags $connections $queues {$host|$agent} "$request"'
+
+[[format]]
+name = "haproxy"
+about = "HAProxy, option tcplog"
+line = '$remote_addr [$time] $source $backend $tw/$tc/$duration_ms $size $flags $connections $queues'
+
+[[format]]
+name = "istio"
+about = "Istio, text"
+line = '[$time] "$request" $status $flags $details $connection "$failure" $received $size $duration_ms $upstream_ms "$forwarded" "$agent" "$id" "$host" "$upstream" $cluster $local $address $client $sni $route'
+
+[[format]]
+name = "envoy"
+about = "Envoy, default format"
+line = '[$time] "$request" $status $flags $received $size $duration_ms $upstream_ms "$client" "$agent" "$id" "$host" "$upstream"'
+
+[[format]]
+name = "squid"
+about = "Squid native"
+line = '$time $duration_ms $client $result/$status $size $method $url $user $peer $type'
+
+[[format]]
+name = "aws-alb"
+about = "AWS Application Load Balancer"
+line = '$type $time $balancer $client $target $before $duration_s $after $status $target_status $received $size "$request" "$agent" $cipher $protocol $arn "$trace" "$host"'
+
+[[format]]
+name = "aws-elb-classic"
+about = "AWS Classic Load Balancer"
+line = '$time $balancer $client $backend $before $duration_s $after $status $backend_status $received $size "$request" "$agent" $cipher $protocol'
+
+[[format]]
+name = "aws-s3"
+about = "AWS S3 server access log"
+line = '$owner $bucket [$time] $client $requester $id $operation $key "$request" $status $error $size $object $duration_ms $turnaround "$referer" "$agent"'
+
+[[format]]
+name = "aiohttp"
+about = "aiohttp and others: no user field"
+line = '$client [$time] "$request" $status $size "$referer" "$agent"'
+
+[[format]]
+name = "django"
+about = "Django runserver"
+line = '[$time] "$request" $status $size'
+
+[[format]]
+name = "morgan"
+about = "morgan short: no time"
+line = '$client $user $method $url HTTP/$version $status $size - $duration_ms ms'
+
+[[format]]
+name = "morgan"
+about = "morgan tiny: no time and client"
+line = '$method $url $status $size - $duration_ms ms'
+
+[[format]]
+name = "morgan"
+about = "morgan dev"
+line = '$method $url $status $duration_ms ms - $size'
+
+[[format]]
+name = "iis"
+about = "IIS log file format (W3C files are recognised by their header)"
+line = '$client, $user, $date, $clock, $service, $server, $server_ip, $duration_ms, $received, $size, $status, $windows_status, $method, $url, $query,'
+
+[[format]]
+name = "aws-vpc-flow"
+about = "AWS VPC Flow Logs, version 2"
+line = '${version:number} $account $interface $client $destination ${source_port:number} ${port:number} ${protocol:number} ${packets:number} $size $time ${end:number} $source $log_status'
+
+[[format]]
+name = "traefik"
+about = "Traefik access log, JSON"
+json = ['"DownstreamStatus"', '"Duration"']
+duration = "ns"
+
+[[format]]
+name = "caddy"
+about = "Caddy and FrankenPHP"
+json = ['"request":{', '"logger":"http.log.access']
+duration = "s"
+
+[[format]]
+name = "istio"
+about = "Istio, JSON"
+json = ['"response_flags"', '"authority"']
+duration = "ms"
+
+[[format]]
+name = "gcp-http-lb"
+about = "Google Cloud load balancer"
+json = ['"httpRequest":{']
+
+[[format]]
+name = "cloudflare"
+about = "Cloudflare Logpush"
+json = ['"EdgeResponseStatus"']
+
+[[format]]
+name = "gitlab"
+about = "GitLab production_json.log"
+json = ['"correlation_id"', '"controller"']
+
+[[format]]
+name = "mongodb"
+about = "MongoDB"
+json = ['{"t":{"$date"']
+
+[[format]]
+name = "pino"
+about = "pino, bunyan, Fastify"
+json = ['"level":', '"pid":', '"hostname":']
+duration = "ms"
+
+[[format]]
+name = "elastic"
+about = "Elastic Common Schema"
+json = ['"@timestamp"', 'ecs']
+
+[[format]]
+name = "slog"
+about = "Go log/slog"
+json = ['{"time":"', ',"level":"', ',"msg":"']
+duration = "ns"
+
+[[format]]
+name = "zap"
+about = "Go zap"
+json = ['"level":"', '"ts":', '"caller":']
+duration = "s"
+
+[[format]]
+name = "journald"
+about = "journalctl -o json"
+json = ['"__REALTIME_TIMESTAMP"']
+
+[[format]]
+name = "serilog"
+about = "Serilog, compact JSON"
+json = ['"@t":', '"Elapsed":']
+duration = "ms"
+
+[[format]]
+name = "json"
+about = "any JSON lines"
+json = []
+
+[[format]]
+name = "logfmt"
+about = "key=value pairs"
+logfmt = true
+
+# Records of several lines.
+
+[[format]]
+name = "rails"
+about = "Ruby on Rails, development log"
+lines = ['Started $method "$url" for $client at $time', 'Completed $status $_ in $duration_ms ($timing)', 'Completed $status $_ in $duration_ms', 'Processing by $controller as $type', 'Parameters: $parameters']
+
+[[format]]
+program = ["mysql"]
+name = "mysql slow log"
+about = "MySQL and MariaDB slow query log"
+before = '# Time: $time'
+lines = ['# User@Host: $source @ $address', '# Query_time: $duration_s  Lock_time: $lock_time $_', 'SET ${_}timestamp=$time;', 'use $database;', '# administrator command: $message', '# $_', '$message']
+
+[[format]]
+name = "dotnet"
+about = ".NET console logger"
+lines = ['$level: $source[${event:number}]', '$message']
+
+[[format]]
+program = ["mysql"]
+name = "mysql general log"
+about = "MySQL and MariaDB general query log"
+line = "$time\t ${thread:number} ${source:word}\t$message"
+
+# Journals of applications have no exact form: time, level, source and message are found by shape. These entries give names to --preset.
+
+[[format]]
+name = "text"
+about = "any application log: time, level, source and message are found by shape"
+text = true
+
+[[format]]
+name = "nginx"
+about = "nginx error log"
+text = true
+
+[[format]]
+name = "apache"
+about = "Apache error log"
+text = true
+
+[[format]]
+name = "php"
+about = "PHP, php-fpm, Laravel, Symfony"
+text = true
+
+[[format]]
+name = "php-fpm"
+about = "php-fpm error and slow log"
+text = true
+
+[[format]]
+name = "kafka"
+about = "Kafka and other log4j"
+text = true
+
+[[format]]
+name = "java"
+about = "Spring Boot, logback, log4j, Tomcat"
+text = true
+
+[[format]]
+name = "python"
+about = "Python logging, loguru, Django"
+text = true
+
+[[format]]
+name = "postgres"
+about = "PostgreSQL"
+text = true
+
+[[format]]
+name = "mysql"
+about = "MySQL, MariaDB"
+text = true
+
+[[format]]
+name = "redis"
+about = "Redis, Valkey"
+text = true
+
+[[format]]
+name = "clickhouse"
+about = "ClickHouse"
+text = true
+
+[[format]]
+name = "rabbitmq"
+about = "RabbitMQ"
+text = true
+
+[[format]]
+name = "syslog"
+about = "syslog, journald"
+text = true
+

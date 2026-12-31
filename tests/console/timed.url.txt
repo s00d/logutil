@@ -1,0 +1,9 @@
+
+Top 5 URLs (total unique: 46):
+URL                                                | Requests  
+---------------------------------------------------+-----------
+/                                                  | 51        
+/api/users                                         | 39        
+/robots.txt                                        | 12        
+/api/orders                                        | 10        
+/status/404                                        | 9         

@@ -1,0 +1,189 @@
+# Who is behind a User-Agent. A section is the kind, an entry is the name that the program shows.
+# By default the name itself is searched in the User-Agent, in any case; `find` lists other words for it.
+# When several words are found, the entry that stands higher wins. Bots that are not listed are shown
+# under the name they give themselves, see src/checks/bots.rs.
+#
+# Collected 2026-12-31 from two lists under the MIT licence and from the documentation of the operators:
+#   https://github.com/ai-robots-txt/ai.robots.txt
+#   https://github.com/monperrus/crawler-user-agents
+#
+# The same sections work in your own .logutil.toml: entries are added, `replace = true` drops this list.
+
+[bots]
+# Tools that look for holes. A client that uses one becomes a suspect: this section has a meaning, the others are only names.
+Scanner = [
+    "sqlmap", "Nikto", "Nmap", "dirb/", "DirBuster", "dirsearch", "Gobuster", "feroxbuster", "ffuf", "wfuzz", "Nuclei", "WPScan", "WhatWeb", "masscan", "zgrab", "ZmEu",
+    { name = "httpx", find = ["httpx - open-source project"] },
+    "Katana", "jaeles", "Arachni", "w3af", "commix", "Hydra", "Metasploit", "Acunetix", "Nessus", "OpenVAS", "Qualys", "Netsparker", "Invicti", "Detectify", "Fuzz Faster",
+    { name = "Burp", find = ["burpcollaborator", "burp suite", "burpsuite"] },
+    { name = "OWASP ZAP", find = ["owasp zap", "zaproxy"] },
+    { name = "LeakIX", find = ["l9explore", "l9scan", "l9tcpid", "leakix"] },
+]
+
+# Companies that survey the whole internet.
+Survey = [
+    "CensysInspect", "Shodan", "InternetMeasurement", "NetSystemsResearch", "NetcraftSurveyAgent", "SecurityHeaders", "BinaryEdge", "Onyphe", "Criminal IP", "ModatScanner", "watchTowr", "ltx71", "VirusTotal", "Sucuri",
+    { name = "Palo Alto Xpanse", find = ["expanse", "xpanse", "paloaltonetworks"] },
+    { name = "BitSight", find = ["bitsightbot"] },
+    { name = "Cloudflare Radar", find = ["cloudflare-radar-scanner", "cloudflareradarurlscanner"] },
+    { name = "SSL Labs", find = ["ssl labs", "ssllabs.com"] },
+    { name = "Let's Encrypt", find = ["let's encrypt validation"] },
+]
+
+AI = [
+    # OpenAI
+    "GPTBot", "OAI-SearchBot", "OAI-AdsBot",
+    { name = "ChatGPT", find = ["chatgpt-user", "chatgpt agent"] },
+    # Anthropic
+    "ClaudeBot", "Claude-User", "Claude-SearchBot", "Claude-Code", "Claude-Web", "anthropic-ai",
+    # Google
+    "Google-Extended", "Google-CloudVertexBot", "Gemini-Deep-Research", "Google-Gemini-CLI",
+    { name = "NotebookLM", find = ["google-notebooklm", "google-gemininotebook"] },
+    { name = "Google Agent", find = ["google-agent", "googleagent-"] },
+    # Meta
+    { name = "Meta AI", find = ["meta-externalagent", "meta-externalfetcher", "meta-webindexer", "facebookbot"] },
+    # Amazon
+    "Amazonbot", "Amzn-SearchBot", "Amzn-User", "AmazonBuyForMe", "bedrockbot",
+    # others
+    { name = "PerplexityBot", find = ["perplexitybot", "perplexity-user", "perplexityuser"] },
+    { name = "Mistral AI", find = ["mistralai-"] },
+    { name = "Cohere", find = ["cohere-ai", "cohere-training-data-crawler"] },
+    { name = "xAI Grok", find = ["grokbot", "xai-grok", "grokappandroid"] },
+    { name = "DeepSeek", find = ["deepseekbot"] },
+    { name = "Kimi", find = ["kimibot", "kimi-user", "kimi-searchbot", "kimi-agent", "moonshotbot"] },
+    { name = "Qwen", find = ["qwenbot", "tongyibot"] },
+    { name = "Doubao", find = ["doubaobot"] },
+    { name = "ERNIE", find = ["erniebot", "yiyanbot"] },
+    { name = "ChatGLM", find = ["chatglm-spider"] },
+    { name = "TikTokSpider", find = ["tiktokspider"] },
+    "Bytespider", "PanguBot", "MiniMaxAgent", "Hunyuan", "YouBot", "PhindBot", "Andibot", "iAskBot", "iaskspider", "DuckAssistBot", "CCBot", "AI2Bot", "Diffbot", "TavilyBot", "LinkupBot", "ExaBot", "ExaSearchBot",
+    { name = "Firecrawl", find = ["firecrawl"] },
+    "Crawl4AI", "ApifyBot", "ApifyWebsiteContentCrawler", "Timpibot", "ImagesiftBot", "img2dataset", "FriendlyCrawler", "omgili", "Webzio-Extended", "ICC-Crawler", "Kangaroo Bot", "Cotoyogi", "LinerBot", "Manus-User", "Devin", "QuillBot", "Thinkbot",
+    "AzureAI-SearchBot", "Cloudflare-AutoRAG", "VelenPublicWebCrawler", "SBIntuitionsBot", "laion-huggingface-processor", "TerraCotta", "Spider.com", "opencode",
+]
+
+Search = [
+    { name = "Google Ads", find = ["adsbot-google", "mediapartners-google", "google-adwords", "google-ads-"] },
+    { name = "Google feeds", find = ["feedfetcher-google"] },
+    { name = "Google images", find = ["googleimageproxy"] },
+    { name = "Google Site Verification", find = ["google-site-verification"] },
+    { name = "Google app links", find = ["googleassociationservice"] },
+    { name = "Google Read Aloud", find = ["google-read-aloud"] },
+    { name = "Google other", find = ["google-inspectiontool", "googleother", "google-safety", "storebot-google", "apis-google", "google favicon", "googleproducer", "google-structured-data-testing-tool", "google-certificates-bridge", "playstore-google", "appengine-google", "google web preview", "google-trust-services", "googledocs", "google-apps-script"] },
+    "Googlebot",
+    { name = "Bingbot", find = ["bingbot", "bingpreview", "adidxbot", "msnbot", "microsoftpreview"] },
+    { name = "YandexBot", find = ["yandex.com/bots", "yandexbot", "yandexadditional", "yandexrenderresourcesbot"] },
+    { name = "Mail.ru", find = ["mail.ru_bot"] },
+    { name = "DuckDuckBot", find = ["duckduckbot", "duckduckgo-favicons-bot"] },
+    { name = "Baiduspider", find = ["baiduspider", "baidu-yunguance"] },
+    { name = "Sogou", find = ["sogou web spider", "sogou inst spider", "sogou spider", "sogou pic spider", "sogou news spider", "sogou orion spider"] },
+    "360Spider", "YisouSpider", "ToutiaoSpider", "Sosospider", "YoudaoBot", "PetalBot", "AspiegelBot", "Applebot",
+    { name = "Brave", find = ["bravebot"] },
+    { name = "Kagi", find = ["kagibot", "kagi-fetcher"] },
+    { name = "Mojeek", find = ["mojeekbot"] },
+    { name = "Qwant", find = ["qwantbot", "qwantify"] },
+    { name = "Coc Coc", find = ["coccocbot", "coccoc.com"] },
+    { name = "Yahoo", find = ["slurp"] },
+    { name = "Naver", find = ["naverbot", "naver.me/spd", "yeti/"] },
+    { name = "Daum", find = ["daumoa", "daum/"] },
+    "SeznamBot", "SeekportBot", "Swiftbot", "Swisscows", "MarginaliaSearch", "search.marginalia.nu", "YaCyBot", "Exabot", "Gigabot", "GeedoBot", "IbouBot", "AddSearchBot", "SemanticScholarBot", "Linguee Bot", "TurnitinBot", "Nutch", "ZoomInfoBot", "IndeedBot", "OrangeBot", "Algolia Crawler", "Owler",
+]
+
+SEO = [
+    { name = "AhrefsBot", find = ["ahrefsbot", "ahrefssiteaudit"] },
+    { name = "SemrushBot", find = ["semrushbot", "siteauditbot", "splitsignalbot"] },
+    "MJ12bot", "DotBot", "rogerbot",
+    { name = "DataForSeo", find = ["dataforseobot"] },
+    "BLEXBot", "Barkrowler", "serpstatbot", "SISTRIX", "Screaming Frog", "DeepCrawl", "Dataprovider.com", "DomainStatsBot", "MegaIndex", "SEOkicks", "SEOlyzer", "AwarioBot", "Botify", "Cocolyzebot", "contentkingapp", "Clickagy", "CriteoBot", "GrapeshotCrawler", "proximic", "Taboolabot", "AdsTxtCrawler", "Pixalate", "peer39_crawler", "Quantcastbot", "BrightEdge", "LinkpadBot", "netEstate", "keys-so-bot", "SeobilityBot", "Brandwatch", "Mediatoolkitbot",
+]
+
+# Pictures and titles of links in messengers and social networks.
+Preview = [
+    { name = "Facebook", find = ["facebookexternalhit", "facebookcatalog", "facebot", "meta-externalads"] },
+    { name = "Telegram", find = ["telegrambot"] },
+    { name = "WhatsApp", find = ["whatsapp/"] },
+    { name = "Skype", find = ["skypeuripreview"] },
+    { name = "Slack", find = ["slackbot", "slack-imgproxy"] },
+    { name = "VK", find = ["vkshare", "vkrobot"] },
+    { name = "Odnoklassniki", find = ["odklbot"] },
+    { name = "Pinterest", find = ["pinterestbot", "pinterest.com/bot"] },
+    { name = "Reddit", find = ["redditbot"] },
+    { name = "Snapchat", find = ["snap url preview service", "snapurlpreview"] },
+    { name = "Bluesky", find = ["bluesky cardyb", "blueskypreviewbot", "bluesky/"] },
+    { name = "Mastodon", find = ["mastodon/"] },
+    { name = "Viber", find = ["viber/", "viberbot"] },
+    { name = "Steam", find = ["valve/steam"] },
+    { name = "Notion", find = ["notion/", "notionembedder"] },
+    { name = "GitHub images", find = ["github-camo"] },
+    { name = "Discourse", find = ["discourse forum onebox"] },
+    "Twitterbot", "LinkedInBot", "Discordbot", "Embedly", "Iframely", "FlipboardProxy", "Synapse", "Lemmy", "Friendica", "Misskey", "KeybaseBot", "Quora-Bot", "BufferLinkPreviewBot", "Mattermost-Bot",
+]
+
+Feed = [
+    "Feedly", "Feedbin", "Inoreader", "NewsBlur", "FreshRSS", "Miniflux", "Tiny Tiny RSS", "CommaFeed", "NetNewsWire", "theoldreader.com", "BazQux", "Superfeedr", "FeedBurner", "Feedspot", "SimplePie", "rss-parser", "Overcast", "PocketCasts", "Podimo", "Netvibes",
+]
+
+Archive = [
+    { name = "Internet Archive", find = ["archive.org_bot", "ia_archiver", "archive-it", "wayback"] },
+    "Arquivo-web-crawler", "ArchiveBot", "ArchiveBox", "heritrix", "bnf.fr_bot", "bl.uk_lddc_bot", "Library Of Congress",
+]
+
+Monitoring = [
+    { name = "Lighthouse", find = ["chrome-lighthouse"] },
+    { name = "PageSpeed", find = ["google page speed insights", "pagespeed/"] },
+    { name = "Kubernetes probe", find = ["kube-probe"] },
+    { name = "AWS health check", find = ["elb-healthchecker", "amazon-route53-health-check-service"] },
+    { name = "Google health check", find = ["googlehc", "googlestackdrivermonitoring"] },
+    { name = "Cloudflare", find = ["cloudflare-healthchecks", "cloudflare-traffic-manager", "cloudflare-alwaysonline", "cloudflare-speedtest", "cloudflare-prefetch", "cloudflare-ssldetector"] },
+    { name = "Azure", find = ["azure traffic manager", "alwayson", "appinsights"] },
+    { name = "Better Uptime", find = ["better uptime bot", "betteruptimebot", "better stack"] },
+    { name = "Datadog", find = ["datadog agent", "datadogsynthetics", "datadog/synthetic", "datadog synthetic"] },
+    { name = "New Relic", find = ["newrelic"] },
+    { name = "Blackbox Exporter", find = ["blackbox exporter", "blackbox-exporter"] },
+    { name = "Prometheus", find = ["prometheus/"] },
+    { name = "Zabbix", find = ["zabbix"] },
+    { name = "Monit", find = ["monit/"] },
+    { name = "Nagios", find = ["check_http"] },
+    { name = "Sentry", find = ["sentryuptimebot", "sentry/"] },
+    { name = "WebPageTest", find = ["ptst/"] },
+    { name = "Oh Dear", find = ["ohdear/"] },
+    { name = "Splunk", find = ["splunk synthetics", "splunk"] },
+    { name = "Dynatrace", find = ["ruxitsynthetic"] },
+    { name = "HAProxy check", find = ["haproxy health check"] },
+    "UptimeRobot", "Uptime-Kuma", "Uptime.com", "Pingdom", "StatusCake", "Checkly", "Site24x7", "HetrixTools", "FreshpingBot", "NodePing", "updown.io", "Catchpoint", "ThousandEyes", "GTmetrix", "Panopta", "PRTG", "Monsidobot", "Siteimprove", "HostTracker", "CheckHost", "ping-admin", "OnlineOrNot", "Gatus", "cron-job.org", "EasyCron", "W3C_Validator", "consul health check", "jetmon",
+]
+
+# Browsers that a program drives, and programs that copy sites.
+Scraper = [
+    { name = "Headless Chrome", find = ["headlesschrome"] },
+    "PhantomJS", "Playwright", "Puppeteer", "Selenium", "Lightpanda", "Scrapy", "HTTrack", "colly", "newspaper/", "trafilatura", "WebCopier", "WebZIP", "SiteSucker", "Offline Explorer", "CyotekWebCopy",
+]
+
+# HTTP libraries and command line programs. A phone says Dalvik too, so only the bare library counts.
+Script = [
+    { name = "curl", find = ["curl/", "libcurl"] },
+    { name = "Wget", find = ["wget/"] },
+    { name = "HTTPie", find = ["httpie/"] },
+    { name = "PowerShell", find = ["powershell/"] },
+    { name = "Python", find = ["python-requests", "python-urllib", "python-httpx", "aiohttp", "python/", "pycurl"] },
+    { name = "Go", find = ["go-http-client", "go-resty", "fasthttp"] },
+    { name = "Java", find = ["okhttp", "apache-httpclient", "apache-httpasyncclient", "java/", "java-http-client", "reactornetty", "jetty/", "jersey/", "asynchttpclient", "ahc/", "unirest-java"] },
+    { name = "Node.js", find = ["axios/", "node-fetch", "undici", "node-superagent", "sindresorhus/got", "got (http", "node.js/", "needle/"] },
+    { name = "Bun", find = ["bun/"] },
+    { name = "Deno", find = ["deno/"] },
+    { name = "PHP", find = ["guzzlehttp", "symfony httpclient", "php-curl-class", "php/", "wordpress/"] },
+    { name = "Ruby", find = ["faraday", "rest-client/", "typhoeus", "httparty", "ruby"] },
+    { name = "Perl", find = ["libwww-perl", "lwp::", "lwp-trivial", "mojolicious"] },
+    { name = ".NET", find = ["restsharp", "winhttp"] },
+    { name = "Rust", find = ["reqwest/", "ureq/"] },
+    { name = "Dart", find = ["dart/", "dart:io"] },
+    { name = "Postman", find = ["postmanruntime"] },
+    { name = "Insomnia", find = ["insomnia/"] },
+    { name = "k6", find = ["k6/"] },
+    { name = "ApacheBench", find = ["apachebench"] },
+    { name = "JMeter", find = ["apache-jmeter"] },
+    { name = "Vegeta", find = ["vegeta"] },
+    { name = "Git", find = ["git/"] },
+    { name = "Docker", find = ["docker/", "docker-client"] },
+    { name = "CloudFront", find = ["amazon cloudfront"] },
+]

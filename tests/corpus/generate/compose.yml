@@ -1,0 +1,25 @@
+name: logutil-corpus
+networks: { default: { name: logutil-corpus, external: true } }
+services:
+  fpm:
+    image: php:8.2-fpm-trixie
+    command: php-fpm -y /gen/conf/fpm.conf
+    cap_add: [SYS_PTRACE]
+    volumes: [".:/gen:ro", "./conf:/app:ro", "${OUT}:/logs"]
+  syslog:
+    image: alpine:latest
+    hostname: web01
+    command: sh -c 'apk add -q --no-cache rsyslog && exec rsyslogd -n -f /gen/conf/rsyslog.conf'
+    volumes: [".:/gen:ro", "${OUT}:/logs"]
+    healthcheck: { test: "pidof rsyslogd", interval: 1s, retries: 60 }
+  nginx:
+    image: nginx:alpine
+    hostname: web01
+    logging: { driver: json-file }
+    depends_on: { fpm: { condition: service_started }, syslog: { condition: service_healthy } }
+    volumes: ["${OUT}:/logs", "./conf/nginx.conf:/etc/nginx/nginx.conf:ro"]
+  postgres:
+    image: postgres:18.7-alpine
+    environment: { POSTGRES_PASSWORD: corpus }
+    command: [postgres, -c, log_statement=all, -c, log_duration=on, -c, log_connections=on, -c, "log_line_prefix=%m [%p] %q%u@%d "]
+  redis: { image: "valkey/valkey:9.1.5-alpine" }

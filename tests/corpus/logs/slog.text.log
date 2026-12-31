@@ -1,0 +1,50 @@
+time=2026-12-31T05:47:28.940Z level=INFO msg="order 1 created" order=1 customer="café №1" duration=3ms
+time=2026-12-31T05:47:28.940Z level=INFO msg="order 2 created" order=2 customer="café №2" duration=6ms
+time=2026-12-31T05:47:28.940Z level=INFO msg="order 3 created" order=3 customer="café №3" duration=9ms
+time=2026-12-31T05:47:28.941Z level=INFO msg="order 4 created" order=4 customer="café №4" duration=12ms
+time=2026-12-31T05:47:28.941Z level=WARN msg="stock is low: 5 left" order=5 customer="café №5" duration=15ms
+time=2026-12-31T05:47:28.941Z level=INFO msg="order 6 created" order=6 customer="café №6" duration=18ms
+time=2026-12-31T05:47:28.941Z level=DEBUG msg="cache miss key=order:7" order=7 customer="café №7" duration=21ms
+time=2026-12-31T05:47:28.941Z level=INFO msg="order 8 created" order=8 customer="café №8" duration=24ms
+time=2026-12-31T05:47:28.941Z level=INFO msg="order 9 created" order=9 customer="café №9" duration=27ms
+time=2026-12-31T05:47:28.941Z level=ERROR msg="charge failed" order=10 customer="café №10" duration=30ms err="charge: payment declined"
+time=2026-12-31T05:47:28.941Z level=INFO msg="order 11 created" order=11 customer="café №11" duration=33ms
+time=2026-12-31T05:47:28.942Z level=INFO msg="order 12 created" order=12 customer="café №12" duration=36ms
+time=2026-12-31T05:47:28.942Z level=INFO msg="order 13 created" order=13 customer="café №13" duration=39ms
+time=2026-12-31T05:47:28.942Z level=INFO msg="order 14 created" order=14 customer="café №14" duration=42ms
+time=2026-12-31T05:47:28.942Z level=WARN msg="stock is low: 15 left" order=15 customer="café №15" duration=45ms
+time=2026-12-31T05:47:28.942Z level=INFO msg="order 16 created" order=16 customer="café №16" duration=48ms
+time=2026-12-31T05:47:28.942Z level=DEBUG msg="cache miss key=order:17" order=17 customer="café №17" duration=51ms
+time=2026-12-31T05:47:28.942Z level=INFO msg="order 18 created" order=18 customer="café №18" duration=54ms
+time=2026-12-31T05:47:28.942Z level=INFO msg="order 19 created" order=19 customer="café №19" duration=57ms
+time=2026-12-31T05:47:28.942Z level=ERROR msg="charge failed" order=20 customer="café №20" duration=60ms err="charge: payment declined"
+time=2026-12-31T05:47:28.942Z level=INFO msg="order 21 created" order=21 customer="café №21" duration=63ms
+time=2026-12-31T05:47:28.942Z level=INFO msg="order 22 created" order=22 customer="café №22" duration=66ms
+time=2026-12-31T05:47:28.942Z level=INFO msg="order 23 created" order=23 customer="café №23" duration=69ms
+time=2026-12-31T05:47:28.942Z level=INFO msg="order 24 created" order=24 customer="café №24" duration=72ms
+time=2026-12-31T05:47:28.942Z level=WARN msg="stock is low: 25 left" order=25 customer="café №25" duration=75ms
+time=2026-12-31T05:47:28.943Z level=INFO msg="order 26 created" order=26 customer="café №26" duration=78ms
+time=2026-12-31T05:47:28.943Z level=DEBUG msg="cache miss key=order:27" order=27 customer="café №27" duration=81ms
+time=2026-12-31T05:47:28.943Z level=INFO msg="order 28 created" order=28 customer="café №28" duration=84ms
+time=2026-12-31T05:47:28.943Z level=INFO msg="order 29 created" order=29 customer="café №29" duration=87ms
+time=2026-12-31T05:47:28.943Z level=ERROR msg="charge failed" order=30 customer="café №30" duration=90ms err="charge: payment declined"
+time=2026-12-31T05:47:28.943Z level=INFO msg="order 31 created" order=31 customer="café №31" duration=93ms
+time=2026-12-31T05:47:28.943Z level=INFO msg="order 32 created" order=32 customer="café №32" duration=96ms
+time=2026-12-31T05:47:28.943Z level=INFO msg="first line\nsecond line" order=33 customer="café №33" duration=99ms
+time=2026-12-31T05:47:28.943Z level=INFO msg="order 34 created" order=34 customer="café №34" duration=102ms
+time=2026-12-31T05:47:28.943Z level=WARN msg="stock is low: 35 left" order=35 customer="café №35" duration=105ms
+time=2026-12-31T05:47:28.943Z level=INFO msg="order 36 created" order=36 customer="café №36" duration=108ms
+time=2026-12-31T05:47:28.943Z level=DEBUG msg="cache miss key=order:37" order=37 customer="café №37" duration=111ms
+time=2026-12-31T05:47:28.943Z level=INFO msg="order 38 created" order=38 customer="café №38" duration=114ms
+time=2026-12-31T05:47:28.943Z level=INFO msg="order 39 created" order=39 customer="café №39" duration=117ms
+time=2026-12-31T05:47:28.943Z level=ERROR msg="charge failed" order=40 customer="café №40" duration=120ms err="charge: payment declined"
+time=2026-12-31T05:47:28.943Z level=INFO msg="order 41 created" order=41 customer="café №41" duration=123ms
+time=2026-12-31T05:47:28.943Z level=INFO msg="order 42 created" order=42 customer="café №42" duration=126ms
+time=2026-12-31T05:47:28.943Z level=INFO msg="order 43 created" order=43 customer="café №43" duration=129ms
+time=2026-12-31T05:47:28.943Z level=INFO msg="order 44 created" order=44 customer="café №44" duration=132ms
+time=2026-12-31T05:47:28.943Z level=WARN msg="stock is low: 45 left" order=45 customer="café №45" duration=135ms
+time=2026-12-31T05:47:28.944Z level=INFO msg="order 46 created" order=46 customer="café №46" duration=138ms
+time=2026-12-31T05:47:28.944Z level=DEBUG msg="cache miss key=order:47" order=47 customer="café №47" duration=141ms
+time=2026-12-31T05:47:28.945Z level=INFO msg="order 48 created" order=48 customer="café №48" duration=144ms
+time=2026-12-31T05:47:28.945Z level=INFO msg="order 49 created" order=49 customer="café №49" duration=147ms
+time=2026-12-31T05:47:28.945Z level=ERROR msg="charge failed" order=50 customer="café №50" duration=150ms err="charge: payment declined"

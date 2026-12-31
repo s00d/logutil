@@ -1,7 +1,14 @@
-pub mod file_reader;
-pub mod file_settings;
-pub mod progress_bar;
-pub mod memory_db;
-pub mod tab_manager;
-pub mod tabs;
-pub mod tui_manager;
+//! Порядок данных: `config` собирает настройки, `data` читает и считает, разбирая строки через `format` и проверяя
+//! их через `checks`, `ui` и `console` показывают. `cli` это параметры, `mode` это что с ними делать.
+
+pub mod blocks;
+pub mod checks;
+pub mod cli;
+pub mod config;
+pub mod console;
+pub mod data;
+pub mod format;
+pub mod mode;
+pub mod search;
+pub mod text;
+pub mod ui;

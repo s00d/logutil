@@ -1,0 +1,133 @@
+# The long list of attack signs: what is not in the built-in config/attacks.toml, because most sites never meet it.
+# Rare payloads, routers, corporate gateways, products. More signs also mean a few more false alarms.
+#
+# To use it, copy this file to your log folder or your home folder as .logutil.toml. If you already have that file, copy the
+# lines you need into its [attacks] section.
+#
+# Checked 2026-12-31 against OWASP Core Rule Set 4.32 (Apache-2.0), nuclei-templates (MIT) and the CISA list of exploited holes.
+
+[attacks]
+"SQL injection" = [
+    "union distinct select", "union/**/", "/**/and/**/", "/**/or/**/", "/*!union", "/*!select", "sqlite_master", "sysobjects",
+    "from dual", " and 1=2", "'or'", "\" or 1", "') or (", "or true--", "' order by ", " order by 1--", "pg_sleep",
+    "dbms_pipe.receive_message", "dbms_lock", "randomblob(", ";drop table", ";select ", "; select ", "select concat(",
+    "into dumpfile", "utl_inaddr", "utl_http", "gtid_subset(", "floor(rand(", "[$where]", "\"$where\"",
+]
+"XSS" = [
+    "<img/src", "<body onload", "<details open", "<marquee", "<math", "<embed", "<object data", "vbscript:", "srcdoc=",
+    "/onmouseover=", " onmouseenter=", "/onmouseenter=", "/onfocus=", " ontoggle=", "/ontoggle=", " onclick=", "/onclick=",
+    " onanimationstart=", "/onanimationstart=", " onpointer", " onbeforeinput=", "/onbeforeinput=", "document.location=",
+    "alert`", "confirm(document", "prompt(document", "eval(atob",
+]
+"Path traversal" = [
+    "/.;/", "..%c0%af", "%uff0e", "..::", "/.%2e/", "/%2e./", "/etc/hosts", "/etc/group", "/etc/issue", "/proc/1/",
+    "/var/log/apache", "/var/log/nginx", "boot.ini", "\\windows\\system32", "/windows/system32", "/meta-inf/", "/@fs/", "zip://",
+    "data://text/plain", "data:text/plain;base64",
+]
+"Command injection" = [
+    "`wget ", "`curl ", "`ping ", "$ifs$", "<!--#exec", "/bin/cat", "/bin/busybox", "busybox wget", "cmd /c", "powershell -",
+    "chmod +x", "nc -e", "rm -rf ", "; cat ", "&& cat ", ";ls ", "; ls ", "|ls ", "&&ls ", "; whoami", "| whoami", "&& whoami",
+    ";uname", "; uname", "|uname", "&&uname", "| wget ", "&& wget ", "| curl ", "&& curl ", ";ping ", "; ping ", "|ping ",
+    "| ping ", "&&ping ", ";nslookup ", "|nslookup ", "| nslookup ", ";sleep ", "|sleep ",
+]
+"Code injection" = [
+    "<%=7*7", "#{7*7", "*{7*7", "{{config", "{{constructor", "{% ", "<?=", "=system(", ";system(", "passthru(", "=eval(",
+    ";eval(", "file_put_contents(", "constructor.prototype", "constructor[prototype", "__class__", "__import__(",
+    "process.mainmodule", "t(java.lang", "getruntime(", "processbuilder", "class[module]", "freemarker.template",
+    "scriptenginemanager", "@ognl", "ognlcontext", "%{#", "${(#", "#_memberaccess", "${@", "=ro0ab", "ld_preload", "ld_debug=",
+    "<!doctype", "{.exec|",
+]
+"Log4Shell" = [
+    "jndi:ldap", "jndi:rmi", "jndi:dns", "${sys:", "${date:'", "${base64:", "${script:", "${url:utf", "${dns:",
+]
+"SSRF" = [
+    "169.254.170.2", "computemetadata/", "instance-data/latest", "://2852039166", "0xa9fea9fe", "[::ffff:a9fe",
+    "metadata/instance?api-version", "jar:http", "netdoc://", "=http://0.0.0.0", "=http://[::1]", "=http://2130706433",
+    ".burpcollaborator.net", ".dnslog.cn",
+]
+"Sensitive files" = [
+    "/.azure/", "/.dockerenv", "/.netrc", "/.pypirc", "/.pgpass", "/.my.cnf", "/.htaccess", "/.s3cfg", "/.boto", "/.credentials",
+    "/.secrets", "/.gnupg/", "/.vault-token", "/.erlang.cookie", "/.terraform", "terraform.tfstate", "/id_ed25519", "/id_ecdsa",
+    "/secrets.y", "/serviceaccount.json", "/serviceaccountkey.json", "/service-account.json", "/sendgrid.env", "/sendgrid.json",
+    "/aws.y", "/sftp-config.json", "/sftp.json", "/ftpsync.settings", "/config.php.", "/config.inc.php", "/configuration.php.",
+    "/config.json.bak", "/config/parameters.yml", "/config/secrets.yml", "/app/etc/env.php", "/app/etc/local.xml",
+    "/appsettings.development", "/application.yml", "/local.settings.json", "/.gitconfig", "/.gitlab-ci.yml",
+    "/.github/workflows", "/.travis.yml", "/.circleci/", "/.hg/", "/.bzr/", "/cvs/entries", "/.idea/", "/.history",
+    "/.zsh_history", "/.mysql_history", "/.bashrc", "/.profile", "/dockerfile", "/compose.y", "/composer.lock", "/jenkinsfile",
+    "/laravel.log", "/php_error", "/.claude.json", "/.codex/", "/.gemini/", "/.continue/", "/.aider", "/.windsurf/",
+    "/.openclaw/", "/.n8n/", "/.mcp.json", ".sql.zip", ".sql.bz2", ".sql.7z", "/mysql.sql", "/backup.rar", "/www.zip",
+    "/wwwroot.", "/site.zip", "/public_html.", "/telescope/requests", "/_debugbar/", "/actuator/configprops",
+    "/actuator/mappings", "/server-info", "/nginx_status", "/debug/pprof", "/debug/default/view", "/_cat/indices", "/elmah.axd",
+    "/trace.axd",
+]
+"Web shells and CMS probes" = [
+    "/wp-content/languages/*.php", "/wp-content/upgrade/*.php", "/wp-content/plugins/admin.php", "/wp-content/plugins/pwnd",
+    "/wp-content/plugins/seoo", "/wp-content/plugins/ubh", "/wp-content/themes/seotheme", "/wp-admin/maint/*.php",
+    "/wp-file-manager/lib/php/connector", "/uploads/*.phtml", "/xmrlpc.php", "/wso2.php", "/wso112233.php", "/alfanew.php",
+    "/alfacgiapi", "/r57.php", "/b374k", "/shell.jsp", "/cmd.php", "/cmd.jsp", "/lock360.php", "/marijuana.php", "/mariju.php",
+    "/lv.php", "/fw.php", "/goat1.php", "/f35.php", "/wp-conflg.php", "/wp-l0gin.php", "/admiin.php", "/adminfuns.php",
+    "/hehehehe.php", "/chosen.php", "/ioxi", "/bypass.php", "/gelay.php", "/moon.php", "/xleet", "/tinyfilemanager", "/0x.php",
+    "/myadmin/", "/mysqladmin/", "/sqladmin/", "/dbadmin/",
+]
+"Known exploits" = [
+    "/vendor/htmlawed", "/thinkphp/", "com_jce", "com_baforms", "com_pagebuilderck", "/ajax/render/widget",
+    "element_parents=account", "rest_route=/batch/v1", "/api/index.php/v1/config/application", "generate-transform",
+    "/_async/asyncresponseservice", "/console/images/", "/console/css/%", "/struts/utils", "/invoker/jmxinvoker",
+    "/invoker/ejbinvoker", "/web-console/invoker", "/host-manager/html", "/druid/indexer", "/descriptorbyname/",
+    "/securityrealm/user/admin", "/webtools/control/", "/pages/createpage-entervariables", "/json/setup-restore.action",
+    "/template/aui/text-inline.vm", "/rest/tinymce/1/macro/preview", "/setup/setup-s/", "/app/rest/users/id:1/tokens",
+    "/ctcwebservice/", "/fileupload/toolsany", "/api/jsonws/invoke", "/javax.faces.resource/", "/a4j/", "/roller-services/",
+    "/owa/auth/x.js", "/_trust/default.aspx", "/telerik.web.ui", "/cmspages/staging", "/setupwizard.aspx", "/kaseyacwwebservice",
+    "/msadc/", "/fabric_device_auth", "/php/ztp_gate", "/php/utils/", "/os/startup/restore", "/clients/mycrl", "/webui_wsma",
+    "%77eb%75i", "/ui/vropspluginui", "/ui/h5-vsan", "/analytics/telemetry", "/analytics/ceip", "/casa/nodes", "/global.asa",
+    "/webauth_operation", "/samlresponseservlet", "/rpc2_login", "/system/deviceinfo", "/currentsetting.htm",
+    "/cgi-bin/mainfunction.cgi", "/cgi-bin/login_mgr", "/cgi-bin/supportinstaller", "/cgi-bin/file_transfer",
+    "/cgi-bin/export-cgi", "/cgi-bin/viewcert", "/cgi-bin/kerbynet", "/cgi-bin/jarrewrite", "/cgi-bin/authlogin",
+    "/cgi-bin/config.exp", "/ztp/cgi-bin", "/apply_sec.cgi", "/password_change.cgi", "/ping.ccp", "/ddns_check.ccp",
+    "/getcfg.php", "/tmunblock.cgi", "/shell?cd", "/picsdesc.xml", "/upnpdev", "/device.rsp", "/admin/formlogin",
+    "/cgi-bin/slogin", "/cgi-bin/.%2e", "/containers/create", "/_search?source", "/_plugin/head", "/minio/bootstrap",
+    "/.minio.sys", "/api/snapshots/:key", "/api/v1/validate/code", "/api/v1/build_public_tmp", "/mcp-rest/", "/guardrails/test",
+    "/api/timelion/run", "/cache_warmer/", "/_next/server",
+]
+# Doors of products that most sites do not have. If you run one of them, delete its lines.
+"Probes of other products" = [
+    "/openam/", "/oam/server/", "/oa_html/", "/xmlpserver/", "/goanywhere/", "/seeyon/", "/weaver/", "/yyoa/", "/apisix/",
+    "/nacos/v1/", "/apriso/", "/geoserver/wfs", "/geoserver/ows", "/owa/auth/logon.aspx", "/autodiscover/autodiscover",
+    "/_vti_bin/", "/_vti_pvt/", "/_api/web/siteusers", "/reportserver/", "/reportingwebservice", "/webobjects/helpdesk",
+    "/sitecore/shell", "/moveitisapi", "/simplehelp", "/lwa/webpages", "/aspnet_client/", "/vpns/", "/vpn/index.html",
+    "/nf/auth/", "/p/u/doauthentication", "/cgi/samlauth", "/oauth/idp/.well-known", "/citrix/storeauth", "/tmui/",
+    "/mgmt/shared/authn", "/remote/login", "/remote/logincheck", "/remote/info", "/api/v2/cmdb/", "/api/fabric/",
+    "/fortisandbox/", "/ssl-vpn/", "/dana-ws/", "/dana-cached/", "/mifs/", "/mics/", "/+cscot+/", "/cslu/v1", "/sdk/vimservice",
+    "/cgi-bin/sslvpnclient", "/sslvpnlogin", "/sslvpn_logon", "/userportal/controller", "/zimbraadmin", "/zimlet/",
+    "/js/zimbramail", "/wsman", "/npm-pwg/", "/axis2", "/axis/services", "/cf_scripts/", "/webinterface/function", "/nmconsole/",
+    "/nmapi/", "/aspera/faspex", "/aht/", "/photo/p/api", "/v2/_catalog", "/api/v1/namespaces", "/api/experimental/",
+    "/api/2.0/mlflow", "/api/v1/auto_login", "/gremlin", "/splunkd/__raw", "/service/extdirect", "/service/rapture",
+    "/zabbix/index_sso", "/zabbix/setup.php", "/druid/index.html", "/jolokia/",
+]
+
+# --- Everything below is written by update.py ---
+# Addresses of holes that are being used in real attacks: the CISA list, addresses from nuclei-templates (MIT).
+"Exploited holes" = [
+    "/access/api/v1/registry/join", "/acsserver/downloadfileservlet", "/admin/api/mnt/session/activelist",
+    "/albatross/saml/idpselection", "/analytics/saw.dll", "/api/convertcsvtoparquet.php", "/api/v1/auth/force-reset-password",
+    "/api/v1/settings/sysadmin/connect-to-hub", "/api/v2/featureusage_history", "/app/agents/v1/commands/error",
+    "/apps/richdocumentscode/proxy.php", "/apps/richdocumentscode_arm64/proxy.php", "/backend/backend/auth/restore",
+    "/bin/configurations/parsers/checkpoint/checkpoint.php", "/catalog-portal/ui/oauth/verify", "/catalog/blobhandler.ashx",
+    "/cfusion/..cfide/wizards/common/utils.cfc", "/cgi-bin/backup/hbs_mgnt.cgi", "/cgi-bin/system_mgr.cgi",
+    "/cgi/networkdiag.cgi", "/clientwebservice/client.asmx", "/commandcenter/deploywebpackage.do",
+    "/crowd/admin/uploadplugin.action", "/deployment-rpc/enablestrongswantunnel", "/esp/cms_changedevicecontext.esp",
+    "/html/common/forward_jsp.jsp", "/integration/savegangster.action", "/jasperserver-pro/reportresource/reportresource",
+    "/kylin/api/user/authentication", "/lib/ajaxhandlers/ajaxaddtemplate.php", "/logon/logonpoint/authentication/getusername",
+    "/magicinfo/servlet/swupdatefileuploader", "/mdm/client/v1/mdmloguploader", "/nagiosxi/config/monitoringwizard.php",
+    "/pentaho/api/ldap/config/ldaptreenodechildren/require.js", "/proxy/users/api/v2/ucs/update/latest_package",
+    "/resources/qmc/fonts/cve-2023-41265.ttf", "/rpc/api/rest/master/user/createinternaluser;/keepalive",
+    "/rpc/api/rest/master/user/getexporteduser;/keepalive", "/rps/api/json/listreceiver.do", "/rps/api/json/updatereceivers.do",
+    "/scheduler/ui/js/ffffffffbca41eb4/uiutiljavascriptjs", "/sdwan/nitro/v1/config/get_package_file",
+    "/security/user/authenticate/run_as", "/service/rest/beta/repositories/bower/group", "/service/soap/searchconvrequest",
+    "/setup/setupadministrator-start.action", "/simpleauthwebservice/simpleauth.asmx", "/state_id/123/agentloguploader",
+    "/umotion/modules/reporting/track_import_export.php", "/v5fmsnet/common/timeoutwarning.asp",
+    "/video/:/transcode/universal/start.m3u8", "/webdynpro/resources/sap.com/tc~eu~jwf~wdgp/jwftestaddassignees",
+    "/webdynpro/resources/sap.com/tc~rtc~coll.appl.rtc~wd_chat/chat",
+    "/webdynpro/resources/sap.com/tc~rtc~coll.appl.rtc~wd_chat/messages", "/wsstatusevents/eventhandler.asmx",
+    "/wsvulnerabilitycore/vulcore.asmx",
+]

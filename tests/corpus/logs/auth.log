@@ -1,0 +1,44 @@
+Dec 31 05:41:42 unix sshd[59]: Server listening on 0.0.0.0 port 22.
+Dec 31 05:41:42 unix sshd[59]: Server listening on :: port 22.
+Dec 31 05:41:50 unix sshd-session[178]: Connection from 10.77.1.1 port 42179 on 10.77.200.3 port 22 rdomain ""
+Dec 31 05:41:50 unix sshd-session[178]: Accepted password for alice from 10.77.1.1 port 42179 ssh2
+Dec 31 05:41:50 unix sshd-session[178]: User child is on pid 180
+Dec 31 05:41:50 unix sshd-session[180]: Starting session: command for alice from 10.77.1.1 port 42179 id 0
+Dec 31 05:41:50 unix sshd-session[180]: Received disconnect from 10.77.1.1 port 42179:11: disconnected by user
+Dec 31 05:41:50 unix sshd-session[180]: Disconnected from user alice 10.77.1.1 port 42179
+Dec 31 05:41:50 unix sshd-session[182]: Connection from 10.77.1.1 port 41857 on 10.77.200.3 port 22 rdomain ""
+Dec 31 05:41:50 unix sshd-session[182]: Accepted password for alice from 10.77.1.1 port 41857 ssh2
+Dec 31 05:41:50 unix sshd-session[182]: User child is on pid 184
+Dec 31 05:41:50 unix sshd-session[184]: Starting session: command for alice from 10.77.1.1 port 41857 id 0
+Dec 31 05:41:50 unix sshd-session[184]: Received disconnect from 10.77.1.1 port 41857:11: disconnected by user
+Dec 31 05:41:50 unix sshd-session[184]: Disconnected from user alice 10.77.1.1 port 41857
+Dec 31 05:41:50 unix sshd-session[186]: Connection from 10.77.1.1 port 34035 on 10.77.200.3 port 22 rdomain ""
+Dec 31 05:41:50 unix sshd-session[186]: Accepted password for alice from 10.77.1.1 port 34035 ssh2
+Dec 31 05:41:50 unix sshd-session[186]: User child is on pid 188
+Dec 31 05:41:50 unix sshd-session[188]: Starting session: command for alice from 10.77.1.1 port 34035 id 0
+Dec 31 05:41:50 unix sshd-session[188]: Received disconnect from 10.77.1.1 port 34035:11: disconnected by user
+Dec 31 05:41:50 unix sshd-session[188]: Disconnected from user alice 10.77.1.1 port 34035
+Dec 31 05:41:50 unix sshd-session[190]: Connection from 10.77.1.9 port 43659 on 10.77.200.3 port 22 rdomain ""
+Dec 31 05:41:50 unix sshd-session[190]: Failed password for root from 10.77.1.9 port 43659 ssh2
+Dec 31 05:41:50 unix sshd-session[190]: Connection closed by authenticating user root 10.77.1.9 port 43659 [preauth]
+Dec 31 05:41:50 unix sshd[59]: srclimit_penalise: ipv4: new 10.77.1.9/32 deferred penalty of 5.000 seconds for penalty: failed authentication
+Dec 31 05:41:50 unix sshd-session[192]: Connection from 10.77.1.9 port 46695 on 10.77.200.3 port 22 rdomain ""
+Dec 31 05:41:50 unix sshd-session[192]: Failed password for root from 10.77.1.9 port 46695 ssh2
+Dec 31 05:41:50 unix sshd-session[192]: Connection closed by authenticating user root 10.77.1.9 port 46695 [preauth]
+Dec 31 05:41:50 unix sshd-session[194]: Connection from 10.77.1.9 port 51391 on 10.77.200.3 port 22 rdomain ""
+Dec 31 05:41:50 unix sshd-session[194]: Invalid user admin from 10.77.1.9 port 51391
+Dec 31 05:41:50 unix sshd-session[194]: error: Could not get shadow information for NOUSER
+Dec 31 05:41:50 unix sshd-session[194]: Failed password for invalid user admin from 10.77.1.9 port 51391 ssh2
+Dec 31 05:41:50 unix sshd-session[194]: Connection closed by invalid user admin 10.77.1.9 port 51391 [preauth]
+Dec 31 05:41:50 unix sshd-session[196]: Connection from 10.77.1.9 port 49127 on 10.77.200.3 port 22 rdomain ""
+Dec 31 05:41:50 unix sshd-session[196]: Invalid user admin from 10.77.1.9 port 49127
+Dec 31 05:41:50 unix sshd-session[196]: error: Could not get shadow information for NOUSER
+Dec 31 05:41:50 unix sshd-session[196]: Failed password for invalid user admin from 10.77.1.9 port 49127 ssh2
+Dec 31 05:41:50 unix sshd-session[196]: Connection closed by invalid user admin 10.77.1.9 port 49127 [preauth]
+Dec 31 05:41:50 unix sshd[59]: srclimit_penalise: 10.77.1.9/32: activating ipv4 penalty of 19.785 seconds for penalty: failed authentication
+Dec 31 05:41:50 unix sshd[59]: drop connection #0 from [10.77.1.9]:57953 on [10.77.200.3]:22 penalty: failed authentication
+Dec 31 05:41:50 unix sshd[59]: drop connection #0 from [10.77.1.9]:55743 on [10.77.200.3]:22 penalty: failed authentication
+Dec 31 05:41:50 unix sshd-session[198]: Connection from 10.77.200.1 port 39599 on 10.77.200.3 port 22 rdomain ""
+Dec 31 05:41:50 unix sshd-session[198]: kex_exchange_identification: client sent invalid protocol identifier "GET / HTTP/1.0" [preauth]
+Dec 31 05:41:50 unix sshd-session[198]: banner exchange: Connection from 10.77.200.1 port 39599: invalid format [preauth]
+Dec 31 05:41:50 unix sshd[59]: srclimit_penalise: ipv4: new 10.77.200.1/32 deferred penalty of 1.000 seconds for penalty: connections without attempting authentication

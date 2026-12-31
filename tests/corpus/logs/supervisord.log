@@ -1,0 +1,14 @@
+2026-12-31 05:51:43,722 CRIT Supervisor is running as root.  Privileges were not dropped because no user is specified in the config file.  If you intend to run as root, you can set user=root in the config file to avoid this message.
+2026-12-31 05:51:43,724 INFO supervisord started with pid 309
+2026-12-31 05:51:44,728 INFO spawned: 'web' with pid 312
+2026-12-31 05:51:44,730 INFO spawned: 'worker' with pid 313
+2026-12-31 05:51:44,734 WARN exited: worker (exit status 1; not expected)
+2026-12-31 05:51:45,736 INFO success: web entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-12-31 05:51:45,739 INFO spawned: 'worker' with pid 314
+2026-12-31 05:51:45,741 WARN exited: worker (exit status 1; not expected)
+2026-12-31 05:51:47,744 INFO spawned: 'worker' with pid 315
+2026-12-31 05:51:47,747 WARN exited: worker (exit status 1; not expected)
+2026-12-31 05:51:48,748 INFO gave up: worker entered FATAL state, too many start retries too quickly
+2026-12-31 05:51:55,758 WARN received SIGINT indicating exit request
+2026-12-31 05:51:55,759 INFO waiting for web to die
+2026-12-31 05:51:56,761 WARN stopped: web (terminated by SIGTERM)

@@ -1,0 +1,25 @@
+mariadbd, Version: 10.6.28-MariaDB-ubu2204 (mariadb.org binary distribution). started with:
+Tcp port: 3306  Unix socket: /run/mysqld/mysqld.sock
+Time		    Id Command	Argument
+261231  5:52:18	     4 Query	set global slow_query_log=1
+		     4 Quit	
+		     5 Connect	root@127.0.0.1 on  using TCP/IP
+		     5 Query	create database if not exists shop
+		     5 Query	SELECT DATABASE()
+		     5 Init DB	shop
+		     5 Query	create table orders(id int primary key, customer varchar(64)) engine=innodb
+		     5 Query	insert into orders values (1,'alice'),(2,'bob'),(3,'café №3')
+		     5 Query	select *
+  from orders
+ where id > 1
+   and customer like '%b%'
+		     5 Query	select * from missing
+		     5 Query	insert into orders values (1,'duplicate')
+		     5 Query	select benchmark(3000000, sha2('x', 512))
+261231  5:52:19	     5 Query	select o.id, benchmark(1000000, md5('y')) from orders o
+ order by o.customer desc
+261231  5:52:20	     5 Query	update orders set customer='carol' where id=2
+		     5 Query	delete from orders
+		     5 Quit	
+		     6 Connect	mallory@127.0.0.1 on  using TCP/IP
+		     6 Connect	Access denied for user 'mallory'@'127.0.0.1' (using password: YES)

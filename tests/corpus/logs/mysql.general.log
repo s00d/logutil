@@ -1,0 +1,26 @@
+/usr/sbin/mysqld, Version: 8.4.13 (MySQL Community Server - GPL). started with:
+Tcp port: 3306  Unix socket: /var/run/mysqld/mysqld.sock
+Time                 Id Command    Argument
+2026-12-31T05:52:56.382800Z	    8 Query	set global slow_query_log=1
+2026-12-31T05:52:56.384615Z	    8 Quit	
+2026-12-31T05:52:56.472247Z	    9 Connect	root@127.0.0.1 on  using SSL/TLS
+2026-12-31T05:52:56.472518Z	    9 Query	select @@version_comment limit 1
+2026-12-31T05:52:56.472720Z	    9 Query	create database if not exists shop
+2026-12-31T05:52:56.475604Z	    9 Query	SELECT DATABASE()
+2026-12-31T05:52:56.475945Z	    9 Init DB	shop
+2026-12-31T05:52:56.476046Z	    9 Query	create table orders(id int primary key, customer varchar(64)) engine=innodb
+2026-12-31T05:52:56.490447Z	    9 Query	insert into orders values (1,'alice'),(2,'bob'),(3,'café №3')
+2026-12-31T05:52:56.501099Z	    9 Query	select *
+  from orders
+ where id > 1
+   and customer like '%b%'
+2026-12-31T05:52:56.502551Z	    9 Query	select * from missing
+2026-12-31T05:52:56.502881Z	    9 Query	insert into orders values (1,'duplicate')
+2026-12-31T05:52:56.503073Z	    9 Query	select benchmark(3000000, sha2('x', 512))
+2026-12-31T05:52:58.012511Z	    9 Query	select o.id, benchmark(1000000, md5('y')) from orders o
+ order by o.customer desc
+2026-12-31T05:52:59.685051Z	    9 Query	update orders set customer='carol' where id=2
+2026-12-31T05:52:59.691861Z	    9 Query	delete from orders
+2026-12-31T05:52:59.696889Z	    9 Quit	
+2026-12-31T05:52:59.810381Z	   10 Connect	mallory@127.0.0.1 on  using SSL/TLS
+2026-12-31T05:52:59.810411Z	   10 Connect	Access denied for user 'mallory'@'127.0.0.1' (using password: YES)

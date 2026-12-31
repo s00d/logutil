@@ -1,0 +1,51 @@
+info: order 1 created {"amount":12.5,"customer":"café №1","duration_ms":3,"order":1,"user":"alice"}
+info: order 2 created {"amount":25,"customer":"café №2","duration_ms":6,"order":2,"user":"alice"}
+info: order 3 created {"amount":37.5,"customer":"café №3","duration_ms":9,"order":3,"user":"alice"}
+info: order 4 created {"amount":50,"customer":"café №4","duration_ms":12,"order":4,"user":"alice"}
+warn: stock is low: 5 left {"amount":62.5,"customer":"café №5","duration_ms":15,"order":5,"user":"alice"}
+info: order 6 created {"amount":75,"customer":"café №6","duration_ms":18,"order":6,"user":"alice"}
+debug: cache miss key=order:7 {"amount":87.5,"customer":"café №7","duration_ms":21,"order":7,"user":"alice"}
+info: order 8 created {"amount":100,"customer":"café №8","duration_ms":24,"order":8,"user":"alice"}
+info: order 9 created {"amount":112.5,"customer":"café №9","duration_ms":27,"order":9,"user":"alice"}
+error: charge failed {"amount":125,"customer":"café №10","duration_ms":30,"order":10,"stack":"Error: payment 10 declined\n    at pay (/app/events.js:2:26)\n    at events (/app/events.js:6:31)\n    at w (/app/events.js:17:169)\n    at Object.<anonymous> (/app/events.js:19:1)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)","user":"alice"}
+info: order 11 created {"amount":137.5,"customer":"café №11","duration_ms":33,"order":11,"user":"alice"}
+info: order 12 created {"amount":150,"customer":"café №12","duration_ms":36,"order":12,"user":"alice"}
+info: order 13 created {"amount":162.5,"customer":"café №13","duration_ms":39,"order":13,"user":"alice"}
+info: order 14 created {"amount":175,"customer":"café №14","duration_ms":42,"order":14,"user":"alice"}
+warn: stock is low: 15 left {"amount":187.5,"customer":"café №15","duration_ms":45,"order":15,"user":"alice"}
+info: order 16 created {"amount":200,"customer":"café №16","duration_ms":48,"order":16,"user":"alice"}
+debug: cache miss key=order:17 {"amount":212.5,"customer":"café №17","duration_ms":51,"order":17,"user":"alice"}
+info: order 18 created {"amount":225,"customer":"café №18","duration_ms":54,"order":18,"user":"alice"}
+info: order 19 created {"amount":237.5,"customer":"café №19","duration_ms":57,"order":19,"user":"alice"}
+error: charge failed {"amount":250,"customer":"café №20","duration_ms":60,"order":20,"stack":"Error: payment 20 declined\n    at pay (/app/events.js:2:26)\n    at events (/app/events.js:6:31)\n    at w (/app/events.js:17:169)\n    at Object.<anonymous> (/app/events.js:19:1)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)","user":"alice"}
+info: order 21 created {"amount":262.5,"customer":"café №21","duration_ms":63,"order":21,"user":"alice"}
+info: order 22 created {"amount":275,"customer":"café №22","duration_ms":66,"order":22,"user":"alice"}
+info: order 23 created {"amount":287.5,"customer":"café №23","duration_ms":69,"order":23,"user":"alice"}
+info: order 24 created {"amount":300,"customer":"café №24","duration_ms":72,"order":24,"user":"alice"}
+warn: stock is low: 25 left {"amount":312.5,"customer":"café №25","duration_ms":75,"order":25,"user":"alice"}
+info: order 26 created {"amount":325,"customer":"café №26","duration_ms":78,"order":26,"user":"alice"}
+debug: cache miss key=order:27 {"amount":337.5,"customer":"café №27","duration_ms":81,"order":27,"user":"alice"}
+info: order 28 created {"amount":350,"customer":"café №28","duration_ms":84,"order":28,"user":"alice"}
+info: order 29 created {"amount":362.5,"customer":"café №29","duration_ms":87,"order":29,"user":"alice"}
+error: charge failed {"amount":375,"customer":"café №30","duration_ms":90,"order":30,"stack":"Error: payment 30 declined\n    at pay (/app/events.js:2:26)\n    at events (/app/events.js:6:31)\n    at w (/app/events.js:17:169)\n    at Object.<anonymous> (/app/events.js:19:1)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)","user":"alice"}
+info: order 31 created {"amount":387.5,"customer":"café №31","duration_ms":93,"order":31,"user":"alice"}
+info: order 32 created {"amount":400,"customer":"café №32","duration_ms":96,"order":32,"user":"alice"}
+info: first line
+second line {"amount":412.5,"customer":"café №33","duration_ms":99,"order":33,"user":"alice"}
+info: order 34 created {"amount":425,"customer":"café №34","duration_ms":102,"order":34,"user":"alice"}
+warn: stock is low: 35 left {"amount":437.5,"customer":"café №35","duration_ms":105,"order":35,"user":"alice"}
+info: order 36 created {"amount":450,"customer":"café №36","duration_ms":108,"order":36,"user":"alice"}
+debug: cache miss key=order:37 {"amount":462.5,"customer":"café №37","duration_ms":111,"order":37,"user":"alice"}
+info: order 38 created {"amount":475,"customer":"café №38","duration_ms":114,"order":38,"user":"alice"}
+info: order 39 created {"amount":487.5,"customer":"café №39","duration_ms":117,"order":39,"user":"alice"}
+error: charge failed {"amount":500,"customer":"café №40","duration_ms":120,"order":40,"stack":"Error: payment 40 declined\n    at pay (/app/events.js:2:26)\n    at events (/app/events.js:6:31)\n    at w (/app/events.js:17:169)\n    at Object.<anonymous> (/app/events.js:19:1)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)","user":"alice"}
+info: order 41 created {"amount":512.5,"customer":"café №41","duration_ms":123,"order":41,"user":"alice"}
+info: order 42 created {"amount":525,"customer":"café №42","duration_ms":126,"order":42,"user":"alice"}
+info: order 43 created {"amount":537.5,"customer":"café №43","duration_ms":129,"order":43,"user":"alice"}
+info: order 44 created {"amount":550,"customer":"café №44","duration_ms":132,"order":44,"user":"alice"}
+warn: stock is low: 45 left {"amount":562.5,"customer":"café №45","duration_ms":135,"order":45,"user":"alice"}
+info: order 46 created {"amount":575,"customer":"café №46","duration_ms":138,"order":46,"user":"alice"}
+debug: cache miss key=order:47 {"amount":587.5,"customer":"café №47","duration_ms":141,"order":47,"user":"alice"}
+info: order 48 created {"amount":600,"customer":"café №48","duration_ms":144,"order":48,"user":"alice"}
+info: order 49 created {"amount":612.5,"customer":"café №49","duration_ms":147,"order":49,"user":"alice"}
+error: charge failed {"amount":625,"customer":"café №50","duration_ms":150,"order":50,"stack":"Error: payment 50 declined\n    at pay (/app/events.js:2:26)\n    at events (/app/events.js:6:31)\n    at w (/app/events.js:17:169)\n    at Object.<anonymous> (/app/events.js:19:1)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)","user":"alice"}

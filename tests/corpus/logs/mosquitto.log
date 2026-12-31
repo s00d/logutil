@@ -1,0 +1,40 @@
+1798696295: Info: running mosquitto as user: mosquitto.
+1798696295: mosquitto version 2.1.4 starting
+1798696295: Config loaded from /tmp/m.conf.
+1798696295: Bridge support available.
+1798696295: Persistence support available.
+1798696295: TLS support available.
+1798696295: TLS-PSK support available.
+1798696295: Websockets support available.
+1798696295: Opening ipv4 listen socket on port 1883.
+1798696295: Opening ipv6 listen socket on port 1883.
+1798696295: mosquitto version 2.1.4 running
+1798696295: New connection from ::1:38766 on port 1883.
+1798696295: New client connected from ::1:38766 as auto-4B3B14B4-4BEB-97EA-0E9D-4FF3EE776B8D (p4, c1, k60).
+1798696295: No will message specified.
+1798696295: Sending CONNACK to auto-4B3B14B4-4BEB-97EA-0E9D-4FF3EE776B8D (0, 0)
+1798696295: Received PUBLISH from auto-4B3B14B4-4BEB-97EA-0E9D-4FF3EE776B8D (d0, q0, r0, m0, 'ready', ... (1 bytes))
+1798696295: Received DISCONNECT from auto-4B3B14B4-4BEB-97EA-0E9D-4FF3EE776B8D
+1798696295: Client auto-4B3B14B4-4BEB-97EA-0E9D-4FF3EE776B8D [::1:38766] disconnected.
+1798696295: New connection from ::1:38770 on port 1883.
+1798696295: New client connected from ::1:38770 as auto-B2D3CD9C-1479-6BEA-A6E4-B947FCB8F1AB (p4, c1, k60).
+1798696295: No will message specified.
+1798696295: Sending CONNACK to auto-B2D3CD9C-1479-6BEA-A6E4-B947FCB8F1AB (0, 0)
+1798696295: Received PUBLISH from auto-B2D3CD9C-1479-6BEA-A6E4-B947FCB8F1AB (d0, q0, r0, m0, 'orders', ... (7 bytes))
+1798696295: Received DISCONNECT from auto-B2D3CD9C-1479-6BEA-A6E4-B947FCB8F1AB
+1798696295: Client auto-B2D3CD9C-1479-6BEA-A6E4-B947FCB8F1AB [::1:38770] disconnected.
+1798696295: New connection from ::1:38786 on port 1883.
+1798696295: New client connected from ::1:38786 as auto-781461B0-4387-9255-81E1-9D619660AB95 (p4, c1, k60).
+1798696295: No will message specified.
+1798696295: Sending CONNACK to auto-781461B0-4387-9255-81E1-9D619660AB95 (0, 0)
+1798696295: Received PUBLISH from auto-781461B0-4387-9255-81E1-9D619660AB95 (d0, q0, r0, m0, 'orders', ... (7 bytes))
+1798696295: Received DISCONNECT from auto-781461B0-4387-9255-81E1-9D619660AB95
+1798696295: Client auto-781461B0-4387-9255-81E1-9D619660AB95 [::1:38786] disconnected.
+1798696295: New connection from ::1:38802 on port 1883.
+1798696295: New client connected from ::1:38802 as auto-A399D421-B5B0-5F42-6F11-382F33382449 (p4, c1, k60).
+1798696295: No will message specified.
+1798696295: Sending CONNACK to auto-A399D421-B5B0-5F42-6F11-382F33382449 (0, 0)
+1798696295: Received PUBLISH from auto-A399D421-B5B0-5F42-6F11-382F33382449 (d0, q0, r0, m0, 'orders', ... (7 bytes))
+1798696295: Received DISCONNECT from auto-A399D421-B5B0-5F42-6F11-382F33382449
+1798696295: Client auto-A399D421-B5B0-5F42-6F11-382F33382449 [::1:38802] disconnected.
+1798696295: mosquitto version 2.1.4 terminating

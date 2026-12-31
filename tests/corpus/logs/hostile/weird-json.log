@@ -1,0 +1,14 @@
+{"level":"info","ts":1798694240.108522,"logger":"http.log.access.log0","msg":"handled request","request":{"remote_ip":"10.77.1.1","remote_port":"46792","client_ip":"10.77.1.1","proto":"HTTP/1.1","method":"GET","host":"shop.example","uri":"/","headers":{"User-Agent":["Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"],"Accept":["*/*"]}},"bytes_read":0,"user_id":"","duration":0.000826083,"size":10,"status":200,"resp_headers":{"X-Powered-By":["PHP/8.2.37"],"Date":["Thu, 31 Dec 2026 05:17:20 GMT"],"Content-Length":["10"],"Via":["1.1 Caddy"],"Content-Type":["text/html; charset=UTF-8"],"Server":["FrankenPHP Caddy"]}}
+{}
+[]
+null
+42
+"just a string"
+{"level":"info","level":"error","msg":"duplicate key"}
+{"status":"200","duration":"1.5ms","msg":"numbers as strings","time":"2026-12-31T05:00:00Z"}
+{"status":99999999999999999999,"duration":1e999,"msg":"out of range"}
+{"msg":null,"level":null,"time":null}
+{"msg":"escaped \u0000 \ud83d\ude00 \ud800 lone surrogate"}
+{"msg":"trailing garbage"} tail
+{'msg': 'python repr, not json'}
+{"level":"info","ts":1798694240.1133895,"logger":"http.log.access.log0","msg":"handled request","request":{"remote_ip":"10.77.1.4","remote_port":"59748","client_ip":"10.77.1.4","proto":"HTTP/1.1","method":"GET","host":"shop.example","uri":"/status/404","headers":{"User-Agent":["Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"],"Accept":["*/*"]}},"bytes_read":0,"user_id":"","duration":0.000842792,"size":110,"status":404,"resp_headers":{"Via":["1.1 Caddy"],"Server":["FrankenPHP Caddy"],"X-Powered-By":["PHP/8.2.37"],"Date":["Thu, 31 Dec 2026 05:17:20 GMT"],"Content-Length":["110"],"Content-Type":["text/html; charset=UTF-8"]}}

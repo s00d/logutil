@@ -1,0 +1,51 @@
+2026/12/31 05:47:28 main.go:62: INFO: order 1 created err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 2 created err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 3 created err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 4 created err=<nil>
+2026/12/31 05:47:28 main.go:62: WARN: stock is low: 5 left err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 6 created err=<nil>
+2026/12/31 05:47:28 main.go:62: DEBUG: cache miss key=order:7 err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 8 created err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 9 created err=<nil>
+2026/12/31 05:47:28 main.go:62: ERROR: charge failed err=charge: payment declined
+2026/12/31 05:47:28 main.go:62: INFO: order 11 created err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 12 created err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 13 created err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 14 created err=<nil>
+2026/12/31 05:47:28 main.go:62: WARN: stock is low: 15 left err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 16 created err=<nil>
+2026/12/31 05:47:28 main.go:62: DEBUG: cache miss key=order:17 err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 18 created err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 19 created err=<nil>
+2026/12/31 05:47:28 main.go:62: ERROR: charge failed err=charge: payment declined
+2026/12/31 05:47:28 main.go:62: INFO: order 21 created err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 22 created err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 23 created err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 24 created err=<nil>
+2026/12/31 05:47:28 main.go:62: WARN: stock is low: 25 left err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 26 created err=<nil>
+2026/12/31 05:47:28 main.go:62: DEBUG: cache miss key=order:27 err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 28 created err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 29 created err=<nil>
+2026/12/31 05:47:28 main.go:62: ERROR: charge failed err=charge: payment declined
+2026/12/31 05:47:28 main.go:62: INFO: order 31 created err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 32 created err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: first line
+second line err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 34 created err=<nil>
+2026/12/31 05:47:28 main.go:62: WARN: stock is low: 35 left err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 36 created err=<nil>
+2026/12/31 05:47:28 main.go:62: DEBUG: cache miss key=order:37 err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 38 created err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 39 created err=<nil>
+2026/12/31 05:47:28 main.go:62: ERROR: charge failed err=charge: payment declined
+2026/12/31 05:47:28 main.go:62: INFO: order 41 created err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 42 created err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 43 created err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 44 created err=<nil>
+2026/12/31 05:47:28 main.go:62: WARN: stock is low: 45 left err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 46 created err=<nil>
+2026/12/31 05:47:28 main.go:62: DEBUG: cache miss key=order:47 err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 48 created err=<nil>
+2026/12/31 05:47:28 main.go:62: INFO: order 49 created err=<nil>
+2026/12/31 05:47:28 main.go:62: ERROR: charge failed err=charge: payment declined

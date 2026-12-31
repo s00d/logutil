@@ -1,0 +1,4 @@
+2026-12-31 05:12:56: (../src/server.c.1973) server started (lighttpd/1.4.85)
+2026-12-31 05:13:05: (../src/gw_backend.c.289) establishing connection failed: socket: tcp:127.0.0.1:1: Connection refused
+2026-12-31 05:13:05: (../src/gw_backend.c.971) all handlers for /down? on  are down.
+2026-12-31 05:13:05: (../src/server.c.2384) server stopped by UID = 0 PID = 0

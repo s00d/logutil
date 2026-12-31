@@ -1,0 +1,50 @@
+2026-12-31 05:24:55 info: Shop.Orders[0] order 1 created for café №1
+2026-12-31 05:24:55 info: Shop.Orders[0] order 2 created for café №2
+2026-12-31 05:24:55 info: Shop.Orders[0] order 3 created for café №3
+2026-12-31 05:24:55 info: Shop.Orders[0] order 4 created for café №4
+2026-12-31 05:24:55 warn: Shop.Orders[0] stock is low: 5 left
+2026-12-31 05:24:55 info: Shop.Orders[0] order 6 created for café №6
+2026-12-31 05:24:55 dbug: Shop.Orders[0] cache miss key=order:7
+2026-12-31 05:24:55 info: Shop.Orders[0] order 8 created for café №8
+2026-12-31 05:24:55 info: Shop.Orders[0] order 9 created for café №9
+2026-12-31 05:24:55 fail: Shop.Orders[0] charge failed for order 10 System.InvalidOperationException: payment 10 declined    at Program.<<Main>$>g__Pay|0_0(Int32 n) in /srv/app/Program.cs:line 6    at Program.<<Main>$>g__Events|0_1(ILogger log) in /srv/app/Program.cs:line 11
+2026-12-31 05:24:55 info: Shop.Orders[0] order 11 created for café №11
+2026-12-31 05:24:55 info: Shop.Orders[0] order 12 created for café №12
+2026-12-31 05:24:55 info: Shop.Orders[0] order 13 created for café №13
+2026-12-31 05:24:55 info: Shop.Orders[0] order 14 created for café №14
+2026-12-31 05:24:55 warn: Shop.Orders[0] stock is low: 15 left
+2026-12-31 05:24:55 info: Shop.Orders[0] order 16 created for café №16
+2026-12-31 05:24:55 dbug: Shop.Orders[0] cache miss key=order:17
+2026-12-31 05:24:55 info: Shop.Orders[0] order 18 created for café №18
+2026-12-31 05:24:55 info: Shop.Orders[0] order 19 created for café №19
+2026-12-31 05:24:55 fail: Shop.Orders[0] charge failed for order 20 System.InvalidOperationException: payment 20 declined    at Program.<<Main>$>g__Pay|0_0(Int32 n) in /srv/app/Program.cs:line 6    at Program.<<Main>$>g__Events|0_1(ILogger log) in /srv/app/Program.cs:line 11
+2026-12-31 05:24:55 info: Shop.Orders[0] order 21 created for café №21
+2026-12-31 05:24:55 info: Shop.Orders[0] order 22 created for café №22
+2026-12-31 05:24:55 info: Shop.Orders[0] order 23 created for café №23
+2026-12-31 05:24:55 info: Shop.Orders[0] order 24 created for café №24
+2026-12-31 05:24:55 warn: Shop.Orders[0] stock is low: 25 left
+2026-12-31 05:24:55 info: Shop.Orders[0] order 26 created for café №26
+2026-12-31 05:24:55 dbug: Shop.Orders[0] cache miss key=order:27
+2026-12-31 05:24:55 info: Shop.Orders[0] order 28 created for café №28
+2026-12-31 05:24:55 info: Shop.Orders[0] order 29 created for café №29
+2026-12-31 05:24:55 fail: Shop.Orders[0] charge failed for order 30 System.InvalidOperationException: payment 30 declined    at Program.<<Main>$>g__Pay|0_0(Int32 n) in /srv/app/Program.cs:line 6    at Program.<<Main>$>g__Events|0_1(ILogger log) in /srv/app/Program.cs:line 11
+2026-12-31 05:24:55 info: Shop.Orders[0] order 31 created for café №31
+2026-12-31 05:24:55 info: Shop.Orders[0] order 32 created for café №32
+2026-12-31 05:24:55 info: Shop.Orders[0] first line second line
+2026-12-31 05:24:55 info: Shop.Orders[0] order 34 created for café №34
+2026-12-31 05:24:55 warn: Shop.Orders[0] stock is low: 35 left
+2026-12-31 05:24:55 info: Shop.Orders[0] order 36 created for café №36
+2026-12-31 05:24:55 dbug: Shop.Orders[0] cache miss key=order:37
+2026-12-31 05:24:55 info: Shop.Orders[0] order 38 created for café №38
+2026-12-31 05:24:55 info: Shop.Orders[0] order 39 created for café №39
+2026-12-31 05:24:55 fail: Shop.Orders[0] charge failed for order 40 System.InvalidOperationException: payment 40 declined    at Program.<<Main>$>g__Pay|0_0(Int32 n) in /srv/app/Program.cs:line 6    at Program.<<Main>$>g__Events|0_1(ILogger log) in /srv/app/Program.cs:line 11
+2026-12-31 05:24:55 info: Shop.Orders[0] order 41 created for café №41
+2026-12-31 05:24:55 info: Shop.Orders[0] order 42 created for café №42
+2026-12-31 05:24:55 info: Shop.Orders[0] order 43 created for café №43
+2026-12-31 05:24:55 info: Shop.Orders[0] order 44 created for café №44
+2026-12-31 05:24:55 warn: Shop.Orders[0] stock is low: 45 left
+2026-12-31 05:24:55 info: Shop.Orders[0] order 46 created for café №46
+2026-12-31 05:24:55 dbug: Shop.Orders[0] cache miss key=order:47
+2026-12-31 05:24:55 info: Shop.Orders[0] order 48 created for café №48
+2026-12-31 05:24:55 info: Shop.Orders[0] order 49 created for café №49
+2026-12-31 05:24:55 fail: Shop.Orders[0] charge failed for order 50 System.InvalidOperationException: payment 50 declined    at Program.<<Main>$>g__Pay|0_0(Int32 n) in /srv/app/Program.cs:line 6    at Program.<<Main>$>g__Events|0_1(ILogger log) in /srv/app/Program.cs:line 11

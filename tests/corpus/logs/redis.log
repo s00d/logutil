@@ -1,0 +1,110 @@
+26:C 31 Dec 2026 05:48:57.897 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+26:C 31 Dec 2026 05:48:57.898 * Redis version=8.8.1, bits=64, commit=00000000, modified=1, pid=26, just started
+26:C 31 Dec 2026 05:48:57.900 * Configuration loaded
+26:M 31 Dec 2026 05:48:57.906 * monotonic clock: ARM CNTVCT @ 24 ticks/us
+26:M 31 Dec 2026 05:48:57.910 * Running mode=standalone, port=6379.
+26:M 31 Dec 2026 05:48:57.916 - <vectorset> Successfully loaded default module configuration
+26:M 31 Dec 2026 05:48:57.917 - <vectorset> Successfully loaded user module configuration
+26:M 31 Dec 2026 05:48:57.919 * Server initialized
+26:M 31 Dec 2026 05:48:57.921 . The AOF directory appendonlydir doesn't exist
+26:M 31 Dec 2026 05:48:57.922 * Ready to accept connections tcp
+26:M 31 Dec 2026 05:48:57.922 # WARNING: Redis does not require authentication. Redis will accept connections from any local client.
+26:M 31 Dec 2026 05:48:57.923 . 0 clients connected (0 replicas), 661216 bytes in use
+26:M 31 Dec 2026 05:48:58.892 - Accepted 127.0.0.1:45780
+26:M 31 Dec 2026 05:48:58.894 # Possible SECURITY ATTACK detected. It looks like somebody is sending POST or Host: commands to Redis. This is likely due to an attacker attempting to use Cross Protocol Scripting to compromise your Redis instance. Connection from 127.0.0.1:45780 aborted.
+26:M 31 Dec 2026 05:48:59.897 - Accepted 127.0.0.1:45784
+26:M 31 Dec 2026 05:49:00.930 - Accepted 127.0.0.1:45796
+26:M 31 Dec 2026 05:49:01.942 - Accepted 127.0.0.1:45812
+26:M 31 Dec 2026 05:49:02.947 - Accepted 127.0.0.1:45826
+26:M 31 Dec 2026 05:49:02.992 . 0 clients connected (0 replicas), 678470 bytes in use
+26:M 31 Dec 2026 05:49:03.950 - Accepted 127.0.0.1:45838
+26:M 31 Dec 2026 05:49:04.963 - Accepted 127.0.0.1:45848
+26:M 31 Dec 2026 05:49:05.968 - Accepted 127.0.0.1:45858
+26:M 31 Dec 2026 05:49:06.969 - Accepted 127.0.0.1:37026
+26:M 31 Dec 2026 05:49:07.971 - Accepted 127.0.0.1:37032
+26:M 31 Dec 2026 05:49:08.096 . 0 clients connected (0 replicas), 678470 bytes in use
+26:M 31 Dec 2026 05:49:08.999 - Accepted 127.0.0.1:37048
+26:M 31 Dec 2026 05:49:10.028 - Accepted 127.0.0.1:37064
+26:M 31 Dec 2026 05:49:11.044 - Accepted 127.0.0.1:37076
+26:M 31 Dec 2026 05:49:12.046 - Accepted 127.0.0.1:37096
+26:M 31 Dec 2026 05:49:13.049 - Accepted 127.0.0.1:37110
+26:M 31 Dec 2026 05:49:13.227 . 0 clients connected (0 replicas), 678470 bytes in use
+26:M 31 Dec 2026 05:49:14.071 - Accepted 127.0.0.1:37118
+26:M 31 Dec 2026 05:49:15.077 - Accepted 127.0.0.1:37132
+26:M 31 Dec 2026 05:49:16.079 - Accepted 127.0.0.1:37138
+26:M 31 Dec 2026 05:49:17.084 - Accepted 127.0.0.1:57734
+26:M 31 Dec 2026 05:49:18.091 - Accepted 127.0.0.1:57738
+26:M 31 Dec 2026 05:49:18.270 . 0 clients connected (0 replicas), 678470 bytes in use
+26:M 31 Dec 2026 05:49:19.093 - Accepted 127.0.0.1:57748
+26:M 31 Dec 2026 05:49:20.112 - Accepted 127.0.0.1:57758
+26:M 31 Dec 2026 05:49:21.117 - Accepted 127.0.0.1:57762
+26:M 31 Dec 2026 05:49:22.120 - Accepted 127.0.0.1:57794
+26:M 31 Dec 2026 05:49:23.123 - Accepted 127.0.0.1:57796
+26:M 31 Dec 2026 05:49:23.351 . 0 clients connected (0 replicas), 678470 bytes in use
+26:M 31 Dec 2026 05:49:24.125 - Accepted 127.0.0.1:57802
+26:M 31 Dec 2026 05:49:25.128 - Accepted 127.0.0.1:57810
+26:M 31 Dec 2026 05:49:26.132 - Accepted 127.0.0.1:57816
+26:M 31 Dec 2026 05:49:27.137 - Accepted 127.0.0.1:56956
+26:M 31 Dec 2026 05:49:28.151 - Accepted 127.0.0.1:56972
+26:M 31 Dec 2026 05:49:28.439 . 0 clients connected (0 replicas), 678470 bytes in use
+26:M 31 Dec 2026 05:49:29.161 - Accepted 127.0.0.1:56974
+26:M 31 Dec 2026 05:49:30.167 - Accepted 127.0.0.1:56984
+26:M 31 Dec 2026 05:49:31.170 - Accepted 127.0.0.1:56996
+26:M 31 Dec 2026 05:49:32.195 - Accepted 127.0.0.1:57008
+26:M 31 Dec 2026 05:49:33.198 - Accepted 127.0.0.1:57012
+26:M 31 Dec 2026 05:49:33.547 . 0 clients connected (0 replicas), 678470 bytes in use
+26:M 31 Dec 2026 05:49:34.201 - Accepted 127.0.0.1:57014
+26:M 31 Dec 2026 05:49:35.209 - Accepted 127.0.0.1:57030
+26:M 31 Dec 2026 05:49:36.214 - Accepted 127.0.0.1:57042
+26:M 31 Dec 2026 05:49:37.216 - Accepted 127.0.0.1:47532
+26:M 31 Dec 2026 05:49:38.221 - Accepted 127.0.0.1:47548
+26:M 31 Dec 2026 05:49:38.591 . 0 clients connected (0 replicas), 678470 bytes in use
+26:M 31 Dec 2026 05:49:39.226 - Accepted 127.0.0.1:47552
+26:M 31 Dec 2026 05:49:40.229 - Accepted 127.0.0.1:47554
+26:M 31 Dec 2026 05:49:41.231 - Accepted 127.0.0.1:47560
+26:M 31 Dec 2026 05:49:42.237 - Accepted 127.0.0.1:47586
+26:M 31 Dec 2026 05:49:43.248 - Accepted 127.0.0.1:47598
+26:M 31 Dec 2026 05:49:43.677 . 0 clients connected (0 replicas), 678470 bytes in use
+26:M 31 Dec 2026 05:49:44.251 - Accepted 127.0.0.1:47612
+26:M 31 Dec 2026 05:49:45.269 - Accepted 127.0.0.1:47626
+26:M 31 Dec 2026 05:49:46.277 - Accepted 127.0.0.1:47630
+26:M 31 Dec 2026 05:49:47.282 - Accepted 127.0.0.1:60196
+26:M 31 Dec 2026 05:49:48.289 - Accepted 127.0.0.1:60202
+26:M 31 Dec 2026 05:49:48.735 . 0 clients connected (0 replicas), 678470 bytes in use
+26:M 31 Dec 2026 05:49:49.299 - Accepted 127.0.0.1:60212
+26:M 31 Dec 2026 05:49:50.302 - Accepted 127.0.0.1:60222
+26:M 31 Dec 2026 05:49:51.303 - Accepted 127.0.0.1:60226
+26:M 31 Dec 2026 05:49:52.307 - Accepted 127.0.0.1:60242
+26:M 31 Dec 2026 05:49:53.330 - Accepted 127.0.0.1:60258
+26:M 31 Dec 2026 05:49:53.788 . 0 clients connected (0 replicas), 678470 bytes in use
+26:M 31 Dec 2026 05:49:54.331 - Accepted 127.0.0.1:60272
+26:M 31 Dec 2026 05:49:55.337 - Accepted 127.0.0.1:60280
+26:M 31 Dec 2026 05:49:56.339 - Accepted 127.0.0.1:60290
+26:M 31 Dec 2026 05:49:57.340 - Accepted 127.0.0.1:39986
+26:M 31 Dec 2026 05:49:58.349 - Accepted 127.0.0.1:39996
+26:M 31 Dec 2026 05:49:58.382 - Accepted 127.0.0.1:39998
+26:M 31 Dec 2026 05:49:58.388 - Client closed connection id=64 addr=127.0.0.1:39998 laddr=127.0.0.1:6379 fd=10 name= age=0 idle=0 flags=A db=0 sub=0 psub=0 ssub=0 multi=-1 watch=0 qbuf=0 qbuf-free=16384 argv-mem=0 multi-mem=0 rbs=16384 rbp=16384 obl=0 oll=0 omem=0 omem-shared=0 omem-unshared=0 tot-mem=33870 events=r cmd=set user=default redir=-1 resp=2 lib-name= lib-ver= io-thread=0 tot-net-in=39 tot-net-out=5 tot-cmds=1 read-events=2 avg-pipeline-len-sum=1 avg-pipeline-len-cnt=1
+26:M 31 Dec 2026 05:49:58.391 - Accepted 127.0.0.1:40002
+26:M 31 Dec 2026 05:49:58.393 - Client closed connection id=65 addr=127.0.0.1:40002 laddr=127.0.0.1:6379 fd=10 name= age=0 idle=0 flags=A db=0 sub=0 psub=0 ssub=0 multi=-1 watch=0 qbuf=0 qbuf-free=16384 argv-mem=0 multi-mem=0 rbs=16384 rbp=16384 obl=0 oll=0 omem=0 omem-shared=0 omem-unshared=0 tot-mem=33870 events=r cmd=get user=default redir=-1 resp=2 lib-name= lib-ver= io-thread=0 tot-net-in=26 tot-net-out=13 tot-cmds=1 read-events=2 avg-pipeline-len-sum=1 avg-pipeline-len-cnt=1
+26:M 31 Dec 2026 05:49:58.398 - Accepted 127.0.0.1:40010
+26:M 31 Dec 2026 05:49:58.400 - Client closed connection id=66 addr=127.0.0.1:40010 laddr=127.0.0.1:6379 fd=10 name= age=0 idle=0 flags=A db=0 sub=0 psub=0 ssub=0 multi=-1 watch=0 qbuf=0 qbuf-free=16384 argv-mem=0 multi-mem=0 rbs=16384 rbp=16384 obl=0 oll=0 omem=0 omem-shared=0 omem-unshared=0 tot-mem=33870 events=r cmd=set user=default redir=-1 resp=2 lib-name= lib-ver= io-thread=0 tot-net-in=39 tot-net-out=5 tot-cmds=1 read-events=2 avg-pipeline-len-sum=1 avg-pipeline-len-cnt=1
+26:M 31 Dec 2026 05:49:58.402 - Accepted 127.0.0.1:40012
+26:M 31 Dec 2026 05:49:58.406 - Client closed connection id=67 addr=127.0.0.1:40012 laddr=127.0.0.1:6379 fd=10 name= age=0 idle=0 flags=A db=0 sub=0 psub=0 ssub=0 multi=-1 watch=0 qbuf=0 qbuf-free=16384 argv-mem=0 multi-mem=0 rbs=16384 rbp=16384 obl=0 oll=0 omem=0 omem-shared=0 omem-unshared=0 tot-mem=33870 events=r cmd=get user=default redir=-1 resp=2 lib-name= lib-ver= io-thread=0 tot-net-in=26 tot-net-out=13 tot-cmds=1 read-events=2 avg-pipeline-len-sum=1 avg-pipeline-len-cnt=1
+26:M 31 Dec 2026 05:49:58.408 - Accepted 127.0.0.1:40018
+26:M 31 Dec 2026 05:49:58.411 - Client closed connection id=68 addr=127.0.0.1:40018 laddr=127.0.0.1:6379 fd=10 name= age=0 idle=0 flags=A db=0 sub=0 psub=0 ssub=0 multi=-1 watch=0 qbuf=0 qbuf-free=16384 argv-mem=0 multi-mem=0 rbs=16384 rbp=16384 obl=0 oll=0 omem=0 omem-shared=0 omem-unshared=0 tot-mem=33870 events=r cmd=set user=default redir=-1 resp=2 lib-name= lib-ver= io-thread=0 tot-net-in=39 tot-net-out=5 tot-cmds=1 read-events=2 avg-pipeline-len-sum=1 avg-pipeline-len-cnt=1
+26:M 31 Dec 2026 05:49:58.414 - Accepted 127.0.0.1:40032
+26:M 31 Dec 2026 05:49:58.429 - Client closed connection id=69 addr=127.0.0.1:40032 laddr=127.0.0.1:6379 fd=10 name= age=0 idle=0 flags=A db=0 sub=0 psub=0 ssub=0 multi=-1 watch=0 qbuf=0 qbuf-free=16384 argv-mem=0 multi-mem=0 rbs=16384 rbp=13 obl=0 oll=0 omem=0 omem-shared=0 omem-unshared=0 tot-mem=33870 events=r cmd=get user=default redir=-1 resp=2 lib-name= lib-ver= io-thread=0 tot-net-in=26 tot-net-out=13 tot-cmds=1 read-events=2 avg-pipeline-len-sum=1 avg-pipeline-len-cnt=1
+26:M 31 Dec 2026 05:49:58.431 - Accepted 127.0.0.1:40034
+26:M 31 Dec 2026 05:49:58.433 * Background saving started by pid 39
+26:signal-handler (39:C 31 Dec 2026 05:49:58.436 - Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+39:C 31 Dec 2026 05:49:58.441 * BGSAVE done, 3 keys saved, 0 keys skipped, 144 bytes written.
+1798696198) Received SIGINT scheduling shutdown...
+26:M 31 Dec 2026 05:49:58.458 - Client closed connection id=70 addr=127.0.0.1:40034 laddr=127.0.0.1:6379 fd=10 name= age=0 idle=0 flags=A db=0 sub=0 psub=0 ssub=0 multi=-1 watch=0 qbuf=0 qbuf-free=16384 argv-mem=0 multi-mem=0 rbs=16384 rbp=16384 obl=0 oll=0 omem=0 omem-shared=0 omem-unshared=0 tot-mem=33870 events=r cmd=bgsave user=default redir=-1 resp=2 lib-name= lib-ver= io-thread=0 tot-net-in=16 tot-net-out=28 tot-cmds=1 read-events=2 avg-pipeline-len-sum=1 avg-pipeline-len-cnt=1
+39:C 31 Dec 2026 05:49:58.484 * DB saved on disk
+39:C 31 Dec 2026 05:49:58.486 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+26:M 31 Dec 2026 05:49:58.531 * User requested shutdown...
+26:M 31 Dec 2026 05:49:58.532 # There is a child saving an .rdb. Killing it!
+26:M 31 Dec 2026 05:49:58.532 * Saving the final RDB snapshot before exiting.
+26:M 31 Dec 2026 05:49:58.532 * BGSAVE done, 3 keys saved, 0 keys skipped, 144 bytes written.
+26:M 31 Dec 2026 05:49:58.565 * DB saved on disk
+26:M 31 Dec 2026 05:49:58.565 # Redis is now ready to exit, bye bye...

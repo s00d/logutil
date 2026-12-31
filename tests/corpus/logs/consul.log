@@ -1,0 +1,150 @@
+==> Starting Consul agent...
+               Version: '1.21.5'
+            Build Date: '2025-09-21 15:22:53 +0000 UTC'
+               Node ID: '1f0ee232-edd3-d715-9996-e51b85422f95'
+             Node name: 'consul'
+            Datacenter: 'dc1' (Segment: '<all>')
+                Server: true (Bootstrap: false)
+           Client Addr: [0.0.0.0] (HTTP: 8500, HTTPS: -1, gRPC: 8502, gRPC-TLS: 8503, DNS: 8600)
+          Cluster Addr: 127.0.0.1 (LAN: 8301, WAN: 8302)
+     Gossip Encryption: false
+      Auto-Encrypt-TLS: false
+           ACL Enabled: false
+     Reporting Enabled: false
+    ACL Default Policy: allow
+             HTTPS TLS: Verify Incoming: false, Verify Outgoing: false, Min Version: TLSv1_2
+              gRPC TLS: Verify Incoming: false, Min Version: TLSv1_2
+      Internal RPC TLS: Verify Incoming: false, Verify Outgoing: false (Verify Hostname: false), Min Version: TLSv1_2
+
+==> Log data will now stream in as it occurs:
+
+2026-12-31T05:33:49.373Z [DEBUG] agent.grpc.balancer: switching server: target=consul://dc1.1f0ee232-edd3-d715-9996-e51b85422f95/server.dc1 from=<none> to=<none>
+2026-12-31T05:33:49.380Z [INFO]  agent.server.raft: initial configuration: index=1 servers="[{Suffrage:Voter ID:1f0ee232-edd3-d715-9996-e51b85422f95 Address:127.0.0.1:8300}]"
+2026-12-31T05:33:49.380Z [INFO]  agent.server.raft: entering follower state: follower="Node at 127.0.0.1:8300 [Follower]" leader-address= leader-id=
+2026-12-31T05:33:49.380Z [INFO]  agent.server.serf.wan: serf: EventMemberJoin: consul.dc1 127.0.0.1
+2026-12-31T05:33:49.380Z [INFO]  agent.server.serf.lan: serf: EventMemberJoin: consul 127.0.0.1
+2026-12-31T05:33:49.381Z [INFO]  agent.router: Initializing LAN area manager
+2026-12-31T05:33:49.381Z [DEBUG] agent.grpc.balancer: switching server: target=consul://dc1.1f0ee232-edd3-d715-9996-e51b85422f95/server.dc1 from=<none> to=dc1-127.0.0.1:8300
+2026-12-31T05:33:49.381Z [INFO]  agent.server: Handled event for server in area: event=member-join server=consul.dc1 area=wan
+2026-12-31T05:33:49.381Z [INFO]  agent.server: Adding LAN server: server="consul (Addr: tcp/127.0.0.1:8300) (DC: dc1)"
+2026-12-31T05:33:49.381Z [INFO]  agent.server.autopilot: reconciliation now disabled
+2026-12-31T05:33:49.382Z [INFO]  agent.server.cert-manager: initialized server certificate management
+2026-12-31T05:33:49.382Z [DEBUG] agent.server.autopilot: autopilot is now running
+2026-12-31T05:33:49.382Z [DEBUG] agent.server.autopilot: state update routine is now running
+2026-12-31T05:33:49.382Z [INFO]  agent: Started DNS server: address=0.0.0.0:8600 network=tcp
+2026-12-31T05:33:49.382Z [INFO]  agent: Started DNS server: address=0.0.0.0:8600 network=udp
+2026-12-31T05:33:49.383Z [INFO]  agent.http: Registered resource endpoint: endpoint=/api/demo/v1/executive
+2026-12-31T05:33:49.383Z [INFO]  agent.http: Registered resource endpoint: endpoint=/api/demo/v1/album
+2026-12-31T05:33:49.383Z [INFO]  agent.http: Registered resource endpoint: endpoint=/api/demo/v1/concept
+2026-12-31T05:33:49.383Z [INFO]  agent.http: Registered resource endpoint: endpoint=/api/demo/v2/artist
+2026-12-31T05:33:49.383Z [INFO]  agent.http: Registered resource endpoint: endpoint=/api/demo/v2/festival
+2026-12-31T05:33:49.383Z [INFO]  agent.http: Registered resource endpoint: endpoint=/api/multicluster/v2/exportedservices
+2026-12-31T05:33:49.383Z [INFO]  agent.http: Registered resource endpoint: endpoint=/api/multicluster/v2/partitionexportedservices
+2026-12-31T05:33:49.383Z [INFO]  agent.http: Registered resource endpoint: endpoint=/api/demo/v1/recordlabel
+2026-12-31T05:33:49.383Z [INFO]  agent.http: Registered resource endpoint: endpoint=/api/demo/v1/artist
+2026-12-31T05:33:49.383Z [INFO]  agent.http: Registered resource endpoint: endpoint=/api/demo/v2/album
+2026-12-31T05:33:49.383Z [INFO]  agent.http: Registered resource endpoint: endpoint=/api/multicluster/v2/namespaceexportedservices
+2026-12-31T05:33:49.383Z [INFO]  agent.http: Registered resource endpoint: endpoint=/api/multicluster/v2/computedexportedservices
+2026-12-31T05:33:49.383Z [INFO]  agent.http: Registered resource endpoint: endpoint=/api/internal/v1/tombstone
+2026-12-31T05:33:49.383Z [INFO]  agent: Starting server: address=[::]:8500 network=tcp protocol=http
+2026-12-31T05:33:49.383Z [INFO]  agent: started state syncer
+2026-12-31T05:33:49.383Z [INFO]  agent: Consul agent running!
+2026-12-31T05:33:49.383Z [INFO]  agent: Started gRPC listeners: port_name=grpc address=[::]:8502 network=tcp
+2026-12-31T05:33:49.383Z [INFO]  agent: Started gRPC listeners: port_name=grpc_tls address=[::]:8503 network=tcp
+2026-12-31T05:33:49.395Z [DEBUG] agent.http: Request finished: method=GET url=/v1/status/leader from=10.77.200.1:33200 latency="95µs"
+2026-12-31T05:33:49.395Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/status/leader
+2026-12-31T05:33:49.395Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/status/leader
+2026-12-31T05:33:49.449Z [WARN]  agent.server.raft: heartbeat timeout reached, starting election: last-leader-addr= last-leader-id=
+2026-12-31T05:33:49.449Z [INFO]  agent.server.raft: entering candidate state: node="Node at 127.0.0.1:8300 [Candidate]" term=2
+2026-12-31T05:33:49.449Z [DEBUG] agent.server.raft: pre-voting for self: term=2 id=1f0ee232-edd3-d715-9996-e51b85422f95
+2026-12-31T05:33:49.449Z [DEBUG] agent.server.raft: calculated votes needed: needed=1 term=2
+2026-12-31T05:33:49.449Z [DEBUG] agent.server.raft: pre-vote received: from=1f0ee232-edd3-d715-9996-e51b85422f95 term=2 tally=0
+2026-12-31T05:33:49.449Z [DEBUG] agent.server.raft: pre-vote granted: from=1f0ee232-edd3-d715-9996-e51b85422f95 term=2 tally=1
+2026-12-31T05:33:49.449Z [INFO]  agent.server.raft: pre-vote successful, starting election: term=2 tally=1 refused=0 votesNeeded=1
+2026-12-31T05:33:49.449Z [DEBUG] agent.server.raft: voting for self: term=2 id=1f0ee232-edd3-d715-9996-e51b85422f95
+2026-12-31T05:33:49.449Z [DEBUG] agent.server.raft: vote granted: from=1f0ee232-edd3-d715-9996-e51b85422f95 term=2 tally=1
+2026-12-31T05:33:49.449Z [INFO]  agent.server.raft: election won: term=2 tally=1
+2026-12-31T05:33:49.449Z [INFO]  agent.server.raft: entering leader state: leader="Node at 127.0.0.1:8300 [Leader]"
+2026-12-31T05:33:49.449Z [DEBUG] agent.server.controller-runtime: controller running: controller=artists managed_type=demo.v2.Artist
+2026-12-31T05:33:49.449Z [DEBUG] agent.server.controller-runtime: priming caches: controller=artists managed_type=demo.v2.Artist
+2026-12-31T05:33:49.449Z [INFO]  agent.server: cluster leadership acquired
+2026-12-31T05:33:49.449Z [DEBUG] agent.server.controller-runtime: controller running: controller=consul.io/exported-services-v1-compat managed_type=multicluster.v2.ComputedExportedServices
+2026-12-31T05:33:49.449Z [DEBUG] agent.server.controller-runtime: priming caches: controller=consul.io/exported-services-v1-compat managed_type=multicluster.v2.ComputedExportedServices
+2026-12-31T05:33:49.449Z [DEBUG] agent.server.controller-runtime: controller running: controller=consul.io/reaper-controller managed_type=internal.v1.Tombstone
+2026-12-31T05:33:49.449Z [DEBUG] agent.server.controller-runtime: priming caches: controller=consul.io/reaper-controller managed_type=internal.v1.Tombstone
+2026-12-31T05:33:49.449Z [DEBUG] agent.server.controller-runtime: priming caches complete: controller=consul.io/reaper-controller managed_type=internal.v1.Tombstone
+2026-12-31T05:33:49.449Z [DEBUG] agent.server.controller-runtime: priming caches complete: controller=consul.io/exported-services-v1-compat managed_type=multicluster.v2.ComputedExportedServices
+2026-12-31T05:33:49.450Z [INFO]  agent.server.autopilot: reconciliation now enabled
+2026-12-31T05:33:49.450Z [INFO]  agent.leader: started routine: routine="federation state anti-entropy"
+2026-12-31T05:33:49.450Z [INFO]  agent.leader: started routine: routine="federation state pruning"
+2026-12-31T05:33:49.450Z [INFO]  agent.leader: started routine: routine="streaming peering resources"
+2026-12-31T05:33:49.450Z [INFO]  agent.leader: started routine: routine="metrics for streaming peering resources"
+2026-12-31T05:33:49.450Z [INFO]  agent.leader: started routine: routine="peering deferred deletion"
+2026-12-31T05:33:49.450Z [DEBUG] connect.ca.consul: consul CA provider configured: id=fb:50:9b:45:1a:65:15:c1:68:57:73:5f:da:cd:b8:0d:0f:e2:26:eb:68:66:43:11:85:9d:67:a9:7a:56:9c:b9 is_primary=true
+2026-12-31T05:33:49.451Z [INFO]  connect.ca: updated root certificates from primary datacenter
+2026-12-31T05:33:49.451Z [INFO]  connect.ca: initialized primary datacenter CA with provider: provider=consul
+2026-12-31T05:33:49.451Z [INFO]  agent.leader: started routine: routine="intermediate cert renew watch"
+2026-12-31T05:33:49.451Z [INFO]  agent.leader: started routine: routine="CA root pruning"
+2026-12-31T05:33:49.451Z [INFO]  agent.leader: started routine: routine="CA root expiration metric"
+2026-12-31T05:33:49.451Z [INFO]  agent.leader: started routine: routine="CA signing expiration metric"
+2026-12-31T05:33:49.451Z [INFO]  agent.leader: started routine: routine="virtual IP version check"
+2026-12-31T05:33:49.451Z [INFO]  agent.leader: started routine: routine="config entry controllers"
+2026-12-31T05:33:49.451Z [DEBUG] agent.server: successfully established leadership: duration="968.042µs"
+2026-12-31T05:33:49.451Z [INFO]  agent.server: member joined, marking health alive: member=consul partition=default
+2026-12-31T05:33:49.450Z [DEBUG] agent.server.controller-runtime: priming caches complete: controller=artists managed_type=demo.v2.Artist
+2026-12-31T05:33:49.450Z [INFO]  agent.server: New leader elected: payload=consul
+2026-12-31T05:33:49.451Z [INFO]  agent.leader: stopping routine: routine="virtual IP version check"
+2026-12-31T05:33:49.451Z [INFO]  agent.leader: stopped routine: routine="virtual IP version check"
+2026-12-31T05:33:49.451Z [DEBUG] agent.server.api_gateway_controller: rewatching controller subscription: controller=apiGatewayController topic=APIGateway
+2026-12-31T05:33:49.451Z [DEBUG] agent.server.api_gateway_controller: rewatching controller subscription: controller=apiGatewayController topic=HTTPRoute
+2026-12-31T05:33:49.451Z [DEBUG] agent.server.api_gateway_controller: rewatching controller subscription: controller=apiGatewayController topic=TCPRoute
+2026-12-31T05:33:49.451Z [DEBUG] agent.server.api_gateway_controller: rewatching controller subscription: controller=apiGatewayController topic=BoundAPIGateway
+2026-12-31T05:33:49.451Z [DEBUG] agent.server.api_gateway_controller: rewatching controller subscription: controller=apiGatewayController topic=InlineCertificate
+2026-12-31T05:33:49.451Z [DEBUG] agent.server.api_gateway_controller: rewatching controller subscription: controller=apiGatewayController topic=JWTProvider
+2026-12-31T05:33:49.452Z [DEBUG] agent.server.xds_capacity_controller: updating drain rate limit: rate_limit=1
+2026-12-31T05:33:49.470Z [DEBUG] agent.http: Request finished: method=PUT url=/v1/kv/shop/x from=127.0.0.1:36502 latency="163.25µs"
+2026-12-31T05:33:49.470Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/shop/x
+2026-12-31T05:33:49.470Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/shop/x
+2026-12-31T05:33:49.500Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/shop/x from=127.0.0.1:36504 latency="109.875µs"
+2026-12-31T05:33:49.500Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/shop/x
+2026-12-31T05:33:49.500Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/shop/x
+2026-12-31T05:33:49.523Z [DEBUG] agent.server.cert-manager: got cache update event: correlationID=leaf error=<nil>
+2026-12-31T05:33:49.523Z [DEBUG] agent.server.cert-manager: leaf certificate watch fired - updating auto TLS certificate: uri=spiffe://3da751b0-d76c-878f-c629-07493f659b3b.consul/agent/server/dc/dc1
+2026-12-31T05:33:49.531Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/nope from=127.0.0.1:36508 latency="95.209µs"
+2026-12-31T05:33:49.531Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/nope
+2026-12-31T05:33:49.531Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/nope
+2026-12-31T05:33:49.553Z [DEBUG] agent.http: Request finished: method=GET url=/v1/agent/members?segment=_all from=127.0.0.1:36512 latency="99.125µs"
+2026-12-31T05:33:49.553Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/agent/members?segment=_all
+2026-12-31T05:33:49.553Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/agent/members?segment=_all
+2026-12-31T05:33:49.660Z [INFO]  agent: Caught: signal=terminated
+2026-12-31T05:33:49.661Z [INFO]  agent: Graceful shutdown disabled. Exiting
+2026-12-31T05:33:49.661Z [INFO]  agent: Requesting shutdown
+2026-12-31T05:33:49.661Z [INFO]  agent.server: shutting down server
+2026-12-31T05:33:49.661Z [INFO]  agent.leader: stopping routine: routine="CA root pruning"
+2026-12-31T05:33:49.661Z [INFO]  agent.leader: stopping routine: routine="CA signing expiration metric"
+2026-12-31T05:33:49.661Z [INFO]  agent.leader: stopping routine: routine="intermediate cert renew watch"
+2026-12-31T05:33:49.661Z [INFO]  agent.leader: stopping routine: routine="CA root expiration metric"
+2026-12-31T05:33:49.661Z [INFO]  agent.leader: stopping routine: routine="config entry controllers"
+2026-12-31T05:33:49.661Z [INFO]  agent.leader: stopping routine: routine="federation state anti-entropy"
+2026-12-31T05:33:49.662Z [INFO]  agent.leader: stopping routine: routine="federation state pruning"
+2026-12-31T05:33:49.662Z [INFO]  agent.leader: stopping routine: routine="streaming peering resources"
+2026-12-31T05:33:49.662Z [INFO]  agent.leader: stopping routine: routine="metrics for streaming peering resources"
+2026-12-31T05:33:49.662Z [INFO]  agent.leader: stopping routine: routine="peering deferred deletion"
+2026-12-31T05:33:49.662Z [WARN]  agent.server.api_gateway_controller: error watching controller subscription: controller=apiGatewayController topic=TCPRoute err="subscription closed by server, server is shutting down"
+2026-12-31T05:33:49.662Z [DEBUG] agent.server.api_gateway_controller: stopping controller subscription: controller=apiGatewayController topic=TCPRoute
+2026-12-31T05:33:49.662Z [WARN]  agent.server.serf.lan: serf: Shutdown without a Leave
+2026-12-31T05:33:49.662Z [WARN]  agent.server.serf.wan: serf: Shutdown without a Leave
+2026-12-31T05:33:49.662Z [ERROR] agent.anti_entropy: failed to sync remote state: error="No cluster leader"
+2026-12-31T05:33:49.662Z [WARN]  agent.server.api_gateway_controller: error watching controller subscription: controller=apiGatewayController topic=InlineCertificate err="subscription closed by server, server is shutting down"
+2026-12-31T05:33:49.662Z [DEBUG] agent.server.api_gateway_controller: stopping controller subscription: controller=apiGatewayController topic=InlineCertificate
+2026-12-31T05:33:49.662Z [WARN]  agent.server.api_gateway_controller: error watching controller subscription: controller=apiGatewayController topic=BoundAPIGateway err="subscription closed by server, server is shutting down"
+2026-12-31T05:33:49.662Z [DEBUG] agent.server.api_gateway_controller: stopping controller subscription: controller=apiGatewayController topic=BoundAPIGateway
+2026-12-31T05:33:49.662Z [WARN]  agent.server.controller-runtime: error received from watch: controller=consul.io/exported-services-v1-compat managed_type=multicluster.v2.ComputedExportedServices error="rpc error: code = Canceled desc = context canceled"
+2026-12-31T05:33:49.662Z [INFO]  agent.leader: stopping routine: routine="peering deferred deletion"
+2026-12-31T05:33:49.662Z [INFO]  agent.leader: stopping routine: routine="federation state anti-entropy"
+2026-12-31T05:33:49.662Z [INFO]  agent.leader: stopping routine: routine="federation state pruning"
+2026-12-31T05:33:49.662Z [INFO]  agent.leader: stopping routine: routine="streaming peering resources"
+2026-12-31T05:33:49.662Z [INFO]  agent.router.manager: shutting down
+2026-12-31T05:33:49.662Z [DEBUG] agent.server.usage_metrics: usage metrics reporter shutting down
+2026-12-31T05:33:49.662Z [INFO]  agent.router.manager: shutting down
+2026-12-31T05:33:49.662Z [INFO]  agent.leader: stopping routine: routine="metrics for streaming peering resources"

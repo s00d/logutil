@@ -1,0 +1,42 @@
+Thu 2026-12-31 05:41:27 UTC journald systemd-journald[123]: Journal started
+Thu 2026-12-31 05:41:27 UTC journald systemd-journald[123]: Runtime Journal (/run/log/journal/42423be4bbc546c5827ed8fc8a0e05a8) is 8M, max 3.1G, 3.1G free.
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 1 created for café №1
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 2 created for café №2
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 3 created for café №3
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 4 created for café №4
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: stock is low: 5 left
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 6 created for café №6
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 7 created for café №7
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 8 created for café №8
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 9 created for café №9
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: charge failed: payment 10 declined
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 11 created for café №11
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 12 created for café №12
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 13 created for café №13
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 14 created for café №14
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: stock is low: 15 left
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 16 created for café №16
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 17 created for café №17
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 18 created for café №18
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 19 created for café №19
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: charge failed: payment 20 declined
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 21 created for café №21
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 22 created for café №22
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 23 created for café №23
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 24 created for café №24
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: stock is low: 25 left
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 26 created for café №26
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 27 created for café №27
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 28 created for café №28
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 29 created for café №29
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: charge failed: payment 30 declined
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 31 created for café №31
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 32 created for café №32
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 33 created for café №33
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 34 created for café №34
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: stock is low: 35 left
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 36 created for café №36
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 37 created for café №37
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 38 created for café №38
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: order 39 created for café №39
+Thu 2026-12-31 05:41:27 UTC journald shop[127]: charge failed: payment 40 declined

@@ -1,0 +1,118 @@
+# What fields are called. The same thing has different names in different programs: this is the dictionary for keys of
+# JSON and logfmt, columns of CSV and names inside messages. `User-Agent`, `userAgent` and `user_agent` are one name:
+# it is written here in small letters without separators.
+#
+# A section is the meaning of the field, a key is how good the name is: of several fields found in a record the best one
+# is taken (first, second, third, fourth). Extra words of a key:
+#   top              only on the top level of JSON, inside nested objects the word means something else
+#   s ms us ns auto  unit of a duration; auto: a fraction is seconds, an integer is milliseconds
+# A plain list means `first`. In .logutil.toml your names win over these: [fields] client = ["x_real_ip"]
+
+[fields.time]
+first = ["timestamp", "time", "ts", "datetime", "eventtime", "startutc", "edgestarttimestamp", "timeiso8601", "timelocal", "realtimetimestamp", "isotimestamp"]
+second = ["startlocal", "asctime", "msec", "timemillis", "date", "logtime", "eventtimestamp", "tdate", "syslogtimestamp", "starttime"]
+third = ["receivetimestamp", "edgeendtimestamp"]
+"third top" = ["t"]
+
+[fields.client]
+first = ["clientip", "clienthost", "remoteip", "remoteaddr", "clientaddress", "cip"]
+second = ["client", "remoteaddress", "ip", "ipaddress", "clientaddr", "remotehost", "srcip", "sourceip", "downstreamremoteaddress", "peeraddr", "srcaddr", "realip", "requestremoteip"]
+fourth = ["xforwardedfor", "httpxforwardedfor", "httpxrealip", "xrealip", "fwd", "remote", "remoteuserip", "addr", "peer", "src"]
+
+[fields.request]
+first = ["request", "requestline", "httprequest"]
+
+[fields.method]
+first = ["method", "requestmethod", "httpmethod", "httprequestmethod", "clientrequestmethod", "csmethod", "verb"]
+
+[fields.url]
+first = ["uri", "url", "requesturi", "requesturl", "originalurl", "clientrequesturi", "csuristem", "requesttarget", "urloriginal", "httptarget"]
+second = ["path", "requestpath", "clientrequestpath", "urlpath", "target", "urlfull"]
+
+[fields.query]
+first = ["querystring", "csuriquery", "args", "urlquery"]
+
+[fields.status]
+first = ["status", "statuscode", "downstreamstatus", "responsecode", "responsestatus", "httpstatus", "httpstatuscode", "edgeresponsestatus", "httpresponsestatuscode", "scstatus", "elbstatuscode"]
+third = ["originstatus", "upstreamstatus"]
+"third top" = ["code"]
+
+[fields.size]
+first = ["bodybytessent", "downstreamcontentsize", "scbytes", "edgeresponsebytes", "responsesize", "bytessent", "httpresponsebodybytes", "bodysize"]
+second = ["size", "bytes", "responsebytes", "bytesout", "responselength", "resbytes", "contentlength", "bytesscontent"]
+"second top" = ["length"]
+
+[fields.duration]
+s = ["requesttime", "durations", "timetakens"]
+ms = ["durationms", "responsetimems", "elapsedms", "elapsedmilliseconds", "latencyms", "timetaken", "requesttimems", "durationmillis", "attrdurationmillis", "tookmillis", "totaltimems", "latencyhuman"]
+auto = ["responsetime", "elapsed"]
+"auto second" = ["rt", "took", "duration", "latency", "totaltime", "elapsedtime"]
+"ms second" = ["edgetimetofirstbytems"]
+us = ["durationus", "latencyus", "durationmicros"]
+ns = ["durationns", "latencyns", "eventduration"]
+"s third" = ["querytime"]
+
+[fields.agent]
+first = ["useragent", "httpuseragent", "requestuseragent", "clientrequestuseragent", "csuseragent", "useragentoriginal", "ua", "browser"]
+second = ["agent"]
+
+[fields.referer]
+first = ["referer", "referrer", "httpreferer", "requestreferer", "clientrequestreferer", "csreferer", "httprequestreferrer"]
+
+[fields.host]
+first = ["requesthost", "httphost", "vhost", "servername", "authority", "clientrequesthost", "xhostheader", "urldomain", "domain"]
+second = ["host", "cshost", "reqhostname", "requesthostname", "httprequesthostname"]
+
+[fields.level]
+first = ["level", "severity", "loglevel", "lvl", "levelname"]
+"second top" = ["l", "s"]
+second = ["priority", "severitytext"]
+
+[fields.source]
+first = ["logger", "loggername", "loglogger", "component", "module", "syslogidentifier", "sourcecontext", "unit", "channel", "category"]
+second = ["servicename", "service", "app", "application", "container", "name", "controller"]
+"second top" = ["c"]
+fourth = ["caller", "source", "file"]
+# in Rust `target` is a module, elsewhere it is an address: the value decides
+"fourth top" = ["target"]
+
+[fields.message]
+first = ["message", "msg", "shortmessage", "textpayload", "jsonpayloadmessage", "body"]
+"first top" = ["m"]
+"second top" = ["log", "mt"]
+second = ["event", "text", "reason", "description"]
+fourth = ["error", "err", "detail"]
+
+# Names that are allowed in `line` of a format, without the `$`. Any other name there is your own field.
+# Of several names with one meaning the best is taken, the rest stay available under their own names.
+[variables]
+client = ["ip", "client", "remote_addr", "realip_remote_addr", "http_x_real_ip", "http_x_forwarded_for", "proxy_add_x_forwarded_for", "http_cf_connecting_ip"]
+time = ["time", "time_local", "time_iso8601", "msec"]
+day = ["date"]
+clock = ["clock"]
+request = ["request"]
+method = ["method", "request_method"]
+query = ["query", "args", "query_string"]
+status = ["status"]
+agent = ["ua", "agent", "http_user_agent"]
+referer = ["referer", "http_referer"]
+level = ["level"]
+source = ["source"]
+message = ["message"]
+url = { first = ["url", "path", "request_uri"], second = ["uri", "document_uri"] }
+size = { first = ["size", "bytes", "body_bytes_sent"], second = ["bytes_sent"] }
+host = { first = ["host"], second = ["http_host"], third = ["server_name"] }
+
+[variables.duration]
+s = ["duration", "duration_s", "request_time", "session_time"]
+"s second" = ["upstream_response_time"]
+ms = ["duration_ms"]
+us = ["duration_us"]
+ns = ["duration_ns"]
+
+# What people call the fields that every record has: in the filter, in --show and in tabs.
+[asked]
+client = ["ip"]
+url = ["path", "uri"]
+agent = ["ua", "user_agent"]
+referer = ["referrer"]

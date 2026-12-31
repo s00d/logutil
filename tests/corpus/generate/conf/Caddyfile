@@ -1,0 +1,22 @@
+{
+	admin off
+	auto_https off
+}
+(shop) {
+	log_skip /healthz
+	reverse_proxy /down 127.0.0.1:1
+	reverse_proxy app:8081
+}
+:80 {
+	log {
+		output file /logs/caddy.json.log
+	}
+	import shop
+}
+:81 {
+	log {
+		output file /logs/caddy.console.log
+		format console
+	}
+	import shop
+}

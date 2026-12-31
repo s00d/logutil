@@ -1,0 +1,14 @@
+maxprocs: Leaving GOMAXPROCS=4: CPU quota undefined
+.:5353
+CoreDNS-1.15.0
+linux/arm64, go1.27.4, 
+[INFO] 127.0.0.1:40812 - 64148 "AAAA IN missing.example. udp 56 false 1232" SERVFAIL qr,rd 33 0.000183625s
+[INFO] 127.0.0.1:46065 - 28097 "A IN shop.example. udp 41 false 1232" NOERROR qr,aa,rd 58 0.00007575s
+[INFO] 127.0.0.1:54196 - 15635 "AAAA IN missing.example. udp 56 false 1232" SERVFAIL qr,rd 33 0.000043333s
+[INFO] 127.0.0.1:52124 - 13732 "A IN shop.example. udp 41 false 1232" NOERROR qr,aa,rd 58 0.000061208s
+[INFO] 127.0.0.1:38488 - 25628 "AAAA IN missing.example. udp 56 false 1232" SERVFAIL qr,rd 33 0.000038875s
+[INFO] 127.0.0.1:36261 - 19081 "A IN shop.example. udp 41 false 1232" NOERROR qr,aa,rd 58 0.000053041s
+[INFO] 127.0.0.1:46667 - 14010 "AAAA IN missing.example. udp 56 false 1232" SERVFAIL qr,rd 33 0.000036625s
+[INFO] 127.0.0.1:33521 - 6453 "A IN shop.example. udp 41 false 1232" NOERROR qr,aa,rd 58 0.000054291s
+[INFO] 127.0.0.1:53199 - 19464 "AAAA IN missing.example. udp 56 false 1232" SERVFAIL qr,rd 33 0.000042541s
+[INFO] SIGINT: Shutting down

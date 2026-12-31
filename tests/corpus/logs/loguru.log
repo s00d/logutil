@@ -1,0 +1,171 @@
+2026-12-31 05:15:57.140 +00:00 | INFO     | __main__:<lambda>:22 - order 1 created
+2026-12-31 05:15:57.140 +00:00 | INFO     | __main__:<lambda>:22 - order 2 created
+2026-12-31 05:15:57.140 +00:00 | INFO     | __main__:<lambda>:22 - order 3 created
+2026-12-31 05:15:57.140 +00:00 | INFO     | __main__:<lambda>:22 - order 4 created
+2026-12-31 05:15:57.141 +00:00 | WARNING  | __main__:<lambda>:22 - stock is low: 5 left
+2026-12-31 05:15:57.141 +00:00 | INFO     | __main__:<lambda>:22 - order 6 created
+2026-12-31 05:15:57.141 +00:00 | DEBUG    | __main__:<lambda>:22 - cache miss key=order:7
+2026-12-31 05:15:57.141 +00:00 | INFO     | __main__:<lambda>:22 - order 8 created
+2026-12-31 05:15:57.141 +00:00 | INFO     | __main__:<lambda>:22 - order 9 created
+2026-12-31 05:15:57.141 +00:00 | ERROR    | __main__:<lambda>:22 - charge failed
+Traceback (most recent call last):
+
+  File "/srv/events.py", line 22, in <module>
+    logger.remove(); logger.add('/logs/loguru.log', level='DEBUG'); events(lambda lv, m, f, exc: logger.opt(exception=exc).bind(**f).log(lv.upper(), m))
+    │      │         │      │                                       │                            │      └ <function Logger.opt at 0xffff861a92d0>
+    │      │         │      │                                       │                            └ <loguru.logger handlers=[(id=1, level=10, sink='/logs/loguru.log')]>
+    │      │         │      │                                       └ <function events at 0xffff87316fb0>
+    │      │         │      └ <function Logger.add at 0xffff861a9010>
+    │      │         └ <loguru.logger handlers=[(id=1, level=10, sink='/logs/loguru.log')]>
+    │      └ <function Logger.remove at 0xffff861a90c0>
+    └ <loguru.logger handlers=[(id=1, level=10, sink='/logs/loguru.log')]>
+
+> File "/srv/events.py", line 7, in events
+    try: pay(n)
+         │   └ 10
+         └ <function pay at 0xffff872a7270>
+
+  File "/srv/events.py", line 2, in pay
+    def pay(n): raise RuntimeError(f'payment {n} declined')
+        │   │                                 └ 10
+        │   └ 10
+        └ <function pay at 0xffff872a7270>
+
+RuntimeError: payment 10 declined
+2026-12-31 05:15:57.142 +00:00 | INFO     | __main__:<lambda>:22 - order 11 created
+2026-12-31 05:15:57.142 +00:00 | INFO     | __main__:<lambda>:22 - order 12 created
+2026-12-31 05:15:57.142 +00:00 | INFO     | __main__:<lambda>:22 - order 13 created
+2026-12-31 05:15:57.142 +00:00 | INFO     | __main__:<lambda>:22 - order 14 created
+2026-12-31 05:15:57.142 +00:00 | WARNING  | __main__:<lambda>:22 - stock is low: 15 left
+2026-12-31 05:15:57.142 +00:00 | INFO     | __main__:<lambda>:22 - order 16 created
+2026-12-31 05:15:57.142 +00:00 | DEBUG    | __main__:<lambda>:22 - cache miss key=order:17
+2026-12-31 05:15:57.142 +00:00 | INFO     | __main__:<lambda>:22 - order 18 created
+2026-12-31 05:15:57.142 +00:00 | INFO     | __main__:<lambda>:22 - order 19 created
+2026-12-31 05:15:57.142 +00:00 | ERROR    | __main__:<lambda>:22 - charge failed
+Traceback (most recent call last):
+
+  File "/srv/events.py", line 22, in <module>
+    logger.remove(); logger.add('/logs/loguru.log', level='DEBUG'); events(lambda lv, m, f, exc: logger.opt(exception=exc).bind(**f).log(lv.upper(), m))
+    │      │         │      │                                       │                            │      └ <function Logger.opt at 0xffff861a92d0>
+    │      │         │      │                                       │                            └ <loguru.logger handlers=[(id=1, level=10, sink='/logs/loguru.log')]>
+    │      │         │      │                                       └ <function events at 0xffff87316fb0>
+    │      │         │      └ <function Logger.add at 0xffff861a9010>
+    │      │         └ <loguru.logger handlers=[(id=1, level=10, sink='/logs/loguru.log')]>
+    │      └ <function Logger.remove at 0xffff861a90c0>
+    └ <loguru.logger handlers=[(id=1, level=10, sink='/logs/loguru.log')]>
+
+> File "/srv/events.py", line 7, in events
+    try: pay(n)
+         │   └ 20
+         └ <function pay at 0xffff872a7270>
+
+  File "/srv/events.py", line 2, in pay
+    def pay(n): raise RuntimeError(f'payment {n} declined')
+        │   │                                 └ 20
+        │   └ 20
+        └ <function pay at 0xffff872a7270>
+
+RuntimeError: payment 20 declined
+2026-12-31 05:15:57.143 +00:00 | INFO     | __main__:<lambda>:22 - order 21 created
+2026-12-31 05:15:57.143 +00:00 | INFO     | __main__:<lambda>:22 - order 22 created
+2026-12-31 05:15:57.143 +00:00 | INFO     | __main__:<lambda>:22 - order 23 created
+2026-12-31 05:15:57.143 +00:00 | INFO     | __main__:<lambda>:22 - order 24 created
+2026-12-31 05:15:57.143 +00:00 | WARNING  | __main__:<lambda>:22 - stock is low: 25 left
+2026-12-31 05:15:57.143 +00:00 | INFO     | __main__:<lambda>:22 - order 26 created
+2026-12-31 05:15:57.143 +00:00 | DEBUG    | __main__:<lambda>:22 - cache miss key=order:27
+2026-12-31 05:15:57.143 +00:00 | INFO     | __main__:<lambda>:22 - order 28 created
+2026-12-31 05:15:57.143 +00:00 | INFO     | __main__:<lambda>:22 - order 29 created
+2026-12-31 05:15:57.143 +00:00 | ERROR    | __main__:<lambda>:22 - charge failed
+Traceback (most recent call last):
+
+  File "/srv/events.py", line 22, in <module>
+    logger.remove(); logger.add('/logs/loguru.log', level='DEBUG'); events(lambda lv, m, f, exc: logger.opt(exception=exc).bind(**f).log(lv.upper(), m))
+    │      │         │      │                                       │                            │      └ <function Logger.opt at 0xffff861a92d0>
+    │      │         │      │                                       │                            └ <loguru.logger handlers=[(id=1, level=10, sink='/logs/loguru.log')]>
+    │      │         │      │                                       └ <function events at 0xffff87316fb0>
+    │      │         │      └ <function Logger.add at 0xffff861a9010>
+    │      │         └ <loguru.logger handlers=[(id=1, level=10, sink='/logs/loguru.log')]>
+    │      └ <function Logger.remove at 0xffff861a90c0>
+    └ <loguru.logger handlers=[(id=1, level=10, sink='/logs/loguru.log')]>
+
+> File "/srv/events.py", line 7, in events
+    try: pay(n)
+         │   └ 30
+         └ <function pay at 0xffff872a7270>
+
+  File "/srv/events.py", line 2, in pay
+    def pay(n): raise RuntimeError(f'payment {n} declined')
+        │   │                                 └ 30
+        │   └ 30
+        └ <function pay at 0xffff872a7270>
+
+RuntimeError: payment 30 declined
+2026-12-31 05:15:57.144 +00:00 | INFO     | __main__:<lambda>:22 - order 31 created
+2026-12-31 05:15:57.144 +00:00 | INFO     | __main__:<lambda>:22 - order 32 created
+2026-12-31 05:15:57.144 +00:00 | INFO     | __main__:<lambda>:22 - first line
+second line
+2026-12-31 05:15:57.144 +00:00 | INFO     | __main__:<lambda>:22 - order 34 created
+2026-12-31 05:15:57.144 +00:00 | WARNING  | __main__:<lambda>:22 - stock is low: 35 left
+2026-12-31 05:15:57.144 +00:00 | INFO     | __main__:<lambda>:22 - order 36 created
+2026-12-31 05:15:57.144 +00:00 | DEBUG    | __main__:<lambda>:22 - cache miss key=order:37
+2026-12-31 05:15:57.144 +00:00 | INFO     | __main__:<lambda>:22 - order 38 created
+2026-12-31 05:15:57.144 +00:00 | INFO     | __main__:<lambda>:22 - order 39 created
+2026-12-31 05:15:57.144 +00:00 | ERROR    | __main__:<lambda>:22 - charge failed
+Traceback (most recent call last):
+
+  File "/srv/events.py", line 22, in <module>
+    logger.remove(); logger.add('/logs/loguru.log', level='DEBUG'); events(lambda lv, m, f, exc: logger.opt(exception=exc).bind(**f).log(lv.upper(), m))
+    │      │         │      │                                       │                            │      └ <function Logger.opt at 0xffff861a92d0>
+    │      │         │      │                                       │                            └ <loguru.logger handlers=[(id=1, level=10, sink='/logs/loguru.log')]>
+    │      │         │      │                                       └ <function events at 0xffff87316fb0>
+    │      │         │      └ <function Logger.add at 0xffff861a9010>
+    │      │         └ <loguru.logger handlers=[(id=1, level=10, sink='/logs/loguru.log')]>
+    │      └ <function Logger.remove at 0xffff861a90c0>
+    └ <loguru.logger handlers=[(id=1, level=10, sink='/logs/loguru.log')]>
+
+> File "/srv/events.py", line 7, in events
+    try: pay(n)
+         │   └ 40
+         └ <function pay at 0xffff872a7270>
+
+  File "/srv/events.py", line 2, in pay
+    def pay(n): raise RuntimeError(f'payment {n} declined')
+        │   │                                 └ 40
+        │   └ 40
+        └ <function pay at 0xffff872a7270>
+
+RuntimeError: payment 40 declined
+2026-12-31 05:15:57.145 +00:00 | INFO     | __main__:<lambda>:22 - order 41 created
+2026-12-31 05:15:57.145 +00:00 | INFO     | __main__:<lambda>:22 - order 42 created
+2026-12-31 05:15:57.145 +00:00 | INFO     | __main__:<lambda>:22 - order 43 created
+2026-12-31 05:15:57.145 +00:00 | INFO     | __main__:<lambda>:22 - order 44 created
+2026-12-31 05:15:57.145 +00:00 | WARNING  | __main__:<lambda>:22 - stock is low: 45 left
+2026-12-31 05:15:57.145 +00:00 | INFO     | __main__:<lambda>:22 - order 46 created
+2026-12-31 05:15:57.145 +00:00 | DEBUG    | __main__:<lambda>:22 - cache miss key=order:47
+2026-12-31 05:15:57.145 +00:00 | INFO     | __main__:<lambda>:22 - order 48 created
+2026-12-31 05:15:57.145 +00:00 | INFO     | __main__:<lambda>:22 - order 49 created
+2026-12-31 05:15:57.145 +00:00 | ERROR    | __main__:<lambda>:22 - charge failed
+Traceback (most recent call last):
+
+  File "/srv/events.py", line 22, in <module>
+    logger.remove(); logger.add('/logs/loguru.log', level='DEBUG'); events(lambda lv, m, f, exc: logger.opt(exception=exc).bind(**f).log(lv.upper(), m))
+    │      │         │      │                                       │                            │      └ <function Logger.opt at 0xffff861a92d0>
+    │      │         │      │                                       │                            └ <loguru.logger handlers=[(id=1, level=10, sink='/logs/loguru.log')]>
+    │      │         │      │                                       └ <function events at 0xffff87316fb0>
+    │      │         │      └ <function Logger.add at 0xffff861a9010>
+    │      │         └ <loguru.logger handlers=[(id=1, level=10, sink='/logs/loguru.log')]>
+    │      └ <function Logger.remove at 0xffff861a90c0>
+    └ <loguru.logger handlers=[(id=1, level=10, sink='/logs/loguru.log')]>
+
+> File "/srv/events.py", line 7, in events
+    try: pay(n)
+         │   └ 50
+         └ <function pay at 0xffff872a7270>
+
+  File "/srv/events.py", line 2, in pay
+    def pay(n): raise RuntimeError(f'payment {n} declined')
+        │   │                                 └ 50
+        │   └ 50
+        └ <function pay at 0xffff872a7270>
+
+RuntimeError: payment 50 declined

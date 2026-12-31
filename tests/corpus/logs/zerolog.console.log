@@ -1,0 +1,51 @@
+2026-12-31T05:47:28Z INF order 1 created customer="café №1" duration=3 order=1
+2026-12-31T05:47:28Z INF order 2 created customer="café №2" duration=6 order=2
+2026-12-31T05:47:28Z INF order 3 created customer="café №3" duration=9 order=3
+2026-12-31T05:47:28Z INF order 4 created customer="café №4" duration=12 order=4
+2026-12-31T05:47:28Z WRN stock is low: 5 left customer="café №5" duration=15 order=5
+2026-12-31T05:47:28Z INF order 6 created customer="café №6" duration=18 order=6
+2026-12-31T05:47:28Z DBG cache miss key=order:7 customer="café №7" duration=21 order=7
+2026-12-31T05:47:28Z INF order 8 created customer="café №8" duration=24 order=8
+2026-12-31T05:47:28Z INF order 9 created customer="café №9" duration=27 order=9
+2026-12-31T05:47:28Z ERR charge failed error="charge: payment declined" customer="café №10" duration=30 order=10
+2026-12-31T05:47:28Z INF order 11 created customer="café №11" duration=33 order=11
+2026-12-31T05:47:28Z INF order 12 created customer="café №12" duration=36 order=12
+2026-12-31T05:47:28Z INF order 13 created customer="café №13" duration=39 order=13
+2026-12-31T05:47:28Z INF order 14 created customer="café №14" duration=42 order=14
+2026-12-31T05:47:28Z WRN stock is low: 15 left customer="café №15" duration=45 order=15
+2026-12-31T05:47:28Z INF order 16 created customer="café №16" duration=48 order=16
+2026-12-31T05:47:28Z DBG cache miss key=order:17 customer="café №17" duration=51 order=17
+2026-12-31T05:47:28Z INF order 18 created customer="café №18" duration=54 order=18
+2026-12-31T05:47:28Z INF order 19 created customer="café №19" duration=57 order=19
+2026-12-31T05:47:28Z ERR charge failed error="charge: payment declined" customer="café №20" duration=60 order=20
+2026-12-31T05:47:28Z INF order 21 created customer="café №21" duration=63 order=21
+2026-12-31T05:47:28Z INF order 22 created customer="café №22" duration=66 order=22
+2026-12-31T05:47:28Z INF order 23 created customer="café №23" duration=69 order=23
+2026-12-31T05:47:28Z INF order 24 created customer="café №24" duration=72 order=24
+2026-12-31T05:47:28Z WRN stock is low: 25 left customer="café №25" duration=75 order=25
+2026-12-31T05:47:28Z INF order 26 created customer="café №26" duration=78 order=26
+2026-12-31T05:47:28Z DBG cache miss key=order:27 customer="café №27" duration=81 order=27
+2026-12-31T05:47:28Z INF order 28 created customer="café №28" duration=84 order=28
+2026-12-31T05:47:28Z INF order 29 created customer="café №29" duration=87 order=29
+2026-12-31T05:47:28Z ERR charge failed error="charge: payment declined" customer="café №30" duration=90 order=30
+2026-12-31T05:47:28Z INF order 31 created customer="café №31" duration=93 order=31
+2026-12-31T05:47:28Z INF order 32 created customer="café №32" duration=96 order=32
+2026-12-31T05:47:28Z INF first line
+second line customer="café №33" duration=99 order=33
+2026-12-31T05:47:28Z INF order 34 created customer="café №34" duration=102 order=34
+2026-12-31T05:47:28Z WRN stock is low: 35 left customer="café №35" duration=105 order=35
+2026-12-31T05:47:28Z INF order 36 created customer="café №36" duration=108 order=36
+2026-12-31T05:47:28Z DBG cache miss key=order:37 customer="café №37" duration=111 order=37
+2026-12-31T05:47:28Z INF order 38 created customer="café №38" duration=114 order=38
+2026-12-31T05:47:28Z INF order 39 created customer="café №39" duration=117 order=39
+2026-12-31T05:47:28Z ERR charge failed error="charge: payment declined" customer="café №40" duration=120 order=40
+2026-12-31T05:47:28Z INF order 41 created customer="café №41" duration=123 order=41
+2026-12-31T05:47:28Z INF order 42 created customer="café №42" duration=126 order=42
+2026-12-31T05:47:28Z INF order 43 created customer="café №43" duration=129 order=43
+2026-12-31T05:47:28Z INF order 44 created customer="café №44" duration=132 order=44
+2026-12-31T05:47:28Z WRN stock is low: 45 left customer="café №45" duration=135 order=45
+2026-12-31T05:47:28Z INF order 46 created customer="café №46" duration=138 order=46
+2026-12-31T05:47:28Z DBG cache miss key=order:47 customer="café №47" duration=141 order=47
+2026-12-31T05:47:28Z INF order 48 created customer="café №48" duration=144 order=48
+2026-12-31T05:47:28Z INF order 49 created customer="café №49" duration=147 order=49
+2026-12-31T05:47:28Z ERR charge failed error="charge: payment declined" customer="café №50" duration=150 order=50

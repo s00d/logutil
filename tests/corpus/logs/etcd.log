@@ -1,0 +1,120 @@
+{"level":"warn","ts":"2026-12-31T05:50:09.832631Z","caller":"embed/config.go:956","msg":"Running http and grpc server on single port. This is not recommended for production."}
+{"level":"warn","ts":"2026-12-31T05:50:09.832850Z","caller":"embed/config.go:1048","msg":"it isn't recommended to use default name, please set a value for --name. Note that etcd might run into issue when multiple members have the same default name","name":"default"}
+{"level":"info","ts":"2026-12-31T05:50:09.832942Z","caller":"etcdmain/etcd.go:63","msg":"Running: ","args":["etcd","--data-dir","/tmp/etcd","--log-level","debug"]}
+{"level":"info","ts":"2026-12-31T05:50:09.833021Z","caller":"etcdmain/etcd.go:122","msg":"Initialize and start etcd server","data-dir":"/tmp/etcd","dir-type":"empty"}
+{"level":"warn","ts":"2026-12-31T05:50:09.834264Z","caller":"embed/config.go:956","msg":"Running http and grpc server on single port. This is not recommended for production."}
+{"level":"warn","ts":"2026-12-31T05:50:09.834330Z","caller":"embed/config.go:1048","msg":"it isn't recommended to use default name, please set a value for --name. Note that etcd might run into issue when multiple members have the same default name","name":"default"}
+{"level":"info","ts":"2026-12-31T05:50:09.834368Z","caller":"embed/etcd.go:138","msg":"configuring peer listeners","listen-peer-urls":["http://localhost:2380"]}
+{"level":"info","ts":"2026-12-31T05:50:09.844420Z","caller":"embed/etcd.go:146","msg":"configuring client listeners","listen-client-urls":["http://localhost:2379"]}
+{"level":"info","ts":"2026-12-31T05:50:09.844702Z","caller":"embed/etcd.go:321","msg":"starting an etcd server","etcd-version":"3.7.4","git-sha":"GitNotFound","go-version":"go1.27.4","go-os":"linux","go-arch":"arm64","max-cpu-set":4,"max-cpu-available":4,"member-initialized":false,"name":"default","data-dir":"/tmp/etcd","wal-dir":"","wal-dir-dedicated":"","member-dir":"/tmp/etcd/member","force-new-cluster":false,"heartbeat-interval":"100ms","election-timeout":"1s","initial-election-tick-advance":true,"snapshot-count":10000,"max-wals":5,"max-snapshots":5,"snapshot-catchup-entries":5000,"initial-advertise-peer-urls":["http://localhost:2380"],"listen-peer-urls":["http://localhost:2380"],"advertise-client-urls":["http://localhost:2379"],"listen-client-urls":["http://localhost:2379"],"listen-metrics-urls":[],"local-address":"","cors":["*"],"host-whitelist":["*"],"initial-cluster":"default=http://localhost:2380","initial-cluster-state":"new","initial-cluster-token":"etcd-cluster","quota-backend-bytes":2147483648,"max-request-bytes":1572864,"max-concurrent-streams":4294967295,"pre-vote":true,"feature-gates":"","initial-corrupt-check":false,"corrupt-check-time-interval":"0s","compact-check-time-interval":"1m0s","auto-compaction-mode":"periodic","auto-compaction-retention":"0s","auto-compaction-interval":"0s","discovery-token":"","discovery-endpoints":"","discovery-dial-timeout":"2s","discovery-request-timeout":"5s","discovery-keepalive-time":"2s","discovery-keepalive-timeout":"6s","discovery-insecure-transport":true,"discovery-insecure-skip-tls-verify":false,"discovery-cert":"","discovery-key":"","discovery-cacert":"","discovery-user":"","downgrade-check-interval":"5s","max-learners":1,"v2-deprecation":"write-only"}
+{"level":"info","ts":"2026-12-31T05:50:09.845161Z","logger":"bbolt","caller":"backend/backend.go:213","msg":"Opening db file (/tmp/etcd/member/snap/db) with mode -rw------- and with options: {Timeout: 0s, NoGrowSync: false, NoFreelistSync: true, PreLoadFreelist: false, FreelistType: hashmap, ReadOnly: false, MmapFlags: 8000, InitialMmapSize: 10737418240, PageSize: 0, MaxSize: 0, NoSync: false, OpenFile: 0x0, Mlock: false, Logger: 0x3a463b1a138, NoStatistics: false}"}
+{"level":"info","ts":"2026-12-31T05:50:09.849364Z","logger":"bbolt","caller":"bbolt@v1.5.0/db.go:327","msg":"Opening bbolt db (/tmp/etcd/member/snap/db) successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.849481Z","logger":"bbolt","caller":"backend/backend.go:695","msg":"Starting a new transaction [writable: true]"}
+{"level":"debug","ts":"2026-12-31T05:50:09.849536Z","logger":"bbolt","caller":"bbolt@v1.5.0/db.go:780","msg":"Starting a new transaction [writable: true] successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.849626Z","logger":"bbolt","caller":"backend/backend.go:695","msg":"Starting a new transaction [writable: false]"}
+{"level":"debug","ts":"2026-12-31T05:50:09.849659Z","logger":"bbolt","caller":"bbolt@v1.5.0/db.go:782","msg":"Starting a new transaction [writable: false] successfully"}
+{"level":"info","ts":"2026-12-31T05:50:09.849708Z","caller":"storage/backend.go:80","msg":"opened backend db","path":"/tmp/etcd/member/snap/db","took":"4.602583ms"}
+{"level":"debug","ts":"2026-12-31T05:50:09.849800Z","logger":"bbolt","caller":"bbolt@v1.5.0/tx.go:126","msg":"Creating bucket if not exist \"meta\""}
+{"level":"debug","ts":"2026-12-31T05:50:09.852289Z","logger":"bbolt","caller":"bbolt@v1.5.0/bucket.go:268","msg":"Creating bucket if not exist \"meta\" successfully"}
+{"level":"info","ts":"2026-12-31T05:50:09.852374Z","caller":"etcdserver/bootstrap.go:253","msg":"restore consistentIndex","index":0}
+{"level":"info","ts":"2026-12-31T05:50:09.852458Z","caller":"etcdserver/bootstrap.go:96","msg":"bootstrapping cluster"}
+{"level":"info","ts":"2026-12-31T05:50:09.852529Z","caller":"etcdserver/bootstrap.go:103","msg":"bootstrapping storage"}
+{"level":"debug","ts":"2026-12-31T05:50:09.862366Z","logger":"bbolt","caller":"bbolt@v1.5.0/tx.go:126","msg":"Creating bucket if not exist \"members\""}
+{"level":"debug","ts":"2026-12-31T05:50:09.862467Z","logger":"bbolt","caller":"bbolt@v1.5.0/bucket.go:268","msg":"Creating bucket if not exist \"members\" successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.862511Z","logger":"bbolt","caller":"bbolt@v1.5.0/tx.go:126","msg":"Creating bucket if not exist \"members_removed\""}
+{"level":"debug","ts":"2026-12-31T05:50:09.862550Z","logger":"bbolt","caller":"bbolt@v1.5.0/bucket.go:268","msg":"Creating bucket if not exist \"members_removed\" successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.862584Z","logger":"bbolt","caller":"bbolt@v1.5.0/tx.go:126","msg":"Creating bucket if not exist \"cluster\""}
+{"level":"debug","ts":"2026-12-31T05:50:09.862619Z","logger":"bbolt","caller":"bbolt@v1.5.0/bucket.go:268","msg":"Creating bucket if not exist \"cluster\" successfully"}
+{"level":"info","ts":"2026-12-31T05:50:09.862660Z","caller":"etcdserver/bootstrap.go:125","msg":"bootstrapping raft"}
+{"level":"info","ts":"2026-12-31T05:50:09.862750Z","caller":"etcdserver/bootstrap.go:519","msg":"starting local member","local-member-id":"8e9e05c52164694d","cluster-id":"cdf818194e3a8c32"}
+{"level":"info","ts":"2026-12-31T05:50:09.862795Z","caller":"etcdserver/server.go:301","msg":"bootstrap successfully"}
+{"level":"info","ts":"2026-12-31T05:50:09.862863Z","logger":"raft","caller":"v3@v3.7.0/raft.go:1985","msg":"8e9e05c52164694d switched to configuration voters=()"}
+{"level":"info","ts":"2026-12-31T05:50:09.862959Z","logger":"raft","caller":"v3@v3.7.0/raft.go:897","msg":"8e9e05c52164694d became follower at term 0"}
+{"level":"info","ts":"2026-12-31T05:50:09.866316Z","logger":"raft","caller":"v3@v3.7.0/raft.go:495","msg":"newRaft 8e9e05c52164694d [peers: [], term: 0, commit: 0, applied: 0, lastindex: 0, lastterm: 0]"}
+{"level":"info","ts":"2026-12-31T05:50:09.866449Z","logger":"raft","caller":"v3@v3.7.0/raft.go:897","msg":"8e9e05c52164694d became follower at term 1"}
+{"level":"info","ts":"2026-12-31T05:50:09.866563Z","logger":"raft","caller":"v3@v3.7.0/raft.go:1985","msg":"8e9e05c52164694d switched to configuration voters=(8e9e05c52164694d)"}
+{"level":"debug","ts":"2026-12-31T05:50:09.866665Z","logger":"bbolt","caller":"bbolt@v1.5.0/tx.go:126","msg":"Creating bucket if not exist \"lease\""}
+{"level":"debug","ts":"2026-12-31T05:50:09.866709Z","logger":"bbolt","caller":"bbolt@v1.5.0/bucket.go:268","msg":"Creating bucket if not exist \"lease\" successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.866758Z","logger":"bbolt","caller":"backend/batch_tx.go:271","msg":"Committing transaction 2"}
+{"level":"debug","ts":"2026-12-31T05:50:09.871545Z","logger":"bbolt","caller":"bbolt@v1.5.0/tx.go:282","msg":"Committing transaction 2 successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.871655Z","logger":"bbolt","caller":"backend/backend.go:695","msg":"Starting a new transaction [writable: true]"}
+{"level":"debug","ts":"2026-12-31T05:50:09.871723Z","logger":"bbolt","caller":"bbolt@v1.5.0/db.go:780","msg":"Starting a new transaction [writable: true] successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.874295Z","logger":"bbolt","caller":"backend/backend.go:695","msg":"Starting a new transaction [writable: false]"}
+{"level":"debug","ts":"2026-12-31T05:50:09.874381Z","logger":"bbolt","caller":"bbolt@v1.5.0/db.go:782","msg":"Starting a new transaction [writable: false] successfully"}
+{"level":"warn","ts":"2026-12-31T05:50:09.874438Z","caller":"auth/store.go:1137","msg":"simple token is not cryptographically signed"}
+{"level":"debug","ts":"2026-12-31T05:50:09.874512Z","logger":"bbolt","caller":"bbolt@v1.5.0/tx.go:126","msg":"Creating bucket if not exist \"key\""}
+{"level":"debug","ts":"2026-12-31T05:50:09.874585Z","logger":"bbolt","caller":"bbolt@v1.5.0/bucket.go:268","msg":"Creating bucket if not exist \"key\" successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.874661Z","logger":"bbolt","caller":"bbolt@v1.5.0/tx.go:126","msg":"Creating bucket if not exist \"meta\""}
+{"level":"debug","ts":"2026-12-31T05:50:09.874698Z","logger":"bbolt","caller":"bbolt@v1.5.0/bucket.go:248","msg":"Creating bucket if not exist \"meta\" successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.874746Z","logger":"bbolt","caller":"backend/batch_tx.go:271","msg":"Committing transaction 3"}
+{"level":"debug","ts":"2026-12-31T05:50:09.875192Z","logger":"bbolt","caller":"bbolt@v1.5.0/tx.go:282","msg":"Committing transaction 3 successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.875261Z","logger":"bbolt","caller":"backend/backend.go:695","msg":"Starting a new transaction [writable: true]"}
+{"level":"debug","ts":"2026-12-31T05:50:09.875294Z","logger":"bbolt","caller":"bbolt@v1.5.0/db.go:780","msg":"Starting a new transaction [writable: true] successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.875320Z","logger":"bbolt","caller":"backend/backend.go:695","msg":"Starting a new transaction [writable: false]"}
+{"level":"debug","ts":"2026-12-31T05:50:09.875344Z","logger":"bbolt","caller":"bbolt@v1.5.0/db.go:782","msg":"Starting a new transaction [writable: false] successfully"}
+{"level":"info","ts":"2026-12-31T05:50:09.875442Z","caller":"mvcc/kvstore.go:419","msg":"kvstore restored","current-rev":1}
+{"level":"debug","ts":"2026-12-31T05:50:09.878789Z","logger":"bbolt","caller":"bbolt@v1.5.0/tx.go:126","msg":"Creating bucket if not exist \"auth\""}
+{"level":"debug","ts":"2026-12-31T05:50:09.878986Z","logger":"bbolt","caller":"bbolt@v1.5.0/bucket.go:268","msg":"Creating bucket if not exist \"auth\" successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.879065Z","logger":"bbolt","caller":"bbolt@v1.5.0/tx.go:126","msg":"Creating bucket if not exist \"authUsers\""}
+{"level":"debug","ts":"2026-12-31T05:50:09.879103Z","logger":"bbolt","caller":"bbolt@v1.5.0/bucket.go:268","msg":"Creating bucket if not exist \"authUsers\" successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.879138Z","logger":"bbolt","caller":"bbolt@v1.5.0/tx.go:126","msg":"Creating bucket if not exist \"authRoles\""}
+{"level":"debug","ts":"2026-12-31T05:50:09.879176Z","logger":"bbolt","caller":"bbolt@v1.5.0/bucket.go:268","msg":"Creating bucket if not exist \"authRoles\" successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.879218Z","logger":"bbolt","caller":"backend/batch_tx.go:163","msg":"Putting key \"authRevision\""}
+{"level":"debug","ts":"2026-12-31T05:50:09.879262Z","logger":"bbolt","caller":"bbolt@v1.5.0/bucket.go:493","msg":"Putting key \"authRevision\" successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.879296Z","caller":"auth/range_perm_cache.go:138","msg":"Refreshing rangePermCache"}
+{"level":"debug","ts":"2026-12-31T05:50:09.879379Z","logger":"bbolt","caller":"backend/batch_tx.go:271","msg":"Committing transaction 4"}
+{"level":"debug","ts":"2026-12-31T05:50:09.881719Z","logger":"bbolt","caller":"bbolt@v1.5.0/tx.go:282","msg":"Committing transaction 4 successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.881794Z","logger":"bbolt","caller":"backend/backend.go:695","msg":"Starting a new transaction [writable: true]"}
+{"level":"debug","ts":"2026-12-31T05:50:09.881834Z","logger":"bbolt","caller":"bbolt@v1.5.0/db.go:780","msg":"Starting a new transaction [writable: true] successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.881868Z","logger":"bbolt","caller":"backend/backend.go:695","msg":"Starting a new transaction [writable: false]"}
+{"level":"debug","ts":"2026-12-31T05:50:09.881901Z","logger":"bbolt","caller":"bbolt@v1.5.0/db.go:782","msg":"Starting a new transaction [writable: false] successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.881950Z","logger":"bbolt","caller":"backend/backend.go:695","msg":"Starting a new transaction [writable: false]"}
+{"level":"debug","ts":"2026-12-31T05:50:09.882013Z","logger":"bbolt","caller":"bbolt@v1.5.0/db.go:782","msg":"Starting a new transaction [writable: false] successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.882049Z","logger":"bbolt","caller":"bbolt@v1.5.0/tx.go:126","msg":"Creating bucket if not exist \"alarm\""}
+{"level":"debug","ts":"2026-12-31T05:50:09.882090Z","logger":"bbolt","caller":"bbolt@v1.5.0/bucket.go:268","msg":"Creating bucket if not exist \"alarm\" successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.882311Z","logger":"bbolt","caller":"backend/batch_tx.go:271","msg":"Committing transaction 5"}
+{"level":"debug","ts":"2026-12-31T05:50:09.884637Z","logger":"bbolt","caller":"bbolt@v1.5.0/tx.go:282","msg":"Committing transaction 5 successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.884689Z","logger":"bbolt","caller":"backend/backend.go:695","msg":"Starting a new transaction [writable: true]"}
+{"level":"debug","ts":"2026-12-31T05:50:09.884721Z","logger":"bbolt","caller":"bbolt@v1.5.0/db.go:780","msg":"Starting a new transaction [writable: true] successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.884747Z","logger":"bbolt","caller":"backend/backend.go:695","msg":"Starting a new transaction [writable: false]"}
+{"level":"debug","ts":"2026-12-31T05:50:09.884781Z","logger":"bbolt","caller":"bbolt@v1.5.0/db.go:782","msg":"Starting a new transaction [writable: false] successfully"}
+{"level":"info","ts":"2026-12-31T05:50:09.884823Z","caller":"storage/quota.go:93","msg":"enabled backend quota with default value","quota-name":"v3-applier","quota-size-bytes":2147483648,"quota-size":"2.1 GB"}
+{"level":"info","ts":"2026-12-31T05:50:09.884891Z","caller":"etcdserver/server.go:584","msg":"starting etcd server","local-member-id":"8e9e05c52164694d","local-server-version":"3.7.4","cluster-version":"to_be_decided"}
+{"level":"info","ts":"2026-12-31T05:50:09.885121Z","caller":"embed/etcd.go:290","msg":"now serving peer/client/metrics","local-member-id":"8e9e05c52164694d","initial-advertise-peer-urls":["http://localhost:2380"],"listen-peer-urls":["http://localhost:2380"],"advertise-client-urls":["http://localhost:2379"],"listen-client-urls":["http://localhost:2379"],"listen-metrics-urls":[]}
+{"level":"info","ts":"2026-12-31T05:50:09.885220Z","caller":"fileutil/purge.go:49","msg":"started to purge file","dir":"/tmp/etcd/member/snap","suffix":"snap.db","max":5,"interval":"30s"}
+{"level":"info","ts":"2026-12-31T05:50:09.886408Z","caller":"fileutil/purge.go:49","msg":"started to purge file","dir":"/tmp/etcd/member/snap","suffix":"snap","max":5,"interval":"30s"}
+{"level":"info","ts":"2026-12-31T05:50:09.885245Z","caller":"etcdserver/server.go:470","msg":"started as single-node; fast-forwarding election ticks","local-member-id":"8e9e05c52164694d","forward-ticks":9,"forward-duration":"900ms","election-ticks":10,"election-timeout":"1s"}
+{"level":"info","ts":"2026-12-31T05:50:09.885293Z","caller":"embed/etcd.go:636","msg":"serving peer traffic","address":"127.0.0.1:2380"}
+{"level":"debug","ts":"2026-12-31T05:50:09.885354Z","caller":"etcdserver/server.go:1897","msg":"Applying entries","num-entries":1}
+{"level":"info","ts":"2026-12-31T05:50:09.886487Z","caller":"fileutil/purge.go:49","msg":"started to purge file","dir":"/tmp/etcd/member/wal","suffix":"wal","max":5,"interval":"30s"}
+{"level":"info","ts":"2026-12-31T05:50:09.886563Z","caller":"embed/etcd.go:607","msg":"cmux::serve","address":"127.0.0.1:2380"}
+{"level":"debug","ts":"2026-12-31T05:50:09.886653Z","caller":"etcdserver/server.go:1901","msg":"Applying entry","consistent-index":0,"entry-index":1,"entry-term":1,"entry-type":"EntryConfChange"}
+{"level":"info","ts":"2026-12-31T05:50:09.889313Z","logger":"raft","caller":"v3@v3.7.0/raft.go:1985","msg":"8e9e05c52164694d switched to configuration voters=(8e9e05c52164694d)"}
+{"level":"debug","ts":"2026-12-31T05:50:09.889518Z","logger":"bbolt","caller":"backend/batch_tx.go:163","msg":"Putting key \"8e9e05c52164694d\""}
+{"level":"debug","ts":"2026-12-31T05:50:09.889600Z","logger":"bbolt","caller":"bbolt@v1.5.0/bucket.go:493","msg":"Putting key \"8e9e05c52164694d\" successfully"}
+{"level":"info","ts":"2026-12-31T05:50:09.889645Z","caller":"membership/cluster.go:408","msg":"added member","cluster-id":"cdf818194e3a8c32","local-member-id":"8e9e05c52164694d","added-peer-id":"8e9e05c52164694d","added-peer-peer-urls":["http://localhost:2380"],"added-peer-is-learner":false}
+{"level":"debug","ts":"2026-12-31T05:50:09.950341Z","logger":"bbolt","caller":"backend/batch_tx.go:163","msg":"Putting key \"consistent_index\""}
+{"level":"debug","ts":"2026-12-31T05:50:09.950571Z","logger":"bbolt","caller":"bbolt@v1.5.0/bucket.go:493","msg":"Putting key \"consistent_index\" successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.950683Z","logger":"bbolt","caller":"backend/batch_tx.go:163","msg":"Putting key \"term\""}
+{"level":"debug","ts":"2026-12-31T05:50:09.950757Z","logger":"bbolt","caller":"bbolt@v1.5.0/bucket.go:493","msg":"Putting key \"term\" successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.950860Z","logger":"bbolt","caller":"backend/batch_tx.go:163","msg":"Putting key \"confState\""}
+{"level":"debug","ts":"2026-12-31T05:50:09.950912Z","logger":"bbolt","caller":"bbolt@v1.5.0/bucket.go:493","msg":"Putting key \"confState\" successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.950971Z","logger":"bbolt","caller":"backend/batch_tx.go:271","msg":"Committing transaction 6"}
+{"level":"debug","ts":"2026-12-31T05:50:09.951917Z","logger":"bbolt","caller":"bbolt@v1.5.0/tx.go:282","msg":"Committing transaction 6 successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.952000Z","logger":"bbolt","caller":"backend/backend.go:695","msg":"Starting a new transaction [writable: true]"}
+{"level":"debug","ts":"2026-12-31T05:50:09.952084Z","logger":"bbolt","caller":"bbolt@v1.5.0/db.go:780","msg":"Starting a new transaction [writable: true] successfully"}
+{"level":"debug","ts":"2026-12-31T05:50:09.952125Z","logger":"bbolt","caller":"backend/backend.go:695","msg":"Starting a new transaction [writable: false]"}
+{"level":"debug","ts":"2026-12-31T05:50:09.952205Z","logger":"bbolt","caller":"bbolt@v1.5.0/db.go:782","msg":"Starting a new transaction [writable: false] successfully"}
+{"level":"info","ts":"2026-12-31T05:50:09.967528Z","logger":"raft","caller":"v3@v3.7.0/raft.go:988","msg":"8e9e05c52164694d is starting a new election at term 1"}
+{"level":"info","ts":"2026-12-31T05:50:09.967685Z","logger":"raft","caller":"v3@v3.7.0/raft.go:930","msg":"8e9e05c52164694d became pre-candidate at term 1"}
+{"level":"info","ts":"2026-12-31T05:50:09.967858Z","logger":"raft","caller":"v3@v3.7.0/raft.go:1077","msg":"8e9e05c52164694d received MsgPreVoteResp from 8e9e05c52164694d at term 1"}
+{"level":"info","ts":"2026-12-31T05:50:09.967931Z","logger":"raft","caller":"v3@v3.7.0/raft.go:1698","msg":"8e9e05c52164694d has received 1 MsgPreVoteResp votes and 0 vote rejections"}
+{"level":"info","ts":"2026-12-31T05:50:09.967986Z","logger":"raft","caller":"v3@v3.7.0/raft.go:912","msg":"8e9e05c52164694d became candidate at term 2"}
+{"level":"info","ts":"2026-12-31T05:50:09.968422Z","logger":"raft","caller":"v3@v3.7.0/raft.go:1077","msg":"8e9e05c52164694d received MsgVoteResp from 8e9e05c52164694d at term 2"}
+{"level":"info","ts":"2026-12-31T05:50:09.968514Z","logger":"raft","caller":"v3@v3.7.0/raft.go:1698","msg":"8e9e05c52164694d has received 1 MsgVoteResp votes and 0 vote rejections"}
+{"level":"info","ts":"2026-12-31T05:50:09.968600Z","logger":"raft","caller":"v3@v3.7.0/raft.go:970","msg":"8e9e05c52164694d became leader at term 2"}
+{"level":"info","ts":"2026-12-31T05:50:09.968647Z","logger":"raft","caller":"v3@v3.7.0/node.go:370","msg":"raft.node: 8e9e05c52164694d elected leader 8e9e05c52164694d at term 2"}
+{"level":"debug","ts":"2026-12-31T05:50:09.971680Z","caller":"etcdserver/server.go:1897","msg":"Applying entries","num-entries":2}
+{"level":"debug","ts":"2026-12-31T05:50:09.971755Z","caller":"etcdserver/server.go:1901","msg":"Applying entry","consistent-index":1,"entry-index":2,"entry-term":2,"entry-type":"EntryNormal"}
+{"level":"debug","ts":"2026-12-31T05:50:09.971803Z","caller":"etcdserver/server.go:1901","msg":"Applying entry","consistent-index":2,"entry-index":3,"entry-term":2,"entry-type":"EntryNormal"}
+{"level":"info","ts":"2026-12-31T05:50:09.971854Z","caller":"etcdserver/server.go:2306","msg":"setting up initial cluster version using v3 API","cluster-version":"3.7"}

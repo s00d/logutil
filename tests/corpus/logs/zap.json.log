@@ -1,0 +1,50 @@
+{"level":"info","ts":1798696048.9509938,"caller":"src/main.go:91","msg":"order 1 created","order":1,"customer":"café №1","duration":0.003}
+{"level":"info","ts":1798696048.9511273,"caller":"src/main.go:91","msg":"order 2 created","order":2,"customer":"café №2","duration":0.006}
+{"level":"info","ts":1798696048.951211,"caller":"src/main.go:91","msg":"order 3 created","order":3,"customer":"café №3","duration":0.009}
+{"level":"info","ts":1798696048.9512599,"caller":"src/main.go:91","msg":"order 4 created","order":4,"customer":"café №4","duration":0.012}
+{"level":"warn","ts":1798696048.9513774,"caller":"src/main.go:91","msg":"stock is low: 5 left","order":5,"customer":"café №5","duration":0.015}
+{"level":"info","ts":1798696048.9514709,"caller":"src/main.go:91","msg":"order 6 created","order":6,"customer":"café №6","duration":0.018}
+{"level":"debug","ts":1798696048.951517,"caller":"src/main.go:91","msg":"cache miss key=order:7","order":7,"customer":"café №7","duration":0.021}
+{"level":"info","ts":1798696048.951564,"caller":"src/main.go:91","msg":"order 8 created","order":8,"customer":"café №8","duration":0.024}
+{"level":"info","ts":1798696048.9516137,"caller":"src/main.go:91","msg":"order 9 created","order":9,"customer":"café №9","duration":0.027}
+{"level":"error","ts":1798696048.951655,"caller":"src/main.go:91","msg":"charge failed","order":10,"customer":"café №10","duration":0.03,"error":"charge: payment declined","stacktrace":"main.loggers.func3\n\t/src/main.go:91\nmain.events\n\t/src/main.go:45\nmain.loggers\n\t/src/main.go:86\nmain.main\n\t/src/main.go:153\nruntime.main\n\t/usr/lib/go/src/runtime/proc.go:302"}
+{"level":"info","ts":1798696048.9517205,"caller":"src/main.go:91","msg":"order 11 created","order":11,"customer":"café №11","duration":0.033}
+{"level":"info","ts":1798696048.951771,"caller":"src/main.go:91","msg":"order 12 created","order":12,"customer":"café №12","duration":0.036}
+{"level":"info","ts":1798696048.9518151,"caller":"src/main.go:91","msg":"order 13 created","order":13,"customer":"café №13","duration":0.039}
+{"level":"info","ts":1798696048.9518604,"caller":"src/main.go:91","msg":"order 14 created","order":14,"customer":"café №14","duration":0.042}
+{"level":"warn","ts":1798696048.951945,"caller":"src/main.go:91","msg":"stock is low: 15 left","order":15,"customer":"café №15","duration":0.045}
+{"level":"info","ts":1798696048.9519944,"caller":"src/main.go:91","msg":"order 16 created","order":16,"customer":"café №16","duration":0.048}
+{"level":"debug","ts":1798696048.9520397,"caller":"src/main.go:91","msg":"cache miss key=order:17","order":17,"customer":"café №17","duration":0.051}
+{"level":"info","ts":1798696048.9522882,"caller":"src/main.go:91","msg":"order 18 created","order":18,"customer":"café №18","duration":0.054}
+{"level":"info","ts":1798696048.952511,"caller":"src/main.go:91","msg":"order 19 created","order":19,"customer":"café №19","duration":0.057}
+{"level":"error","ts":1798696048.9530802,"caller":"src/main.go:91","msg":"charge failed","order":20,"customer":"café №20","duration":0.06,"error":"charge: payment declined","stacktrace":"main.loggers.func3\n\t/src/main.go:91\nmain.events\n\t/src/main.go:45\nmain.loggers\n\t/src/main.go:86\nmain.main\n\t/src/main.go:153\nruntime.main\n\t/usr/lib/go/src/runtime/proc.go:302"}
+{"level":"info","ts":1798696048.953291,"caller":"src/main.go:91","msg":"order 21 created","order":21,"customer":"café №21","duration":0.063}
+{"level":"info","ts":1798696048.9533823,"caller":"src/main.go:91","msg":"order 22 created","order":22,"customer":"café №22","duration":0.066}
+{"level":"info","ts":1798696048.9534745,"caller":"src/main.go:91","msg":"order 23 created","order":23,"customer":"café №23","duration":0.069}
+{"level":"info","ts":1798696048.953546,"caller":"src/main.go:91","msg":"order 24 created","order":24,"customer":"café №24","duration":0.072}
+{"level":"warn","ts":1798696048.9536068,"caller":"src/main.go:91","msg":"stock is low: 25 left","order":25,"customer":"café №25","duration":0.075}
+{"level":"info","ts":1798696048.953708,"caller":"src/main.go:91","msg":"order 26 created","order":26,"customer":"café №26","duration":0.078}
+{"level":"debug","ts":1798696048.9538672,"caller":"src/main.go:91","msg":"cache miss key=order:27","order":27,"customer":"café №27","duration":0.081}
+{"level":"info","ts":1798696048.954047,"caller":"src/main.go:91","msg":"order 28 created","order":28,"customer":"café №28","duration":0.084}
+{"level":"info","ts":1798696048.9541838,"caller":"src/main.go:91","msg":"order 29 created","order":29,"customer":"café №29","duration":0.087}
+{"level":"error","ts":1798696048.9542701,"caller":"src/main.go:91","msg":"charge failed","order":30,"customer":"café №30","duration":0.09,"error":"charge: payment declined","stacktrace":"main.loggers.func3\n\t/src/main.go:91\nmain.events\n\t/src/main.go:45\nmain.loggers\n\t/src/main.go:86\nmain.main\n\t/src/main.go:153\nruntime.main\n\t/usr/lib/go/src/runtime/proc.go:302"}
+{"level":"info","ts":1798696048.9543684,"caller":"src/main.go:91","msg":"order 31 created","order":31,"customer":"café №31","duration":0.093}
+{"level":"info","ts":1798696048.954421,"caller":"src/main.go:91","msg":"order 32 created","order":32,"customer":"café №32","duration":0.096}
+{"level":"info","ts":1798696048.9546416,"caller":"src/main.go:91","msg":"first line\nsecond line","order":33,"customer":"café №33","duration":0.099}
+{"level":"info","ts":1798696048.9547994,"caller":"src/main.go:91","msg":"order 34 created","order":34,"customer":"café №34","duration":0.102}
+{"level":"warn","ts":1798696048.9549701,"caller":"src/main.go:91","msg":"stock is low: 35 left","order":35,"customer":"café №35","duration":0.105}
+{"level":"info","ts":1798696048.955161,"caller":"src/main.go:91","msg":"order 36 created","order":36,"customer":"café №36","duration":0.108}
+{"level":"debug","ts":1798696048.9552083,"caller":"src/main.go:91","msg":"cache miss key=order:37","order":37,"customer":"café №37","duration":0.111}
+{"level":"info","ts":1798696048.955311,"caller":"src/main.go:91","msg":"order 38 created","order":38,"customer":"café №38","duration":0.114}
+{"level":"info","ts":1798696048.9554,"caller":"src/main.go:91","msg":"order 39 created","order":39,"customer":"café №39","duration":0.117}
+{"level":"error","ts":1798696048.9555118,"caller":"src/main.go:91","msg":"charge failed","order":40,"customer":"café №40","duration":0.12,"error":"charge: payment declined","stacktrace":"main.loggers.func3\n\t/src/main.go:91\nmain.events\n\t/src/main.go:45\nmain.loggers\n\t/src/main.go:86\nmain.main\n\t/src/main.go:153\nruntime.main\n\t/usr/lib/go/src/runtime/proc.go:302"}
+{"level":"info","ts":1798696048.955586,"caller":"src/main.go:91","msg":"order 41 created","order":41,"customer":"café №41","duration":0.123}
+{"level":"info","ts":1798696048.9556408,"caller":"src/main.go:91","msg":"order 42 created","order":42,"customer":"café №42","duration":0.126}
+{"level":"info","ts":1798696048.9556901,"caller":"src/main.go:91","msg":"order 43 created","order":43,"customer":"café №43","duration":0.129}
+{"level":"info","ts":1798696048.955747,"caller":"src/main.go:91","msg":"order 44 created","order":44,"customer":"café №44","duration":0.132}
+{"level":"warn","ts":1798696048.9557974,"caller":"src/main.go:91","msg":"stock is low: 45 left","order":45,"customer":"café №45","duration":0.135}
+{"level":"info","ts":1798696048.9558432,"caller":"src/main.go:91","msg":"order 46 created","order":46,"customer":"café №46","duration":0.138}
+{"level":"debug","ts":1798696048.9559016,"caller":"src/main.go:91","msg":"cache miss key=order:47","order":47,"customer":"café №47","duration":0.141}
+{"level":"info","ts":1798696048.955945,"caller":"src/main.go:91","msg":"order 48 created","order":48,"customer":"café №48","duration":0.144}
+{"level":"info","ts":1798696048.9560022,"caller":"src/main.go:91","msg":"order 49 created","order":49,"customer":"café №49","duration":0.147}
+{"level":"error","ts":1798696048.9560764,"caller":"src/main.go:91","msg":"charge failed","order":50,"customer":"café №50","duration":0.15,"error":"charge: payment declined","stacktrace":"main.loggers.func3\n\t/src/main.go:91\nmain.events\n\t/src/main.go:45\nmain.loggers\n\t/src/main.go:86\nmain.main\n\t/src/main.go:153\nruntime.main\n\t/usr/lib/go/src/runtime/proc.go:302"}

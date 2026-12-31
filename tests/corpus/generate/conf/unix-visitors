@@ -1,0 +1,15 @@
+# piped into the client container: good and bad visitors of the unix container
+apk add -q --no-cache openssh-client sshpass bind-tools
+s() { sshpass -p "$3" ssh -b "$1" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PubkeyAuthentication=no -o NumberOfPasswordPrompts=1 -o ConnectTimeout=10 "$2@unix" true; }
+for n in 1 2 3; do s 10.77.1.1 alice corpus; done
+for u in root admin oracle; do for n in 1 2; do s 10.77.1.9 $u wrong; done; done
+printf 'GET / HTTP/1.0\r\n\r\n' | nc -w 2 unix 22
+m() { nc -w 3 unix "$1" >/dev/null; }
+for n in 1 2 3 4 5; do printf 'EHLO shop\r\nMAIL FROM:<bob@example.com>\r\nRCPT TO:<alice@shop.example>\r\nDATA\r\nSubject: order %s\r\n\r\nhi\r\n.\r\nQUIT\r\n' $n | m 25; done
+printf 'EHLO x\r\nMAIL FROM:<x@example.com>\r\nRCPT TO:<someone@example.org>\r\nQUIT\r\n' | m 25
+for n in 1 2 3; do printf 'a login alice corpus\r\nb select inbox\r\nc logout\r\n' | m 143; printf 'a login mallory wrong\r\nc logout\r\n' | m 143; done
+i=0; cut -f1 /gen/plan.tsv | sort -u | head -60 | while read -r ip; do
+  i=$((i+1)); case $((i%4)) in 0) q="www.shop.example AAAA";; 1) q="www.shop.example A";; 2) q="missing.shop.example A";; 3) q="other.example MX";; esac
+  dig +tries=1 +time=2 -b $ip @unix $q; dig +tries=1 +time=2 -b $ip -p 5354 @unix $q
+done >/dev/null
+true

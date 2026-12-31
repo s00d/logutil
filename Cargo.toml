@@ -1,19 +1,21 @@
 [package]
 name = "logutil"
-version = "0.14.0"
-edition = "2021"
+version = "0.20.0"
+edition = "2024"
 authors = ["s00d <Virus191288@gmail.com>"]
-description = "log Util is a Rust-based tool designed to help you monitor and analyze Nginx access logs in real-time."
-homepage = "https://github.com/s00d/logutil"
+description = "Terminal analyser for huge logs: nginx, Apache, Traefik, Caddy, HAProxy, JSON, logfmt, application logs and anything else."
 repository = "https://github.com/s00d/logutil"
 readme = "README.md"
 license = "MIT"
-keywords = ["log", "analyzer", "nginx", "rust"]
+keywords = ["log", "analyzer", "nginx", "tui", "traefik"]
+categories = ["command-line-utilities"]
 exclude = [
     "assets/",
+    "docs/",
     ".git/",
     ".idea/",
     "target/",
+    "tests/corpus/",
     "node_modules/",
     ".github/",
     ".DS_Store",
@@ -32,28 +34,57 @@ path = "src/lib.rs"
 name = "logutil"
 path = "src/main.rs"
 
-[dependencies]
-tokio = { version = "1.45.1", features = ["full"] }
-regex-lite = "0.1.6"
-structopt = "0.3"
-log = "0.4.27"
-crossterm = "0.29.0"
-chrono = "0.4.41"
-ratatui = "0.29.0"
-textwrap = "0.16.2"
-env_logger = "0.11.8"
-anyhow = "1.0"
-arboard = "3.6.0"
-rayon = "1.8"
-dashmap = "6.1.0"
+[[bench]]
+name = "formats"
+harness = false
 
-[profile.release]
-opt-level = "z" # Оптимизация для размера
-lto = true # Включение Link Time Optimization
-codegen-units = 1 # Уменьшение количества единиц компиляции для лучшей оптимизации
-panic = "abort" # Уменьшение объема кода для обработки паник
-strip = true # Удаление символов отладки
+[dependencies]
+aho-corasick = "1.1"
+anyhow = "1.0"
+tempfile = "3.27"
+arboard = { version = "3.7", default-features = false }
+clap = { version = "4.6", features = ["derive"] }
+# use-dev-tty: в macOS клавиши при `... | logutil -` иначе не читаются
+crossterm = { version = "0.29", features = ["osc52", "use-dev-tty"] }
+env_logger = { version = "0.11", default-features = false }
+flate2 = { version = "1.2", default-features = false, features = ["zlib-rs"] }
+foldhash = "0.2"
+hashbrown = { version = "0.17", default-features = false }
+jiff = { version = "1.1", default-features = false, features = ["std", "tz-system", "tzdb-bundle-platform", "tzdb-zoneinfo"] }
+log = "0.4"
+memchr = "2.8"
+ratatui = "0.30"
+unicode-segmentation = "1.14"
+unicode-width = "0.2"
+toml = { version = "1.2.3", default-features = false, features = ["parse", "serde", "std", "preserve_order"] }
+serde = { version = "1.0.230", features = ["derive"] }
+indexmap = { version = "2.15.0", default-features = false, features = ["serde", "std"] }
+
+[target.'cfg(unix)'.dependencies]
+signal-hook = "0.3"
 
 [dev-dependencies]
-tempfile = "3.8"
-tokio = { version = "1.47.0", features = ["full"] }
+portable-pty = "0.9"
+serde_json = "1.0"
+vt100 = "0.18"
+
+# сценарии читают весь набор журналов: без оптимизации это полминуты
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# редко исполняемое собирается по размеру
+[profile.release.package.clap_builder]
+opt-level = "z"
+[profile.release.package.jiff]
+opt-level = "s"
+[profile.release.package.jiff-core]
+opt-level = "s"
+[profile.release.package.crossterm]
+opt-level = "z"

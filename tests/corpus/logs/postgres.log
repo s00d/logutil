@@ -1,0 +1,99 @@
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are enabled.
+
+fixing permissions on existing directory /var/lib/postgresql/18/docker ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+sh: line 0: locale: not found
+2026-12-31 05:53:24.018 UTC [39] WARNING:  no usable system locales were found
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/18/docker -l logfile start
+
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+waiting for server to start....2026-12-31 05:53:24.759 UTC [45] LOG:  starting PostgreSQL 18.7 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-31 05:53:24.762 UTC [45] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+2026-12-31 05:53:24.770 UTC [51] LOG:  database system was shut down at 2026-12-31 05:53:24 UTC
+2026-12-31 05:53:24.775 UTC [45] LOG:  database system is ready to accept connections
+ done
+server started
+2026-12-31 05:53:24.873 UTC [57] [unknown]@[unknown] LOG:  connection received: host=[local]
+2026-12-31 05:53:24.874 UTC [57] postgres@postgres LOG:  connection authenticated: user="postgres" method=trust (/var/lib/postgresql/18/docker/pg_hba.conf:117)
+2026-12-31 05:53:24.875 UTC [57] postgres@postgres LOG:  connection authorized: user=postgres database=postgres application_name=psql
+2026-12-31 05:53:24.896 UTC [57] postgres@postgres LOG:  statement: SELECT 1 FROM pg_database WHERE datname = 'postgres' ;
+2026-12-31 05:53:24.897 UTC [57] postgres@postgres LOG:  duration: 1.379 ms
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-12-31 05:53:24.902 UTC [45] LOG:  received fast shutdown request
+2026-12-31 05:53:24.904 UTC [45] LOG:  aborting any active transactions
+2026-12-31 05:53:24.911 UTC [45] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+2026-12-31 05:53:24.911 UTC [49] LOG:  shutting down
+2026-12-31 05:53:24.914 UTC [49] LOG:  checkpoint starting: shutdown immediate
+2026-12-31 05:53:24.934 UTC [49] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.002 s, total=0.024 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/17785F8, redo lsn=0/17785F8
+2026-12-31 05:53:24.961 UTC [45] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-12-31 05:53:25.024 UTC [1] LOG:  starting PostgreSQL 18.7 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-31 05:53:25.024 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-31 05:53:25.024 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-31 05:53:25.028 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+2026-12-31 05:53:25.035 UTC [65] LOG:  database system was shut down at 2026-12-31 05:53:24 UTC
+2026-12-31 05:53:25.041 UTC [1] LOG:  database system is ready to accept connections
+2026-12-31 05:53:50.177 UTC [75] [unknown]@[unknown] LOG:  connection received: host=[local]
+2026-12-31 05:53:50.177 UTC [75] postgres@postgres LOG:  connection authenticated: user="postgres" method=trust (/var/lib/postgresql/18/docker/pg_hba.conf:117)
+2026-12-31 05:53:50.177 UTC [75] postgres@postgres LOG:  connection authorized: user=postgres database=postgres application_name=psql
+2026-12-31 05:53:50.184 UTC [75] postgres@postgres LOG:  statement: create table orders(id int primary key, customer text);
+2026-12-31 05:53:50.188 UTC [75] postgres@postgres LOG:  duration: 3.732 ms
+2026-12-31 05:53:50.188 UTC [75] postgres@postgres LOG:  statement: insert into orders select g, 'customer ' || g from generate_series(1,1000) g;
+2026-12-31 05:53:50.190 UTC [75] postgres@postgres LOG:  duration: 2.189 ms
+2026-12-31 05:53:50.192 UTC [75] postgres@postgres LOG:  statement: select count(*)
+	  from orders
+	 where id > 10
+	   and customer like 'c%';
+2026-12-31 05:53:50.192 UTC [75] postgres@postgres LOG:  duration: 0.800 ms
+2026-12-31 05:53:50.193 UTC [75] postgres@postgres LOG:  statement: select * from missing;
+2026-12-31 05:53:50.193 UTC [75] postgres@postgres ERROR:  relation "missing" does not exist at character 15
+2026-12-31 05:53:50.193 UTC [75] postgres@postgres STATEMENT:  select * from missing;
+2026-12-31 05:53:50.193 UTC [75] postgres@postgres LOG:  statement: insert into orders values (1, 'duplicate');
+2026-12-31 05:53:50.194 UTC [75] postgres@postgres ERROR:  duplicate key value violates unique constraint "orders_pkey"
+2026-12-31 05:53:50.194 UTC [75] postgres@postgres DETAIL:  Key (id)=(1) already exists.
+2026-12-31 05:53:50.194 UTC [75] postgres@postgres STATEMENT:  insert into orders values (1, 'duplicate');
+2026-12-31 05:53:50.194 UTC [75] postgres@postgres LOG:  statement: select 1/0;
+2026-12-31 05:53:50.194 UTC [75] postgres@postgres ERROR:  division by zero
+2026-12-31 05:53:50.194 UTC [75] postgres@postgres STATEMENT:  select 1/0;
+2026-12-31 05:53:50.194 UTC [75] postgres@postgres LOG:  statement: select pg_sleep(0.3);
+2026-12-31 05:53:50.495 UTC [75] postgres@postgres LOG:  duration: 300.690 ms
+2026-12-31 05:53:50.495 UTC [75] postgres@postgres LOG:  statement: do $$ begin raise warning 'low stock: % left', 3; end $$;
+2026-12-31 05:53:50.496 UTC [75] postgres@postgres WARNING:  low stock: 3 left
+2026-12-31 05:53:50.496 UTC [75] postgres@postgres CONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE
+2026-12-31 05:53:50.496 UTC [75] postgres@postgres LOG:  duration: 0.543 ms
+2026-12-31 05:53:50.496 UTC [75] postgres@postgres LOG:  statement: select pg_terminate_backend(pg_backend_pid());
+2026-12-31 05:53:50.496 UTC [75] postgres@postgres FATAL:  terminating connection due to administrator command
+2026-12-31 05:53:50.496 UTC [75] postgres@postgres STATEMENT:  select pg_terminate_backend(pg_backend_pid());
+2026-12-31 05:53:51.925 UTC [1] LOG:  received fast shutdown request
+2026-12-31 05:53:51.926 UTC [1] LOG:  aborting any active transactions
+2026-12-31 05:53:51.931 UTC [1] LOG:  background worker "logical replication launcher" (PID 68) exited with exit code 1
+2026-12-31 05:53:51.931 UTC [63] LOG:  shutting down
+2026-12-31 05:53:51.934 UTC [63] LOG:  checkpoint starting: shutdown immediate
+2026-12-31 05:53:51.948 UTC [63] LOG:  checkpoint complete: wrote 50 buffers (0.3%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.007 s, total=0.018 s; sync files=37, longest=0.004 s, average=0.001 s; distance=352 kB, estimate=352 kB; lsn=0/17D0750, redo lsn=0/17D0750
+2026-12-31 05:53:51.961 UTC [1] LOG:  database system is shut down

@@ -1,0 +1,5 @@
+$TTL 60
+@ IN SOA ns admin 1 60 60 60 60
+@ IN NS ns
+ns IN A 10.77.200.5
+www IN A 10.77.200.6

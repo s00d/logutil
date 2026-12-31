@@ -1,0 +1,39 @@
+Dec 31 05:41:44 unix postfix/postfix-script[137]: starting the Postfix mail system
+Dec 31 05:41:44 unix postfix/master[139]: daemon started -- version 3.11.8, configuration /etc/postfix
+Dec 31 05:41:44 unix dovecot: master: Dovecot v2.4.5 (0cbb641e3e) starting up for imap (core dumps disabled)
+Dec 31 05:41:50 unix postfix/smtpd[200]: connect from logutil-corpus-client.logutil-corpus[10.77.200.1]
+Dec 31 05:41:50 unix postfix/smtpd[200]: improper command pipelining after CONNECT from logutil-corpus-client.logutil-corpus[10.77.200.1]: EHLO shop\r\nMAIL FROM:<bob@example.com>\r\nRCPT TO:<alice@shop.example>\r\nDATA\r\nSubject: order 1\r\n\r\nhi\r\n
+Dec 31 05:41:50 unix postfix/smtpd[200]: disconnect from logutil-corpus-client.logutil-corpus[10.77.200.1] commands=0/0
+Dec 31 05:41:50 unix postfix/smtpd[200]: connect from logutil-corpus-client.logutil-corpus[10.77.200.1]
+Dec 31 05:41:50 unix postfix/smtpd[200]: improper command pipelining after CONNECT from logutil-corpus-client.logutil-corpus[10.77.200.1]: EHLO shop\r\nMAIL FROM:<bob@example.com>\r\nRCPT TO:<alice@shop.example>\r\nDATA\r\nSubject: order 2\r\n\r\nhi\r\n
+Dec 31 05:41:50 unix postfix/smtpd[200]: disconnect from logutil-corpus-client.logutil-corpus[10.77.200.1] commands=0/0
+Dec 31 05:41:50 unix postfix/smtpd[200]: connect from logutil-corpus-client.logutil-corpus[10.77.200.1]
+Dec 31 05:41:50 unix postfix/smtpd[200]: improper command pipelining after CONNECT from logutil-corpus-client.logutil-corpus[10.77.200.1]: EHLO shop\r\nMAIL FROM:<bob@example.com>\r\nRCPT TO:<alice@shop.example>\r\nDATA\r\nSubject: order 3\r\n\r\nhi\r\n
+Dec 31 05:41:50 unix postfix/smtpd[200]: disconnect from logutil-corpus-client.logutil-corpus[10.77.200.1] commands=0/0
+Dec 31 05:41:50 unix postfix/smtpd[200]: connect from logutil-corpus-client.logutil-corpus[10.77.200.1]
+Dec 31 05:41:50 unix postfix/smtpd[200]: improper command pipelining after CONNECT from logutil-corpus-client.logutil-corpus[10.77.200.1]: EHLO shop\r\nMAIL FROM:<bob@example.com>\r\nRCPT TO:<alice@shop.example>\r\nDATA\r\nSubject: order 4\r\n\r\nhi\r\n
+Dec 31 05:41:50 unix postfix/smtpd[200]: disconnect from logutil-corpus-client.logutil-corpus[10.77.200.1] commands=0/0
+Dec 31 05:41:50 unix postfix/smtpd[200]: connect from logutil-corpus-client.logutil-corpus[10.77.200.1]
+Dec 31 05:41:50 unix postfix/smtpd[200]: improper command pipelining after CONNECT from logutil-corpus-client.logutil-corpus[10.77.200.1]: EHLO shop\r\nMAIL FROM:<bob@example.com>\r\nRCPT TO:<alice@shop.example>\r\nDATA\r\nSubject: order 5\r\n\r\nhi\r\n
+Dec 31 05:41:50 unix postfix/smtpd[200]: disconnect from logutil-corpus-client.logutil-corpus[10.77.200.1] commands=0/0
+Dec 31 05:41:50 unix postfix/smtpd[200]: connect from logutil-corpus-client.logutil-corpus[10.77.200.1]
+Dec 31 05:41:50 unix postfix/smtpd[200]: improper command pipelining after CONNECT from logutil-corpus-client.logutil-corpus[10.77.200.1]: EHLO x\r\nMAIL FROM:<x@example.com>\r\nRCPT TO:<someone@example.org>\r\nQUIT\r\n
+Dec 31 05:41:50 unix postfix/smtpd[200]: disconnect from logutil-corpus-client.logutil-corpus[10.77.200.1] commands=0/0
+Dec 31 05:41:50 unix dovecot: imap-login: Login aborted: Connection closed (disconnected before auth was ready, waited 0 secs) (auth_process_not_ready): user=<>, rip=10.77.200.1, lip=10.77.200.3, session=<eY/oeudjN54KTcgB>
+Dec 31 05:41:50 unix dovecot: imap-login: Login aborted: Connection closed (disconnected before auth was ready, waited 0 secs) (auth_process_not_ready): user=<>, rip=10.77.200.1, lip=10.77.200.3, session=<76Xoeudju64KTcgB>
+Dec 31 05:41:50 unix dovecot: imap-login: Logged in: user=<alice>, method=PLAIN, rip=10.77.200.1, lip=10.77.200.3, mpid=208, session=<XLroeudjRZsKTcgB>
+Dec 31 05:41:50 unix dovecot: imap(alice)<208><XLroeudjRZsKTcgB>: Disconnected: Logged out in=24 out=823 deleted=0 expunged=0 trashed=0 hdr_count=0 hdr_bytes=0 body_count=0 body_bytes=0
+Dec 31 05:41:52 unix dovecot: imap-login: Login aborted: Connection closed (auth failed, 1 attempts in 2 secs) (auth_failed): user=<mallory>, method=PLAIN, rip=10.77.200.1, lip=10.77.200.3, session=<WPfoeudj0Z8KTcgB>
+Dec 31 05:41:56 unix dovecot: imap-login: Logged in: user=<alice>, method=PLAIN, rip=10.77.200.1, lip=10.77.200.3, mpid=212, session=<BicAe+djs4cKTcgB>
+Dec 31 05:41:56 unix dovecot: imap(alice)<212><BicAe+djs4cKTcgB>: Disconnected: Logged out in=24 out=823 deleted=0 expunged=0 trashed=0 hdr_count=0 hdr_bytes=0 body_count=0 body_bytes=0
+Dec 31 05:41:58 unix dovecot: imap-login: Login aborted: Connection closed (auth failed, 1 attempts in 2 secs) (auth_failed): user=<mallory>, method=PLAIN, rip=10.77.200.1, lip=10.77.200.3, session=<zHM9e+djW4YKTcgB>
+Dec 31 05:41:59 unix postfix/pickup[140]: 97F8039EE9: uid=0 from=<root>
+Dec 31 05:41:59 unix postfix/cleanup[223]: 97F8039EE9: message-id=<20261231054159.97F8039EE9@mail.shop.example>
+Dec 31 05:41:59 unix postfix/qmgr[141]: 97F8039EE9: from=<root@mail.shop.example>, size=276, nrcpt=1 (queue active)
+Dec 31 05:41:59 unix postfix/local[261]: 97F8039EE9: to=<nobody-here@shop.example>, relay=local, delay=0.02, delays=0.01/0/0/0, dsn=5.1.1, status=bounced (unknown user: "nobody-here")
+Dec 31 05:41:59 unix postfix/bounce[275]: 97F8039EE9: sender non-delivery notification: 9A9A039EEC
+Dec 31 05:41:59 unix postfix/cleanup[223]: 9A9A039EEC: message-id=<20261231054159.9A9A039EEC@mail.shop.example>
+Dec 31 05:41:59 unix postfix/qmgr[141]: 9A9A039EEC: from=<>, size=2188, nrcpt=1 (queue active)
+Dec 31 05:41:59 unix postfix/qmgr[141]: 97F8039EE9: removed
+Dec 31 05:41:59 unix postfix/smtp[294]: 9A9A039EEC: to=<root@mail.shop.example>, relay=none, delay=0.19, delays=0/0.01/0.18/0, dsn=5.4.4, status=bounced (Host or domain name not found. Name service error for name=mail.shop.example type=A: Host not found)
+Dec 31 05:41:59 unix postfix/qmgr[141]: 9A9A039EEC: removed

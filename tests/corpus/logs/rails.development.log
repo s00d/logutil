@@ -1,0 +1,198 @@
+Started GET "/healthz" for 10.77.200.1 at 2026-12-31 05:28:46 +0000
+Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+Completed 200 OK in 5ms (Views: 0.1ms | GC: 0.0ms)
+
+
+Started GET "/status/404" for 10.77.1.4 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"path" => "status/404"}
+Completed 404 Not Found in 0ms (Views: 0.1ms | GC: 0.0ms)
+
+
+Started GET "/status/404" for 10.77.1.4 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"path" => "status/404"}
+Completed 404 Not Found in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started HEAD "/" for 10.77.1.13 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+
+
+Started GET "/api/users?page=1" for 10.77.1.2 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"page" => "1", "path" => "api/users"}
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/api/users?page=1" for 10.77.1.2 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"page" => "1", "path" => "api/users"}
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/api/users?page=1" for 10.77.1.2 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"page" => "1", "path" => "api/users"}
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/search?q=1%27%20union%20select%20password%20from%20users--" for 10.77.1.9 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"q" => "1' union select password from users--", "path" => "search"}
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/status/500" for 10.77.1.4 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"path" => "status/500"}
+Completed 500 Internal Server Error in 0ms (Views: 0.2ms | GC: 0.0ms)
+
+
+Started GET "/item/39" for 10.77.2.80 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"path" => "item/39"}
+Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+
+
+Started GET "/status/404" for 10.77.1.4 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"path" => "status/404"}
+Completed 404 Not Found in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/item/0" for 10.77.2.1 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"path" => "item/0"}
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/item/33" for 10.77.2.74 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"path" => "item/33"}
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/status/404" for 10.77.1.4 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"path" => "status/404"}
+Completed 404 Not Found in 0ms (Views: 0.1ms | GC: 0.0ms)
+
+
+Started GET "/item/4" for 10.77.2.5 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"path" => "item/4"}
+Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+
+
+Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/api/users?page=1" for 10.77.1.2 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"page" => "1", "path" => "api/users"}
+Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+
+
+Started GET "/item/9" for 10.77.2.90 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"path" => "item/9"}
+Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+
+
+Started GET "/item/23" for 10.77.2.104 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"path" => "item/23"}
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+
+
+Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/api/users?page=1" for 10.77.1.2 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"page" => "1", "path" => "api/users"}
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started POST "/api/orders" for 10.77.1.3 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"a" => "1", "path" => "api/orders"}
+stock is low
+Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+
+
+Started POST "/api/orders" for 10.77.1.3 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"a" => "1", "path" => "api/orders"}
+stock is low
+Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+
+
+Started GET "/api/users?page=1" for 10.77.1.2 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"page" => "1", "path" => "api/users"}
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started DELETE "/api/users/7" for 10.77.1.13 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"path" => "api/users/7"}
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/item/16" for 10.77.2.97 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"path" => "item/16"}
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/item/25" for 10.77.2.106 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"path" => "item/25"}
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+Completed 200 OK in 0ms (Views: 0.0ms | GC: 0.0ms)
+
+
+Started GET "/" for 10.77.1.1 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+
+
+Started GET "/search?q=1%27%20union%20select%20password%20from%20users--" for 10.77.1.9 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"q" => "1' union select password from users--", "path" => "search"}
+Completed 200 OK in 0ms (Views: 0.2ms | GC: 0.0ms)
+
+
+Started GET "/item/16" for 10.77.2.17 at 2026-12-31 05:28:46 +0000
+Processing by ShopController#all as */*
+  Parameters: {"path" => "item/16"}
+Completed 200 OK in 0ms (Views: 0.1ms | GC: 0.0ms)
+
+

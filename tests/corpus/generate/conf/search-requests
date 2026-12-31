@@ -1,0 +1,8 @@
+# piped into the client container with $u set: a few writes, a slow-log threshold of 0, a query and a script that fail
+j() { curl -s -o /dev/null -H 'Content-Type: application/json' "$@"; }
+curl -s -o /dev/null --retry 300 --retry-delay 1 --retry-all-errors "$u/_cluster/health?wait_for_status=yellow"
+j -X PUT "$u/orders" -d '{"settings":{"index.search.slowlog.threshold.query.warn":"0ms","index.number_of_replicas":0}}'
+for n in 1 2 3 4 5; do j -X POST "$u/orders/_doc?refresh=true" -d "{\"n\":$n,\"customer\":\"cafe $n\"}"; done
+for n in 1 2 3; do j "$u/orders/_search" -d '{"query":{"match":{"customer":"cafe"}}}'; done
+j "$u/orders/_search" -d '{"query":{"nope":{}}}'
+j -X POST "$u/_scripts/x" -d '{"script":{"lang":"painless","source":"return +;"}}'

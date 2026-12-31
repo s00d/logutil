@@ -1,0 +1,5 @@
+<Configuration status="WARN"><Appenders>
+  <File name="text" fileName="/logs/log4j2.log"><PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/></File>
+  <File name="classic" fileName="/logs/log4j.iso8601.log"><PatternLayout pattern="%d{ISO8601} %-5p [%t] %c{1}: %m%n"/></File>
+  <File name="json" fileName="/logs/log4j2.json.log"><JsonTemplateLayout eventTemplateUri="classpath:EcsLayout.json"/></File>
+</Appenders><Loggers><Root level="debug"><AppenderRef ref="text"/><AppenderRef ref="classic"/><AppenderRef ref="json"/></Root></Loggers></Configuration>

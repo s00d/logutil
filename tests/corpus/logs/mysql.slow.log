@@ -1,0 +1,88 @@
+/usr/sbin/mysqld, Version: 8.4.13 (MySQL Community Server - GPL). started with:
+Tcp port: 3306  Unix socket: /var/run/mysqld/mysqld.sock
+Time                 Id Command    Argument
+# Time: 2026-12-31T05:52:56.384552Z
+# User@Host: root[root] @  [127.0.0.1]  Id:     8
+# Query_time: 0.001772  Lock_time: 0.000002 Rows_sent: 0  Rows_examined: 0
+SET timestamp=1798696376;
+set global slow_query_log=1;
+# Time: 2026-12-31T05:52:56.384620Z
+# User@Host: root[root] @  [127.0.0.1]  Id:     8
+# Query_time: 0.000007  Lock_time: 0.000000 Rows_sent: 0  Rows_examined: 0
+SET timestamp=1798696376;
+# administrator command: Quit;
+# Time: 2026-12-31T05:52:56.472600Z
+# User@Host: root[root] @  [127.0.0.1]  Id:     9
+# Query_time: 0.000131  Lock_time: 0.000000 Rows_sent: 1  Rows_examined: 1
+SET timestamp=1798696376;
+select @@version_comment limit 1;
+# Time: 2026-12-31T05:52:56.475479Z
+# User@Host: root[root] @  [127.0.0.1]  Id:     9
+# Query_time: 0.002768  Lock_time: 0.000003 Rows_sent: 0  Rows_examined: 0
+SET timestamp=1798696376;
+create database if not exists shop;
+# Time: 2026-12-31T05:52:56.475831Z
+# User@Host: root[root] @  [127.0.0.1]  Id:     9
+# Query_time: 0.000293  Lock_time: 0.000000 Rows_sent: 1  Rows_examined: 1
+SET timestamp=1798696376;
+SELECT DATABASE();
+# Time: 2026-12-31T05:52:56.475982Z
+# User@Host: root[root] @  [127.0.0.1]  Id:     9
+# Query_time: 0.000129  Lock_time: 0.000003 Rows_sent: 1  Rows_examined: 1
+use shop;
+SET timestamp=1798696376;
+# administrator command: Init DB;
+# Time: 2026-12-31T05:52:56.490310Z
+# User@Host: root[root] @  [127.0.0.1]  Id:     9
+# Query_time: 0.014319  Lock_time: 0.000013 Rows_sent: 0  Rows_examined: 0
+SET timestamp=1798696376;
+create table orders(id int primary key, customer varchar(64)) engine=innodb;
+# Time: 2026-12-31T05:52:56.500907Z
+# User@Host: root[root] @  [127.0.0.1]  Id:     9
+# Query_time: 0.010513  Lock_time: 0.000007 Rows_sent: 0  Rows_examined: 0
+SET timestamp=1798696376;
+insert into orders values (1,'alice'),(2,'bob'),(3,'café №3');
+# Time: 2026-12-31T05:52:56.502273Z
+# User@Host: root[root] @  [127.0.0.1]  Id:     9
+# Query_time: 0.001232  Lock_time: 0.000002 Rows_sent: 1  Rows_examined: 2
+SET timestamp=1798696376;
+select *
+  from orders
+ where id > 1
+   and customer like '%b%';
+# Time: 2026-12-31T05:52:56.502836Z
+# User@Host: root[root] @  [127.0.0.1]  Id:     9
+# Query_time: 0.000326  Lock_time: 0.000003 Rows_sent: 0  Rows_examined: 0
+SET timestamp=1798696376;
+select * from missing;
+# Time: 2026-12-31T05:52:56.502976Z
+# User@Host: root[root] @  [127.0.0.1]  Id:     9
+# Query_time: 0.000117  Lock_time: 0.000002 Rows_sent: 0  Rows_examined: 0
+SET timestamp=1798696376;
+insert into orders values (1,'duplicate');
+# Time: 2026-12-31T05:52:58.012177Z
+# User@Host: root[root] @  [127.0.0.1]  Id:     9
+# Query_time: 1.509189  Lock_time: 0.000000 Rows_sent: 1  Rows_examined: 1
+SET timestamp=1798696376;
+select benchmark(3000000, sha2('x', 512));
+# Time: 2026-12-31T05:52:59.684928Z
+# User@Host: root[root] @  [127.0.0.1]  Id:     9
+# Query_time: 1.672537  Lock_time: 0.000003 Rows_sent: 3  Rows_examined: 6
+SET timestamp=1798696378;
+select o.id, benchmark(1000000, md5('y')) from orders o
+ order by o.customer desc;
+# Time: 2026-12-31T05:52:59.690950Z
+# User@Host: root[root] @  [127.0.0.1]  Id:     9
+# Query_time: 0.005955  Lock_time: 0.000002 Rows_sent: 0  Rows_examined: 1
+SET timestamp=1798696379;
+update orders set customer='carol' where id=2;
+# Time: 2026-12-31T05:52:59.696610Z
+# User@Host: root[root] @  [127.0.0.1]  Id:     9
+# Query_time: 0.004797  Lock_time: 0.000004 Rows_sent: 0  Rows_examined: 3
+SET timestamp=1798696379;
+delete from orders;
+# Time: 2026-12-31T05:52:59.696896Z
+# User@Host: root[root] @  [127.0.0.1]  Id:     9
+# Query_time: 0.000010  Lock_time: 0.000000 Rows_sent: 0  Rows_examined: 3
+SET timestamp=1798696379;
+# administrator command: Quit;

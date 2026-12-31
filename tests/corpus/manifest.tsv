@@ -1,0 +1,190 @@
+file	kind	preset	wrapper	lines	records	plan_rows	refused	unlogged	has_duration	unit	has_ua	has_status	origin
+nginx.combined.log	access	nginx	none	499	499	498	-	-	0	-	1	1	captured
+nginx.main.log	access	nginx	none	100	100	100	-	-	0	-	1	1	captured
+nginx.timed.log	access	nginx	none	200	200	200	-	-	1	s	1	1	captured
+nginx.legacy.log	access	nginx	none	499	499	498	-	-	1	s	1	1	captured
+nginx.json.log	access	nginx	none	499	499	498	dotdot	-	1	s	1	1	captured
+nginx.logfmt.log	access	nginx	none	100	100	100	dotdot	-	1	s	1	1	captured
+nginx.csv.log	access	nginx	none	201	200	200	dotdot	-	1	s	1	1	captured
+nginx.tsv.log	access	nginx	none	201	201	200	dotdot	-	1	s	1	1	captured
+ingress-nginx.log	access	ingress-nginx	none	100	100	100	-	-	1	s	1	1	captured
+nginx.error.log	app	nginx	none	150	150		-	-	0	-	0	0	captured
+php-fpm.access.log	access	php-fpm	none	497	497	498	-	dotdot	0	-	0	1	captured
+php-fpm.extended.log	access	php-fpm	none	99	99	100	-	dotdot	1	ms	0	1	captured
+php-fpm.error.log	app	php-fpm	none	32	32		-	-	0	-	0	0	captured
+php-fpm.slow.log	app	php-fpm	none	16	4		-	-	0	-	0	0	captured
+apache.common.log	access	apache	none	502	502	498	-	-	0	-	0	1	captured
+apache.combined.log	access	apache	none	100	100	100	-	-	0	-	1	1	captured
+apache.vhost_combined.log	access	apache	none	100	100	100	-	-	0	-	1	1	captured
+apache.timed.log	access	apache	none	100	100	100	-	-	1	us	1	1	captured
+apache.error.log	app	apache	none	11	11		-	-	0	-	0	0	captured
+caddy.json.log	access	caddy	none	100	100	100	-	-	1	s	1	1	captured
+caddy.console.log	access	caddy-console	none	60	60	60	-	-	1	s	1	1	captured
+caddy.runtime.log	app	caddy	none	26	26		-	-	0	-	0	0	captured
+frankenphp.log	access	caddy	none	100	100	100	-	-	1	s	1	1	captured
+traefik.json.log	access	traefik	none	100	100	100	-	-	1	ns	1	1	captured
+traefik.clf.log	access	traefik	none	100	100	100	-	-	1	ms	1	1	captured
+traefik.clf-default.log	access	traefik	none	200	200	200	-	-	1	ms	0	1	captured
+traefik.runtime.log	app	traefik	none	150	146		-	-	0	-	0	0	captured
+traefik.runtime.json.log	app	traefik	none	150	150		-	-	0	-	0	0	captured
+haproxy.http.log	access	haproxy	none	100	100	100	utf8	-	1	ms	0	1	captured
+haproxy.http-headers.log	access	haproxy	none	100	100	100	utf8	-	1	ms	1	1	captured
+haproxy.clf.log	access	haproxy	none	200	200	200	utf8	-	1	ms	0	1	captured
+haproxy.syslog.log	access	haproxy	syslog	100	100	100	utf8	-	1	ms	0	1	captured
+haproxy.tcp.log	app	haproxy	none	100	100		-	-	1	ms	0	0	captured
+envoy.default.log	access	envoy	none	100	100	100	utf8	-	1	ms	1	1	captured
+istio.text.log	access	istio	none	100	100	100	utf8	-	1	ms	1	1	captured
+istio.json.log	access	istio	none	60	60	60	-	-	1	ms	1	1	captured
+envoy.runtime.log	app	envoy	none	60	60		-	-	0	-	0	0	captured
+kong.log	access	kong	none	100	100	100	-	-	0	-	1	1	captured
+lighttpd.log	access	lighttpd	none	100	100	100	-	-	0	-	1	1	captured
+lighttpd.error.log	app	lighttpd	none	4	4		-	-	0	-	0	0	captured
+squid.native.log	access	squid	none	100	100	100	-	-	1	ms	0	1	captured
+squid.combined.log	access	squid	none	100	100	100	-	-	0	-	1	1	captured
+squid.cache.log	app	squid	none	54	48		-	-	0	-	0	0	captured
+varnish.log	access	varnish	none	100	100	100	-	-	0	-	1	1	captured
+varnish.timed.log	access	varnish	none	100	100	100	-	-	1	us	1	1	captured
+tomcat.log	access	tomcat	none	200	200	200	utf8	-	0	-	0	1	captured
+tomcat.timed.log	access	tomcat	none	200	200	200	utf8	-	1	us	0	1	captured
+tomcat.catalina.log	app	tomcat	none	52	40		-	-	0	-	0	0	captured
+tomcat.localhost.log	app	tomcat	none	150	5		-	-	0	-	0	0	captured
+jetty.log	access	jetty	none	100	100	100	dotdot	-	0	-	1	1	captured
+jetty.stderr.log	app	jetty	none	139	15		-	-	0	-	0	0	captured
+morgan.combined.log	access	morgan	none	149	149	150	-	utf8	0	-	1	1	captured
+morgan.common.log	access	morgan	none	149	149	150	-	utf8	0	-	0	1	captured
+morgan.short.log	access	morgan-short	none	149	149	150	-	utf8	1	ms	0	1	captured
+morgan.tiny.log	access	morgan-tiny	none	149	149	150	-	utf8	1	ms	0	1	captured
+morgan.dev.log	access	morgan-dev	none	149	149	150	-	utf8	1	ms	0	1	captured
+pino-http.log	access	pino	none	99	99	100	-	utf8	1	ms	1	1	captured
+fastify.log	app	pino	none	150	150		-	-	1	ms	0	1	captured
+gunicorn.access.log	access	gunicorn	none	99	99	100	-	utf8	0	-	1	1	captured
+gunicorn.error.log	app	gunicorn	none	18	13		-	-	0	-	0	0	captured
+uvicorn.log	access	uvicorn	none	198	198	200	-	utf8	0	-	0	1	captured
+werkzeug.log	access	werkzeug	none	200	200	200	-	-	0	-	0	1	captured
+django.runserver.log	access	django	none	200	200	200	-	-	0	-	0	1	captured
+django.server-output.log	app	django	none	80	77		-	-	0	-	0	1	captured
+aiohttp.log	access	aiohttp	none	150	150	150	-	-	0	-	1	1	captured
+gin.log	access	gin	none	200	200	200	-	-	1	text	0	1	captured
+echo.log	access	echo	none	100	100	100	-	-	1	ns	1	1	captured
+chi.log	access	chi	none	150	150	150	-	-	1	text	0	1	captured
+actix.log	access	actix	none	99	99	100	-	utf8	1	s	1	1	captured
+serilog.requests.log	access	serilog	none	149	149	150	-	utf8	1	ms	0	1	captured
+serilog.requests-json.log	access	serilog	none	99	99	100	-	utf8	1	ms	0	1	captured
+aspnet-w3c.log	access	w3c	none	102	99	100	-	utf8	1	ms	1	1	captured
+php-cli-server.log	access	php-cli-server	none	99	99	100	-	utf8	0	-	0	1	captured
+webrick.log	access	webrick	none	100	100	100	-	-	0	-	0	1	captured
+rails.development.log	app	rails	none	198	35		-	-	1	ms	0	1	captured
+rails.production.log	app	rails	none	300	300		-	-	1	ms	0	1	captured
+puma.log	app	puma	none	60	38		-	-	0	-	0	0	captured
+pino.log	app	pino	none	50	50		-	-	0	-	0	0	captured
+pino-pretty.log	app	pino-pretty	none	381	50		-	-	0	-	0	0	captured
+winston.json.log	app	winston	none	50	50		-	-	0	-	0	0	captured
+winston.simple.log	app	winston	none	51	50		-	-	0	-	0	0	captured
+winston.printf.log	app	winston	none	106	50		-	-	0	-	0	0	captured
+bunyan.log	app	bunyan	none	50	50		-	-	0	-	0	0	captured
+log4js.log	app	log4js	none	101	50		-	-	0	-	0	0	captured
+nest.log	app	nest	none	106	50		-	-	0	-	0	0	captured
+python.logging.log	app	python	none	91	50		-	-	0	-	0	0	captured
+python.basic.log	app	python	none	91	50		-	-	0	-	0	0	captured
+python.json.log	app	python	none	50	50		-	-	0	-	0	0	captured
+loguru.log	app	loguru	none	171	50		-	-	0	-	0	0	captured
+structlog.json.log	app	structlog	none	50	50		-	-	0	-	0	0	captured
+structlog.console.log	app	structlog	none	91	50		-	-	0	-	0	0	captured
+structlog.logfmt.log	app	structlog	none	50	50		-	-	0	-	0	0	captured
+go.std.log	app	go	none	51	50		-	-	0	-	0	0	captured
+slog.text.log	app	slog	none	50	50		-	-	1	text	0	0	captured
+slog.json.log	app	slog	none	50	50		-	-	1	ns	0	0	captured
+zap.json.log	app	zap	none	50	50		-	-	1	s	0	0	captured
+zap.console.log	app	zap	none	151	50		-	-	1	s	0	0	captured
+logrus.text.log	app	logrus	none	50	50		-	-	0	-	0	0	captured
+logrus.json.log	app	logrus	none	50	50		-	-	0	-	0	0	captured
+zerolog.json.log	app	zerolog	none	50	50		-	-	1	ms	0	0	captured
+zerolog.console.log	app	zerolog	none	51	50		-	-	0	-	0	0	captured
+klog.log	app	klog	none	55	50		-	-	0	-	0	0	captured
+tracing.full.log	app	tracing	none	51	50		-	-	0	-	0	0	captured
+tracing.compact.log	app	tracing	none	51	50		-	-	0	-	0	0	captured
+tracing.pretty.log	app	tracing	none	201	50		-	-	0	-	0	0	captured
+tracing.json.log	app	tracing	none	50	50		-	-	0	-	0	0	captured
+tracing.colour.log	app	tracing	none	51	50		-	-	0	-	0	0	captured
+env_logger.log	app	env_logger	none	51	50		-	-	0	-	0	0	captured
+spring-boot.log	app	spring-boot	none	150	41		-	-	0	-	0	0	captured
+logback.log	app	logback	none	143	49		-	-	0	-	0	0	captured
+spring-boot.ecs.log	app	spring-boot	none	62	62		-	-	0	-	0	0	captured
+spring-boot.logstash.log	app	spring-boot	none	62	62		-	-	0	-	0	0	captured
+spring-boot.gelf.log	app	spring-boot	none	62	62		-	-	0	-	0	0	captured
+log4j2.log	app	log4j2	none	76	50		-	-	0	-	0	0	captured
+log4j.iso8601.log	app	log4j	none	76	50		-	-	0	-	0	0	captured
+log4j2.json.log	app	log4j2	none	50	50		-	-	0	-	0	0	captured
+dotnet.default.log	app	dotnet	none	116	50		-	-	0	-	0	0	captured
+dotnet.simple.log	app	dotnet	none	50	50		-	-	0	-	0	0	captured
+dotnet.systemd.log	app	dotnet	none	50	50		-	-	0	-	0	0	captured
+dotnet.json.log	app	dotnet	none	50	50		-	-	0	-	0	0	captured
+serilog.log	app	serilog	none	66	50		-	-	0	-	0	0	captured
+serilog.json.log	app	serilog	none	50	50		-	-	0	-	0	0	captured
+laravel.log	app	laravel	none	141	50		-	-	0	-	0	0	captured
+monolog.json.log	app	monolog	none	50	50		-	-	0	-	0	0	captured
+symfony.log	app	symfony	none	41	41		-	-	0	-	0	0	captured
+php.error_log.log	app	php	none	50	30		-	-	0	-	0	0	captured
+postgres.log	app	postgres	none	99	56		-	-	1	ms	0	0	captured
+mariadb.error.log	app	mariadb	none	66	64		-	-	0	-	0	0	captured
+mariadb.slow.log	app	mariadb	none	77	11		-	-	1	s	0	0	captured
+mariadb.general.log	app	mysql.general	none	25	18		-	-	0	-	0	0	captured
+mysql.error.log	app	mysql	none	150	146		-	-	0	-	0	0	captured
+mysql.slow.log	app	mysql	none	88	16		-	-	1	s	0	0	captured
+mysql.general.log	app	mysql	none	26	19		-	-	0	-	0	0	captured
+mongodb.log	app	mongodb	none	278	278		-	-	1	ms	0	0	captured
+elasticsearch.log	app	elasticsearch	none	150	150		-	-	0	-	0	0	captured
+opensearch.log	app	opensearch	none	200	160		-	-	0	-	0	0	captured
+clickhouse.log	app	clickhouse	none	228	228		-	-	0	-	0	0	captured
+clickhouse.export-csv.log	access	csv	none	151	150	150	dotdot	-	1	s	1	1	captured
+clickhouse.export-tsv.log	access	tsv	none	151	150	150	dotdot	-	1	s	1	1	captured
+kafka.log	app	kafka	none	135	58		-	-	0	-	0	0	captured
+redis.log	app	redis	none	110	108		-	-	0	-	0	0	captured
+valkey.log	app	redis	none	14	13		-	-	0	-	0	0	captured
+memcached.log	app	memcached	none	59	59		-	-	0	-	0	0	captured
+nats.log	app	nats	none	31	31		-	-	0	-	0	0	captured
+etcd.log	app	etcd	none	120	120		-	-	0	-	0	0	captured
+minio.log	app	minio	none	9	9		-	-	0	-	0	0	captured
+rabbitmq.log	app	rabbitmq	none	200	177		-	-	0	-	0	0	captured
+mosquitto.log	app	mosquitto	none	40	40		-	-	0	-	0	0	captured
+prometheus.log	app	prometheus	none	47	47		-	-	0	-	0	0	captured
+prometheus.json.log	app	prometheus	none	48	48		-	-	0	-	0	0	captured
+loki.log	app	loki	none	150	150		-	-	0	-	0	0	captured
+grafana.log	app	grafana	none	200	199		-	-	0	-	0	1	captured
+coredns.log	app	coredns	none	14	14		-	-	1	s	0	0	captured
+vault.log	app	hclog	none	146	111		-	-	0	-	0	0	captured
+vault.audit.log	app	vault	none	14	14		-	-	0	-	0	0	captured
+consul.log	app	hclog	none	150	130		-	-	0	-	0	0	captured
+supervisord.log	app	supervisord	none	14	14		-	-	0	-	0	0	captured
+fail2ban.log	app	fail2ban	none	24	24		-	-	0	-	0	0	captured
+auth.log	app	auth	syslog	44	44		-	-	0	-	0	0	captured
+postfix.log	app	postfix	syslog	39	39		-	-	0	-	0	0	captured
+bind.log	app	bind	none	150	150		-	-	0	-	0	0	captured
+dnsmasq.log	app	dnsmasq	none	125	125		-	-	0	-	0	0	captured
+syslog.log	app	syslog	syslog	87	87		-	-	0	-	0	0	captured
+syslog.structured.log	app	syslog	syslog	30	30		-	-	0	-	0	0	captured
+ufw.log	app	ufw	syslog	25	25		-	-	0	-	0	0	captured
+journald.short.log	app	journald	none	42	42		-	-	0	-	0	0	captured
+journald.short-precise.log	app	journald	none	42	42		-	-	0	-	0	0	captured
+journald.short-iso.log	app	journald	none	42	42		-	-	0	-	0	0	captured
+journald.short-full.log	app	journald	none	42	42		-	-	0	-	0	0	captured
+journald.json.log	app	journald	none	42	42		-	-	0	-	0	0	captured
+docker.json.log	access	nginx	docker	109	109	100	-	-	0	-	1	1	captured
+docker.timestamps.log	access	nginx	docker	109	109	100	-	-	0	-	1	1	captured
+docker.compose.log	app	auto	compose	150	150		-	-	0	-	0	0	captured
+docker.json-pino.log	access	pino	docker	60	60	60	-	utf8	1	ms	1	1	captured
+syslog.rfc3164-nginx.log	access	nginx	syslog	102	102	100	-	-	0	-	1	1	captured
+syslog.iso-nginx.log	access	nginx	syslog	102	102	100	-	-	0	-	1	1	captured
+syslog.rfc5424-nginx.log	access	nginx	syslog	102	102	100	-	-	0	-	1	1	captured
+iis-w3c.log	access	w3c	none	104	100	100	-	-	1	ms	1	1	constructed
+iis-native.log	access	iis-native	none	200	200	200	-	-	1	ms	0	1	constructed
+aws-alb.log	access	aws-alb	none	60	60	60	-	-	1	s	1	1	constructed
+aws-elb-classic.log	access	aws-elb-classic	none	100	100	100	-	-	1	s	1	1	constructed
+aws-cloudfront.log	access	aws-cloudfront	none	62	60	60	-	-	1	s	1	1	constructed
+aws-s3.log	access	aws-s3	none	60	60	60	-	-	1	ms	1	1	constructed
+aws-vpc-flow.log	app	aws-vpc-flow	none	150	150		-	-	0	-	0	0	constructed
+cloudflare-logpush.log	access	cloudflare-logpush	none	60	60	60	-	-	1	ms	1	1	constructed
+gcp-http-lb.log	access	gcp-http-lb	none	60	60	60	-	-	1	s	1	1	constructed
+gitlab-production-json.log	access	gitlab-production-json	none	60	60	60	-	-	1	s	1	1	constructed
+heroku-router.log	access	heroku-router	none	100	100	100	-	-	1	ms	0	1	constructed
+cri.log	access	nginx	cri	110	100	100	-	-	0	-	1	1	constructed

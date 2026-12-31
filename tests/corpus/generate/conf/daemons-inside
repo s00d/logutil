@@ -1,0 +1,66 @@
+# piped into the daemons container
+add() { apk add -q --no-cache "$@"; }
+up() { n=$1; shift; "$@" > "/logs/$n.log" 2>&1 & pid=$!; }
+down() { kill -INT $pid; wait $pid; echo "$n stopped"; }
+ok() { curl -s -o /dev/null --max-time 5 --retry 60 --retry-delay 1 --retry-all-errors "$@"; }
+add curl
+
+add redis; up redis redis-server --loglevel debug
+ok --http0.9 http://127.0.0.1:6379/ # not redis protocol: logged as a possible attack
+for i in 1 2 3; do redis-cli set order:$i "café $i"; redis-cli get order:$i; done >/dev/null; redis-cli bgsave; down
+
+add memcached; up memcached memcached -u nobody -vv; until printf 'quit\r\n' | nc 127.0.0.1 11211; do :; done
+printf 'set a 0 0 1\r\n1\r\nget a\r\nget b\r\nnope\r\nquit\r\n' | nc 127.0.0.1 11211; down
+
+add nats-server; up nats nats-server -DV -m 8222; ok http://127.0.0.1:8222/varz
+printf 'CONNECT {"verbose":true}\r\nSUB orders 1\r\nPUB orders 5\r\nhello\r\nNOPE\r\n' | nc -w 1 127.0.0.1 4222; down
+
+add etcd etcd-ctl; up etcd etcd --data-dir /tmp/etcd --log-level debug; ok http://127.0.0.1:2379/health
+etcdctl put order/1 cafe; etcdctl get order/1; down
+
+add minio; export MINIO_UPDATE=off; up minio minio server --json /tmp/minio; ok http://127.0.0.1:9000/minio/health/live; down
+
+add prometheus; cat > /tmp/p.yml <<'P'
+scrape_configs: [{ job_name: self, scrape_interval: 1s, static_configs: [{ targets: ["127.0.0.1:9090", "127.0.0.1:1"] }] }]
+P
+up prometheus prometheus --config.file=/tmp/p.yml --storage.tsdb.path=/tmp/prom --log.level=debug; ok http://127.0.0.1:9090/-/ready; ok 'http://127.0.0.1:9090/api/v1/query?query=up'; down
+up prometheus.json prometheus --config.file=/tmp/p.yml --storage.tsdb.path=/tmp/prom --log.level=debug --log.format=json; ok http://127.0.0.1:9090/-/ready; down
+
+add loki; up loki loki -config.file=/$(apk info -qL loki | grep -m1 'yaml$') -log.level=debug; ok http://127.0.0.1:3100/ready
+curl -s -o /dev/null 'http://127.0.0.1:3100/loki/api/v1/query?query=nope'; down
+
+add grafana; export GF_ANALYTICS_REPORTING_ENABLED=false GF_ANALYTICS_CHECK_FOR_UPDATES=false GF_LOG_MODE=console GF_PATHS_DATA=/tmp/grafana GF_PLUGINS_PREINSTALL_DISABLED=true GF_SERVER_ROUTER_LOGGING=true
+up grafana grafana server --homepath /usr/share/grafana; ok http://127.0.0.1:3000/api/health
+curl -s -o /dev/null http://127.0.0.1:3000/api/org; curl -s -o /dev/null http://127.0.0.1:3000/login; down
+
+add mosquitto mosquitto-clients; printf 'listener 1883\nallow_anonymous true\nlog_type all\n' > /tmp/m.conf
+up mosquitto mosquitto -c /tmp/m.conf; until mosquitto_pub -t ready -m 1; do :; done; for i in 1 2 3; do mosquitto_pub -t orders -m "order $i"; done; down
+
+add coredns bind-tools; cat > /tmp/Corefile <<'P'
+.:5353 {
+  log
+  errors
+  hosts {
+    10.77.200.5 shop.example
+  }
+}
+P
+up coredns coredns -conf /tmp/Corefile; dig +tries=9 +time=1 -p 5353 @127.0.0.1 ready.example >/dev/null
+for i in 1 2 3 4 5; do for q in "shop.example A" "missing.example AAAA"; do dig -p 5353 @127.0.0.1 $q; done; done >/dev/null; down
+
+add supervisor; cat > /tmp/s.conf <<'P'
+[supervisord]
+nodaemon=true
+logfile=/dev/null
+logfile_maxbytes=0
+[program:web]
+command=tail -f /dev/null
+[program:worker]
+command=false
+startretries=2
+P
+up supervisord timeout -s INT 12 supervisord -c /tmp/s.conf; wait $pid; echo "supervisord stopped"
+
+add rabbitmq-server; export HOME=/tmp RABBITMQ_LOGS=-; up rabbitmq rabbitmq-server; rabbitmqctl await_startup --timeout 90
+rabbitmqctl add_user alice corpus; rabbitmqctl authenticate_user alice wrong; printf 'GET / HTTP/1.1\r\n\r\n' | nc -w 1 127.0.0.1 5672; rabbitmqctl stop; wait $pid
+true

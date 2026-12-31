@@ -1,0 +1,5 @@
+http:
+  routers:
+    all: { rule: "PathPrefix(`/`)", service: app }
+  services:
+    app: { loadBalancer: { servers: [{ url: "http://app:8081" }] } }

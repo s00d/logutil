@@ -1,0 +1,141 @@
+[2026-12-31 05:44:49] local.INFO: order 1 created {"order":1,"customer":"café №1","duration_ms":3} 
+[2026-12-31 05:44:49] local.INFO: order 2 created {"order":2,"customer":"café №2","duration_ms":6} 
+[2026-12-31 05:44:49] local.INFO: order 3 created {"order":3,"customer":"café №3","duration_ms":9} 
+[2026-12-31 05:44:49] local.INFO: order 4 created {"order":4,"customer":"café №4","duration_ms":12} 
+[2026-12-31 05:44:49] local.WARNING: stock is low: 5 left  
+[2026-12-31 05:44:49] local.INFO: order 6 created {"order":6,"customer":"café №6","duration_ms":18} 
+[2026-12-31 05:44:49] local.DEBUG: cache miss key=order:7  
+[2026-12-31 05:44:49] local.INFO: order 8 created {"order":8,"customer":"café №8","duration_ms":24} 
+[2026-12-31 05:44:49] local.INFO: order 9 created {"order":9,"customer":"café №9","duration_ms":27} 
+[2026-12-31 05:44:49] local.ERROR: charge failed {"order":10,"customer":"café №10","duration_ms":30,"exception":"[object] (RuntimeException(code: 0): payment 10 declined at /srv/shop/routes/console.php:8)
+[stacktrace]
+#0 /srv/shop/routes/console.php(8): Illuminate\\Foundation\\Console\\ClosureCommand->{closure:{closure:/srv/shop/routes/console.php:3}:8}()
+#1 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(42): Illuminate\\Foundation\\Console\\ClosureCommand->{closure:/srv/shop/routes/console.php:3}()
+#2 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/Util.php(46): Illuminate\\Container\\BoundMethod::{closure:Illuminate\\Container\\BoundMethod::call():41}()
+#3 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(89): Illuminate\\Container\\Util::unwrapIfClosure()
+#4 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(41): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#5 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/Container.php(841): Illuminate\\Container\\BoundMethod::call()
+#6 /srv/shop/vendor/laravel/framework/src/Illuminate/Foundation/Console/ClosureCommand.php(64): Illuminate\\Container\\Container->call()
+#7 /srv/shop/vendor/symfony/console/Command/Command.php(312): Illuminate\\Foundation\\Console\\ClosureCommand->execute()
+#8 /srv/shop/vendor/laravel/framework/src/Illuminate/Console/Command.php(260): Symfony\\Component\\Console\\Command\\Command->run()
+#9 /srv/shop/vendor/symfony/console/Application.php(1206): Illuminate\\Console\\Command->run()
+#10 /srv/shop/vendor/symfony/console/Application.php(433): Symfony\\Component\\Console\\Application->doRunCommand()
+#11 /srv/shop/vendor/symfony/console/Application.php(228): Symfony\\Component\\Console\\Application->doRun()
+#12 /srv/shop/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(228): Symfony\\Component\\Console\\Application->run()
+#13 /srv/shop/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1241): Illuminate\\Foundation\\Console\\Kernel->handle()
+#14 /srv/shop/artisan(16): Illuminate\\Foundation\\Application->handleCommand()
+#15 {main}
+"} 
+[2026-12-31 05:44:49] local.INFO: order 11 created {"order":11,"customer":"café №11","duration_ms":33} 
+[2026-12-31 05:44:49] local.INFO: order 12 created {"order":12,"customer":"café №12","duration_ms":36} 
+[2026-12-31 05:44:49] local.INFO: order 13 created {"order":13,"customer":"café №13","duration_ms":39} 
+[2026-12-31 05:44:49] local.INFO: order 14 created {"order":14,"customer":"café №14","duration_ms":42} 
+[2026-12-31 05:44:49] local.WARNING: stock is low: 15 left  
+[2026-12-31 05:44:49] local.INFO: order 16 created {"order":16,"customer":"café №16","duration_ms":48} 
+[2026-12-31 05:44:49] local.DEBUG: cache miss key=order:17  
+[2026-12-31 05:44:49] local.INFO: order 18 created {"order":18,"customer":"café №18","duration_ms":54} 
+[2026-12-31 05:44:49] local.INFO: order 19 created {"order":19,"customer":"café №19","duration_ms":57} 
+[2026-12-31 05:44:49] local.ERROR: charge failed {"order":20,"customer":"café №20","duration_ms":60,"exception":"[object] (RuntimeException(code: 0): payment 20 declined at /srv/shop/routes/console.php:8)
+[stacktrace]
+#0 /srv/shop/routes/console.php(8): Illuminate\\Foundation\\Console\\ClosureCommand->{closure:{closure:/srv/shop/routes/console.php:3}:8}()
+#1 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(42): Illuminate\\Foundation\\Console\\ClosureCommand->{closure:/srv/shop/routes/console.php:3}()
+#2 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/Util.php(46): Illuminate\\Container\\BoundMethod::{closure:Illuminate\\Container\\BoundMethod::call():41}()
+#3 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(89): Illuminate\\Container\\Util::unwrapIfClosure()
+#4 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(41): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#5 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/Container.php(841): Illuminate\\Container\\BoundMethod::call()
+#6 /srv/shop/vendor/laravel/framework/src/Illuminate/Foundation/Console/ClosureCommand.php(64): Illuminate\\Container\\Container->call()
+#7 /srv/shop/vendor/symfony/console/Command/Command.php(312): Illuminate\\Foundation\\Console\\ClosureCommand->execute()
+#8 /srv/shop/vendor/laravel/framework/src/Illuminate/Console/Command.php(260): Symfony\\Component\\Console\\Command\\Command->run()
+#9 /srv/shop/vendor/symfony/console/Application.php(1206): Illuminate\\Console\\Command->run()
+#10 /srv/shop/vendor/symfony/console/Application.php(433): Symfony\\Component\\Console\\Application->doRunCommand()
+#11 /srv/shop/vendor/symfony/console/Application.php(228): Symfony\\Component\\Console\\Application->doRun()
+#12 /srv/shop/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(228): Symfony\\Component\\Console\\Application->run()
+#13 /srv/shop/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1241): Illuminate\\Foundation\\Console\\Kernel->handle()
+#14 /srv/shop/artisan(16): Illuminate\\Foundation\\Application->handleCommand()
+#15 {main}
+"} 
+[2026-12-31 05:44:49] local.INFO: order 21 created {"order":21,"customer":"café №21","duration_ms":63} 
+[2026-12-31 05:44:49] local.INFO: order 22 created {"order":22,"customer":"café №22","duration_ms":66} 
+[2026-12-31 05:44:49] local.INFO: order 23 created {"order":23,"customer":"café №23","duration_ms":69} 
+[2026-12-31 05:44:49] local.INFO: order 24 created {"order":24,"customer":"café №24","duration_ms":72} 
+[2026-12-31 05:44:49] local.WARNING: stock is low: 25 left  
+[2026-12-31 05:44:49] local.INFO: order 26 created {"order":26,"customer":"café №26","duration_ms":78} 
+[2026-12-31 05:44:49] local.DEBUG: cache miss key=order:27  
+[2026-12-31 05:44:49] local.INFO: order 28 created {"order":28,"customer":"café №28","duration_ms":84} 
+[2026-12-31 05:44:49] local.INFO: order 29 created {"order":29,"customer":"café №29","duration_ms":87} 
+[2026-12-31 05:44:49] local.ERROR: charge failed {"order":30,"customer":"café №30","duration_ms":90,"exception":"[object] (RuntimeException(code: 0): payment 30 declined at /srv/shop/routes/console.php:8)
+[stacktrace]
+#0 /srv/shop/routes/console.php(8): Illuminate\\Foundation\\Console\\ClosureCommand->{closure:{closure:/srv/shop/routes/console.php:3}:8}()
+#1 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(42): Illuminate\\Foundation\\Console\\ClosureCommand->{closure:/srv/shop/routes/console.php:3}()
+#2 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/Util.php(46): Illuminate\\Container\\BoundMethod::{closure:Illuminate\\Container\\BoundMethod::call():41}()
+#3 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(89): Illuminate\\Container\\Util::unwrapIfClosure()
+#4 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(41): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#5 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/Container.php(841): Illuminate\\Container\\BoundMethod::call()
+#6 /srv/shop/vendor/laravel/framework/src/Illuminate/Foundation/Console/ClosureCommand.php(64): Illuminate\\Container\\Container->call()
+#7 /srv/shop/vendor/symfony/console/Command/Command.php(312): Illuminate\\Foundation\\Console\\ClosureCommand->execute()
+#8 /srv/shop/vendor/laravel/framework/src/Illuminate/Console/Command.php(260): Symfony\\Component\\Console\\Command\\Command->run()
+#9 /srv/shop/vendor/symfony/console/Application.php(1206): Illuminate\\Console\\Command->run()
+#10 /srv/shop/vendor/symfony/console/Application.php(433): Symfony\\Component\\Console\\Application->doRunCommand()
+#11 /srv/shop/vendor/symfony/console/Application.php(228): Symfony\\Component\\Console\\Application->doRun()
+#12 /srv/shop/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(228): Symfony\\Component\\Console\\Application->run()
+#13 /srv/shop/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1241): Illuminate\\Foundation\\Console\\Kernel->handle()
+#14 /srv/shop/artisan(16): Illuminate\\Foundation\\Application->handleCommand()
+#15 {main}
+"} 
+[2026-12-31 05:44:49] local.INFO: order 31 created {"order":31,"customer":"café №31","duration_ms":93} 
+[2026-12-31 05:44:49] local.INFO: order 32 created {"order":32,"customer":"café №32","duration_ms":96} 
+[2026-12-31 05:44:49] local.INFO: first line
+second line {"order":33,"customer":"café №33","duration_ms":99} 
+[2026-12-31 05:44:49] local.INFO: order 34 created {"order":34,"customer":"café №34","duration_ms":102} 
+[2026-12-31 05:44:49] local.WARNING: stock is low: 35 left  
+[2026-12-31 05:44:49] local.INFO: order 36 created {"order":36,"customer":"café №36","duration_ms":108} 
+[2026-12-31 05:44:49] local.DEBUG: cache miss key=order:37  
+[2026-12-31 05:44:49] local.INFO: order 38 created {"order":38,"customer":"café №38","duration_ms":114} 
+[2026-12-31 05:44:49] local.INFO: order 39 created {"order":39,"customer":"café №39","duration_ms":117} 
+[2026-12-31 05:44:49] local.ERROR: charge failed {"order":40,"customer":"café №40","duration_ms":120,"exception":"[object] (RuntimeException(code: 0): payment 40 declined at /srv/shop/routes/console.php:8)
+[stacktrace]
+#0 /srv/shop/routes/console.php(8): Illuminate\\Foundation\\Console\\ClosureCommand->{closure:{closure:/srv/shop/routes/console.php:3}:8}()
+#1 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(42): Illuminate\\Foundation\\Console\\ClosureCommand->{closure:/srv/shop/routes/console.php:3}()
+#2 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/Util.php(46): Illuminate\\Container\\BoundMethod::{closure:Illuminate\\Container\\BoundMethod::call():41}()
+#3 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(89): Illuminate\\Container\\Util::unwrapIfClosure()
+#4 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(41): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#5 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/Container.php(841): Illuminate\\Container\\BoundMethod::call()
+#6 /srv/shop/vendor/laravel/framework/src/Illuminate/Foundation/Console/ClosureCommand.php(64): Illuminate\\Container\\Container->call()
+#7 /srv/shop/vendor/symfony/console/Command/Command.php(312): Illuminate\\Foundation\\Console\\ClosureCommand->execute()
+#8 /srv/shop/vendor/laravel/framework/src/Illuminate/Console/Command.php(260): Symfony\\Component\\Console\\Command\\Command->run()
+#9 /srv/shop/vendor/symfony/console/Application.php(1206): Illuminate\\Console\\Command->run()
+#10 /srv/shop/vendor/symfony/console/Application.php(433): Symfony\\Component\\Console\\Application->doRunCommand()
+#11 /srv/shop/vendor/symfony/console/Application.php(228): Symfony\\Component\\Console\\Application->doRun()
+#12 /srv/shop/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(228): Symfony\\Component\\Console\\Application->run()
+#13 /srv/shop/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1241): Illuminate\\Foundation\\Console\\Kernel->handle()
+#14 /srv/shop/artisan(16): Illuminate\\Foundation\\Application->handleCommand()
+#15 {main}
+"} 
+[2026-12-31 05:44:49] local.INFO: order 41 created {"order":41,"customer":"café №41","duration_ms":123} 
+[2026-12-31 05:44:49] local.INFO: order 42 created {"order":42,"customer":"café №42","duration_ms":126} 
+[2026-12-31 05:44:49] local.INFO: order 43 created {"order":43,"customer":"café №43","duration_ms":129} 
+[2026-12-31 05:44:49] local.INFO: order 44 created {"order":44,"customer":"café №44","duration_ms":132} 
+[2026-12-31 05:44:49] local.WARNING: stock is low: 45 left  
+[2026-12-31 05:44:49] local.INFO: order 46 created {"order":46,"customer":"café №46","duration_ms":138} 
+[2026-12-31 05:44:49] local.DEBUG: cache miss key=order:47  
+[2026-12-31 05:44:49] local.INFO: order 48 created {"order":48,"customer":"café №48","duration_ms":144} 
+[2026-12-31 05:44:49] local.INFO: order 49 created {"order":49,"customer":"café №49","duration_ms":147} 
+[2026-12-31 05:44:49] local.ERROR: charge failed {"order":50,"customer":"café №50","duration_ms":150,"exception":"[object] (RuntimeException(code: 0): payment 50 declined at /srv/shop/routes/console.php:8)
+[stacktrace]
+#0 /srv/shop/routes/console.php(8): Illuminate\\Foundation\\Console\\ClosureCommand->{closure:{closure:/srv/shop/routes/console.php:3}:8}()
+#1 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(42): Illuminate\\Foundation\\Console\\ClosureCommand->{closure:/srv/shop/routes/console.php:3}()
+#2 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/Util.php(46): Illuminate\\Container\\BoundMethod::{closure:Illuminate\\Container\\BoundMethod::call():41}()
+#3 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(89): Illuminate\\Container\\Util::unwrapIfClosure()
+#4 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(41): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#5 /srv/shop/vendor/laravel/framework/src/Illuminate/Container/Container.php(841): Illuminate\\Container\\BoundMethod::call()
+#6 /srv/shop/vendor/laravel/framework/src/Illuminate/Foundation/Console/ClosureCommand.php(64): Illuminate\\Container\\Container->call()
+#7 /srv/shop/vendor/symfony/console/Command/Command.php(312): Illuminate\\Foundation\\Console\\ClosureCommand->execute()
+#8 /srv/shop/vendor/laravel/framework/src/Illuminate/Console/Command.php(260): Symfony\\Component\\Console\\Command\\Command->run()
+#9 /srv/shop/vendor/symfony/console/Application.php(1206): Illuminate\\Console\\Command->run()
+#10 /srv/shop/vendor/symfony/console/Application.php(433): Symfony\\Component\\Console\\Application->doRunCommand()
+#11 /srv/shop/vendor/symfony/console/Application.php(228): Symfony\\Component\\Console\\Application->doRun()
+#12 /srv/shop/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(228): Symfony\\Component\\Console\\Application->run()
+#13 /srv/shop/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1241): Illuminate\\Foundation\\Console\\Kernel->handle()
+#14 /srv/shop/artisan(16): Illuminate\\Foundation\\Application->handleCommand()
+#15 {main}
+"} 

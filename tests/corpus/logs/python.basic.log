@@ -1,0 +1,91 @@
+INFO:python.basic:order 1 created
+INFO:python.basic:order 2 created
+INFO:python.basic:order 3 created
+INFO:python.basic:order 4 created
+WARNING:python.basic:stock is low: 5 left
+INFO:python.basic:order 6 created
+DEBUG:python.basic:cache miss key=order:7
+INFO:python.basic:order 8 created
+INFO:python.basic:order 9 created
+ERROR:python.basic:charge failed
+Traceback (most recent call last):
+  File "/srv/events.py", line 7, in events
+    try: pay(n)
+         ~~~^^^
+  File "/srv/events.py", line 2, in pay
+    def pay(n): raise RuntimeError(f'payment {n} declined')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: payment 10 declined
+INFO:python.basic:order 11 created
+INFO:python.basic:order 12 created
+INFO:python.basic:order 13 created
+INFO:python.basic:order 14 created
+WARNING:python.basic:stock is low: 15 left
+INFO:python.basic:order 16 created
+DEBUG:python.basic:cache miss key=order:17
+INFO:python.basic:order 18 created
+INFO:python.basic:order 19 created
+ERROR:python.basic:charge failed
+Traceback (most recent call last):
+  File "/srv/events.py", line 7, in events
+    try: pay(n)
+         ~~~^^^
+  File "/srv/events.py", line 2, in pay
+    def pay(n): raise RuntimeError(f'payment {n} declined')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: payment 20 declined
+INFO:python.basic:order 21 created
+INFO:python.basic:order 22 created
+INFO:python.basic:order 23 created
+INFO:python.basic:order 24 created
+WARNING:python.basic:stock is low: 25 left
+INFO:python.basic:order 26 created
+DEBUG:python.basic:cache miss key=order:27
+INFO:python.basic:order 28 created
+INFO:python.basic:order 29 created
+ERROR:python.basic:charge failed
+Traceback (most recent call last):
+  File "/srv/events.py", line 7, in events
+    try: pay(n)
+         ~~~^^^
+  File "/srv/events.py", line 2, in pay
+    def pay(n): raise RuntimeError(f'payment {n} declined')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: payment 30 declined
+INFO:python.basic:order 31 created
+INFO:python.basic:order 32 created
+INFO:python.basic:first line
+second line
+INFO:python.basic:order 34 created
+WARNING:python.basic:stock is low: 35 left
+INFO:python.basic:order 36 created
+DEBUG:python.basic:cache miss key=order:37
+INFO:python.basic:order 38 created
+INFO:python.basic:order 39 created
+ERROR:python.basic:charge failed
+Traceback (most recent call last):
+  File "/srv/events.py", line 7, in events
+    try: pay(n)
+         ~~~^^^
+  File "/srv/events.py", line 2, in pay
+    def pay(n): raise RuntimeError(f'payment {n} declined')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: payment 40 declined
+INFO:python.basic:order 41 created
+INFO:python.basic:order 42 created
+INFO:python.basic:order 43 created
+INFO:python.basic:order 44 created
+WARNING:python.basic:stock is low: 45 left
+INFO:python.basic:order 46 created
+DEBUG:python.basic:cache miss key=order:47
+INFO:python.basic:order 48 created
+INFO:python.basic:order 49 created
+ERROR:python.basic:charge failed
+Traceback (most recent call last):
+  File "/srv/events.py", line 7, in events
+    try: pay(n)
+         ~~~^^^
+  File "/srv/events.py", line 2, in pay
+    def pay(n): raise RuntimeError(f'payment {n} declined')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: payment 50 declined

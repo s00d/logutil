@@ -1,0 +1,50 @@
+{"@t":"2026-12-31T05:24:55.6578138Z","@mt":"order {Order} created for {Customer}","Order":1,"Customer":"café №1","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6644277Z","@mt":"order {Order} created for {Customer}","Order":2,"Customer":"café №2","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6647448Z","@mt":"order {Order} created for {Customer}","Order":3,"Customer":"café №3","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6649621Z","@mt":"order {Order} created for {Customer}","Order":4,"Customer":"café №4","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6651162Z","@mt":"stock is low: {Left} left","@l":"Warning","Left":5,"SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6657186Z","@mt":"order {Order} created for {Customer}","Order":6,"Customer":"café №6","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6658726Z","@mt":"cache miss key=order:{Order}","@l":"Debug","Order":7,"SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6659654Z","@mt":"order {Order} created for {Customer}","Order":8,"Customer":"café №8","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6660346Z","@mt":"order {Order} created for {Customer}","Order":9,"Customer":"café №9","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6664727Z","@mt":"charge failed for order {Order}","@l":"Error","@x":"System.InvalidOperationException: payment 10 declined\n   at Program.<<Main>$>g__Pay|0_0(Int32 n) in /srv/app/Program.cs:line 6\n   at Program.<<Main>$>g__Events|0_1(ILogger log) in /srv/app/Program.cs:line 11","Order":10,"SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6779208Z","@mt":"order {Order} created for {Customer}","Order":11,"Customer":"café №11","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6780075Z","@mt":"order {Order} created for {Customer}","Order":12,"Customer":"café №12","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6780793Z","@mt":"order {Order} created for {Customer}","Order":13,"Customer":"café №13","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6781471Z","@mt":"order {Order} created for {Customer}","Order":14,"Customer":"café №14","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6782120Z","@mt":"stock is low: {Left} left","@l":"Warning","Left":15,"SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6782773Z","@mt":"order {Order} created for {Customer}","Order":16,"Customer":"café №16","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6783423Z","@mt":"cache miss key=order:{Order}","@l":"Debug","Order":17,"SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6784052Z","@mt":"order {Order} created for {Customer}","Order":18,"Customer":"café №18","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6784711Z","@mt":"order {Order} created for {Customer}","Order":19,"Customer":"café №19","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6785697Z","@mt":"charge failed for order {Order}","@l":"Error","@x":"System.InvalidOperationException: payment 20 declined\n   at Program.<<Main>$>g__Pay|0_0(Int32 n) in /srv/app/Program.cs:line 6\n   at Program.<<Main>$>g__Events|0_1(ILogger log) in /srv/app/Program.cs:line 11","Order":20,"SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6786674Z","@mt":"order {Order} created for {Customer}","Order":21,"Customer":"café №21","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6787316Z","@mt":"order {Order} created for {Customer}","Order":22,"Customer":"café №22","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6787945Z","@mt":"order {Order} created for {Customer}","Order":23,"Customer":"café №23","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6788570Z","@mt":"order {Order} created for {Customer}","Order":24,"Customer":"café №24","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6789187Z","@mt":"stock is low: {Left} left","@l":"Warning","Left":25,"SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6790647Z","@mt":"order {Order} created for {Customer}","Order":26,"Customer":"café №26","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6791854Z","@mt":"cache miss key=order:{Order}","@l":"Debug","Order":27,"SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6792599Z","@mt":"order {Order} created for {Customer}","Order":28,"Customer":"café №28","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6793303Z","@mt":"order {Order} created for {Customer}","Order":29,"Customer":"café №29","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6794144Z","@mt":"charge failed for order {Order}","@l":"Error","@x":"System.InvalidOperationException: payment 30 declined\n   at Program.<<Main>$>g__Pay|0_0(Int32 n) in /srv/app/Program.cs:line 6\n   at Program.<<Main>$>g__Events|0_1(ILogger log) in /srv/app/Program.cs:line 11","Order":30,"SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6795137Z","@mt":"order {Order} created for {Customer}","Order":31,"Customer":"café №31","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6795985Z","@mt":"order {Order} created for {Customer}","Order":32,"Customer":"café №32","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6796884Z","@mt":"first line\nsecond line","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6797535Z","@mt":"order {Order} created for {Customer}","Order":34,"Customer":"café №34","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6798178Z","@mt":"stock is low: {Left} left","@l":"Warning","Left":35,"SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6798950Z","@mt":"order {Order} created for {Customer}","Order":36,"Customer":"café №36","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6799586Z","@mt":"cache miss key=order:{Order}","@l":"Debug","Order":37,"SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6800200Z","@mt":"order {Order} created for {Customer}","Order":38,"Customer":"café №38","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6800826Z","@mt":"order {Order} created for {Customer}","Order":39,"Customer":"café №39","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6801564Z","@mt":"charge failed for order {Order}","@l":"Error","@x":"System.InvalidOperationException: payment 40 declined\n   at Program.<<Main>$>g__Pay|0_0(Int32 n) in /srv/app/Program.cs:line 6\n   at Program.<<Main>$>g__Events|0_1(ILogger log) in /srv/app/Program.cs:line 11","Order":40,"SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6802413Z","@mt":"order {Order} created for {Customer}","Order":41,"Customer":"café №41","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6803172Z","@mt":"order {Order} created for {Customer}","Order":42,"Customer":"café №42","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6803792Z","@mt":"order {Order} created for {Customer}","Order":43,"Customer":"café №43","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6804401Z","@mt":"order {Order} created for {Customer}","Order":44,"Customer":"café №44","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6805010Z","@mt":"stock is low: {Left} left","@l":"Warning","Left":45,"SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6805705Z","@mt":"order {Order} created for {Customer}","Order":46,"Customer":"café №46","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6806315Z","@mt":"cache miss key=order:{Order}","@l":"Debug","Order":47,"SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6806926Z","@mt":"order {Order} created for {Customer}","Order":48,"Customer":"café №48","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6807527Z","@mt":"order {Order} created for {Customer}","Order":49,"Customer":"café №49","SourceContext":"Shop.Orders"}
+{"@t":"2026-12-31T05:24:55.6808287Z","@mt":"charge failed for order {Order}","@l":"Error","@x":"System.InvalidOperationException: payment 50 declined\n   at Program.<<Main>$>g__Pay|0_0(Int32 n) in /srv/app/Program.cs:line 6\n   at Program.<<Main>$>g__Events|0_1(ILogger log) in /srv/app/Program.cs:line 11","Order":50,"SourceContext":"Shop.Orders"}

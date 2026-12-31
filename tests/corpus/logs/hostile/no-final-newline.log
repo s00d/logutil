@@ -1,0 +1,5 @@
+10.77.1.1 - - [31/Dec/2026:05:53:27 +0000] "GET / HTTP/1.1" 200 20 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+10.77.1.4 - - [31/Dec/2026:05:53:27 +0000] "GET /status/404 HTTP/1.1" 404 121 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+10.77.1.4 - - [31/Dec/2026:05:53:27 +0000] "GET /status/404 HTTP/1.1" 404 121 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+10.77.1.13 - - [31/Dec/2026:05:53:27 +0000] "HEAD / HTTP/1.1" 200 0 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+10.77.1.2 - - [31/Dec/2026:05:53:27 +0000] "GET /api/users?page=1 HTTP/1.1" 200 111 "https://shop.example/catalog?x=1" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1"

@@ -1,0 +1,200 @@
+2026-12-31 05:52:03.945869+00:00 [notice] <0.45.0> Application syslog exited with reason: stopped
+2026-12-31 05:52:03.961621+00:00 [notice] <0.213.0> Logging: switching to configured handler(s); following messages may not be visible in this log output
+2026-12-31 05:52:03.962307+00:00 [notice] <0.213.0> Logging: configured log handlers are now ACTIVE
+2026-12-31 05:52:03.973031+00:00 [info] <0.213.0> ra: starting system coordination
+2026-12-31 05:52:03.973116+00:00 [info] <0.213.0> starting Ra system: coordination in directory: /var/lib/rabbitmq/mnesia/rabbit@daemons/coordination/rabbit@daemons
+2026-12-31 05:52:03.980102+00:00 [info] <0.510.0> ra_coordination_log_ets: in system coordination initialising. Mem table opts: [set,{write_concurrency,auto},public,{compressed,false}]
+2026-12-31 05:52:04.029344+00:00 [info] <0.516.0> ra system 'coordination' running pre init for 0 registered servers
+2026-12-31 05:52:04.032738+00:00 [info] <0.517.0> ra: meta data store initialised for system coordination. 0 record(s) recovered
+2026-12-31 05:52:04.036024+00:00 [info] <0.521.0> segment_writer: upgrading segment file names to new format in dirctory /var/lib/rabbitmq/mnesia/rabbit@daemons/coordination/rabbit@daemons
+2026-12-31 05:52:04.052144+00:00 [notice] <0.523.0> WAL in coordination initialising with name ra_coordination_log_wal
+2026-12-31 05:52:04.070715+00:00 [info] <0.213.0> ra: starting system quorum_queues
+2026-12-31 05:52:04.070767+00:00 [info] <0.213.0> starting Ra system: quorum_queues in directory: /var/lib/rabbitmq/mnesia/rabbit@daemons/quorum/rabbit@daemons
+2026-12-31 05:52:04.071082+00:00 [info] <0.527.0> ra_log_ets: in system quorum_queues initialising. Mem table opts: [set,{write_concurrency,auto},public,{compressed,true}]
+2026-12-31 05:52:04.071470+00:00 [info] <0.531.0> ra system 'quorum_queues' running pre init for 0 registered servers
+2026-12-31 05:52:04.071714+00:00 [info] <0.532.0> ra: meta data store initialised for system quorum_queues. 0 record(s) recovered
+2026-12-31 05:52:04.071862+00:00 [info] <0.536.0> segment_writer: upgrading segment file names to new format in dirctory /var/lib/rabbitmq/mnesia/rabbit@daemons/quorum/rabbit@daemons
+2026-12-31 05:52:04.072902+00:00 [notice] <0.538.0> WAL in quorum_queues initialising with name ra_log_wal
+2026-12-31 05:52:04.076387+00:00 [info] <0.540.0> ra_system_recover: ra system 'quorum_queues' server recovery strategy rabbit_quorum_queue:system_recover
+2026-12-31 05:52:04.076539+00:00 [info] <0.540.0> [rabbit_quorum_queue:system_recover/1] rabbit not booted, skipping queue recovery
+2026-12-31 05:52:04.076644+00:00 [info] <0.213.0> ra: starting system coordination
+2026-12-31 05:52:04.076660+00:00 [info] <0.213.0> starting Ra system: coordination in directory: /var/lib/rabbitmq/mnesia/rabbit@daemons/coordination/rabbit@daemons
+2026-12-31 05:52:04.205720+00:00 [notice] <0.542.0> RabbitMQ metadata store: candidate -> leader in term: 1 machine version: 4, last applied 0
+2026-12-31 05:52:04.207206+00:00 [info] <0.213.0>
+2026-12-31 05:52:04.207206+00:00 [info] <0.213.0>  Starting RabbitMQ 0.0.0 on Erlang 28.5.0.10 [jit]
+2026-12-31 05:52:04.207206+00:00 [info] <0.213.0>  Copyright (c) 2007-2026 Broadcom Inc and/or its subsidiaries
+2026-12-31 05:52:04.207206+00:00 [info] <0.213.0>  Licensed under the MPL 2.0. Website: https://rabbitmq.com
+
+  ##  ##      RabbitMQ 0.0.0
+  ##  ##
+  ##########  Copyright (c) 2007-2026 Broadcom Inc and/or its subsidiaries
+  ######  ##
+  ##########  Licensed under the MPL 2.0. Website: https://rabbitmq.com
+
+  Erlang:      28.5.0.10 [jit]
+  TLS Library: OpenSSL - OpenSSL 3.5.10 1 Dec 2026
+  Release series support status: see https://www.rabbitmq.com/release-information
+
+  Doc guides:  https://www.rabbitmq.com/docs
+  Support:     https://www.rabbitmq.com/docs/contact
+  Tutorials:   https://www.rabbitmq.com/tutorials
+  Monitoring:  https://www.rabbitmq.com/docs/monitoring
+  Upgrading:   https://www.rabbitmq.com/docs/upgrade
+
+  Logs: <stdout>
+
+  Config file(s): (none)
+
+  Starting broker...2026-12-31 05:52:04.213502+00:00 [info] <0.213.0>
+2026-12-31 05:52:04.213502+00:00 [info] <0.213.0>  node           : rabbit@daemons
+2026-12-31 05:52:04.213502+00:00 [info] <0.213.0>  home dir       : /var/lib/rabbitmq
+2026-12-31 05:52:04.213502+00:00 [info] <0.213.0>  config file(s) : (none)
+2026-12-31 05:52:04.213502+00:00 [info] <0.213.0>  log(s)         : <stdout>
+2026-12-31 05:52:04.213502+00:00 [info] <0.213.0>  data dir       : /var/lib/rabbitmq/mnesia/rabbit@daemons
+2026-12-31 05:52:04.260813+00:00 [notice] <0.545.0> Feature flags: attempt to enable `khepri_db`...
+2026-12-31 05:52:04.297847+00:00 [notice] <0.545.0> Feature flags: `khepri_db` enabled
+2026-12-31 05:52:04.297933+00:00 [notice] <0.545.0> Feature flags: attempt to enable `message_containers_deaths_v2`...
+2026-12-31 05:52:04.306993+00:00 [notice] <0.545.0> Feature flags: `message_containers_deaths_v2` enabled
+2026-12-31 05:52:04.307089+00:00 [notice] <0.545.0> Feature flags: attempt to enable `quorum_queue_non_voters`...
+2026-12-31 05:52:04.316336+00:00 [notice] <0.545.0> Feature flags: `quorum_queue_non_voters` enabled
+2026-12-31 05:52:04.316417+00:00 [notice] <0.545.0> Feature flags: attempt to enable `rabbit_exchange_type_local_random`...
+2026-12-31 05:52:04.325557+00:00 [notice] <0.545.0> Feature flags: `rabbit_exchange_type_local_random` enabled
+2026-12-31 05:52:04.325652+00:00 [notice] <0.545.0> Feature flags: attempt to enable `rabbitmq_4.0.0`...
+2026-12-31 05:52:04.333169+00:00 [notice] <0.545.0> Feature flags: `rabbitmq_4.0.0` enabled
+2026-12-31 05:52:04.333243+00:00 [notice] <0.545.0> Feature flags: attempt to enable `rabbitmq_4.1.0`...
+2026-12-31 05:52:04.343578+00:00 [notice] <0.545.0> Feature flags: `rabbitmq_4.1.0` enabled
+2026-12-31 05:52:04.343677+00:00 [notice] <0.545.0> Feature flags: attempt to enable `rabbitmq_4.2.0`...
+2026-12-31 05:52:04.354657+00:00 [notice] <0.545.0> Feature flags: `rabbitmq_4.2.0` enabled
+2026-12-31 05:52:04.358041+00:00 [info] <0.213.0> Running boot step pre_boot defined by app rabbit
+2026-12-31 05:52:04.358116+00:00 [info] <0.213.0> Running boot step rabbit_global_counters defined by app rabbit
+2026-12-31 05:52:04.358419+00:00 [info] <0.213.0> Running boot step rabbit_osiris_metrics defined by app rabbit
+2026-12-31 05:52:04.358536+00:00 [info] <0.213.0> Running boot step rabbit_core_metrics defined by app rabbit
+2026-12-31 05:52:04.358852+00:00 [info] <0.213.0> Running boot step worker_pool defined by app rabbit
+2026-12-31 05:52:04.358884+00:00 [info] <0.544.0> Will use 4 processes for default worker pool
+2026-12-31 05:52:04.358914+00:00 [info] <0.544.0> Starting worker pool 'worker_pool' with 4 processes in it
+2026-12-31 05:52:04.377786+00:00 [info] <0.213.0> Running boot step rabbit_registry defined by app rabbit
+2026-12-31 05:52:04.377935+00:00 [info] <0.213.0> Running boot step database defined by app rabbit
+2026-12-31 05:52:04.378638+00:00 [info] <0.213.0> Peer discovery: configured backend: rabbit_peer_discovery_classic_config
+2026-12-31 05:52:04.378872+00:00 [info] <0.545.0> Feature flags: starting an unclustered node for the first time: all stable feature flags will be enabled by default
+2026-12-31 05:52:04.379095+00:00 [notice] <0.545.0> Feature flags: attempt to enable `topic_binding_projection_v5`...
+2026-12-31 05:52:04.382474+00:00 [notice] <0.545.0> Feature flags: attempt to enable `topic_binding_projection_v4`...
+2026-12-31 05:52:04.386649+00:00 [notice] <0.545.0> Feature flags: attempt to enable `rabbitmq_4.3.0`...
+2026-12-31 05:52:04.393211+00:00 [notice] <0.545.0> Feature flags: `rabbitmq_4.3.0` enabled
+2026-12-31 05:52:04.564968+00:00 [notice] <0.545.0> Feature flags: `topic_binding_projection_v4` enabled
+2026-12-31 05:52:04.580594+00:00 [notice] <0.545.0> Feature flags: `topic_binding_projection_v5` enabled
+2026-12-31 05:52:04.580687+00:00 [notice] <0.545.0> Feature flags: attempt to enable `track_qq_members_uids`...
+2026-12-31 05:52:04.589962+00:00 [notice] <0.545.0> Feature flags: `track_qq_members_uids` enabled
+2026-12-31 05:52:04.590018+00:00 [notice] <0.545.0> Feature flags: attempt to enable `rabbitmq_4.4.0`...
+2026-12-31 05:52:04.596016+00:00 [notice] <0.545.0> Feature flags: `rabbitmq_4.4.0` enabled
+2026-12-31 05:52:04.596071+00:00 [notice] <0.545.0> Feature flags: attempt to enable `tie_binding_to_dest_with_keep_while_cond`...
+2026-12-31 05:52:04.620852+00:00 [notice] <0.545.0> Feature flags: `tie_binding_to_dest_with_keep_while_cond` enabled
+2026-12-31 05:52:04.621191+00:00 [info] <0.213.0> DB: virgin node -> run peer discovery
+2026-12-31 05:52:04.621341+00:00 [warning] <0.213.0> Classic peer discovery backend: list of nodes does not contain the local node []
+2026-12-31 05:52:04.621413+00:00 [notice] <0.213.0> Found the following metadata store members: [{rabbitmq_metadata,
+2026-12-31 05:52:04.621413+00:00 [notice] <0.213.0>                                               rabbit@daemons}]
+2026-12-31 05:52:04.644036+00:00 [info] <0.213.0> Running boot step tracking_metadata_store defined by app rabbit
+2026-12-31 05:52:04.644274+00:00 [info] <0.647.0> Setting up a table for connection tracking on this node: tracked_connection
+2026-12-31 05:52:04.644402+00:00 [info] <0.647.0> Setting up a table for per-vhost connection counting on this node: tracked_connection_per_vhost
+2026-12-31 05:52:04.644474+00:00 [info] <0.647.0> Setting up a table for per-user connection counting on this node: tracked_connection_per_user
+2026-12-31 05:52:04.644515+00:00 [info] <0.647.0> Setting up a table for channel tracking on this node: tracked_channel
+2026-12-31 05:52:04.644557+00:00 [info] <0.647.0> Setting up a table for channel tracking on this node: tracked_channel_per_user
+2026-12-31 05:52:04.644617+00:00 [info] <0.213.0> Running boot step networking_metadata_store defined by app rabbit
+2026-12-31 05:52:04.644718+00:00 [info] <0.213.0> Running boot step feature_flags defined by app rabbit
+2026-12-31 05:52:04.644872+00:00 [info] <0.213.0> Running boot step rabbit_alarm defined by app rabbit
+2026-12-31 05:52:04.653081+00:00 [info] <0.652.0> Memory high watermark set to 9727 MiB (10199885414 bytes) of 16212 MiB (16999809024 bytes) total
+2026-12-31 05:52:04.655787+00:00 [info] <0.654.0> Enabling free disk space monitoring (disk free space: 13214027776, total memory: 16999809024)
+2026-12-31 05:52:04.655879+00:00 [info] <0.654.0> Disk free limit set to 50MB
+2026-12-31 05:52:04.657283+00:00 [info] <0.213.0> Running boot step auth_backend_plugins_check defined by app rabbit
+2026-12-31 05:52:04.657371+00:00 [info] <0.213.0> Running boot step codec_correctness_check defined by app rabbit
+2026-12-31 05:52:04.657419+00:00 [info] <0.213.0> Running boot step external_infrastructure defined by app rabbit
+2026-12-31 05:52:04.657454+00:00 [info] <0.213.0> Running boot step rabbit_event defined by app rabbit
+2026-12-31 05:52:04.657541+00:00 [info] <0.213.0> Running boot step rabbit_auth_mechanism_amqplain defined by app rabbit
+2026-12-31 05:52:04.657588+00:00 [info] <0.213.0> Running boot step rabbit_auth_mechanism_anonymous defined by app rabbit
+2026-12-31 05:52:04.657617+00:00 [info] <0.213.0> Running boot step rabbit_auth_mechanism_cr_demo defined by app rabbit
+2026-12-31 05:52:04.657636+00:00 [info] <0.213.0> Running boot step rabbit_auth_mechanism_plain defined by app rabbit
+2026-12-31 05:52:04.657653+00:00 [info] <0.213.0> Running boot step rabbit_exchange_type_direct defined by app rabbit
+2026-12-31 05:52:04.657673+00:00 [info] <0.213.0> Running boot step rabbit_exchange_type_fanout defined by app rabbit
+2026-12-31 05:52:04.657690+00:00 [info] <0.213.0> Running boot step rabbit_exchange_type_headers defined by app rabbit
+2026-12-31 05:52:04.657711+00:00 [info] <0.213.0> Running boot step rabbit_exchange_type_local_random defined by app rabbit
+2026-12-31 05:52:04.657742+00:00 [info] <0.213.0> Running boot step rabbit_exchange_type_modulus_hash defined by app rabbit
+2026-12-31 05:52:04.657763+00:00 [info] <0.213.0> Running boot step rabbit_exchange_type_topic defined by app rabbit
+2026-12-31 05:52:04.657784+00:00 [info] <0.213.0> Running boot step rabbit_priority_queue defined by app rabbit
+2026-12-31 05:52:04.657806+00:00 [info] <0.213.0> Priority queues enabled, real BQ is rabbit_variable_queue
+2026-12-31 05:52:04.657832+00:00 [info] <0.213.0> Running boot step kernel_ready defined by app rabbit
+2026-12-31 05:52:04.657843+00:00 [info] <0.213.0> Running boot step pg_local_amqp091_connection defined by app rabbit
+2026-12-31 05:52:04.662729+00:00 [info] <0.213.0> Running boot step pg_local_non_amqp_connection defined by app rabbit
+2026-12-31 05:52:04.662898+00:00 [info] <0.213.0> Running boot step pg_local_amqp091_channel defined by app rabbit
+2026-12-31 05:52:04.663075+00:00 [info] <0.213.0> Running boot step pg_local_amqp_connection defined by app rabbit
+2026-12-31 05:52:04.663128+00:00 [info] <0.213.0> Running boot step pg_local_amqp_session defined by app rabbit
+2026-12-31 05:52:04.663160+00:00 [info] <0.213.0> Running boot step rabbit_sysmon_minder defined by app rabbit
+2026-12-31 05:52:04.663288+00:00 [info] <0.213.0> Running boot step rabbit_epmd_monitor defined by app rabbit
+2026-12-31 05:52:04.664054+00:00 [info] <0.665.0> epmd monitor knows us, inter-node communication (distribution) port: 25672
+2026-12-31 05:52:04.664259+00:00 [info] <0.213.0> Running boot step guid_generator defined by app rabbit
+2026-12-31 05:52:04.665892+00:00 [info] <0.213.0> Running boot step rabbit_node_monitor defined by app rabbit
+2026-12-31 05:52:04.666050+00:00 [info] <0.669.0> Starting rabbit_node_monitor
+2026-12-31 05:52:04.666093+00:00 [info] <0.213.0> Running boot step delegate_sup defined by app rabbit
+2026-12-31 05:52:04.666310+00:00 [info] <0.213.0> Running boot step rabbit_chaos defined by app rabbit
+2026-12-31 05:52:04.666342+00:00 [info] <0.213.0> Running boot step rabbit_fifo_dlx_sup defined by app rabbit
+2026-12-31 05:52:04.666378+00:00 [info] <0.213.0> Running boot step core_initialized defined by app rabbit
+2026-12-31 05:52:04.666391+00:00 [info] <0.213.0> Running boot step rabbit_channel_tracking_handler defined by app rabbit
+2026-12-31 05:52:04.666460+00:00 [info] <0.213.0> Running boot step rabbit_classic_queue_type defined by app rabbit
+2026-12-31 05:52:04.666532+00:00 [info] <0.213.0> Running boot step rabbit_classic_queue defined by app rabbit
+2026-12-31 05:52:04.666566+00:00 [info] <0.213.0> Running boot step rabbit_connection_tracking_handler defined by app rabbit
+2026-12-31 05:52:04.666591+00:00 [info] <0.213.0> Running boot step rabbit_definitions_hashing defined by app rabbit
+2026-12-31 05:52:04.666625+00:00 [info] <0.213.0> Running boot step rabbit_exchange_parameters defined by app rabbit
+2026-12-31 05:52:04.668257+00:00 [info] <0.213.0> Running boot step rabbit_policies defined by app rabbit
+2026-12-31 05:52:04.668543+00:00 [info] <0.213.0> Running boot step rabbit_quorum_queue_type defined by app rabbit
+2026-12-31 05:52:04.668598+00:00 [info] <0.213.0> Running boot step rabbit_stream_queue defined by app rabbit
+2026-12-31 05:52:04.668637+00:00 [info] <0.213.0> Running boot step rabbit_policy defined by app rabbit
+2026-12-31 05:52:04.668666+00:00 [info] <0.213.0> Running boot step rabbit_quorum_event_subscriber defined by app rabbit
+2026-12-31 05:52:04.668711+00:00 [info] <0.213.0> Running boot step rabbit_quorum_queue defined by app rabbit
+2026-12-31 05:52:04.668975+00:00 [info] <0.213.0> Running boot step quorum_memory_alarm_handler defined by app rabbit
+2026-12-31 05:52:04.669008+00:00 [info] <0.213.0> Running boot step rabbit_stream_coordinator defined by app rabbit
+2026-12-31 05:52:04.669209+00:00 [info] <0.213.0> Running boot step rabbit_vhost_limit defined by app rabbit
+2026-12-31 05:52:04.669280+00:00 [info] <0.213.0> Running boot step recovery defined by app rabbit
+2026-12-31 05:52:04.669556+00:00 [info] <0.213.0> Running boot step channel_interceptor_priorities_check defined by app rabbit
+2026-12-31 05:52:04.669642+00:00 [info] <0.213.0> Running boot step rabbit_sole_conn defined by app rabbit
+2026-12-31 05:52:04.669792+00:00 [info] <0.213.0> Running boot step rabbit_observer_cli defined by app rabbit
+2026-12-31 05:52:04.669819+00:00 [info] <0.213.0> Running boot step rabbit_core_metrics_gc defined by app rabbit
+2026-12-31 05:52:04.669893+00:00 [info] <0.213.0> Running boot step background_gc defined by app rabbit
+2026-12-31 05:52:04.669948+00:00 [info] <0.213.0> Running boot step prevent_startup_if_node_was_reset defined by app rabbit
+2026-12-31 05:52:04.669962+00:00 [info] <0.213.0> Running boot step empty_db_check defined by app rabbit
+2026-12-31 05:52:04.670014+00:00 [info] <0.213.0> Will seed default virtual host and user...
+2026-12-31 05:52:04.670076+00:00 [info] <0.213.0> Adding vhost '/' (description: 'Default virtual host', tags: [])
+2026-12-31 05:52:04.676844+00:00 [info] <0.698.0> Making sure data directory '/var/lib/rabbitmq/mnesia/rabbit@daemons/msg_stores/vhosts/628WB79CIFDYO9LJI6DKMI09L' for vhost '/' exists
+2026-12-31 05:52:04.677353+00:00 [info] <0.698.0> Setting segment_entry_count for vhost '/' with 0 queues to '2048'
+2026-12-31 05:52:04.688624+00:00 [info] <0.698.0> Starting message stores for vhost '/'
+2026-12-31 05:52:04.689838+00:00 [info] <0.698.0> Started message store of type transient for vhost '/'
+2026-12-31 05:52:04.708822+00:00 [warning] <0.710.0> Message store "628WB79CIFDYO9LJI6DKMI09L/msg_store_persistent": rebuilding indices from scratch
+2026-12-31 05:52:04.710038+00:00 [info] <0.698.0> Started message store of type persistent for vhost '/'
+2026-12-31 05:52:04.710220+00:00 [info] <0.698.0> Recovering 0 queues of type rabbit_classic_queue took 28ms
+2026-12-31 05:52:04.710248+00:00 [info] <0.698.0> Recovering 0 queues of type rabbit_quorum_queue took 0ms
+2026-12-31 05:52:04.710269+00:00 [info] <0.698.0> Recovering 0 queues of type rabbit_stream_queue took 0ms
+2026-12-31 05:52:04.711856+00:00 [info] <0.213.0> Created user 'guest'
+2026-12-31 05:52:04.728871+00:00 [info] <0.213.0> Successfully set user tags for user 'guest' to [<<"administrator">>]
+2026-12-31 05:52:04.740661+00:00 [info] <0.213.0> Successfully set permissions for user 'guest' in virtual host '/' to '.*', '.*', '.*'
+2026-12-31 05:52:04.740729+00:00 [info] <0.213.0> Running boot step rabbit_observer_cli_classic_queues defined by app rabbit
+2026-12-31 05:52:04.740853+00:00 [info] <0.213.0> Running boot step rabbit_observer_cli_quorum_queues defined by app rabbit
+2026-12-31 05:52:04.740875+00:00 [info] <0.213.0> Running boot step routing_ready defined by app rabbit
+2026-12-31 05:52:04.740884+00:00 [info] <0.213.0> Running boot step pre_flight defined by app rabbit
+2026-12-31 05:52:04.740897+00:00 [info] <0.213.0> Running boot step direct_client defined by app rabbit
+2026-12-31 05:52:04.740948+00:00 [info] <0.213.0> Running boot step cluster_tags defined by app rabbit
+2026-12-31 05:52:04.743099+00:00 [info] <0.213.0> Running boot step notify_cluster defined by app rabbit
+2026-12-31 05:52:04.743167+00:00 [info] <0.213.0> Running boot step networking defined by app rabbit
+2026-12-31 05:52:04.743216+00:00 [info] <0.213.0> Running boot step rabbit_quorum_queue_periodic_membership_reconciliation defined by app rabbit
+2026-12-31 05:52:04.743320+00:00 [info] <0.213.0> Running boot step definition_import_worker_pool defined by app rabbit
+2026-12-31 05:52:04.743344+00:00 [info] <0.544.0> Starting worker pool 'definition_import_pool' with 4 processes in it
+2026-12-31 05:52:04.743777+00:00 [info] <0.213.0> Running boot step cluster_name defined by app rabbit
+2026-12-31 05:52:04.743918+00:00 [info] <0.213.0> Initialising internal cluster ID to 'rabbitmq-cluster-id-btb5PkVKBY1WzAT5rwWSkw'
+2026-12-31 05:52:04.745235+00:00 [info] <0.213.0> Running boot step virtual_host_reconciliation defined by app rabbit
+2026-12-31 05:52:04.745388+00:00 [info] <0.213.0> Running boot step logger_exchange defined by app rabbit
+2026-12-31 05:52:04.746844+00:00 [info] <0.213.0> Running boot step queue_type_registrations defined by app rabbit
+2026-12-31 05:52:04.746927+00:00 [info] <0.737.0> Resetting node maintenance status
+2026-12-31 05:52:04.747871+00:00 [info] <0.737.0> Ready to start client connection listeners
+2026-12-31 05:52:04.778812+00:00 [info] <0.755.0> started TCP listener on [::]:5672
+ completed with 0 plugins.
+2026-12-31 05:52:04.824889+00:00 [info] <0.737.0> Server startup complete; 0 plugins started.
+2026-12-31 05:52:04.947520+00:00 [info] <0.10.0> Time to start RabbitMQ: 3966 ms
+2026-12-31 05:52:05.449586+00:00 [info] <0.762.0> Created user 'alice'
+2026-12-31 05:52:06.156209+00:00 [warning] <0.768.0> User 'alice' failed to authenticate: user 'alice' - invalid credentials
+2026-12-31 05:52:06.169873+00:00 [info] <0.772.0> accepting AMQP connection 127.0.0.1:36403 -> 127.0.0.1:5672

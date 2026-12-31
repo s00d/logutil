@@ -1,0 +1,200 @@
+Grafana server is running with elevated privileges. This is not recommended
+logger=settings t=2026-12-31T05:51:29.315062797Z level=info msg="Starting Grafana" version=12.4.14 commit=3c98af3ba07 branch=main compiled=2026-10-27T11:18:55Z
+logger=settings t=2026-12-31T05:51:29.317781381Z level=info msg="Unified migration configs enforced"
+logger=settings t=2026-12-31T05:51:29.317999256Z level=info msg="Enforcing mode 5 for resource in unified storage" resource=playlists.playlist.grafana.app
+logger=settings t=2026-12-31T05:51:29.318284381Z level=info msg="Config loaded from" file=/usr/share/grafana/conf/defaults.ini
+logger=settings t=2026-12-31T05:51:29.318384006Z level=info msg="Config overridden from Environment variable" var="GF_PATHS_DATA=/tmp/grafana"
+logger=settings t=2026-12-31T05:51:29.318433839Z level=info msg="Config overridden from Environment variable" var="GF_SERVER_ROUTER_LOGGING=true"
+logger=settings t=2026-12-31T05:51:29.318470172Z level=info msg="Config overridden from Environment variable" var="GF_ANALYTICS_REPORTING_ENABLED=false"
+logger=settings t=2026-12-31T05:51:29.318506714Z level=info msg="Config overridden from Environment variable" var="GF_ANALYTICS_CHECK_FOR_UPDATES=false"
+logger=settings t=2026-12-31T05:51:29.318541381Z level=info msg="Config overridden from Environment variable" var="GF_LOG_MODE=console"
+logger=settings t=2026-12-31T05:51:29.318574756Z level=info msg="Config overridden from Environment variable" var="GF_PLUGINS_PREINSTALL_DISABLED=true"
+logger=settings t=2026-12-31T05:51:29.318609922Z level=info msg=Target target=[all]
+logger=settings t=2026-12-31T05:51:29.318693047Z level=info msg="Path Home" path=/usr/share/grafana
+logger=settings t=2026-12-31T05:51:29.318737839Z level=info msg="Path Data" path=/tmp/grafana
+logger=settings t=2026-12-31T05:51:29.318774047Z level=info msg="Path Logs" path=/usr/share/grafana/data/log
+logger=settings t=2026-12-31T05:51:29.318811422Z level=info msg="Path Plugins" path=/usr/share/grafana/data/plugins
+logger=settings t=2026-12-31T05:51:29.318851006Z level=info msg="Path Provisioning" path=/usr/share/grafana/conf/provisioning
+logger=settings t=2026-12-31T05:51:29.318958256Z level=info msg="App mode production"
+logger=featuremgmt t=2026-12-31T05:51:29.319504672Z level=info msg=FeatureToggles annotationPermissionUpdate=true dashboardScene=true azureResourcePickerUpdates=true alertingUIOptimizeReducer=true lokiQuerySplitting=true newPanelPadding=true alertingMigrationUI=true azureMonitorEnableUserAuth=true azureMonitorPrometheusExemplars=true kubernetesDashboards=true preventPanelChromeOverflow=true enableSCIM=true alertingRulePermanentlyDelete=true prometheusAzureOverrideAudience=true alertingNotificationsStepMode=true cloudWatchCrossAccountQuerying=true newFiltersUI=true sharingDashboardImage=true logsPanelControls=true useSessionStorageForRedirection=true cloudWatchRoundUpEndTime=true alertingRuleRecoverDeleted=true logsContextDatasourceUi=true logsExploreTableVisualisation=true awsDatasourcesTempCredentials=true publicDashboardsScene=true alertingBulkActionsInUI=true alertingSaveStateCompressed=true awsAsyncQueryCaching=true alertingUseNewSimplifiedRoutingHashAlgorithm=true grafanaconThemes=true alertingQueryAndExpressionsStepMode=true alertingImportYAMLUI=true influxdbBackendMigration=true onlyStoreActionSets=true alertRuleRestore=true alertingRuleVersionHistoryRestore=true newTimeRangeZoomShortcuts=true improvedExternalSessionHandling=true cloudWatchNewLabelParsing=true dashgpt=true improvedExternalSessionHandlingSAML=true grafanaAssistantInProfilesDrilldown=true timeRangePan=true lokiLabelNamesQueryApi=true newLogsPanel=true
+logger=sqlstore t=2026-12-31T05:51:29.319741214Z level=info msg="Connecting to DB" dbtype=sqlite3
+logger=sqlstore t=2026-12-31T05:51:29.319915839Z level=info msg="Using SQLite driver" driver="mattn/go-sqlite3 (CGO enabled)"
+logger=sqlstore t=2026-12-31T05:51:29.320021006Z level=info msg="Creating SQLite database file" path=/tmp/grafana/grafana.db
+logger=migrator t=2026-12-31T05:51:29.321503547Z level=info msg="Locking database"
+logger=migrator t=2026-12-31T05:51:29.321744464Z level=info msg="Starting DB migrations"
+logger=migrator t=2026-12-31T05:51:29.322450964Z level=info msg="Executing migration" id="create migration_log table"
+logger=migrator t=2026-12-31T05:51:29.322957631Z level=info msg="Migration successfully executed" id="create migration_log table" duration=508.209µs
+logger=migrator t=2026-12-31T05:51:29.326243922Z level=info msg="Executing migration" id="create user table"
+logger=migrator t=2026-12-31T05:51:29.326911047Z level=info msg="Migration successfully executed" id="create user table" duration=667.5µs
+logger=migrator t=2026-12-31T05:51:29.329422172Z level=info msg="Executing migration" id="add unique index user.login"
+logger=migrator t=2026-12-31T05:51:29.329966006Z level=info msg="Migration successfully executed" id="add unique index user.login" duration=546.291µs
+logger=migrator t=2026-12-31T05:51:29.332240797Z level=info msg="Executing migration" id="add unique index user.email"
+logger=migrator t=2026-12-31T05:51:29.332882089Z level=info msg="Migration successfully executed" id="add unique index user.email" duration=642.625µs
+logger=migrator t=2026-12-31T05:51:29.334718881Z level=info msg="Executing migration" id="drop index UQE_user_login - v1"
+logger=migrator t=2026-12-31T05:51:29.335332006Z level=info msg="Migration successfully executed" id="drop index UQE_user_login - v1" duration=612.334µs
+logger=migrator t=2026-12-31T05:51:29.338025089Z level=info msg="Executing migration" id="drop index UQE_user_email - v1"
+logger=migrator t=2026-12-31T05:51:29.338656006Z level=info msg="Migration successfully executed" id="drop index UQE_user_email - v1" duration=632.708µs
+logger=migrator t=2026-12-31T05:51:29.340985964Z level=info msg="Executing migration" id="Rename table user to user_v1 - v1"
+logger=migrator t=2026-12-31T05:51:29.341696256Z level=info msg="Migration successfully executed" id="Rename table user to user_v1 - v1" duration=712.625µs
+logger=migrator t=2026-12-31T05:51:29.343489006Z level=info msg="Executing migration" id="create user table v2"
+logger=migrator t=2026-12-31T05:51:29.343896297Z level=info msg="Migration successfully executed" id="create user table v2" duration=409µs
+logger=migrator t=2026-12-31T05:51:29.345120881Z level=info msg="Executing migration" id="create index UQE_user_login - v2"
+logger=migrator t=2026-12-31T05:51:29.345292839Z level=info msg="Migration successfully executed" id="create index UQE_user_login - v2" duration=172.208µs
+logger=migrator t=2026-12-31T05:51:29.347212964Z level=info msg="Executing migration" id="create index UQE_user_email - v2"
+logger=migrator t=2026-12-31T05:51:29.347780672Z level=info msg="Migration successfully executed" id="create index UQE_user_email - v2" duration=567.667µs
+logger=migrator t=2026-12-31T05:51:29.350383172Z level=info msg="Executing migration" id="copy data_source v1 to v2"
+logger=migrator t=2026-12-31T05:51:29.350818464Z level=info msg="Migration successfully executed" id="copy data_source v1 to v2" duration=437.583µs
+logger=migrator t=2026-12-31T05:51:29.352674006Z level=info msg="Executing migration" id="Drop old table user_v1"
+logger=migrator t=2026-12-31T05:51:29.353052672Z level=info msg="Migration successfully executed" id="Drop old table user_v1" duration=379.333µs
+logger=migrator t=2026-12-31T05:51:29.355284464Z level=info msg="Executing migration" id="Add column help_flags1 to user table"
+logger=migrator t=2026-12-31T05:51:29.355994881Z level=info msg="Migration successfully executed" id="Add column help_flags1 to user table" duration=710.834µs
+logger=migrator t=2026-12-31T05:51:29.358364464Z level=info msg="Executing migration" id="Update user table charset"
+logger=migrator t=2026-12-31T05:51:29.358486256Z level=info msg="Migration successfully executed" id="Update user table charset" duration=124.333µs
+logger=migrator t=2026-12-31T05:51:29.359836214Z level=info msg="Executing migration" id="Add last_seen_at column to user"
+logger=migrator t=2026-12-31T05:51:29.360146839Z level=info msg="Migration successfully executed" id="Add last_seen_at column to user" duration=311µs
+logger=migrator t=2026-12-31T05:51:29.361061172Z level=info msg="Executing migration" id="Add missing user data"
+logger=migrator t=2026-12-31T05:51:29.361162214Z level=info msg="Migration successfully executed" id="Add missing user data" duration=101.167µs
+logger=migrator t=2026-12-31T05:51:29.362091631Z level=info msg="Executing migration" id="Add is_disabled column to user"
+logger=migrator t=2026-12-31T05:51:29.362324547Z level=info msg="Migration successfully executed" id="Add is_disabled column to user" duration=233.292µs
+logger=migrator t=2026-12-31T05:51:29.363310506Z level=info msg="Executing migration" id="Add index user.login/user.email"
+logger=migrator t=2026-12-31T05:51:29.363479006Z level=info msg="Migration successfully executed" id="Add index user.login/user.email" duration=168.583µs
+logger=migrator t=2026-12-31T05:51:29.364478256Z level=info msg="Executing migration" id="Add is_service_account column to user"
+logger=migrator t=2026-12-31T05:51:29.364731047Z level=info msg="Migration successfully executed" id="Add is_service_account column to user" duration=252.917µs
+logger=migrator t=2026-12-31T05:51:29.365842297Z level=info msg="Executing migration" id="Update is_service_account column to nullable"
+logger=migrator t=2026-12-31T05:51:29.366986922Z level=info msg="Migration successfully executed" id="Update is_service_account column to nullable" duration=1.146292ms
+logger=migrator t=2026-12-31T05:51:29.368761631Z level=info msg="Executing migration" id="Add uid column to user"
+logger=migrator t=2026-12-31T05:51:29.369184631Z level=info msg="Migration successfully executed" id="Add uid column to user" duration=427µs
+logger=migrator t=2026-12-31T05:51:29.371098297Z level=info msg="Executing migration" id="Update uid column values for users"
+logger=migrator t=2026-12-31T05:51:29.371385172Z level=info msg="Migration successfully executed" id="Update uid column values for users" duration=289.459µs
+logger=migrator t=2026-12-31T05:51:29.372956214Z level=info msg="Executing migration" id="Make sure users uid are set"
+logger=migrator t=2026-12-31T05:51:29.373149339Z level=info msg="Migration successfully executed" id="Make sure users uid are set" duration=196.458µs
+logger=migrator t=2026-12-31T05:51:29.375046714Z level=info msg="Executing migration" id="Add unique index user_uid"
+logger=migrator t=2026-12-31T05:51:29.375612881Z level=info msg="Migration successfully executed" id="Add unique index user_uid" duration=566.375µs
+logger=migrator t=2026-12-31T05:51:29.377483089Z level=info msg="Executing migration" id="Add is_provisioned column to user"
+logger=migrator t=2026-12-31T05:51:29.378228172Z level=info msg="Migration successfully executed" id="Add is_provisioned column to user" duration=743.75µs
+logger=migrator t=2026-12-31T05:51:29.380386339Z level=info msg="Executing migration" id="update login field with orgid to allow for multiple service accounts with same name across orgs"
+logger=migrator t=2026-12-31T05:51:29.380801422Z level=info msg="Migration successfully executed" id="update login field with orgid to allow for multiple service accounts with same name across orgs" duration=413.167µs
+logger=migrator t=2026-12-31T05:51:29.383270256Z level=info msg="Executing migration" id="update service accounts login field orgid to appear only once"
+logger=migrator t=2026-12-31T05:51:29.383704422Z level=info msg="Migration successfully executed" id="update service accounts login field orgid to appear only once" duration=435.791µs
+logger=migrator t=2026-12-31T05:51:29.386513297Z level=info msg="Executing migration" id="update login and email fields to lowercase"
+logger=migrator t=2026-12-31T05:51:29.386989339Z level=info msg="Migration successfully executed" id="update login and email fields to lowercase" duration=474.833µs
+logger=migrator t=2026-12-31T05:51:29.389449756Z level=info msg="Executing migration" id="update login and email fields to lowercase2"
+logger=migrator t=2026-12-31T05:51:29.389903797Z level=info msg="Migration successfully executed" id="update login and email fields to lowercase2" duration=459.083µs
+logger=migrator t=2026-12-31T05:51:29.393163047Z level=info msg="Executing migration" id="Add index on user.is_service_account and user.last_seen_at"
+logger=migrator t=2026-12-31T05:51:29.393651922Z level=info msg="Migration successfully executed" id="Add index on user.is_service_account and user.last_seen_at" duration=490.959µs
+logger=migrator t=2026-12-31T05:51:29.395677464Z level=info msg="Executing migration" id="Expand user.uid length to 190"
+logger=migrator t=2026-12-31T05:51:29.395815881Z level=info msg="Migration successfully executed" id="Expand user.uid length to 190" duration=140.375µs
+logger=migrator t=2026-12-31T05:51:29.397515506Z level=info msg="Executing migration" id="Prefix SCIM uid for provisioned users"
+logger=migrator t=2026-12-31T05:51:29.397698631Z level=info msg="Migration successfully executed" id="Prefix SCIM uid for provisioned users" duration=184.25µs
+logger=migrator t=2026-12-31T05:51:29.399872547Z level=info msg="Executing migration" id="create temp user table v1-7"
+logger=migrator t=2026-12-31T05:51:29.400337172Z level=info msg="Migration successfully executed" id="create temp user table v1-7" duration=467.959µs
+logger=migrator t=2026-12-31T05:51:29.402531881Z level=info msg="Executing migration" id="create index IDX_temp_user_email - v1-7"
+logger=migrator t=2026-12-31T05:51:29.403076172Z level=info msg="Migration successfully executed" id="create index IDX_temp_user_email - v1-7" duration=545.917µs
+logger=migrator t=2026-12-31T05:51:29.405596464Z level=info msg="Executing migration" id="create index IDX_temp_user_org_id - v1-7"
+logger=migrator t=2026-12-31T05:51:29.406119089Z level=info msg="Migration successfully executed" id="create index IDX_temp_user_org_id - v1-7" duration=524.5µs
+logger=migrator t=2026-12-31T05:51:29.408520631Z level=info msg="Executing migration" id="create index IDX_temp_user_code - v1-7"
+logger=migrator t=2026-12-31T05:51:29.409052172Z level=info msg="Migration successfully executed" id="create index IDX_temp_user_code - v1-7" duration=532.625µs
+logger=migrator t=2026-12-31T05:51:29.412150006Z level=info msg="Executing migration" id="create index IDX_temp_user_status - v1-7"
+logger=migrator t=2026-12-31T05:51:29.412741756Z level=info msg="Migration successfully executed" id="create index IDX_temp_user_status - v1-7" duration=593.375µs
+logger=migrator t=2026-12-31T05:51:29.418535089Z level=info msg="Executing migration" id="Update temp_user table charset"
+logger=migrator t=2026-12-31T05:51:29.419748547Z level=info msg="Migration successfully executed" id="Update temp_user table charset" duration=1.216583ms
+logger=migrator t=2026-12-31T05:51:29.422254631Z level=info msg="Executing migration" id="drop index IDX_temp_user_email - v1"
+logger=migrator t=2026-12-31T05:51:29.422594631Z level=info msg="Migration successfully executed" id="drop index IDX_temp_user_email - v1" duration=341.5µs
+logger=migrator t=2026-12-31T05:51:29.424593797Z level=info msg="Executing migration" id="drop index IDX_temp_user_org_id - v1"
+logger=migrator t=2026-12-31T05:51:29.426664506Z level=info msg="Migration successfully executed" id="drop index IDX_temp_user_org_id - v1" duration=2.075208ms
+logger=migrator t=2026-12-31T05:51:29.430333631Z level=info msg="Executing migration" id="drop index IDX_temp_user_code - v1"
+logger=migrator t=2026-12-31T05:51:29.430673631Z level=info msg="Migration successfully executed" id="drop index IDX_temp_user_code - v1" duration=342.208µs
+logger=migrator t=2026-12-31T05:51:29.435198797Z level=info msg="Executing migration" id="drop index IDX_temp_user_status - v1"
+logger=migrator t=2026-12-31T05:51:29.435672172Z level=info msg="Migration successfully executed" id="drop index IDX_temp_user_status - v1" duration=474.375µs
+logger=migrator t=2026-12-31T05:51:29.437868881Z level=info msg="Executing migration" id="Rename table temp_user to temp_user_tmp_qwerty - v1"
+logger=migrator t=2026-12-31T05:51:29.440452672Z level=info msg="Migration successfully executed" id="Rename table temp_user to temp_user_tmp_qwerty - v1" duration=2.578834ms
+logger=migrator t=2026-12-31T05:51:29.442191714Z level=info msg="Executing migration" id="create temp_user v2"
+logger=migrator t=2026-12-31T05:51:29.442442131Z level=info msg="Migration successfully executed" id="create temp_user v2" duration=252.25µs
+logger=migrator t=2026-12-31T05:51:29.446579839Z level=info msg="Executing migration" id="create index IDX_temp_user_email - v2"
+logger=migrator t=2026-12-31T05:51:29.447031922Z level=info msg="Migration successfully executed" id="create index IDX_temp_user_email - v2" duration=453.667µs
+logger=migrator t=2026-12-31T05:51:29.449127422Z level=info msg="Executing migration" id="create index IDX_temp_user_org_id - v2"
+logger=migrator t=2026-12-31T05:51:29.450059589Z level=info msg="Migration successfully executed" id="create index IDX_temp_user_org_id - v2" duration=933.792µs
+logger=migrator t=2026-12-31T05:51:29.453150214Z level=info msg="Executing migration" id="create index IDX_temp_user_code - v2"
+logger=migrator t=2026-12-31T05:51:29.453534589Z level=info msg="Migration successfully executed" id="create index IDX_temp_user_code - v2" duration=386.084µs
+logger=migrator t=2026-12-31T05:51:29.458539547Z level=info msg="Executing migration" id="create index IDX_temp_user_status - v2"
+logger=migrator t=2026-12-31T05:51:29.458829172Z level=info msg="Migration successfully executed" id="create index IDX_temp_user_status - v2" duration=291.625µs
+logger=migrator t=2026-12-31T05:51:29.460743839Z level=info msg="Executing migration" id="copy temp_user v1 to v2"
+logger=migrator t=2026-12-31T05:51:29.461152881Z level=info msg="Migration successfully executed" id="copy temp_user v1 to v2" duration=407.833µs
+logger=migrator t=2026-12-31T05:51:29.462625464Z level=info msg="Executing migration" id="drop temp_user_tmp_qwerty"
+logger=migrator t=2026-12-31T05:51:29.462853297Z level=info msg="Migration successfully executed" id="drop temp_user_tmp_qwerty" duration=230.709µs
+logger=migrator t=2026-12-31T05:51:29.466130922Z level=info msg="Executing migration" id="Set created for temp users that will otherwise prematurely expire"
+logger=migrator t=2026-12-31T05:51:29.466354256Z level=info msg="Migration successfully executed" id="Set created for temp users that will otherwise prematurely expire" duration=222.541µs
+logger=migrator t=2026-12-31T05:51:29.467847089Z level=info msg="Executing migration" id="create star table"
+logger=migrator t=2026-12-31T05:51:29.468040172Z level=info msg="Migration successfully executed" id="create star table" duration=195.833µs
+logger=migrator t=2026-12-31T05:51:29.469006547Z level=info msg="Executing migration" id="add unique index star.user_id_dashboard_id"
+logger=migrator t=2026-12-31T05:51:29.469156506Z level=info msg="Migration successfully executed" id="add unique index star.user_id_dashboard_id" duration=150.209µs
+logger=migrator t=2026-12-31T05:51:29.470195922Z level=info msg="Executing migration" id="Add column dashboard_uid in star"
+logger=migrator t=2026-12-31T05:51:29.470859506Z level=info msg="Migration successfully executed" id="Add column dashboard_uid in star" duration=659.875µs
+logger=migrator t=2026-12-31T05:51:29.473393672Z level=info msg="Executing migration" id="Add column org_id in star"
+logger=migrator t=2026-12-31T05:51:29.474010881Z level=info msg="Migration successfully executed" id="Add column org_id in star" duration=617.583µs
+logger=migrator t=2026-12-31T05:51:29.476191089Z level=info msg="Executing migration" id="Add column updated in star"
+logger=migrator t=2026-12-31T05:51:29.476738464Z level=info msg="Migration successfully executed" id="Add column updated in star" duration=545.958µs
+logger=migrator t=2026-12-31T05:51:29.478363422Z level=info msg="Executing migration" id="add index in star table on dashboard_uid, org_id and user_id columns"
+logger=migrator t=2026-12-31T05:51:29.478914839Z level=info msg="Migration successfully executed" id="add index in star table on dashboard_uid, org_id and user_id columns" duration=551µs
+logger=migrator t=2026-12-31T05:51:29.481021922Z level=info msg="Executing migration" id="create org table v1"
+logger=migrator t=2026-12-31T05:51:29.481565131Z level=info msg="Migration successfully executed" id="create org table v1" duration=544.583µs
+logger=migrator t=2026-12-31T05:51:29.483876881Z level=info msg="Executing migration" id="create index UQE_org_name - v1"
+logger=migrator t=2026-12-31T05:51:29.484161339Z level=info msg="Migration successfully executed" id="create index UQE_org_name - v1" duration=286µs
+logger=migrator t=2026-12-31T05:51:29.485638131Z level=info msg="Executing migration" id="create org_user table v1"
+logger=migrator t=2026-12-31T05:51:29.485874214Z level=info msg="Migration successfully executed" id="create org_user table v1" duration=237.041µs
+logger=migrator t=2026-12-31T05:51:29.487127006Z level=info msg="Executing migration" id="create index IDX_org_user_org_id - v1"
+logger=migrator t=2026-12-31T05:51:29.487343714Z level=info msg="Migration successfully executed" id="create index IDX_org_user_org_id - v1" duration=217.291µs
+logger=migrator t=2026-12-31T05:51:29.488477131Z level=info msg="Executing migration" id="create index UQE_org_user_org_id_user_id - v1"
+logger=migrator t=2026-12-31T05:51:29.488666256Z level=info msg="Migration successfully executed" id="create index UQE_org_user_org_id_user_id - v1" duration=189.708µs
+logger=migrator t=2026-12-31T05:51:29.489898881Z level=info msg="Executing migration" id="create index IDX_org_user_user_id - v1"
+logger=migrator t=2026-12-31T05:51:29.490135339Z level=info msg="Migration successfully executed" id="create index IDX_org_user_user_id - v1" duration=239.666µs
+logger=migrator t=2026-12-31T05:51:29.492438422Z level=info msg="Executing migration" id="Update org table charset"
+logger=migrator t=2026-12-31T05:51:29.492504339Z level=info msg="Migration successfully executed" id="Update org table charset" duration=66.25µs
+logger=migrator t=2026-12-31T05:51:29.495153922Z level=info msg="Executing migration" id="Update org_user table charset"
+logger=migrator t=2026-12-31T05:51:29.495304214Z level=info msg="Migration successfully executed" id="Update org_user table charset" duration=153.25µs
+logger=migrator t=2026-12-31T05:51:29.497119964Z level=info msg="Executing migration" id="Migrate all Read Only Viewers to Viewers"
+logger=migrator t=2026-12-31T05:51:29.497279339Z level=info msg="Migration successfully executed" id="Migrate all Read Only Viewers to Viewers" duration=160.583µs
+logger=migrator t=2026-12-31T05:51:29.499248964Z level=info msg="Executing migration" id="create dashboard table"
+logger=migrator t=2026-12-31T05:51:29.499757881Z level=info msg="Migration successfully executed" id="create dashboard table" duration=508.917µs
+logger=migrator t=2026-12-31T05:51:29.502359547Z level=info msg="Executing migration" id="add index dashboard.account_id"
+logger=migrator t=2026-12-31T05:51:29.502671256Z level=info msg="Migration successfully executed" id="add index dashboard.account_id" duration=313.667µs
+logger=migrator t=2026-12-31T05:51:29.507246797Z level=info msg="Executing migration" id="add unique index dashboard_account_id_slug"
+logger=migrator t=2026-12-31T05:51:29.509510464Z level=info msg="Migration successfully executed" id="add unique index dashboard_account_id_slug" duration=2.266334ms
+logger=migrator t=2026-12-31T05:51:29.512029422Z level=info msg="Executing migration" id="create dashboard_tag table"
+logger=migrator t=2026-12-31T05:51:29.512390381Z level=info msg="Migration successfully executed" id="create dashboard_tag table" duration=360.25µs
+logger=migrator t=2026-12-31T05:51:29.516553631Z level=info msg="Executing migration" id="add unique index dashboard_tag.dasboard_id_term"
+logger=migrator t=2026-12-31T05:51:29.516993464Z level=info msg="Migration successfully executed" id="add unique index dashboard_tag.dasboard_id_term" duration=440.375µs
+logger=migrator t=2026-12-31T05:51:29.518827506Z level=info msg="Executing migration" id="drop index UQE_dashboard_tag_dashboard_id_term - v1"
+logger=migrator t=2026-12-31T05:51:29.519184506Z level=info msg="Migration successfully executed" id="drop index UQE_dashboard_tag_dashboard_id_term - v1" duration=358.459µs
+logger=migrator t=2026-12-31T05:51:29.522470756Z level=info msg="Executing migration" id="Rename table dashboard to dashboard_v1 - v1"
+logger=migrator t=2026-12-31T05:51:29.523193964Z level=info msg="Migration successfully executed" id="Rename table dashboard to dashboard_v1 - v1" duration=724.459µs
+logger=migrator t=2026-12-31T05:51:29.524749506Z level=info msg="Executing migration" id="create dashboard v2"
+logger=migrator t=2026-12-31T05:51:29.524979214Z level=info msg="Migration successfully executed" id="create dashboard v2" duration=230.916µs
+logger=migrator t=2026-12-31T05:51:29.526275797Z level=info msg="Executing migration" id="create index IDX_dashboard_org_id - v2"
+logger=migrator t=2026-12-31T05:51:29.526755381Z level=info msg="Migration successfully executed" id="create index IDX_dashboard_org_id - v2" duration=479.833µs
+logger=migrator t=2026-12-31T05:51:29.529262464Z level=info msg="Executing migration" id="create index UQE_dashboard_org_id_slug - v2"
+logger=migrator t=2026-12-31T05:51:29.529545964Z level=info msg="Migration successfully executed" id="create index UQE_dashboard_org_id_slug - v2" duration=285.208µs
+logger=migrator t=2026-12-31T05:51:29.530791339Z level=info msg="Executing migration" id="copy dashboard v1 to v2"
+logger=migrator t=2026-12-31T05:51:29.530893672Z level=info msg="Migration successfully executed" id="copy dashboard v1 to v2" duration=102.75µs
+logger=migrator t=2026-12-31T05:51:29.533150381Z level=info msg="Executing migration" id="drop table dashboard_v1"
+logger=migrator t=2026-12-31T05:51:29.533573131Z level=info msg="Migration successfully executed" id="drop table dashboard_v1" duration=423.667µs
+logger=migrator t=2026-12-31T05:51:29.535691006Z level=info msg="Executing migration" id="alter dashboard.data to mediumtext v1"
+logger=migrator t=2026-12-31T05:51:29.535781589Z level=info msg="Migration successfully executed" id="alter dashboard.data to mediumtext v1" duration=90µs
+logger=migrator t=2026-12-31T05:51:29.537893464Z level=info msg="Executing migration" id="Add column updated_by in dashboard - v2"
+logger=migrator t=2026-12-31T05:51:29.538376297Z level=info msg="Migration successfully executed" id="Add column updated_by in dashboard - v2" duration=484.5µs
+logger=migrator t=2026-12-31T05:51:29.540147964Z level=info msg="Executing migration" id="Add column created_by in dashboard - v2"
+logger=migrator t=2026-12-31T05:51:29.540594714Z level=info msg="Migration successfully executed" id="Add column created_by in dashboard - v2" duration=447.709µs
+logger=migrator t=2026-12-31T05:51:29.541672964Z level=info msg="Executing migration" id="Add column gnetId in dashboard"
+logger=migrator t=2026-12-31T05:51:29.541958381Z level=info msg="Migration successfully executed" id="Add column gnetId in dashboard" duration=285.708µs
+logger=migrator t=2026-12-31T05:51:29.542972422Z level=info msg="Executing migration" id="Add index for gnetId in dashboard"
+logger=migrator t=2026-12-31T05:51:29.543113214Z level=info msg="Migration successfully executed" id="Add index for gnetId in dashboard" duration=140.959µs
+logger=migrator t=2026-12-31T05:51:29.544247131Z level=info msg="Executing migration" id="Add column plugin_id in dashboard"
+logger=migrator t=2026-12-31T05:51:29.544568172Z level=info msg="Migration successfully executed" id="Add column plugin_id in dashboard" duration=321.458µs
+logger=migrator t=2026-12-31T05:51:29.548766464Z level=info msg="Executing migration" id="Add index for plugin_id in dashboard"
+logger=migrator t=2026-12-31T05:51:29.549348506Z level=info msg="Migration successfully executed" id="Add index for plugin_id in dashboard" duration=577.084µs
+logger=migrator t=2026-12-31T05:51:29.551932256Z level=info msg="Executing migration" id="Add index for dashboard_id in dashboard_tag"
+logger=migrator t=2026-12-31T05:51:29.552272131Z level=info msg="Migration successfully executed" id="Add index for dashboard_id in dashboard_tag" duration=341.791µs
+logger=migrator t=2026-12-31T05:51:29.555154422Z level=info msg="Executing migration" id="Update dashboard table charset"
+logger=migrator t=2026-12-31T05:51:29.555282172Z level=info msg="Migration successfully executed" id="Update dashboard table charset" duration=130.375µs
+logger=migrator t=2026-12-31T05:51:29.557601631Z level=info msg="Executing migration" id="Update dashboard_tag table charset"
+logger=migrator t=2026-12-31T05:51:29.557699547Z level=info msg="Migration successfully executed" id="Update dashboard_tag table charset" duration=100.208µs

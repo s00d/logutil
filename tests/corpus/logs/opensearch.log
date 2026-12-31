@@ -1,0 +1,200 @@
+Disabling OpenSearch Security Plugin
+Enabling execution of OPENSEARCH_HOME/bin/opensearch-performance-analyzer/performance-analyzer-agent-cli for OpenSearch Performance Analyzer Plugin
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by net.bytebuddy.dynamic.loading.ClassInjector$UsingUnsafe$Dispatcher$CreationAction
+WARNING: Please consider reporting this to the maintainers of class net.bytebuddy.dynamic.loading.ClassInjector$UsingUnsafe$Dispatcher$CreationAction
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/usr/share/opensearch/lib/jna-5.16.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[2026-12-31T05:32:38,727][INFO ][o.o.n.Node               ] [opensearch] version[3.10.1], pid[1], build[tar/8f41a7a09efd4fc25dfb52f8fa392a1bb930c260/2026-11-24T19:23:53.891217065Z], OS[Linux/7.0.14-linuxkit/aarch64], JVM[Eclipse Adoptium/OpenJDK 64-Bit Server VM/25.0.5.1/25.0.5.1+2-LTS]
+[2026-12-31T05:32:38,731][INFO ][o.o.n.Node               ] [opensearch] JVM home [/usr/share/opensearch/jdk], using bundled JDK/JRE [true]
+[2026-12-31T05:32:38,731][INFO ][o.o.n.Node               ] [opensearch] JVM arguments [-Xshare:auto, -Dopensearch.networkaddress.cache.ttl=60, -Dopensearch.networkaddress.cache.negative.ttl=10, -XX:+AlwaysPreTouch, -Xss1m, -Djava.awt.headless=true, -Dfile.encoding=UTF-8, -Djna.nosys=true, -XX:-OmitStackTraceInFastThrow, -XX:+ShowCodeDetailsInExceptionMessages, -Dio.netty.noUnsafe=true, -Dio.netty.noKeySetOptimization=true, -Dio.netty.recycler.maxCapacityPerThread=0, -Dio.netty.allocator.numDirectArenas=0, -Dlog4j.shutdownHookEnabled=false, -Dlog4j2.disable.jmx=true, -Djava.locale.providers=SPI,CLDR, -Xms1g, -Xmx1g, -XX:+UseG1GC, -XX:G1ReservePercent=25, -XX:InitiatingHeapOccupancyPercent=30, -Djava.io.tmpdir=/tmp/opensearch-4131819225701540586, -XX:+HeapDumpOnOutOfMemoryError, -XX:HeapDumpPath=data, -XX:ErrorFile=logs/hs_err_pid%p.log, -Xlog:gc*,gc+age=trace,safepoint:file=logs/gc.log:utctime,pid,tags:filecount=32,filesize=64m, --add-modules=jdk.incubator.vector, -javaagent:agent/opensearch-agent.jar, --add-opens=java.base/java.nio=ALL-UNNAMED, -Dorg.apache.lucene.store.MMapDirectory.sharedArenaMaxPermits=1, -XX:+UseCompactObjectHeaders, -Dclk.tck=100, -Djdk.attach.allowAttachSelf=true, -Djava.security.policy=/usr/share/opensearch/config/opensearch-performance-analyzer/opensearch_security.policy, --add-opens=jdk.attach/sun.tools.attach=ALL-UNNAMED, -Dopensearch.cgroups.hierarchy.override=/, -Xms512m, -Xmx512m, -XX:MaxDirectMemorySize=268435456, -Dopensearch.path.home=/usr/share/opensearch, -Dopensearch.path.conf=/usr/share/opensearch/config, -Dopensearch.distribution.type=tar, -Dopensearch.bundled_jdk=true]
+[2026-12-31T05:32:38,808][INFO ][o.o.p.PluginsService     ] [opensearch] Missing optional plugin [workload-management], dependency of [opensearch-security]. Some features of this plugin may not function without the dependencies being installed.
+[2026-12-31T05:32:38,810][INFO ][o.o.p.PluginsService     ] [opensearch] Missing optional plugin [analytics-engine], dependency of [opensearch-sql]. Some features of this plugin may not function without the dependencies being installed.
+[2026-12-31T05:32:38,977][WARN ][stderr                   ] [opensearch] Dec 31, 2026 5:32:38 AM org.apache.lucene.internal.vectorization.PanamaVectorizationProvider logIncubatorSetup
+[2026-12-31T05:32:38,977][WARN ][stderr                   ] [opensearch] INFO: Java vector incubator API enabled; uses preferredBitSize=128; FMA enabled
+[2026-12-31T05:32:39,939][INFO ][o.o.s.s.t.SSLConfig      ] [opensearch] SSL dual mode is disabled
+[2026-12-31T05:32:39,968][WARN ][o.o.s.OpenSearchSecurityPlugin] [opensearch] OpenSearch Security plugin installed but disabled. This can expose your configuration (including passwords) to the public.
+[2026-12-31T05:32:39,973][INFO ][o.o.c.b.JarHell          ] [opensearch] Plugin [opensearch-neural-search] extends multiple plugins/modules that share common dependencies: [file:/usr/share/opensearch/modules/transport-grpc/grpc-util-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/transport-grpc-3.10.1.jar, file:/usr/share/opensearch/modules/transport-grpc/failureaccess-1.0.2.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-protobuf-lite-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-protobuf-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-netty-shaded-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-stub-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/guava-33.2.1-jre.jar, file:/usr/share/opensearch/modules/transport-grpc/transport-grpc-spi-3.10.1.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-api-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/perfmark-api-0.27.0.jar, file:/usr/share/opensearch/modules/transport-grpc/protobufs-1.7.0.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-services-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-core-1.75.0.jar]. This is expected when extended plugins share common ancestors.
+[2026-12-31T05:32:40,908][ERROR][o.o.p.c.c.PluginSettings ] [opensearch] Loading config file /usr/share/opensearch/config/opensearch-performance-analyzer/performance-analyzer.properties failed with error: org.opensearch.performanceanalyzer.commons.config.ConfigFileException: java.io.FileNotFoundException: /usr/share/opensearch/config/opensearch-performance-analyzer/performance-analyzer.properties (No such file or directory). Disabling plugin.
+[2026-12-31T05:32:40,909][INFO ][o.o.p.c.c.PluginSettings ] [opensearch] Config: metricsLocation: /dev/shm/performanceanalyzer/, metricsDeletionInterval: 1, httpsEnabled: false, cleanup-metrics-db-files: false, batch-metrics-retention-period-minutes: 7, rpc-port: 9650, webservice-port 9600
+[2026-12-31T05:32:41,159][ERROR][o.o.p.c.c.StatsCollector ] [opensearch] Error in loading metadata for folderLocation: /usr/share/opensearch/config/opensearch-performance-analyzer/, fileLocation: plugin-stats-metadata
+java.io.FileNotFoundException: /usr/share/opensearch/config/opensearch-performance-analyzer/plugin-stats-metadata (No such file or directory)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:109)
+	at org.opensearch.performanceanalyzer.commons.collectors.StatsCollector.loadMetadata(StatsCollector.java:158)
+	at org.opensearch.performanceanalyzer.commons.collectors.StatsCollector.instance(StatsCollector.java:73)
+	at org.opensearch.performanceanalyzer.PerformanceAnalyzerPlugin.scheduleRcaCollectors(PerformanceAnalyzerPlugin.java:268)
+	at org.opensearch.performanceanalyzer.PerformanceAnalyzerPlugin.<init>(PerformanceAnalyzerPlugin.java:214)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at org.opensearch.plugins.PluginsService.loadPlugin(PluginsService.java:923)
+	at org.opensearch.plugins.PluginsService.loadBundle(PluginsService.java:874)
+	at org.opensearch.plugins.PluginsService.loadBundles(PluginsService.java:657)
+	at org.opensearch.plugins.PluginsService.<init>(PluginsService.java:227)
+	at org.opensearch.node.Node.<init>(Node.java:590)
+	at org.opensearch.node.Node.<init>(Node.java:518)
+	at org.opensearch.bootstrap.Bootstrap$5.<init>(Bootstrap.java:264)
+	at org.opensearch.bootstrap.Bootstrap.setup(Bootstrap.java:264)
+	at org.opensearch.bootstrap.Bootstrap.init(Bootstrap.java:426)
+	at org.opensearch.bootstrap.OpenSearch.init(OpenSearch.java:176)
+	at org.opensearch.bootstrap.OpenSearch.execute(OpenSearch.java:167)
+	at org.opensearch.common.cli.EnvironmentAwareCommand.execute(EnvironmentAwareCommand.java:110)
+	at org.opensearch.cli.Command.mainWithoutErrorHandling(Command.java:138)
+	at org.opensearch.cli.Command.main(Command.java:101)
+	at org.opensearch.bootstrap.OpenSearch.main(OpenSearch.java:127)
+	at org.opensearch.bootstrap.OpenSearch.main(OpenSearch.java:91)
+[2026-12-31T05:32:41,162][INFO ][o.o.p.c.SearchBackPressureStatsCollector] [opensearch] SearchBackPressureStatsCollector started
+[2026-12-31T05:32:41,486][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch] Loading 2 QueryBuilderProtoConverter extensions from other plugins
+[2026-12-31T05:32:41,487][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch] Discovered QueryBuilderProtoConverter extension: org.opensearch.knn.grpc.proto.request.search.query.KNNQueryBuilderProtoConverter (handles: KNN)
+[2026-12-31T05:32:41,487][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch] Discovered QueryBuilderProtoConverter extension: org.opensearch.neuralsearch.grpc.proto.request.search.query.HybridQueryBuilderProtoConverter (handles: HYBRID)
+[2026-12-31T05:32:41,487][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch] Successfully loaded 2 QueryBuilderProtoConverter extensions
+[2026-12-31T05:32:41,487][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch] No AggregationBuilderProtoConverter extensions found from other plugins
+[2026-12-31T05:32:41,487][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch] No AggregateProtoConverter extensions found from other plugins
+[2026-12-31T05:32:41,488][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch] Found 1 gRPC interceptor providers [org.opensearch.security.filter.SecurityGrpcFilter], will initialize during component creation
+[2026-12-31T05:32:41,489][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch] Successfully loaded 1 GrpcServiceFactory extensions [opensearch-ml]
+[2026-12-31T05:32:41,491][INFO ][o.o.i.r.ReindexModulePlugin] [opensearch] ReindexPlugin reloadSPI called
+[2026-12-31T05:32:41,491][INFO ][o.o.i.r.ReindexModulePlugin] [opensearch] Unable to find any implementation for RemoteReindexExtension
+[2026-12-31T05:32:41,901][INFO ][o.o.s.r.ResourceAccessLevelHelper] [opensearch] Registered 3 action-groups for forecaster
+[2026-12-31T05:32:41,902][INFO ][o.o.s.r.ResourceAccessLevelHelper] [opensearch] Registered 3 action-groups for anomaly-detector
+[2026-12-31T05:32:41,906][INFO ][o.o.s.r.ResourceAccessLevelHelper] [opensearch] Registered 4 action-groups for notification_config
+[2026-12-31T05:32:41,908][INFO ][o.o.s.r.ResourceAccessLevelHelper] [opensearch] Registered 3 action-groups for workflow_state
+[2026-12-31T05:32:41,908][INFO ][o.o.s.r.ResourceAccessLevelHelper] [opensearch] Registered 3 action-groups for workflow
+[2026-12-31T05:32:41,911][INFO ][o.o.s.r.ResourceAccessLevelHelper] [opensearch] Registered 3 action-groups for correlation-rule
+[2026-12-31T05:32:41,911][INFO ][o.o.s.r.ResourceAccessLevelHelper] [opensearch] Registered 3 action-groups for detector
+[2026-12-31T05:32:41,913][INFO ][o.o.s.r.ResourceAccessLevelHelper] [opensearch] Registered 3 action-groups for report-definition
+[2026-12-31T05:32:41,913][INFO ][o.o.s.r.ResourceAccessLevelHelper] [opensearch] Registered 3 action-groups for report-instance
+[2026-12-31T05:32:41,916][INFO ][o.o.s.r.ResourceAccessLevelHelper] [opensearch] Registered 3 action-groups for monitor
+[2026-12-31T05:32:41,916][INFO ][o.o.s.r.ResourceAccessLevelHelper] [opensearch] Registered 3 action-groups for alerting-workflow
+[2026-12-31T05:32:41,919][INFO ][o.o.s.r.ResourceAccessLevelHelper] [opensearch] Registered 3 action-groups for ml-model-group
+[2026-12-31T05:32:41,995][INFO ][o.o.j.JobSchedulerPlugin ] [opensearch] Loaded scheduler extension: opensearch_time_series_analytics, index: .opendistro-anomaly-detector-jobs
+[2026-12-31T05:32:41,996][INFO ][o.o.j.JobSchedulerPlugin ] [opensearch] Loaded scheduler extension: opendistro-index-management, index: .opendistro-ism-config
+[2026-12-31T05:32:41,998][INFO ][o.o.j.JobSchedulerPlugin ] [opensearch] Loaded scheduler extension: opensearch_sap_job, index: .opensearch-sap--job
+[2026-12-31T05:32:42,038][INFO ][o.o.j.JobSchedulerPlugin ] [opensearch] Loaded scheduler extension: reports-scheduler, index: .opendistro-reports-definitions
+[2026-12-31T05:32:42,039][INFO ][o.o.j.JobSchedulerPlugin ] [opensearch] Loaded scheduler extension: scheduled_experiment_job, index: .search-relevance-scheduled-experiment-jobs
+[2026-12-31T05:32:42,040][INFO ][o.o.j.JobSchedulerPlugin ] [opensearch] Loaded scheduler extension: opensearch_ml_commons_jobs, index: .plugins-ml-jobs
+[2026-12-31T05:32:42,041][INFO ][o.o.j.JobSchedulerPlugin ] [opensearch] Loaded scheduler extension: scheduler_geospatial_ip2geo_datasource, index: .scheduler-geospatial-ip2geo-datasource
+[2026-12-31T05:32:42,043][INFO ][o.o.j.JobSchedulerPlugin ] [opensearch] Loaded scheduler extension: async-query-scheduler, index: .async-query-scheduler
+[2026-12-31T05:32:42,069][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [aggs-matrix-stats]
+[2026-12-31T05:32:42,069][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [analysis-common]
+[2026-12-31T05:32:42,069][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [cache-common]
+[2026-12-31T05:32:42,069][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [concurrency-limit]
+[2026-12-31T05:32:42,069][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [geo]
+[2026-12-31T05:32:42,069][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [ingest-common]
+[2026-12-31T05:32:42,069][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [ingest-geoip]
+[2026-12-31T05:32:42,069][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [ingest-user-agent]
+[2026-12-31T05:32:42,069][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [lang-expression]
+[2026-12-31T05:32:42,069][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [lang-mustache]
+[2026-12-31T05:32:42,069][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [lang-painless]
+[2026-12-31T05:32:42,069][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [mapper-extras]
+[2026-12-31T05:32:42,069][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [opensearch-dashboards]
+[2026-12-31T05:32:42,069][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [parent-join]
+[2026-12-31T05:32:42,069][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [percolator]
+[2026-12-31T05:32:42,069][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [rank-eval]
+[2026-12-31T05:32:42,069][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [reindex]
+[2026-12-31T05:32:42,069][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [repository-url]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [rule-framework]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [search-pipeline-common]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [store-subdirectory]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [systemd]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [transport-grpc]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded module [transport-netty4]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-alerting]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-anomaly-detection]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-asynchronous-search]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-cross-cluster-replication]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-custom-codecs]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-flow-framework]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-geospatial]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-index-management]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-job-scheduler]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-knn]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-ltr]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-ml]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-neural-search]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-notifications]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-notifications-core]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-observability]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-performance-analyzer]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-reports-scheduler]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-search-relevance]
+[2026-12-31T05:32:42,070][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-security]
+[2026-12-31T05:32:42,071][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-security-analytics]
+[2026-12-31T05:32:42,071][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-skills]
+[2026-12-31T05:32:42,071][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-sql]
+[2026-12-31T05:32:42,071][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-system-templates]
+[2026-12-31T05:32:42,071][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [opensearch-ubi]
+[2026-12-31T05:32:42,071][INFO ][o.o.p.PluginsService     ] [opensearch] loaded plugin [query-insights]
+[2026-12-31T05:32:42,161][INFO ][o.o.e.NodeEnvironment    ] [opensearch] using [1] data paths, mounts [[/ (overlay)]], net usable_space [6.1gb], net total_space [31.3gb], types [overlay]
+[2026-12-31T05:32:42,161][INFO ][o.o.e.NodeEnvironment    ] [opensearch] heap size [512mb], compressed ordinary object pointers [true]
+[2026-12-31T05:32:42,201][INFO ][o.o.n.Node               ] [opensearch] node name [opensearch], node ID [LMfmaas5R9STo1V-Z5FBWg], cluster name [docker-cluster], roles [ingest, remote_cluster_client, data, cluster_manager]
+[2026-12-31T05:32:42,251][INFO ][o.o.e.ExtensionsManager  ] [opensearch] ExtensionsManager initialized
+[2026-12-31T05:32:43,197][WARN ][stderr                   ] [opensearch] SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+[2026-12-31T05:32:43,198][WARN ][stderr                   ] [opensearch] SLF4J: Defaulting to no-operation (NOP) logger implementation
+[2026-12-31T05:32:43,198][WARN ][stderr                   ] [opensearch] SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[2026-12-31T05:32:43,650][INFO ][o.o.i.MergeSchedulerConfig] [opensearch] Updating autoThrottle for index _na_ from [false] to [true]
+[2026-12-31T05:32:43,651][INFO ][o.o.i.MergeSchedulerConfig] [opensearch] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index _na_.
+[2026-12-31T05:32:43,651][INFO ][o.o.i.MergeSchedulerConfig] [opensearch] Initialized index _na_ with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-12-31T05:32:43,872][INFO ][o.o.i.MergeSchedulerConfig] [opensearch] Updating autoThrottle for index _na_ from [false] to [true]
+[2026-12-31T05:32:43,872][INFO ][o.o.i.MergeSchedulerConfig] [opensearch] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index _na_.
+[2026-12-31T05:32:43,872][INFO ][o.o.i.MergeSchedulerConfig] [opensearch] Initialized index _na_ with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-12-31T05:32:44,477][WARN ][stderr                   ] [opensearch] SLF4J(W): No SLF4J providers were found.
+[2026-12-31T05:32:44,477][WARN ][stderr                   ] [opensearch] SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+[2026-12-31T05:32:44,477][WARN ][stderr                   ] [opensearch] SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[2026-12-31T05:32:45,483][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for MATCH_ALL: org.opensearch.transport.grpc.proto.request.search.query.MatchAllQueryBuilderProtoConverter
+[2026-12-31T05:32:45,484][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for MATCH_NONE: org.opensearch.transport.grpc.proto.request.search.query.MatchNoneQueryBuilderProtoConverter
+[2026-12-31T05:32:45,484][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for TERM: org.opensearch.transport.grpc.proto.request.search.query.TermQueryBuilderProtoConverter
+[2026-12-31T05:32:45,484][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for TERMS: org.opensearch.transport.grpc.proto.request.search.query.TermsQueryBuilderProtoConverter
+[2026-12-31T05:32:45,484][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for MATCH_PHRASE: org.opensearch.transport.grpc.proto.request.search.query.MatchPhraseQueryBuilderProtoConverter
+[2026-12-31T05:32:45,484][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for MULTI_MATCH: org.opensearch.transport.grpc.proto.request.search.query.MultiMatchQueryBuilderProtoConverter
+[2026-12-31T05:32:45,484][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for BOOL: org.opensearch.transport.grpc.proto.request.search.query.BoolQueryBuilderProtoConverter
+[2026-12-31T05:32:45,484][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for SCRIPT: org.opensearch.transport.grpc.proto.request.search.query.ScriptQueryBuilderProtoConverter
+[2026-12-31T05:32:45,485][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for EXISTS: org.opensearch.transport.grpc.proto.request.search.query.ExistsQueryBuilderProtoConverter
+[2026-12-31T05:32:45,485][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for REGEXP: org.opensearch.transport.grpc.proto.request.search.query.RegexpQueryBuilderProtoConverter
+[2026-12-31T05:32:45,485][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for WILDCARD: org.opensearch.transport.grpc.proto.request.search.query.WildcardQueryBuilderProtoConverter
+[2026-12-31T05:32:45,485][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for GEO_BOUNDING_BOX: org.opensearch.transport.grpc.proto.request.search.query.GeoBoundingBoxQueryBuilderProtoConverter
+[2026-12-31T05:32:45,486][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for GEO_DISTANCE: org.opensearch.transport.grpc.proto.request.search.query.GeoDistanceQueryBuilderProtoConverter
+[2026-12-31T05:32:45,486][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for NESTED: org.opensearch.transport.grpc.proto.request.search.query.NestedQueryBuilderProtoConverter
+[2026-12-31T05:32:45,486][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for IDS: org.opensearch.transport.grpc.proto.request.search.query.IdsQueryBuilderProtoConverter
+[2026-12-31T05:32:45,487][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for RANGE: org.opensearch.transport.grpc.proto.request.search.query.RangeQueryBuilderProtoConverter
+[2026-12-31T05:32:45,487][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for TERMS_SET: org.opensearch.transport.grpc.proto.request.search.query.TermsSetQueryBuilderProtoConverter
+[2026-12-31T05:32:45,487][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for CONSTANT_SCORE: org.opensearch.transport.grpc.proto.request.search.query.ConstantScoreQueryBuilderProtoConverter
+[2026-12-31T05:32:45,487][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for FUZZY: org.opensearch.transport.grpc.proto.request.search.query.FuzzyQueryBuilderProtoConverter
+[2026-12-31T05:32:45,487][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for PREFIX: org.opensearch.transport.grpc.proto.request.search.query.PrefixQueryBuilderProtoConverter
+[2026-12-31T05:32:45,488][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for MATCH: org.opensearch.transport.grpc.proto.request.search.query.MatchQueryBuilderProtoConverter
+[2026-12-31T05:32:45,488][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for MATCH_BOOL_PREFIX: org.opensearch.transport.grpc.proto.request.search.query.MatchBoolPrefixQueryBuilderProtoConverter
+[2026-12-31T05:32:45,488][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for MATCH_PHRASE_PREFIX: org.opensearch.transport.grpc.proto.request.search.query.MatchPhrasePrefixQueryBuilderProtoConverter
+[2026-12-31T05:32:45,488][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for FUNCTION_SCORE: org.opensearch.transport.grpc.proto.request.search.query.functionscore.FunctionScoreQueryBuilderProtoConverter
+[2026-12-31T05:32:45,488][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Set registry on 24 converters
+[2026-12-31T05:32:45,488][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterRegistryImpl] [opensearch] Registered 24 built-in query converters
+[2026-12-31T05:32:45,490][INFO ][o.o.t.g.p.r.s.a.AggregationBuilderProtoConverterSpiRegistry] [opensearch] Registered aggregation converter for MIN: org.opensearch.transport.grpc.proto.request.search.aggregation.metrics.MinAggregationBuilderProtoConverter
+[2026-12-31T05:32:45,490][INFO ][o.o.t.g.p.r.s.a.AggregationBuilderProtoConverterSpiRegistry] [opensearch] Registered aggregation converter for MAX: org.opensearch.transport.grpc.proto.request.search.aggregation.metrics.MaxAggregationBuilderProtoConverter
+[2026-12-31T05:32:45,491][INFO ][o.o.t.g.p.r.s.a.AggregationBuilderProtoConverterSpiRegistry] [opensearch] Registered aggregation converter for TERMS_AGGREGATION: org.opensearch.transport.grpc.proto.request.search.aggregation.bucket.terms.TermsAggregationBuilderConverter
+[2026-12-31T05:32:45,491][INFO ][o.o.t.g.p.r.s.a.AggregationBuilderProtoConverterSpiRegistry] [opensearch] Set registry on 3 aggregation converter(s)
+[2026-12-31T05:32:45,491][INFO ][o.o.t.g.p.r.s.a.AggregationBuilderProtoConverterRegistryImpl] [opensearch] Registered 3 built-in aggregation converter(s)
+[2026-12-31T05:32:45,492][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch] Registered aggregate converter for org.opensearch.search.aggregations.metrics.InternalMin: org.opensearch.transport.grpc.proto.response.search.aggregation.metrics.MinAggregateProtoConverter
+[2026-12-31T05:32:45,492][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch] Registered aggregate converter for org.opensearch.search.aggregations.metrics.InternalMax: org.opensearch.transport.grpc.proto.response.search.aggregation.metrics.MaxAggregateProtoConverter
+[2026-12-31T05:32:45,492][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch] Registered aggregate converter for org.opensearch.search.aggregations.bucket.terms.DoubleTerms: org.opensearch.transport.grpc.proto.response.search.aggregation.bucket.terms.DoubleTermsAggregateConverter
+[2026-12-31T05:32:45,493][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch] Registered aggregate converter for org.opensearch.search.aggregations.bucket.terms.LongTerms: org.opensearch.transport.grpc.proto.response.search.aggregation.bucket.terms.LongTermsAggregateConverter
+[2026-12-31T05:32:45,493][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch] Registered aggregate converter for org.opensearch.search.aggregations.bucket.terms.UnsignedLongTerms: org.opensearch.transport.grpc.proto.response.search.aggregation.bucket.terms.UnsignedLongTermsAggregateConverter
+[2026-12-31T05:32:45,493][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch] Registered aggregate converter for org.opensearch.search.aggregations.bucket.terms.StringTerms: org.opensearch.transport.grpc.proto.response.search.aggregation.bucket.terms.StringTermsAggregateConverter
+[2026-12-31T05:32:45,493][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch] Registered aggregate converter for org.opensearch.search.aggregations.bucket.terms.UnmappedTerms: org.opensearch.transport.grpc.proto.response.search.aggregation.bucket.terms.UnmappedTermsAggregateConverter
+[2026-12-31T05:32:45,493][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch] Set registry on 7 aggregate converter(s)
+[2026-12-31T05:32:45,493][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch] Injecting registry and registering 2 external QueryBuilderProtoConverter(s)
+[2026-12-31T05:32:45,494][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch] Processing external converter: org.opensearch.knn.grpc.proto.request.search.query.KNNQueryBuilderProtoConverter (handles: KNN)
+[2026-12-31T05:32:45,494][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch] Injected registry into converter: org.opensearch.knn.grpc.proto.request.search.query.KNNQueryBuilderProtoConverter
+[2026-12-31T05:32:45,494][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for KNN: org.opensearch.knn.grpc.proto.request.search.query.KNNQueryBuilderProtoConverter
+[2026-12-31T05:32:45,494][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch] Processing external converter: org.opensearch.neuralsearch.grpc.proto.request.search.query.HybridQueryBuilderProtoConverter (handles: HYBRID)
+[2026-12-31T05:32:45,494][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch] Injected registry into converter: org.opensearch.neuralsearch.grpc.proto.request.search.query.HybridQueryBuilderProtoConverter
+[2026-12-31T05:32:45,494][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Registered query converter for HYBRID: org.opensearch.neuralsearch.grpc.proto.request.search.query.HybridQueryBuilderProtoConverter
+[2026-12-31T05:32:45,494][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch] Successfully injected registry and registered all 2 external converters
+[2026-12-31T05:32:45,494][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch] Set registry on 26 converters
+[2026-12-31T05:32:45,494][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch] Updated registry on all converters to include external converters
+[2026-12-31T05:32:45,494][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch] No external AggregationBuilderProtoConverter(s) to register

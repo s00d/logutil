@@ -1,0 +1,54 @@
+2026/12/31 05:13:11| Processing Configuration File: /gen/conf/squid.conf (depth 0)
+2026/12/31 05:13:11| Current Directory is /
+2026/12/31 05:13:11| Starting Squid Cache version 7.8-VCS for aarch64-alpine-linux-musl...
+2026/12/31 05:13:11| Service Name: squid
+2026/12/31 05:13:11| Process ID 1
+2026/12/31 05:13:11| Process Roles: master worker
+2026/12/31 05:13:11| With 1048576 file descriptors available
+2026/12/31 05:13:11| Initializing IP Cache...
+2026/12/31 05:13:11| DNS IPv6 socket created at [::], FD 8
+2026/12/31 05:13:11| DNS IPv4 socket created at 0.0.0.0, FD 9
+2026/12/31 05:13:11| Adding nameserver 127.0.0.11 from /etc/resolv.conf
+2026/12/31 05:13:11| Adding ndots 1 from /etc/resolv.conf
+2026/12/31 05:13:11| Logfile: opening log stdio:/logs/squid.log
+2026/12/31 05:13:11| Logfile: opening log stdio:/logs/squid.combined.log
+2026/12/31 05:13:11| Local cache digest enabled; rebuild/rewrite every 3600/3600 sec
+2026/12/31 05:13:11| Store logging disabled
+2026/12/31 05:13:11| Swap maxSize 0 + 262144 KB, estimated 20164 objects
+2026/12/31 05:13:11| Target number of buckets: 1008
+2026/12/31 05:13:11| Using 8192 Store buckets
+2026/12/31 05:13:11| Max Mem  size: 262144 KB
+2026/12/31 05:13:11| Max Swap size: 0 KB
+2026/12/31 05:13:11| Using Least Load store dir selection
+2026/12/31 05:13:11| Current Directory is /
+2026/12/31 05:13:11| Finished loading MIME types and icons.
+2026/12/31 05:13:11| HTCP Disabled.
+2026/12/31 05:13:11| Squid plugin modules loaded: 0
+2026/12/31 05:13:11| Adaptation support is off.
+2026/12/31 05:13:11| Accepting reverse-proxy HTTP Socket connections at conn3 local=[::]:80 remote=[::] FD 12 flags=9
+    listening port: 80
+2026/12/31 05:13:11| Configuring Parent app
+    current cache_peer probe: app
+2026/12/31 05:13:12| app digest requires version 30840; have: 5
+2026/12/31 05:13:12| disabling (invalid digest cblock) digest from app
+2026/12/31 05:13:12| storeLateRelease: released 0 objects
+2026/12/31 05:13:19| Preparing for shutdown after 500 requests
+2026/12/31 05:13:19| Waiting 1 seconds for active connections to finish
+2026/12/31 05:13:19| Closing HTTP(S) port [::]:80
+    listening port: 80
+2026/12/31 05:13:21| Shutdown: Negotiate authentication.
+2026/12/31 05:13:21| Shutdown: Digest authentication.
+2026/12/31 05:13:21| Shutdown: Basic authentication.
+2026/12/31 05:13:21| Shutting down...
+2026/12/31 05:13:21| storeDirWriteCleanLogs: Starting...
+2026/12/31 05:13:21|   Finished.  Wrote 0 entries.
+2026/12/31 05:13:21|   Took 0.00 seconds (  0.00 entries/sec).
+CPU Usage: 0.321 seconds = 0.194 user + 0.128 sys
+Maximum Resident Size: 680976 KB
+Page faults with physical i/o: 0
+2026/12/31 05:13:21| Logfile: closing log stdio:/logs/squid.log
+2026/12/31 05:13:21| Logfile: closing log stdio:/logs/squid.combined.log
+2026/12/31 05:13:21| Open FD UNSTARTED     0 stdin
+2026/12/31 05:13:21| Open FD UNSTARTED     1 stdout
+2026/12/31 05:13:21| Open FD UNSTARTED     2 stderr
+2026/12/31 05:13:21| Squid Cache (Version 7.8-VCS): Exiting normally.

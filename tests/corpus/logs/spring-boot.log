@@ -1,0 +1,150 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-12-31T05:24:04.186Z  INFO 124 --- [           main] shop.Shop                                : Starting Shop v1.0 using Java 21.0.13.1 with PID 124 (/srv/java/target/shop.jar started by root in /srv/java)
+2026-12-31T05:24:04.188Z DEBUG 124 --- [           main] shop.Shop                                : Running with Spring Boot v3.5.0, Spring v6.2.7
+2026-12-31T05:24:04.189Z  INFO 124 --- [           main] shop.Shop                                : No active profile set, falling back to 1 default profile: "default"
+2026-12-31T05:24:05.105Z  INFO 124 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-31T05:24:05.117Z  INFO 124 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-31T05:24:05.117Z  INFO 124 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.41]
+2026-12-31T05:24:05.142Z  INFO 124 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-31T05:24:05.143Z  INFO 124 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 902 ms
+2026-12-31T05:24:05.700Z  INFO 124 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-12-31T05:24:05.714Z  INFO 124 --- [           main] shop.Shop                                : Started Shop in 2.169 seconds (process running for 2.777)
+2026-12-31T05:24:05.719Z  INFO 124 --- [           main] shop.Shop                                : order 1 created for café №1
+2026-12-31T05:24:05.721Z  INFO 124 --- [           main] shop.Shop                                : order 2 created for café №2
+2026-12-31T05:24:05.721Z  INFO 124 --- [           main] shop.Shop                                : order 3 created for café №3
+2026-12-31T05:24:05.721Z  INFO 124 --- [           main] shop.Shop                                : order 4 created for café №4
+2026-12-31T05:24:05.721Z  WARN 124 --- [           main] shop.Shop                                : stock is low: 5 left
+2026-12-31T05:24:05.722Z  INFO 124 --- [           main] shop.Shop                                : order 6 created for café №6
+2026-12-31T05:24:05.722Z DEBUG 124 --- [           main] shop.Shop                                : cache miss key=order:7
+2026-12-31T05:24:05.722Z  INFO 124 --- [           main] shop.Shop                                : order 8 created for café №8
+2026-12-31T05:24:05.722Z  INFO 124 --- [           main] shop.Shop                                : order 9 created for café №9
+2026-12-31T05:24:05.722Z ERROR 124 --- [           main] shop.Shop                                : charge failed
+
+java.lang.IllegalStateException: payment 10 declined
+	at shop.Shop.pay(Shop.java:14) ~[!/:1.0]
+	at shop.Shop.events(Shop.java:18) ~[!/:1.0]
+	at shop.Shop.lambda$run$0(Shop.java:26) ~[!/:1.0]
+	at org.springframework.boot.SpringApplication.lambda$callRunner$4(SpringApplication.java:785) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.util.function.ThrowingConsumer$1.acceptWithException(ThrowingConsumer.java:82) ~[spring-core-6.2.7.jar!/:6.2.7]
+	at org.springframework.util.function.ThrowingConsumer.accept(ThrowingConsumer.java:60) ~[spring-core-6.2.7.jar!/:6.2.7]
+	at org.springframework.util.function.ThrowingConsumer$1.accept(ThrowingConsumer.java:86) ~[spring-core-6.2.7.jar!/:6.2.7]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:797) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:785) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.lambda$callRunners$3(SpringApplication.java:773) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184) ~[na:na]
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596) ~[na:na]
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:773) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:325) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1362) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1351) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at shop.Shop.main(Shop.java:27) ~[!/:1.0]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:102) ~[shop.jar:1.0]
+	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:64) ~[shop.jar:1.0]
+	at org.springframework.boot.loader.launch.JarLauncher.main(JarLauncher.java:40) ~[shop.jar:1.0]
+Caused by: java.io.IOException: connection reset
+	... 28 common frames omitted
+
+2026-12-31T05:24:05.725Z  INFO 124 --- [           main] shop.Shop                                : order 11 created for café №11
+2026-12-31T05:24:05.725Z  INFO 124 --- [           main] shop.Shop                                : order 12 created for café №12
+2026-12-31T05:24:05.725Z  INFO 124 --- [           main] shop.Shop                                : order 13 created for café №13
+2026-12-31T05:24:05.725Z  INFO 124 --- [           main] shop.Shop                                : order 14 created for café №14
+2026-12-31T05:24:05.725Z  WARN 124 --- [           main] shop.Shop                                : stock is low: 15 left
+2026-12-31T05:24:05.726Z  INFO 124 --- [           main] shop.Shop                                : order 16 created for café №16
+2026-12-31T05:24:05.726Z DEBUG 124 --- [           main] shop.Shop                                : cache miss key=order:17
+2026-12-31T05:24:05.726Z  INFO 124 --- [           main] shop.Shop                                : order 18 created for café №18
+2026-12-31T05:24:05.726Z  INFO 124 --- [           main] shop.Shop                                : order 19 created for café №19
+2026-12-31T05:24:05.726Z ERROR 124 --- [           main] shop.Shop                                : charge failed
+
+java.lang.IllegalStateException: payment 20 declined
+	at shop.Shop.pay(Shop.java:14) ~[!/:1.0]
+	at shop.Shop.events(Shop.java:18) ~[!/:1.0]
+	at shop.Shop.lambda$run$0(Shop.java:26) ~[!/:1.0]
+	at org.springframework.boot.SpringApplication.lambda$callRunner$4(SpringApplication.java:785) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.util.function.ThrowingConsumer$1.acceptWithException(ThrowingConsumer.java:82) ~[spring-core-6.2.7.jar!/:6.2.7]
+	at org.springframework.util.function.ThrowingConsumer.accept(ThrowingConsumer.java:60) ~[spring-core-6.2.7.jar!/:6.2.7]
+	at org.springframework.util.function.ThrowingConsumer$1.accept(ThrowingConsumer.java:86) ~[spring-core-6.2.7.jar!/:6.2.7]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:797) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:785) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.lambda$callRunners$3(SpringApplication.java:773) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184) ~[na:na]
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596) ~[na:na]
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:773) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:325) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1362) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1351) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at shop.Shop.main(Shop.java:27) ~[!/:1.0]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:102) ~[shop.jar:1.0]
+	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:64) ~[shop.jar:1.0]
+	at org.springframework.boot.loader.launch.JarLauncher.main(JarLauncher.java:40) ~[shop.jar:1.0]
+Caused by: java.io.IOException: connection reset
+	... 28 common frames omitted
+
+2026-12-31T05:24:05.726Z  INFO 124 --- [           main] shop.Shop                                : order 21 created for café №21
+2026-12-31T05:24:05.726Z  INFO 124 --- [           main] shop.Shop                                : order 22 created for café №22
+2026-12-31T05:24:05.726Z  INFO 124 --- [           main] shop.Shop                                : order 23 created for café №23
+2026-12-31T05:24:05.727Z  INFO 124 --- [           main] shop.Shop                                : order 24 created for café №24
+2026-12-31T05:24:05.727Z  WARN 124 --- [           main] shop.Shop                                : stock is low: 25 left
+2026-12-31T05:24:05.727Z  INFO 124 --- [           main] shop.Shop                                : order 26 created for café №26
+2026-12-31T05:24:05.727Z DEBUG 124 --- [           main] shop.Shop                                : cache miss key=order:27
+2026-12-31T05:24:05.727Z  INFO 124 --- [           main] shop.Shop                                : order 28 created for café №28
+2026-12-31T05:24:05.727Z  INFO 124 --- [           main] shop.Shop                                : order 29 created for café №29
+2026-12-31T05:24:05.727Z ERROR 124 --- [           main] shop.Shop                                : charge failed
+
+java.lang.IllegalStateException: payment 30 declined
+	at shop.Shop.pay(Shop.java:14) ~[!/:1.0]
+	at shop.Shop.events(Shop.java:18) ~[!/:1.0]
+	at shop.Shop.lambda$run$0(Shop.java:26) ~[!/:1.0]
+	at org.springframework.boot.SpringApplication.lambda$callRunner$4(SpringApplication.java:785) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.util.function.ThrowingConsumer$1.acceptWithException(ThrowingConsumer.java:82) ~[spring-core-6.2.7.jar!/:6.2.7]
+	at org.springframework.util.function.ThrowingConsumer.accept(ThrowingConsumer.java:60) ~[spring-core-6.2.7.jar!/:6.2.7]
+	at org.springframework.util.function.ThrowingConsumer$1.accept(ThrowingConsumer.java:86) ~[spring-core-6.2.7.jar!/:6.2.7]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:797) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:785) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.lambda$callRunners$3(SpringApplication.java:773) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184) ~[na:na]
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596) ~[na:na]
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:773) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:325) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1362) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1351) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at shop.Shop.main(Shop.java:27) ~[!/:1.0]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:102) ~[shop.jar:1.0]
+	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:64) ~[shop.jar:1.0]
+	at org.springframework.boot.loader.launch.JarLauncher.main(JarLauncher.java:40) ~[shop.jar:1.0]
+Caused by: java.io.IOException: connection reset
+	... 28 common frames omitted
+
+2026-12-31T05:24:05.728Z  INFO 124 --- [           main] shop.Shop                                : order 31 created for café №31

@@ -1,0 +1,31 @@
+[94] 2026/12/31 05:50:06.180436 [INF] Starting nats-server
+[94] 2026/12/31 05:50:06.181101 [INF]   Version:  2.15.3
+[94] 2026/12/31 05:50:06.181236 [INF]   Git:      [not set]
+[94] 2026/12/31 05:50:06.181367 [DBG]   Go build: go1.27.4
+[94] 2026/12/31 05:50:06.182822 [INF]   Name:     NABCRMLAPJXBULXHXR2AR3X7VSHJJLKSSI6XGGF7SKCEUM3BMN37IFHI
+[94] 2026/12/31 05:50:06.183079 [INF]   ID:       NABCRMLAPJXBULXHXR2AR3X7VSHJJLKSSI6XGGF7SKCEUM3BMN37IFHI
+[94] 2026/12/31 05:50:06.183193 [DBG] Created system account: "$SYS"
+[94] 2026/12/31 05:50:06.193529 [INF] Starting http monitor on 0.0.0.0:8222
+[94] 2026/12/31 05:50:06.195445 [INF] Listening for client connections on 0.0.0.0:4222
+[94] 2026/12/31 05:50:06.196278 [DBG] Get non local IPs for "0.0.0.0"
+[94] 2026/12/31 05:50:06.196708 [DBG]   ip=10.77.200.3
+[94] 2026/12/31 05:50:06.197857 [INF] Server is ready
+[94] 2026/12/31 05:50:07.182028 [DBG] 127.0.0.1:35153 - cid:5 - Client connection created
+[94] 2026/12/31 05:50:07.182732 [TRC] 127.0.0.1:35153 - cid:5 - <<- [CONNECT {"verbose":true}]
+[94] 2026/12/31 05:50:07.183088 [TRC] 127.0.0.1:35153 - cid:5 - ->> [OK]
+[94] 2026/12/31 05:50:07.183174 [TRC] 127.0.0.1:35153 - cid:5 - <<- [SUB orders 1]
+[94] 2026/12/31 05:50:07.183214 [TRC] 127.0.0.1:35153 - cid:5 - ->> [OK]
+[94] 2026/12/31 05:50:07.183490 [TRC] 127.0.0.1:35153 - cid:5 - <<- [PUB orders 5]
+[94] 2026/12/31 05:50:07.183856 [TRC] 127.0.0.1:35153 - cid:5 - <<- MSG_PAYLOAD: ["hello"]
+[94] 2026/12/31 05:50:07.183926 [TRC] 127.0.0.1:35153 - cid:5 - ->> [OK]
+[94] 2026/12/31 05:50:07.183971 [TRC] 127.0.0.1:35153 - cid:5 - ->> [MSG orders 1 5]
+[94] 2026/12/31 05:50:07.184100 [TRC] 127.0.0.1:35153 - cid:5 - ->> MSG_PAYLOAD: ["hello"]
+[94] 2026/12/31 05:50:07.184144 [TRC] 127.0.0.1:35153 - cid:5 - ->> [-ERR Unknown Protocol Operation]
+[94] 2026/12/31 05:50:07.184187 [ERR] 127.0.0.1:35153 - cid:5 - Client parser ERROR, state=0, i=61: proto='"NOPE\r"...'
+[94] 2026/12/31 05:50:07.184227 [DBG] 127.0.0.1:35153 - cid:5 - Client connection closed: Protocol Violation
+[94] 2026/12/31 05:50:07.184308 [TRC] 127.0.0.1:35153 - cid:5 - <-> [DELSUB 1]
+[94] 2026/12/31 05:50:07.185143 [INF] Trapped "interrupt" signal
+[94] 2026/12/31 05:50:07.185305 [INF] Initiating Shutdown...
+[94] 2026/12/31 05:50:07.185423 [DBG] Client accept loop exiting..
+[94] 2026/12/31 05:50:07.185459 [DBG] SYSTEM - System connection closed: Client Closed
+[94] 2026/12/31 05:50:07.186783 [INF] Server Exiting..

@@ -1,0 +1,1 @@
+{ "name": "corpus", "version": "1.0.0", "private": true, "dependencies": { "@nestjs/common": "*", "@nestjs/core": "*", "reflect-metadata": "*", "rxjs": "*", "bunyan": "*", "fastify": "*", "log4js": "*", "morgan": "*", "pino": "*", "pino-http": "*", "pino-pretty": "*", "winston": "*" } }

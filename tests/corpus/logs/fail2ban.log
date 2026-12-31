@@ -1,0 +1,24 @@
+2026-12-31 05:41:44,877 fail2ban.server         [153]: INFO    --------------------------------------------------
+2026-12-31 05:41:44,877 fail2ban.server         [153]: INFO    Starting Fail2ban v1.1.1
+2026-12-31 05:41:44,878 fail2ban.server         [153]: INFO    Daemon started
+2026-12-31 05:41:44,878 fail2ban.observer       [153]: INFO    Observer start...
+2026-12-31 05:41:44,914 fail2ban.database       [153]: INFO    Connected to fail2ban persistent database '/var/lib/fail2ban/fail2ban.sqlite3'
+2026-12-31 05:41:44,915 fail2ban.database       [153]: WARNING New database created. Version '4'
+2026-12-31 05:41:44,915 fail2ban.jail           [153]: INFO    Creating new jail 'sshd'
+2026-12-31 05:41:44,916 fail2ban.jail           [153]: INFO    Jail 'sshd' uses poller {}
+2026-12-31 05:41:44,916 fail2ban.jail           [153]: INFO    Initiated 'polling' backend
+2026-12-31 05:41:44,917 fail2ban.filter         [153]: INFO      maxLines: 1
+2026-12-31 05:41:44,922 fail2ban.datedetector   [153]: INFO      default filtered date pattern: 17 template(s)
+2026-12-31 05:41:44,922 fail2ban.filter         [153]: INFO      maxRetry: 3
+2026-12-31 05:41:44,922 fail2ban.filter         [153]: INFO      findtime: 600
+2026-12-31 05:41:44,922 fail2ban.actions        [153]: INFO      banTime: 600
+2026-12-31 05:41:44,922 fail2ban.filter         [153]: INFO      encoding: UTF-8
+2026-12-31 05:41:44,923 fail2ban.filter         [153]: INFO    Added logfile: '/logs/auth.log' (pos = 0, hash = 33a6f800652dd015fd834e79527e88e50c18af59)
+2026-12-31 05:41:44,925 fail2ban.jail           [153]: INFO    Jail 'sshd' started
+2026-12-31 05:41:50,941 fail2ban.filter         [153]: INFO    [sshd] Found 10.77.1.9 - 2026-12-31 05:41:50
+2026-12-31 05:41:50,942 fail2ban.filter         [153]: INFO    [sshd] Found 10.77.1.9 - 2026-12-31 05:41:50
+2026-12-31 05:41:50,942 fail2ban.filter         [153]: INFO    [sshd] Found 10.77.1.9 - 2026-12-31 05:41:50
+2026-12-31 05:41:50,944 fail2ban.filter         [153]: INFO    [sshd] Found 10.77.1.9 - 2026-12-31 05:41:50
+2026-12-31 05:41:50,944 fail2ban.filter         [153]: INFO    [sshd] Found 10.77.1.9 - 2026-12-31 05:41:50
+2026-12-31 05:41:50,945 fail2ban.filter         [153]: INFO    [sshd] Found 10.77.1.9 - 2026-12-31 05:41:50
+2026-12-31 05:41:51,142 fail2ban.actions        [153]: NOTICE  [sshd] Ban 10.77.1.9

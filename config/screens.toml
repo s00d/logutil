@@ -1,0 +1,264 @@
+# Вкладки. Блок это либо таблица (`table`: по какому полю сложить записи), либо то, что названо в `show`.
+#
+# table    любое поле журнала: client, status, apikey, arg.page, body.id. Ещё: who (клиент или источник сообщения),
+#          what (адрес или текст сообщения), class (2xx или уровни), problem (коды ошибок), attack, suspect,
+#          time, day, week. Из нескольких берётся первое, которое в журнале есть
+# show     records, chart, heatmap, numbers, summary
+# of       блок показывает только то, что выбрано в другом (в том из названных, где были последним)
+# where    условие на языке клавиши F: "status >= 500"
+# sort     count, errors, traffic, average, slowest, last, name; у records ещё duration
+# columns  какие столбцы и в каком порядке
+# layout   строки экрана; внутри строки блоки стоят рядом, в скобках внутри неё снова друг под другом
+# Выбрана сразу та таблица, которая описана первой.
+#
+# width, height   размер блока: число знаков или "40%"; wide, tall: на меньшем экране блок не показан
+# regroup  клавиша b складывает эту таблицу по другому полю
+#
+# В названиях {who}, {what} и {records} значат то, что есть в журнале, {of}: выбранное в другом блоке, {step}: шаг времени.
+
+# Какие ещё поля показывает `-f` в каждой строке, если они в журнале есть.
+stream = ["apikey", "user_id"]
+
+[[tab]]
+name = "Overview"
+short = "Main"
+layout = [["chart", "classes"], ["who", "keys", "what"]]
+[tab.chart]
+show = "chart"
+height = "33%"
+[tab.who]
+table = "who"
+title = "Top {who}"
+[tab.keys]
+table = ["apikey", "user_id"]
+title = "Top by {field}"
+wide = 150
+[tab.what]
+table = "what"
+title = "Top {what}"
+[tab.classes]
+table = "class"
+title = "{class}"
+columns = ["name", "share", "count", "part"]
+width = "38"
+wide = 116
+
+[[tab]]
+name = "{records}"
+short = "List"
+layout = ["records"]
+[tab.records]
+show = "records"
+
+[[tab]]
+name = "{who}"
+short = "Who"
+layout = [["who", ["about", "records"]]]
+[tab.who]
+table = "who"
+regroup = true
+width = "45%"
+[tab.about]
+show = "summary"
+of = "who"
+[tab.records]
+show = "records"
+title = "Its {records}"
+of = "who"
+columns = ["time", "method", "state", "what", "duration"]
+
+[[tab]]
+name = "Timeline"
+short = "Time"
+layout = ["chart", "steps"]
+[tab.chart]
+show = "chart"
+of = "steps"
+height = "40%"
+[tab.steps]
+table = "time"
+title = "By {step}"
+columns = ["name", "share", "count", "failed", "traffic"]
+
+[[tab]]
+name = "Heatmap"
+short = "Heat"
+layout = [["hours", ["days", "weeks"]]]
+[tab.hours]
+show = "heatmap"
+title = "Hours"
+[tab.days]
+table = "day"
+title = "Days"
+columns = ["name", "share", "count"]
+width = "40%"
+height = "60%"
+[tab.weeks]
+table = "week"
+title = "Weeks"
+columns = ["name", "share", "count"]
+
+[[tab]]
+name = "Security"
+short = "Sec"
+layout = [["attacks", "suspects"], "records"]
+[tab.attacks]
+table = "attack"
+title = "Attacks"
+columns = ["name", "count"]
+empty = "No attack signs found"
+width = "33%"
+[tab.suspects]
+table = "suspect"
+title = "Suspicious clients"
+columns = ["threat", "name", "count", "failed", "why"]
+empty = "No suspicious clients"
+[tab.records]
+show = "records"
+title = "Requests: {of}"
+of = ["attacks", "suspects"]
+columns = ["time", "method", "state", "what", "duration"]
+
+[[tab]]
+name = "Performance"
+short = "Perf"
+layout = ["numbers", ["records", "what"]]
+[tab.numbers]
+show = "numbers"
+title = "Response time"
+[tab.records]
+show = "records"
+title = "Slowest {records}"
+sort = "duration"
+columns = ["duration", "time", "who", "state", "what"]
+width = "55%"
+[tab.what]
+table = "what"
+title = "Slowest {what}, by average"
+sort = "average"
+columns = ["name", "average", "slowest", "count"]
+
+[[tab]]
+name = "Errors"
+layout = ["codes", ["what", "who"]]
+[tab.codes]
+table = "problem"
+title = "Error codes"
+columns = ["name", "meaning", "count", "part"]
+empty = "No errors"
+height = "fit"
+[tab.what]
+table = "what"
+title = "{what} with errors"
+sort = "errors"
+columns = ["name", "failed", "count", "rate"]
+empty = "No errors"
+width = "55%"
+[tab.who]
+table = "who"
+title = "{who} with errors"
+sort = "errors"
+columns = ["name", "failed", "count", "rate"]
+empty = "No errors"
+
+[[tab]]
+name = "Bots"
+layout = ["bots", ["what", "who"]]
+[tab.bots]
+table = "bot"
+title = "Bots"
+columns = ["name", "kind", "count", "part", "errors", "traffic"]
+empty = "No bots found"
+[tab.what]
+table = "what"
+title = "{what} of {of}"
+of = "bots"
+width = "55%"
+[tab.who]
+table = "who"
+title = "Addresses of {of}"
+of = "bots"
+
+# Окно подробностей: всё о выбранном клиенте, адресе, коде, промежутке. Таблица по самому выбранному полю не нужна.
+[details]
+name = "Details"
+layout = ["about", "chart", ["what", "who"], "records"]
+[details.about]
+show = "summary"
+[details.chart]
+show = "chart"
+height = "7"
+tall = 34
+[details.what]
+table = "what"
+[details.who]
+table = "who"
+[details.records]
+show = "records"
+
+# Что значат коды ответов. Своих серверов тоже можно назвать.
+[codes]
+101 = "Switching Protocols"
+200 = "OK"
+201 = "Created"
+202 = "Accepted"
+204 = "No Content"
+206 = "Partial Content"
+301 = "Moved Permanently"
+302 = "Found"
+303 = "See Other"
+304 = "Not Modified"
+307 = "Temporary Redirect"
+308 = "Permanent Redirect"
+400 = "Bad Request"
+401 = "Unauthorized"
+402 = "Payment Required"
+403 = "Forbidden"
+404 = "Not Found"
+405 = "Method Not Allowed"
+406 = "Not Acceptable"
+407 = "Proxy Authentication Required"
+408 = "Request Timeout"
+409 = "Conflict"
+410 = "Gone"
+411 = "Length Required"
+412 = "Precondition Failed"
+413 = "Content Too Large"
+414 = "URI Too Long"
+415 = "Unsupported Media Type"
+416 = "Range Not Satisfiable"
+417 = "Expectation Failed"
+418 = "I'm a Teapot"
+419 = "Page Expired (Laravel)"
+421 = "Misdirected Request"
+422 = "Unprocessable Content"
+423 = "Locked"
+424 = "Failed Dependency"
+425 = "Too Early"
+426 = "Upgrade Required"
+428 = "Precondition Required"
+429 = "Too Many Requests"
+431 = "Request Header Fields Too Large"
+444 = "Closed without response (nginx)"
+451 = "Unavailable For Legal Reasons"
+460 = "Client closed connection (AWS)"
+494 = "Request header too large (nginx)"
+495 = "SSL certificate error (nginx)"
+496 = "SSL certificate required (nginx)"
+497 = "HTTP sent to HTTPS port (nginx)"
+499 = "Client closed request (nginx)"
+500 = "Internal Server Error"
+501 = "Not Implemented"
+502 = "Bad Gateway"
+503 = "Service Unavailable"
+504 = "Gateway Timeout"
+505 = "HTTP Version Not Supported"
+507 = "Insufficient Storage"
+508 = "Loop Detected"
+520 = "Unknown Error (Cloudflare)"
+521 = "Web Server Is Down (Cloudflare)"
+522 = "Connection Timed Out (Cloudflare)"
+523 = "Origin Is Unreachable (Cloudflare)"
+524 = "A Timeout Occurred (Cloudflare)"
+525 = "SSL Handshake Failed (Cloudflare)"
+526 = "Invalid SSL Certificate (Cloudflare)"

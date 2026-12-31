@@ -1,0 +1,69 @@
+name: docs
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - 'docs/**'
+      # The site takes these at build time, see docs/scripts/generate.mjs.
+      - 'CHANGELOG.md'
+      - 'config/formats.toml'
+      - 'assets/img.gif'
+      - '.github/workflows/docs.yml'
+  # Build only (no deploy) so a dead link fails the PR.
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docs
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: docs/package.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: docs/pnpm-lock.yaml
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build (generated pages + nuxt generate)
+        env:
+          NUXT_APP_BASE_URL: /logutil/
+        run: pnpm generate
+
+      - name: Internal links
+        env:
+          NUXT_APP_BASE_URL: /logutil/
+        run: pnpm check-links
+
+      - name: Add .nojekyll
+        if: github.event_name != 'pull_request'
+        run: touch .output/public/.nojekyll
+
+      - name: Deploy to GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: crazy-max/ghaction-github-pages@v5
+        with:
+          target_branch: gh-pages
+          build_dir: docs/.output/public
+          jekyll: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

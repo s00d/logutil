@@ -1,0 +1,125 @@
+Dec 31 05:41:44 dnsmasq[177]: started, version 2.93 cachesize 150
+Dec 31 05:41:44 dnsmasq[177]: DNS service limited to local subnets
+Dec 31 05:41:44 dnsmasq[177]: compile time options: IPv6 GNU-getopt no-DBus no-UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP no-conntrack ipset no-nftset auth no-DNSSEC loop-detect inotify dumpfile
+Dec 31 05:41:44 dnsmasq[177]: warning: no upstream servers configured
+Dec 31 05:41:44 dnsmasq[177]: read /etc/hosts - 9 names
+Dec 31 05:41:58 dnsmasq[177]: 1 10.77.1.1/59288 query[A] www.shop.example from 10.77.1.1
+Dec 31 05:41:58 dnsmasq[177]: 1 10.77.1.1/59288 config www.shop.example is 10.77.200.6
+Dec 31 05:41:58 dnsmasq[177]: 2 10.77.1.10/44348 query[A] missing.shop.example from 10.77.1.10
+Dec 31 05:41:58 dnsmasq[177]: 2 10.77.1.10/44348 config missing.shop.example is 10.77.200.6
+Dec 31 05:41:58 dnsmasq[177]: 3 10.77.1.11/50287 query[MX] other.example from 10.77.1.11
+Dec 31 05:41:58 dnsmasq[177]: 3 10.77.1.11/50287 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:58 dnsmasq[177]: 4 10.77.1.12/49146 query[AAAA] www.shop.example from 10.77.1.12
+Dec 31 05:41:58 dnsmasq[177]: 4 10.77.1.12/49146 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:58 dnsmasq[177]: 5 10.77.1.13/39618 query[A] www.shop.example from 10.77.1.13
+Dec 31 05:41:58 dnsmasq[177]: 5 10.77.1.13/39618 config www.shop.example is 10.77.200.6
+Dec 31 05:41:58 dnsmasq[177]: 6 10.77.1.2/38584 query[A] missing.shop.example from 10.77.1.2
+Dec 31 05:41:58 dnsmasq[177]: 6 10.77.1.2/38584 config missing.shop.example is 10.77.200.6
+Dec 31 05:41:58 dnsmasq[177]: 7 10.77.1.3/35663 query[MX] other.example from 10.77.1.3
+Dec 31 05:41:58 dnsmasq[177]: 7 10.77.1.3/35663 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:58 dnsmasq[177]: 8 10.77.1.4/49215 query[AAAA] www.shop.example from 10.77.1.4
+Dec 31 05:41:58 dnsmasq[177]: 8 10.77.1.4/49215 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:58 dnsmasq[177]: 9 10.77.1.5/43958 query[A] www.shop.example from 10.77.1.5
+Dec 31 05:41:58 dnsmasq[177]: 9 10.77.1.5/43958 config www.shop.example is 10.77.200.6
+Dec 31 05:41:58 dnsmasq[177]: 10 10.77.1.6/38749 query[A] missing.shop.example from 10.77.1.6
+Dec 31 05:41:58 dnsmasq[177]: 10 10.77.1.6/38749 config missing.shop.example is 10.77.200.6
+Dec 31 05:41:58 dnsmasq[177]: 11 10.77.1.7/36407 query[MX] other.example from 10.77.1.7
+Dec 31 05:41:58 dnsmasq[177]: 11 10.77.1.7/36407 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:58 dnsmasq[177]: 12 10.77.1.8/50219 query[AAAA] www.shop.example from 10.77.1.8
+Dec 31 05:41:58 dnsmasq[177]: 12 10.77.1.8/50219 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:58 dnsmasq[177]: 13 10.77.1.9/47585 query[A] www.shop.example from 10.77.1.9
+Dec 31 05:41:58 dnsmasq[177]: 13 10.77.1.9/47585 config www.shop.example is 10.77.200.6
+Dec 31 05:41:58 dnsmasq[177]: 14 10.77.2.1/34599 query[A] missing.shop.example from 10.77.2.1
+Dec 31 05:41:58 dnsmasq[177]: 14 10.77.2.1/34599 config missing.shop.example is 10.77.200.6
+Dec 31 05:41:58 dnsmasq[177]: 15 10.77.2.10/49487 query[MX] other.example from 10.77.2.10
+Dec 31 05:41:58 dnsmasq[177]: 15 10.77.2.10/49487 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:58 dnsmasq[177]: 16 10.77.2.100/37295 query[AAAA] www.shop.example from 10.77.2.100
+Dec 31 05:41:58 dnsmasq[177]: 16 10.77.2.100/37295 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:58 dnsmasq[177]: 17 10.77.2.101/47430 query[A] www.shop.example from 10.77.2.101
+Dec 31 05:41:58 dnsmasq[177]: 17 10.77.2.101/47430 config www.shop.example is 10.77.200.6
+Dec 31 05:41:58 dnsmasq[177]: 18 10.77.2.102/49413 query[A] missing.shop.example from 10.77.2.102
+Dec 31 05:41:58 dnsmasq[177]: 18 10.77.2.102/49413 config missing.shop.example is 10.77.200.6
+Dec 31 05:41:58 dnsmasq[177]: 19 10.77.2.103/59610 query[MX] other.example from 10.77.2.103
+Dec 31 05:41:58 dnsmasq[177]: 19 10.77.2.103/59610 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:58 dnsmasq[177]: 20 10.77.2.104/59203 query[AAAA] www.shop.example from 10.77.2.104
+Dec 31 05:41:58 dnsmasq[177]: 20 10.77.2.104/59203 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:58 dnsmasq[177]: 21 10.77.2.105/44112 query[A] www.shop.example from 10.77.2.105
+Dec 31 05:41:58 dnsmasq[177]: 21 10.77.2.105/44112 config www.shop.example is 10.77.200.6
+Dec 31 05:41:58 dnsmasq[177]: 22 10.77.2.106/39732 query[A] missing.shop.example from 10.77.2.106
+Dec 31 05:41:58 dnsmasq[177]: 22 10.77.2.106/39732 config missing.shop.example is 10.77.200.6
+Dec 31 05:41:58 dnsmasq[177]: 23 10.77.2.107/54656 query[MX] other.example from 10.77.2.107
+Dec 31 05:41:58 dnsmasq[177]: 23 10.77.2.107/54656 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:58 dnsmasq[177]: 24 10.77.2.108/38171 query[AAAA] www.shop.example from 10.77.2.108
+Dec 31 05:41:58 dnsmasq[177]: 24 10.77.2.108/38171 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:58 dnsmasq[177]: 25 10.77.2.109/57641 query[A] www.shop.example from 10.77.2.109
+Dec 31 05:41:58 dnsmasq[177]: 25 10.77.2.109/57641 config www.shop.example is 10.77.200.6
+Dec 31 05:41:58 dnsmasq[177]: 26 10.77.2.11/36082 query[A] missing.shop.example from 10.77.2.11
+Dec 31 05:41:58 dnsmasq[177]: 26 10.77.2.11/36082 config missing.shop.example is 10.77.200.6
+Dec 31 05:41:58 dnsmasq[177]: 27 10.77.2.110/56333 query[MX] other.example from 10.77.2.110
+Dec 31 05:41:58 dnsmasq[177]: 27 10.77.2.110/56333 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:58 dnsmasq[177]: 28 10.77.2.111/57452 query[AAAA] www.shop.example from 10.77.2.111
+Dec 31 05:41:58 dnsmasq[177]: 28 10.77.2.111/57452 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:59 dnsmasq[177]: 29 10.77.2.112/36809 query[A] www.shop.example from 10.77.2.112
+Dec 31 05:41:59 dnsmasq[177]: 29 10.77.2.112/36809 config www.shop.example is 10.77.200.6
+Dec 31 05:41:59 dnsmasq[177]: 30 10.77.2.113/56885 query[A] missing.shop.example from 10.77.2.113
+Dec 31 05:41:59 dnsmasq[177]: 30 10.77.2.113/56885 config missing.shop.example is 10.77.200.6
+Dec 31 05:41:59 dnsmasq[177]: 31 10.77.2.114/36465 query[MX] other.example from 10.77.2.114
+Dec 31 05:41:59 dnsmasq[177]: 31 10.77.2.114/36465 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:59 dnsmasq[177]: 32 10.77.2.115/48113 query[AAAA] www.shop.example from 10.77.2.115
+Dec 31 05:41:59 dnsmasq[177]: 32 10.77.2.115/48113 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:59 dnsmasq[177]: 33 10.77.2.116/52267 query[A] www.shop.example from 10.77.2.116
+Dec 31 05:41:59 dnsmasq[177]: 33 10.77.2.116/52267 config www.shop.example is 10.77.200.6
+Dec 31 05:41:59 dnsmasq[177]: 34 10.77.2.117/37399 query[A] missing.shop.example from 10.77.2.117
+Dec 31 05:41:59 dnsmasq[177]: 34 10.77.2.117/37399 config missing.shop.example is 10.77.200.6
+Dec 31 05:41:59 dnsmasq[177]: 35 10.77.2.118/52652 query[MX] other.example from 10.77.2.118
+Dec 31 05:41:59 dnsmasq[177]: 35 10.77.2.118/52652 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:59 dnsmasq[177]: 36 10.77.2.119/38979 query[AAAA] www.shop.example from 10.77.2.119
+Dec 31 05:41:59 dnsmasq[177]: 36 10.77.2.119/38979 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:59 dnsmasq[177]: 37 10.77.2.12/41893 query[A] www.shop.example from 10.77.2.12
+Dec 31 05:41:59 dnsmasq[177]: 37 10.77.2.12/41893 config www.shop.example is 10.77.200.6
+Dec 31 05:41:59 dnsmasq[177]: 38 10.77.2.120/55223 query[A] missing.shop.example from 10.77.2.120
+Dec 31 05:41:59 dnsmasq[177]: 38 10.77.2.120/55223 config missing.shop.example is 10.77.200.6
+Dec 31 05:41:59 dnsmasq[177]: 39 10.77.2.13/59780 query[MX] other.example from 10.77.2.13
+Dec 31 05:41:59 dnsmasq[177]: 39 10.77.2.13/59780 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:59 dnsmasq[177]: 40 10.77.2.14/54743 query[AAAA] www.shop.example from 10.77.2.14
+Dec 31 05:41:59 dnsmasq[177]: 40 10.77.2.14/54743 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:59 dnsmasq[177]: 41 10.77.2.15/37588 query[A] www.shop.example from 10.77.2.15
+Dec 31 05:41:59 dnsmasq[177]: 41 10.77.2.15/37588 config www.shop.example is 10.77.200.6
+Dec 31 05:41:59 dnsmasq[177]: 42 10.77.2.16/46230 query[A] missing.shop.example from 10.77.2.16
+Dec 31 05:41:59 dnsmasq[177]: 42 10.77.2.16/46230 config missing.shop.example is 10.77.200.6
+Dec 31 05:41:59 dnsmasq[177]: 43 10.77.2.17/51827 query[MX] other.example from 10.77.2.17
+Dec 31 05:41:59 dnsmasq[177]: 43 10.77.2.17/51827 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:59 dnsmasq[177]: 44 10.77.2.18/45746 query[AAAA] www.shop.example from 10.77.2.18
+Dec 31 05:41:59 dnsmasq[177]: 44 10.77.2.18/45746 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:59 dnsmasq[177]: 45 10.77.2.19/50995 query[A] www.shop.example from 10.77.2.19
+Dec 31 05:41:59 dnsmasq[177]: 45 10.77.2.19/50995 config www.shop.example is 10.77.200.6
+Dec 31 05:41:59 dnsmasq[177]: 46 10.77.2.2/58890 query[A] missing.shop.example from 10.77.2.2
+Dec 31 05:41:59 dnsmasq[177]: 46 10.77.2.2/58890 config missing.shop.example is 10.77.200.6
+Dec 31 05:41:59 dnsmasq[177]: 47 10.77.2.20/46625 query[MX] other.example from 10.77.2.20
+Dec 31 05:41:59 dnsmasq[177]: 47 10.77.2.20/46625 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:59 dnsmasq[177]: 48 10.77.2.21/54130 query[AAAA] www.shop.example from 10.77.2.21
+Dec 31 05:41:59 dnsmasq[177]: 48 10.77.2.21/54130 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:59 dnsmasq[177]: 49 10.77.2.22/34776 query[A] www.shop.example from 10.77.2.22
+Dec 31 05:41:59 dnsmasq[177]: 49 10.77.2.22/34776 config www.shop.example is 10.77.200.6
+Dec 31 05:41:59 dnsmasq[177]: 50 10.77.2.23/50819 query[A] missing.shop.example from 10.77.2.23
+Dec 31 05:41:59 dnsmasq[177]: 50 10.77.2.23/50819 config missing.shop.example is 10.77.200.6
+Dec 31 05:41:59 dnsmasq[177]: 51 10.77.2.24/42222 query[MX] other.example from 10.77.2.24
+Dec 31 05:41:59 dnsmasq[177]: 51 10.77.2.24/42222 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:59 dnsmasq[177]: 52 10.77.2.25/49366 query[AAAA] www.shop.example from 10.77.2.25
+Dec 31 05:41:59 dnsmasq[177]: 52 10.77.2.25/49366 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:59 dnsmasq[177]: 53 10.77.2.26/60056 query[A] www.shop.example from 10.77.2.26
+Dec 31 05:41:59 dnsmasq[177]: 53 10.77.2.26/60056 config www.shop.example is 10.77.200.6
+Dec 31 05:41:59 dnsmasq[177]: 54 10.77.2.27/50749 query[A] missing.shop.example from 10.77.2.27
+Dec 31 05:41:59 dnsmasq[177]: 54 10.77.2.27/50749 config missing.shop.example is 10.77.200.6
+Dec 31 05:41:59 dnsmasq[177]: 55 10.77.2.28/58457 query[MX] other.example from 10.77.2.28
+Dec 31 05:41:59 dnsmasq[177]: 55 10.77.2.28/58457 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:59 dnsmasq[177]: 56 10.77.2.29/37973 query[AAAA] www.shop.example from 10.77.2.29
+Dec 31 05:41:59 dnsmasq[177]: 56 10.77.2.29/37973 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:59 dnsmasq[177]: 57 10.77.2.3/44939 query[A] www.shop.example from 10.77.2.3
+Dec 31 05:41:59 dnsmasq[177]: 57 10.77.2.3/44939 config www.shop.example is 10.77.200.6
+Dec 31 05:41:59 dnsmasq[177]: 58 10.77.2.30/53285 query[A] missing.shop.example from 10.77.2.30
+Dec 31 05:41:59 dnsmasq[177]: 58 10.77.2.30/53285 config missing.shop.example is 10.77.200.6
+Dec 31 05:41:59 dnsmasq[177]: 59 10.77.2.31/36153 query[MX] other.example from 10.77.2.31
+Dec 31 05:41:59 dnsmasq[177]: 59 10.77.2.31/36153 config error is REFUSED (EDE: not ready)
+Dec 31 05:41:59 dnsmasq[177]: 60 10.77.2.32/43629 query[AAAA] www.shop.example from 10.77.2.32
+Dec 31 05:41:59 dnsmasq[177]: 60 10.77.2.32/43629 config error is REFUSED (EDE: not ready)

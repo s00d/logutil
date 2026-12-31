@@ -1,0 +1,18 @@
+[2026-12-31 05:15:57 +0000] [22] [INFO] Starting gunicorn 27.0.1
+[2026-12-31 05:15:57 +0000] [22] [INFO] Listening at: http://0.0.0.0:80 (22)
+[2026-12-31 05:15:57 +0000] [22] [INFO] Using worker: sync
+[2026-12-31 05:15:57 +0000] [27] [INFO] Booting worker with pid: 27
+[2026-12-31 05:15:57 +0000] [28] [INFO] Booting worker with pid: 28
+[2026-12-31 05:15:57 +0000] [22] [INFO] Control socket listening at /root/.gunicorn/gunicorn.ctl
+WSGI app sent body bytes on a no-body response (method=HEAD status=200); dropping per RFC 9110.
+[2026-12-31 05:15:58 +0000] [28] [WARNING] Invalid request from ip=10.77.1.11: Invalid HTTP request line: 'GET /%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D1%8B/%D1%87%D0%B0%D0%B9?q=Ð·ÐµÐ»Ñ\x91Ð½Ñ\x8bÐ¹ HTTP/1.1'
+WSGI app sent body bytes on a no-body response (method=HEAD status=200); dropping per RFC 9110.
+[2026-12-31 05:15:58 +0000] [28] [WARNING] Invalid request from ip=10.77.1.11: Invalid HTTP request line: 'GET /%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D1%8B/%D1%87%D0%B0%D0%B9?q=Ð·ÐµÐ»Ñ\x91Ð½Ñ\x8bÐ¹ HTTP/1.1'
+WSGI app sent body bytes on a no-body response (method=HEAD status=200); dropping per RFC 9110.
+[2026-12-31 05:16:00 +0000] [27] [WARNING] Invalid request from ip=10.77.1.11: Invalid HTTP request line: 'GET /%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D1%8B/%D1%87%D0%B0%D0%B9?q=Ð·ÐµÐ»Ñ\x91Ð½Ñ\x8bÐ¹ HTTP/1.1'
+[2026-12-31 05:16:01 +0000] [28] [WARNING] Invalid request from ip=10.77.1.11: Invalid HTTP request line: 'GET /%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D1%8B/%D1%87%D0%B0%D0%B9?q=Ð·ÐµÐ»Ñ\x91Ð½Ñ\x8bÐ¹ HTTP/1.1'
+[2026-12-31 05:16:01 +0000] [28] [WARNING] Invalid request from ip=10.77.1.11: Invalid HTTP request line: 'GET /%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D1%8B/%D1%87%D0%B0%D0%B9?q=Ð·ÐµÐ»Ñ\x91Ð½Ñ\x8bÐ¹ HTTP/1.1'
+[2026-12-31 05:16:03 +0000] [28] [WARNING] Invalid request from ip=10.77.1.11: Invalid HTTP request line: 'GET /%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D1%8B/%D1%87%D0%B0%D0%B9?q=Ð·ÐµÐ»Ñ\x91Ð½Ñ\x8bÐ¹ HTTP/1.1'
+WSGI app sent body bytes on a no-body response (method=HEAD status=200); dropping per RFC 9110.
+WSGI app sent body bytes on a no-body response (method=HEAD status=200); dropping per RFC 9110.
+[2026-12-31 05:16:04 +0000] [28] [WARNING] Invalid request from ip=10.77.200.1: Invalid HTTP request line: '\x16\x03\x01\x02\x00\x01\x00\x01ü\x03\x03'

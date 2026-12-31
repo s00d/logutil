@@ -1,0 +1,146 @@
+==> Vault server configuration:
+
+Administrative Namespace: 
+             Api Address: http://0.0.0.0:8200
+                     Cgo: disabled
+         Cluster Address: https://0.0.0.0:8201
+   Environment Variables: GOTRACEBACK, HOME, HOSTNAME, NAME, PATH, PWD, SHLVL, VAULT_ADDR, VAULT_DEV_ROOT_TOKEN_ID, VERSION
+              Go Version: go1.24.6
+              Listener 1: tcp (addr: "0.0.0.0:8200", cluster address: "0.0.0.0:8201", disable_request_limiter: "false", max_json_array_element_count: "10000", max_json_depth: "300", max_json_object_entry_count: "10000", max_json_string_value_length: "1048576", max_request_duration: "1m30s", max_request_size: "33554432", tls: "disabled")
+               Log Level: debug
+                   Mlock: supported: true, enabled: false
+           Recovery Mode: false
+                 Storage: inmem
+                 Version: Vault v1.20.4, built 2025-09-23T13:22:38Z
+             Version Sha: 55bd8f18c6c84aa89fdede4850a622c57f03bd7e
+
+==> Vault server started! Log data will stream in below:
+
+2026-12-31T05:33:36.830Z [INFO]  proxy environment: http_proxy="" https_proxy="" no_proxy=""
+2026-12-31T05:33:36.830Z [INFO]  incrementing seal generation: generation=1
+2026-12-31T05:33:36.830Z [WARN]  no `api_addr` value specified in config or in VAULT_API_ADDR; falling back to detection if possible, but this value should be manually set
+2026-12-31T05:33:36.831Z [DEBUG] core: set config: sanitized config="{\"administrative_namespace_path\":\"\",\"allow_audit_log_prefixing\":false,\"api_addr\":\"\",\"cache_size\":0,\"cluster_addr\":\"\",\"cluster_cipher_suites\":\"\",\"cluster_name\":\"\",\"default_lease_ttl\":0,\"default_max_request_duration\":0,\"detect_deadlocks\":\"\",\"disable_cache\":false,\"disable_clustering\":false,\"disable_indexing\":false,\"disable_mlock\":true,\"disable_performance_standby\":false,\"disable_printable_check\":false,\"disable_sealwrap\":false,\"disable_sentinel_trace\":false,\"enable_post_unseal_trace\":false,\"enable_response_header_hostname\":false,\"enable_response_header_raft_node_id\":false,\"enable_ui\":true,\"experiments\":null,\"imprecise_lease_role_tracking\":false,\"introspection_endpoint\":false,\"listeners\":[{\"config\":{\"address\":\"127.0.0.1:8200\",\"proxy_protocol_authorized_addrs\":\"127.0.0.1:8200\",\"proxy_protocol_behavior\":\"allow_authorized\",\"tls_disable\":true},\"type\":\"tcp\"}],\"log_format\":\"\",\"log_level\":\"debug\",\"log_requests_level\":\"\",\"max_lease_ttl\":0,\"pid_file\":\"\",\"plugin_directory\":\"\",\"plugin_file_permissions\":0,\"plugin_file_uid\":0,\"plugin_tmpdir\":\"\",\"post_unseal_trace_directory\":\"\",\"raw_storage_endpoint\":false,\"remove_irrevocable_lease_after\":0,\"seals\":[{\"disabled\":false,\"name\":\"shamir\",\"priority\":1,\"type\":\"shamir\"}],\"storage\":{\"cluster_addr\":\"\",\"disable_clustering\":false,\"redirect_addr\":\"\",\"type\":\"inmem\"},\"telemetry\":{\"add_lease_metrics_namespace_labels\":false,\"add_mount_point_rollback_metrics\":false,\"circonus_api_app\":\"\",\"circonus_api_token\":\"\",\"circonus_api_url\":\"\",\"circonus_broker_id\":\"\",\"circonus_broker_select_tag\":\"\",\"circonus_check_display_name\":\"\",\"circonus_check_force_metric_activation\":\"\",\"circonus_check_id\":\"\",\"circonus_check_instance_id\":\"\",\"circonus_check_search_tag\":\"\",\"circonus_check_tags\":\"\",\"circonus_submission_interval\":\"\",\"circonus_submission_url\":\"\",\"disable_hostname\":true,\"dogstatsd_addr\":\"\",\"dogstatsd_tags\":null,\"lease_metrics_epsilon\":3600000000000,\"maximum_gauge_cardinality\":500,\"metrics_prefix\":\"\",\"num_lease_metrics_buckets\":168,\"prometheus_retention_time\":86400000000000,\"stackdriver_debug_logs\":false,\"stackdriver_location\":\"\",\"stackdriver_namespace\":\"\",\"stackdriver_project_id\":\"\",\"statsd_address\":\"\",\"statsite_address\":\"\",\"usage_gauge_period\":600000000000}}"
+2026-12-31T05:33:36.831Z [DEBUG] storage.cache: creating LRU cache: size=0
+2026-12-31T05:33:36.831Z [INFO]  core: Initializing version history cache for core
+2026-12-31T05:33:36.831Z [INFO]  events: Starting event system
+2026-12-31T05:33:36.834Z [DEBUG] cluster listener addresses synthesized: cluster_addresses=[0.0.0.0:8201]
+2026-12-31T05:33:36.836Z [INFO]  core: security barrier not initialized
+2026-12-31T05:33:36.836Z [INFO]  core: security barrier initialized: stored=1 shares=1 threshold=1
+2026-12-31T05:33:36.837Z [DEBUG] core: cluster name not found/set, generating new
+2026-12-31T05:33:36.837Z [DEBUG] core: cluster name set: name=vault-cluster-41fbabc7
+2026-12-31T05:33:36.837Z [DEBUG] core: cluster ID not found, generating new
+2026-12-31T05:33:36.837Z [DEBUG] core: cluster ID set: id=cb92bf64-60de-c396-85e3-a2bc35f6db9e
+2026-12-31T05:33:36.837Z [INFO]  core: post-unseal setup starting
+2026-12-31T05:33:36.837Z [DEBUG] core: clearing forwarding clients
+2026-12-31T05:33:36.837Z [DEBUG] core: done clearing forwarding clients
+2026-12-31T05:33:36.837Z [DEBUG] core: persisting feature flags
+2026-12-31T05:33:36.844Z [INFO]  core: loaded wrapping token key
+2026-12-31T05:33:36.844Z [INFO]  core: successfully setup plugin runtime catalog
+2026-12-31T05:33:36.844Z [INFO]  core: successfully setup plugin catalog: plugin-directory=""
+2026-12-31T05:33:36.844Z [INFO]  core: no mounts; adding default mount table
+2026-12-31T05:33:36.847Z [INFO]  core: successfully mounted: type=cubbyhole version="v1.20.4+builtin.vault" path=cubbyhole/ namespace="ID: root. Path: "
+2026-12-31T05:33:36.848Z [INFO]  core: successfully mounted: type=system version="v1.20.4+builtin.vault" path=sys/ namespace="ID: root. Path: "
+2026-12-31T05:33:36.848Z [INFO]  core: successfully mounted: type=identity version="v1.20.4+builtin.vault" path=identity/ namespace="ID: root. Path: "
+2026-12-31T05:33:36.850Z [INFO]  core: successfully mounted: type=token version="v1.20.4+builtin.vault" path=token/ namespace="ID: root. Path: "
+2026-12-31T05:33:36.850Z [INFO]  rollback: Starting the rollback manager with 256 workers
+2026-12-31T05:33:36.850Z [INFO]  rollback: starting rollback manager
+2026-12-31T05:33:36.850Z [INFO]  core: restoring leases
+2026-12-31T05:33:36.850Z [DEBUG] expiration: collecting leases
+2026-12-31T05:33:36.850Z [DEBUG] expiration: leases collected: num_existing=0
+2026-12-31T05:33:36.850Z [INFO]  expiration: lease restore complete
+2026-12-31T05:33:36.850Z [DEBUG] identity: loading identity store artifacts with: case_sensitive=true conflict_resolver="&{0x40010fc6c0}"
+2026-12-31T05:33:36.850Z [DEBUG] identity: loading entities
+2026-12-31T05:33:36.850Z [DEBUG] identity: entities collected: num_existing=0
+2026-12-31T05:33:36.851Z [INFO]  identity: entities restored
+2026-12-31T05:33:36.851Z [DEBUG] identity: identity loading groups
+2026-12-31T05:33:36.851Z [DEBUG] identity: groups collected: num_existing=0
+2026-12-31T05:33:36.851Z [INFO]  identity: groups restored
+2026-12-31T05:33:36.851Z [DEBUG] identity: identity loading OIDC clients
+2026-12-31T05:33:36.851Z [INFO]  core: Recorded vault version: vault version=1.20.4 upgrade time="2026-12-31 05:33:36.851110218 +0000 UTC" build date=2025-09-23T13:22:38Z
+2026-12-31T05:33:36.851Z [DEBUG] secrets.identity.identity_bb3a17bc: wrote OIDC default provider
+2026-12-31T05:33:36.851Z [DEBUG] secrets.identity.identity_bb3a17bc: wrote OIDC default key
+2026-12-31T05:33:36.851Z [DEBUG] secrets.identity.identity_bb3a17bc: wrote OIDC allow_all assignment
+2026-12-31T05:33:36.851Z [INFO]  core: post-unseal setup complete
+2026-12-31T05:33:36.851Z [DEBUG] token: no wal state found when generating token
+2026-12-31T05:33:36.851Z [INFO]  core: root token generated
+2026-12-31T05:33:36.851Z [INFO]  core: pre-seal teardown starting
+2026-12-31T05:33:36.851Z [DEBUG] expiration: stop triggered
+2026-12-31T05:33:36.851Z [DEBUG] expiration: finished stopping
+2026-12-31T05:33:36.851Z [INFO]  rollback: stopping rollback manager
+2026-12-31T05:33:36.851Z [INFO]  core: pre-seal teardown complete
+2026-12-31T05:33:36.851Z [DEBUG] core: unseal key supplied: migrate=false
+2026-12-31T05:33:36.851Z [DEBUG] core: starting cluster listeners
+2026-12-31T05:33:36.851Z [INFO]  core.cluster-listener.tcp: starting listener: listener_address=0.0.0.0:8201
+2026-12-31T05:33:36.852Z [INFO]  core.cluster-listener: serving cluster requests: cluster_listen_address=[::]:8201
+2026-12-31T05:33:36.852Z [INFO]  core: post-unseal setup starting
+2026-12-31T05:33:36.852Z [DEBUG] core: clearing forwarding clients
+2026-12-31T05:33:36.852Z [DEBUG] core: done clearing forwarding clients
+2026-12-31T05:33:36.852Z [DEBUG] core: persisting feature flags
+2026-12-31T05:33:36.852Z [INFO]  core: loaded wrapping token key
+2026-12-31T05:33:36.852Z [INFO]  core: successfully setup plugin runtime catalog
+2026-12-31T05:33:36.852Z [INFO]  core: successfully setup plugin catalog: plugin-directory=""
+2026-12-31T05:33:36.852Z [INFO]  core: successfully mounted: type=system version="v1.20.4+builtin.vault" path=sys/ namespace="ID: root. Path: "
+2026-12-31T05:33:36.852Z [INFO]  core: successfully mounted: type=identity version="v1.20.4+builtin.vault" path=identity/ namespace="ID: root. Path: "
+2026-12-31T05:33:36.852Z [INFO]  core: successfully mounted: type=cubbyhole version="v1.20.4+builtin.vault" path=cubbyhole/ namespace="ID: root. Path: "
+2026-12-31T05:33:36.853Z [INFO]  core: successfully mounted: type=token version="v1.20.4+builtin.vault" path=token/ namespace="ID: root. Path: "
+2026-12-31T05:33:36.853Z [INFO]  rollback: Starting the rollback manager with 256 workers
+2026-12-31T05:33:36.853Z [INFO]  core: restoring leases
+2026-12-31T05:33:36.853Z [DEBUG] identity: loading identity store artifacts with: case_sensitive=true conflict_resolver="&{0x400145fa40}"
+2026-12-31T05:33:36.853Z [DEBUG] identity: loading entities
+2026-12-31T05:33:36.853Z [DEBUG] identity: entities collected: num_existing=0
+2026-12-31T05:33:36.853Z [DEBUG] expiration: collecting leases
+2026-12-31T05:33:36.853Z [DEBUG] expiration: leases collected: num_existing=0
+2026-12-31T05:33:36.853Z [INFO]  rollback: starting rollback manager
+2026-12-31T05:33:36.853Z [INFO]  expiration: lease restore complete
+2026-12-31T05:33:36.853Z [INFO]  identity: entities restored
+2026-12-31T05:33:36.853Z [DEBUG] identity: identity loading groups
+2026-12-31T05:33:36.853Z [DEBUG] identity: groups collected: num_existing=0
+2026-12-31T05:33:36.853Z [INFO]  identity: groups restored
+2026-12-31T05:33:36.853Z [DEBUG] identity: identity loading OIDC clients
+2026-12-31T05:33:36.853Z [DEBUG] core: request forwarding setup function
+2026-12-31T05:33:36.853Z [DEBUG] core: clearing forwarding clients
+2026-12-31T05:33:36.853Z [DEBUG] core: done clearing forwarding clients
+2026-12-31T05:33:36.853Z [DEBUG] core: request forwarding not setup
+2026-12-31T05:33:36.853Z [DEBUG] core: leaving request forwarding setup function
+2026-12-31T05:33:36.853Z [INFO]  core: post-unseal setup complete
+2026-12-31T05:33:36.853Z [INFO]  core: vault is unsealed
+2026-12-31T05:33:36.858Z [INFO]  expiration: revoked lease: lease_id=auth/token/root/hfb03dc863eabeadfe109bd4165c7a0dd965aee7f2ed6a413b972f7996d42819a
+2026-12-31T05:33:36.861Z [INFO]  core: successful mount: namespace="" path=secret/ type=kv version="v0.24.0+builtin"
+2026-12-31T05:33:36.862Z [DEBUG] would have sent systemd notification (systemd not present): notification=READY=1
+WARNING! dev mode is enabled! In this mode, Vault runs entirely in-memory
+and starts unsealed with a single unseal key. The root token is already
+authenticated to the CLI, so you can immediately begin using Vault.
+
+You may need to set the following environment variables:
+
+    $ export VAULT_ADDR='http://0.0.0.0:8200'
+
+The unseal key and root token are displayed below in case you want to
+seal/unseal the Vault or re-authenticate.
+
+Unseal Key: (removed)
+Root Token: (removed)
+
+Development mode should NOT be used in production installations!
+
+2026-12-31T05:33:37.296Z [DEBUG] audit: adding reload function: path=file/
+2026-12-31T05:33:37.296Z [DEBUG] audit: file backend options: path=file/ file_path=/tmp/audit.log
+2026-12-31T05:33:37.296Z [INFO]  core: enabled audit backend: path=file/ type=file
+2026-12-31T05:33:37.552Z [DEBUG] would have sent systemd notification (systemd not present): notification=STOPPING=1
+2026-12-31T05:33:37.552Z [DEBUG] core: shutdown called
+2026-12-31T05:33:37.552Z [INFO]  core: marked as sealed
+2026-12-31T05:33:37.552Z [DEBUG] core: clearing forwarding clients
+2026-12-31T05:33:37.552Z [DEBUG] core: done clearing forwarding clients
+2026-12-31T05:33:37.552Z [INFO]  core: pre-seal teardown starting
+2026-12-31T05:33:37.552Z [DEBUG] audit: removing reload function: path=file/
+2026-12-31T05:33:37.552Z [DEBUG] expiration: stop triggered
+2026-12-31T05:33:37.552Z [DEBUG] expiration: finished stopping
+2026-12-31T05:33:37.552Z [INFO]  rollback: stopping rollback manager
+==> Vault shutdown triggered
+2026-12-31T05:33:37.552Z [INFO]  core: pre-seal teardown complete
+2026-12-31T05:33:37.552Z [INFO]  core: stopping cluster listeners
+2026-12-31T05:33:37.552Z [INFO]  core.cluster-listener: forwarding rpc listeners stopped
+2026-12-31T05:33:37.853Z [INFO]  core.cluster-listener: rpc listeners successfully shut down
+2026-12-31T05:33:37.853Z [INFO]  core: cluster listeners successfully shut down
+2026-12-31T05:33:37.853Z [DEBUG] core: sealing barrier
+2026-12-31T05:33:37.853Z [INFO]  core: vault is sealed
