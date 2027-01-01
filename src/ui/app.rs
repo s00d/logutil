@@ -10,7 +10,7 @@ use crate::blocks::page::{Asked, Page, REFRESH};
 use crate::blocks::series::day_name;
 use crate::blocks::table::columns;
 use crate::blocks::{Show, table::By};
-use crate::data::condition::{Condition, HOW, YES, parse, show};
+use crate::data::condition::{Condition, HOW, Op, YES, parse, show};
 use crate::data::load::{self, Count, Event, Loading};
 use crate::data::open::Input;
 use crate::data::row::{Column, Kind};
@@ -260,7 +260,10 @@ impl App {
             _ => {}
         }
         let retract = matches!(event, Event::Retract(_));
-        match self.answers.accept(event) {
+        let rest = self.answers.accept(event);
+        self.answers
+            .learn(matches!(rest, Some(Event::Loaded | Event::Ended)));
+        match rest {
             Some(Event::Total(total)) => self.progress.total = total,
             Some(Event::Warning(text)) => self.warning = Some(text),
             Some(Event::Failed(text)) => self.failed = Some(text),
@@ -460,8 +463,9 @@ impl App {
                     &self.answers.config,
                     &mut self.answers.zone.clone(),
                 );
-                // a flag ("unrecognised") has no value, there is only the flag itself
-                Some(if value == YES { field } else { value })
+                // a flag ("unrecognised") has no value, and a field from the list of fields is chosen by its name
+                let named = value == YES || matches!(condition, Condition::Field(_, Op::Not, 0));
+                Some(if named { field } else { value })
             }
             Item::Line(_) => None,
         }
@@ -638,7 +642,7 @@ impl App {
                     .tab
                     .blocks
                     .values()
-                    .position(|block| block.regroup)?,
+                    .position(|block| block.regroup && block.wide <= self.room.0)?,
             ))
         })
         .next()
@@ -715,10 +719,8 @@ impl App {
                 };
                 self.select_tab(tab);
                 let page = &mut self.tabs[tab];
-                let usual = page.tab.blocks[at]
-                    .fields()
-                    .iter()
-                    .any(|field| By::new(field, &self.answers) == By::new(&name, &self.answers));
+                let usual = matches!(page.tab.blocks[at].fields(), [field]
+                    if By::new(field, &self.answers) == By::new(&name, &self.answers));
                 page.set_focus(at);
                 let state = &mut page.states[at];
                 state.regroup = (!usual).then_some(name);
@@ -770,6 +772,21 @@ impl App {
     }
 
     // ---- control ----
+
+    /// Numbers of the tabs this log has anything for, in their order on the screen.
+    pub fn suiting(&self) -> Vec<usize> {
+        (0..self.tabs.len())
+            .filter(|at| self.tabs[*at].suits(&self.answers))
+            .collect()
+    }
+
+    fn turn_tab(&mut self, by: isize) {
+        let tabs = self.suiting();
+        let at = tabs.iter().position(|tab| *tab == self.tab).unwrap_or(0) as isize;
+        if !tabs.is_empty() {
+            self.select_tab(tabs[(at + by).rem_euclid(tabs.len() as isize) as usize]);
+        }
+    }
 
     pub fn select_tab(&mut self, tab: usize) {
         if tab < self.tabs.len() {
@@ -975,9 +992,12 @@ impl App {
                     .filter(|state| state.by == Some(By::Time))
                     .for_each(|state| state.list.reset());
             }
-            Action::Tab(at) => self.select_tab(at),
-            Action::TurnTab(by) => self
-                .select_tab((self.tab as isize + by).rem_euclid(self.tabs.len() as isize) as usize),
+            Action::Tab(at) => {
+                if let Some(tab) = self.suiting().get(at) {
+                    self.select_tab(*tab);
+                }
+            }
+            Action::TurnTab(by) => self.turn_tab(by),
             Action::Pause => self.paused = !self.paused,
             Action::Back => self.back(),
             Action::Help => self.help(),

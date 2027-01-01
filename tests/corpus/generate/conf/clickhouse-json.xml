@@ -1,0 +1,1 @@
+<clickhouse><logger><level>trace</level><formatting><type>json</type></formatting></logger></clickhouse>

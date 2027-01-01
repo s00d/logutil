@@ -139,7 +139,9 @@ fn a_whole_session() {
         ("7", "p99"),
         ("8", "Error codes"),
         ("9", "Googlebot"),
+        ("\t", "Protocol"),
         ("\t", "Top URLs"),
+        ("\x1b[Z", "Protocol"),
         ("\x1b[Z", "Addresses of"),
     ] {
         terminal.keys(key).wait(sign);
@@ -222,7 +224,7 @@ fn picker_to_screen_and_to_console() {
     assert_eq!(terminal.end().0, 0);
     // printing from the window for choosing: the table stays in the ordinary terminal
     let mut terminal = Terminal::open(&["--show", "ip", "--top", "3"], dir.path());
-    terminal.wait("lines match").keys("\x1b[21~");
+    terminal.wait("lines match").keys("\r");
     let (code, text) = terminal.end();
     assert_eq!(code, 0);
     assert!(
@@ -357,7 +359,7 @@ fn mistakes_are_explained_and_the_screen_is_not_touched() {
         (vec!["a.log", "--top", "0"], "0"),
         (
             vec!["a.log", "--enable-security"],
-            "all tabs are always there",
+            "just leave the option out",
         ),
     ] {
         let mut console = args.clone();
@@ -849,6 +851,7 @@ fn every_tab_is_printed() {
         ("performance", &["p95", "Slowest"]),
         ("errors", &["404", "Not Found"]),
         ("BOTS", &["Googlebot"]),
+        ("fields", &["protocol", "uct"]),
     ] {
         let out = show(name);
         signs

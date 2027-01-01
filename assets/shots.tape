@@ -20,7 +20,7 @@ Enter
 Sleep 1.5s
 Show
 Sleep 700ms
-Down
+Down 2
 Sleep 1s
 Screenshot target/demo/picker.png
 Sleep 400ms
@@ -70,6 +70,12 @@ Screenshot target/demo/bots.png
 Sleep 400ms
 Type "t"
 Sleep 700ms
+Down
+Sleep 700ms
+Screenshot target/demo/fields.png
+Sleep 400ms
+Type "t"
+Sleep 700ms
 Screenshot target/demo/own-tab.png
 Sleep 400ms
 Type "2"
@@ -105,6 +111,15 @@ Sleep 700ms
 Screenshot target/demo/filter.png
 Sleep 400ms
 Escape
+Sleep 400ms
+Type "q"
+Sleep 500ms
+Type "clear; logutil queries.log --count -1"
+Enter
+Sleep 1.5s
+Type "4"
+Sleep 700ms
+Screenshot target/demo/queries.png
 Sleep 400ms
 Type "q"
 Sleep 500ms

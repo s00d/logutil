@@ -13,8 +13,8 @@ use crate::data::condition::{Condition, Measure, NONE, Op, column_text, conditio
 use crate::data::keys::{Key, Keys};
 use crate::data::row::{Column as Own, Kind, Row, SCANNER};
 use crate::data::stats::{SLOW_US, Stats};
-use crate::data::store::Store;
-use crate::format::meaning::{LEVELS, Level, NO_DURATION, Record};
+use crate::data::store::{Store, is_more};
+use crate::format::meaning::{LEVELS, Level, NO_DURATION, Record, pack};
 use crate::format::time::{Clock, Zone, date};
 use crate::format::{Parsed, Reader, Scratch};
 use crate::search::Finder;
@@ -39,6 +39,8 @@ pub enum By {
     Week,
     /// Any other field: counted by the text of the records.
     Field(String),
+    /// Names of the fields the log has besides the common ones.
+    Fields,
 }
 
 impl By {
@@ -55,9 +57,12 @@ impl By {
             "time" => By::Time,
             "day" => By::Day,
             "week" => By::Week,
+            "fields" => By::Fields,
             name => Own::ALL
                 .into_iter()
                 .find(|c| c.name() == name)
+                // only a request has its own place for them, for a message they are read from its text
+                .filter(|c| !answers.store.is_messages() || !matches!(c, Own::Client | Own::Url))
                 .map_or_else(|| By::Field(name.into()), By::Column),
         }
     }
@@ -68,7 +73,7 @@ impl By {
 
     /// The lines have all counters, not only the number.
     fn is_full(&self) -> bool {
-        matches!(self, By::Column(_) | By::Field(_))
+        matches!(self, By::Column(_) | By::Field(_) | By::Fields)
     }
 
     /// How the first column and the whole table are called when there is no title.
@@ -90,6 +95,7 @@ impl By {
             By::Day => both("Date", "Days"),
             By::Week => both("Week", "Weeks"),
             By::Field(name) => (name.clone(), format!("By {name}")),
+            By::Fields => both("Field", "Fields"),
         }
     }
 
@@ -204,6 +210,8 @@ pub enum Field {
     Traffic,
     Average,
     Slowest,
+    /// The sum of durations: what takes the most time of all.
+    Total,
     Last,
     Meaning,
     Kind,
@@ -279,6 +287,7 @@ impl Column {
             Field::Traffic => new("Traffic", 9, 3).right().by(Sort::Traffic),
             Field::Average => new("Average", 9, 5).right().by(Sort::Average),
             Field::Slowest => new("Slowest", 9, 1).right().by(Sort::Slowest),
+            Field::Total => new("Total", 9, 2).right().by(Sort::Total),
             Field::Last => new("Last seen", 14, 6).by(Sort::Last),
             Field::Meaning => new("Meaning", 0, 0),
             Field::Kind => new("Kind", 10, 2),
@@ -311,7 +320,7 @@ pub fn columns(block: &Block, by: Option<&By>, stats: &Stats) -> Vec<Column> {
     let has = |field: &Field| match field {
         Method => stats.requests > 0,
         Size | Traffic => stats.sizes > 0,
-        Duration | Average | Slowest => stats.durations.count > 0,
+        Duration | Average | Slowest | Total => stats.durations.count > 0,
         _ => true,
     };
     let rows = By::Field(String::new());
@@ -374,6 +383,9 @@ fn weight(sort: Sort) -> impl Fn(&Key) -> u64 {
                 0
             }
         }
+        // what has no duration goes below, by number
+        Sort::Total if key.durations > 0 => key.duration_sum.saturating_add(1 << 40),
+        Sort::Total => key.count,
         Sort::Last => key.last.max(0) as u64,
         Sort::Name => 1,
     }
@@ -401,8 +413,10 @@ impl Table {
             ..Table::default()
         };
         let find = list.find.to_lowercase();
-        let limit = if find.is_empty() {
-            answers.top.unwrap_or(MOST)
+        let top = answers.top.unwrap_or(MOST);
+        // the common fields are left out of the list of fields later
+        let limit = if find.is_empty() && by != Some(&By::Fields) {
+            top
         } else {
             MOST
         };
@@ -469,6 +483,45 @@ impl Table {
                     .into_iter()
                     .map(|(value, key)| Line {
                         item: Item::Group(equal(field, &value, &mut answers.store, &config)),
+                        key,
+                    })
+                    .collect()
+            }
+            Some(By::Fields) => {
+                let Some(groups) = asked.view(answers).map(|view| &view.groups) else {
+                    return table;
+                };
+                let name = |id| String::from_utf8_lossy(groups.names.get(id)).into_owned();
+                // every record has some field
+                table.whole = groups
+                    .keys
+                    .iter()
+                    .map(|(_, key)| key.count)
+                    .max()
+                    .unwrap_or(0);
+                table.all = groups
+                    .keys
+                    .iter()
+                    .filter(|(id, _)| is_more(&name(*id)))
+                    .count() as u64;
+                let mut found: Vec<_> = pick(&groups.keys, &groups.names, &name)
+                    .into_iter()
+                    .map(|(id, key)| (name(id), key))
+                    .filter(|(name, _)| is_more(name))
+                    .collect();
+                if list.sort == Sort::Count {
+                    // what the program knows nothing about comes first
+                    found.sort_by_cached_key(|(name, _)| answers.describes(name));
+                }
+                found.truncate(top);
+                found
+                    .into_iter()
+                    .map(|(name, key)| Line {
+                        item: Item::Group(Condition::Field(
+                            answers.store.fields.intern(name.as_bytes()),
+                            Op::Not,
+                            0,
+                        )),
                         key,
                     })
                     .collect()
@@ -660,6 +713,7 @@ fn title(by: &By, item: &Item, answers: &Answers, zone: &mut Zone) -> String {
             format!("{year}-W{week:02}, {month:02}-{date:02}")
         }
         (_, Condition::Unparsed) => "unparsed".into(),
+        (By::Fields, condition) => show(condition, &answers.store, &answers.config, zone).0,
         _ => show(condition, &answers.store, &answers.config, zone).2,
     }
 }
@@ -833,6 +887,10 @@ impl<'a> Cells<'a> {
             Field::Average => Cell::new(known(key.average()), Tone::Text),
             Field::Slowest => Cell::new(
                 known((key.durations > 0).then_some(key.duration_max)),
+                Tone::Text,
+            ),
+            Field::Total => Cell::new(
+                known((key.durations > 0).then(|| pack(key.duration_sum))),
                 Tone::Text,
             ),
             Field::Last => Cell::new(short_time(key.last, &mut self.zone), Tone::Dim),

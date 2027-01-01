@@ -21,6 +21,9 @@ pub struct Tab {
     /// For a screen of 80 columns.
     #[serde(default)]
     pub short: String,
+    /// Fields: the log must have at least one of them, otherwise there is no such tab.
+    #[serde(default)]
+    pub needs: Vec<String>,
     pub layout: Layout,
     #[serde(flatten)]
     pub blocks: IndexMap<String, Block>,
@@ -122,6 +125,7 @@ impl Tab {
         Tab {
             name: String::new(),
             short: String::new(),
+            needs: Vec::new(),
             layout: Layout::Block("only".into()),
             blocks: [("only".to_string(), block)].into_iter().collect(),
         }

@@ -40,7 +40,15 @@ pub fn split<'a>(line: &'a [u8], mut each: impl FnMut(&'a [u8], Text<'a>)) -> (u
         } else {
             let from = at;
             at += line[at..].iter().take_while(|c| **c != b' ').count();
-            Cow::Borrowed(&line[from..at])
+            // `to=<a@shop.example>, relay=local,`
+            let value = &line[from..at];
+            let value = value.strip_suffix(b",").unwrap_or(value);
+            Cow::Borrowed(
+                value
+                    .strip_prefix(b"<")
+                    .and_then(|v| v.strip_suffix(b">"))
+                    .unwrap_or(value),
+            )
         };
         found += 1;
         each(name, value);

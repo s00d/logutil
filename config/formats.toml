@@ -6,7 +6,8 @@
 #   name = "shop"
 #   line = '$remote_addr [$time_local] "$request" $status $request_time $http_x_shop_id'
 #
-# program   names for --preset, one format may belong to several programs
+# program   names for --preset, one format may belong to several programs. A program that writes both text and JSON has
+#           two formats, `traefik` and `traefik_json`; `--preset=traefik` tries both
 # name      how it is called on the screen; an entry of .logutil.toml with a known name replaces it
 # about     text for the list of formats
 # line      the line: nginx variables, Apache %-directives, short names (see `variables` in fields.toml) or any own $name;
@@ -24,8 +25,34 @@
 # duration  unit of times in JSON whose name does not tell it: s, ms, us, ns; for one field write duration_ns = "Duration"
 # time      how the time is written (strftime), when it is not understood by itself
 
-# Meaning is also taken from inside messages of application logs, wherever such a text stands.
-inside = ['client: $client', ' from $client', 'Completed $status $_ in $duration_ms ($timing)', 'Completed $status $_ in $duration_ms', 'duration: $duration_ms ms']
+# Meaning is also taken from inside messages of application logs, wherever such a text stands. Names of your own become
+# fields: screens are built from them, see `needs` in screens.toml. Of the texts that begin the same way the first
+# fitting one is taken.
+inside = [
+    'client: $client',
+    ' from $client',
+    'Completed $status $_ in $duration_ms ($timing)',
+    'Completed $status $_ in $duration_ms',
+    'duration: $duration_ms ms',
+    # databases
+    'statement: $statement ',
+    # logins: sshd, dovecot, PostgreSQL, MySQL, fail2ban
+    'Failed $_ for invalid user $failed_user from $_',
+    'Failed $_ for $failed_user from $_',
+    'Accepted $_ for $accepted_user from $_',
+    '(auth_failed): user=<$failed_user>',
+    'Logged in: user=<$accepted_user>',
+    'authentication failed for user "$failed_user"',
+    "Access denied for user '$failed_user'@",
+    '] Ban $banned',
+    # DNS: bind, dnsmasq, CoreDNS
+    'client @$_ $client#$_ ',
+    'query: $dns_name IN $dns_type ',
+    'query[$dns_type] $dns_name from ',
+    '"${dns_type:word} IN $dns_name $_ $_ $_ $_" $dns_code $_ $_ ${duration_s}s',
+    # firewalls
+    '[UFW $action]',
+]
 
 [base]
 common = '$remote_addr - $remote_user [$time_local] "$request" $status $body_bytes_sent'
@@ -56,11 +83,19 @@ line = '{combined} $request_length $request_time [$proxy_upstream_name] [$proxy_
 
 [[format]]
 name = "traefik"
-about = "Traefik access log, common"
+about = "Traefik access log, format: common (the default)"
 line = '{combined} $count "$router" "$server" $duration_ms'
 
 [[format]]
-name = "haproxy"
+program = ["traefik"]
+name = "traefik_json"
+about = "Traefik access log, format: json"
+json = true
+fields = { status = "DownstreamStatus", client = "ClientHost", method = "RequestMethod", url = "RequestPath", host = "RequestHost", size = "DownstreamContentSize", duration_ns = "Duration", time = "StartUTC" }
+
+[[format]]
+program = ["haproxy"]
+name = "haproxy_clf"
 about = "HAProxy, option httplog clf"
 line = '$remote_addr - $user [$time_local] "$request" $status $body_bytes_sent "" "" $port $millis "$frontend" "$backend" "$server" $tq $tw $tc $tr $duration_ms $flags $a $f $b $s $r $q $p "$in" "$out" '
 
@@ -107,7 +142,8 @@ about = "main + $request_time"
 line = '{main} $request_time'
 
 [[format]]
-name = "apache"
+program = ["apache"]
+name = "vhost_combined"
 about = "vhost_combined: host:port first"
 line = '$host:$port {combined}'
 
@@ -134,27 +170,32 @@ about = "common + %D %F %I: microseconds, then the thread"
 line = '{common} $duration_us $commit_ms $connector-exec-$thread'
 
 [[format]]
-name = "php-fpm"
+program = ["php-fpm"]
+name = "php-fpm_access"
 about = "php-fpm access.log"
 line = '$remote_addr - $remote_user $time_local "$request" $status'
 
 [[format]]
-name = "php-fpm"
+program = ["php-fpm"]
+name = "php-fpm_access_full"
 about = "php-fpm access.log with %f %{mili}d"
 line = '$remote_addr - $remote_user $time_local "$request" $status $script $duration_ms $memory'
 
 [[format]]
-name = "haproxy"
+program = ["haproxy"]
+name = "haproxy_http"
 about = "HAProxy, option httplog"
 line = '$remote_addr [$time] $frontend $backend $tq/$tw/$tc/$tr/$duration_ms $status $size $cc $cs $flags $connections $queues "$request"'
 
 [[format]]
-name = "haproxy"
+program = ["haproxy"]
+name = "haproxy_http_headers"
 about = "HAProxy, httplog with captured Host and User-Agent"
 line = '$remote_addr [$time] $frontend $backend $tq/$tw/$tc/$tr/$duration_ms $status $size $cc $cs $flags $connections $queues {$host|$agent} "$request"'
 
 [[format]]
-name = "haproxy"
+program = ["haproxy"]
+name = "haproxy_tcp"
 about = "HAProxy, option tcplog"
 line = '$remote_addr [$time] $source $backend $tw/$tc/$duration_ms $size $flags $connections $queues'
 
@@ -162,6 +203,13 @@ line = '$remote_addr [$time] $source $backend $tw/$tc/$duration_ms $size $flags 
 name = "istio"
 about = "Istio, text"
 line = '[$time] "$request" $status $flags $details $connection "$failure" $received $size $duration_ms $upstream_ms "$forwarded" "$agent" "$id" "$host" "$upstream" $cluster $local $address $client $sni $route'
+
+[[format]]
+program = ["istio"]
+name = "istio_json"
+about = "Istio, JSON"
+json = true
+fields = { response_flags = "response_flags", client = "downstream_remote_address", method = "method", url = "path", host = "authority", status = "response_code", size = "bytes_sent", duration_ms = "duration", time = "start_time" }
 
 [[format]]
 name = "envoy"
@@ -199,17 +247,20 @@ about = "Django runserver"
 line = '[$time] "$request" $status $size'
 
 [[format]]
-name = "morgan"
+program = ["morgan"]
+name = "morgan_short"
 about = "morgan short: no time"
 line = '$client $user $method $url HTTP/$version $status $size - $duration_ms ms'
 
 [[format]]
-name = "morgan"
+program = ["morgan"]
+name = "morgan_tiny"
 about = "morgan tiny: no time and client"
 line = '$method $url $status $size - $duration_ms ms'
 
 [[format]]
-name = "morgan"
+program = ["morgan"]
+name = "morgan_dev"
 about = "morgan dev"
 line = '$method $url $status $duration_ms ms - $size'
 
@@ -221,25 +272,13 @@ line = '$client, $user, $date, $clock, $service, $server, $server_ip, $duration_
 [[format]]
 name = "aws-vpc-flow"
 about = "AWS VPC Flow Logs, version 2"
-line = '${version:number} $account $interface $client $destination ${source_port:number} ${port:number} ${protocol:number} ${packets:number} $size $time ${end:number} $source $log_status'
-
-[[format]]
-name = "traefik"
-about = "Traefik access log, JSON"
-json = true
-fields = { status = "DownstreamStatus", client = "ClientHost", method = "RequestMethod", url = "RequestPath", host = "RequestHost", size = "DownstreamContentSize", duration_ns = "Duration", time = "StartUTC" }
+line = '${version:number} $account $interface $client $destination ${source_port:number} ${port:number} ${protocol:number} ${packets:number} $size $time ${end:number} $action $log_status'
 
 [[format]]
 name = "caddy"
 about = "Caddy and FrankenPHP"
 json = true
 fields = { client = "request.remote_ip", method = "request.method", url = "request.uri", host = "request.host", status = "status", size = "size", duration_s = "duration", time = "ts" }
-
-[[format]]
-name = "istio"
-about = "Istio, JSON"
-json = true
-fields = { response_flags = "response_flags", client = "downstream_remote_address", method = "method", url = "path", host = "authority", status = "response_code", size = "bytes_sent", duration_ms = "duration", time = "start_time" }
 
 [[format]]
 name = "gcp-http-lb"
@@ -273,10 +312,18 @@ fields = { hostname = "hostname", pid = "pid", level = "level", time = "time" }
 duration = "ms"
 
 [[format]]
+program = ["elasticsearch", "spring", "log4j2"]
 name = "elastic"
-about = "Elastic Common Schema"
+about = "Elastic Common Schema: Elasticsearch, Spring Boot, log4j2"
 json = true
 fields = { "ecs.version" = "ecs.version", time = "@timestamp", level = "log.level", source = "log.logger", message = "message" }
+
+[[format]]
+program = ["rabbitmq"]
+name = "rabbitmq_json"
+about = "RabbitMQ, log.console.formatter = json"
+json = true
+fields = { time = "time", level = "level", source = "domain", message = "msg", pid = "pid" }
 
 [[format]]
 name = "slog"
@@ -322,11 +369,18 @@ about = "Ruby on Rails, development log"
 lines = ['Started $method "$url" for $client at $time', 'Completed $status $_ in $duration_ms ($timing)', 'Completed $status $_ in $duration_ms', 'Processing by $controller as $type', 'Parameters: $parameters']
 
 [[format]]
-program = ["mysql"]
-name = "mysql slow log"
+program = ["rails"]
+name = "rails_json"
+about = "Ruby on Rails, lograge with the JSON formatter"
+json = true
+fields = { controller = "controller", action = "action", method = "method", url = "path", status = "status", duration_ms = "duration" }
+
+[[format]]
+program = ["mysql", "mariadb"]
+name = "mysql_slow"
 about = "MySQL and MariaDB slow query log"
 before = '# Time: $time'
-lines = ['# User@Host: $source @ $address', '# Query_time: $duration_s  Lock_time: $lock_time $_', 'SET ${_}timestamp=$time;', 'use $database;', '# administrator command: $message', '# $_', '$message']
+lines = ['# User@Host: $source @ $address', '# Query_time: $duration_s  Lock_time: $lock_time  Rows_sent: $rows_sent  Rows_examined: $rows_examined', '# Query_time: $duration_s  Lock_time: $lock_time $_', 'SET ${_}timestamp=$time;', 'use $database;', '# administrator command: $message', '# $_', '$message']
 
 [[format]]
 name = "dotnet"
@@ -334,36 +388,54 @@ about = ".NET console logger"
 lines = ['$level: $source[${event:number}]', '$message']
 
 [[format]]
-program = ["mysql"]
-name = "mysql general log"
+program = ["dotnet"]
+name = "dotnet_json"
+about = ".NET console logger, AddJsonConsole"
+json = true
+fields = { source = "Category", level = "LogLevel", message = "Message", EventId = "EventId" }
+
+[[format]]
+program = ["mysql", "mariadb"]
+name = "mysql_general"
 about = "MySQL and MariaDB general query log"
-line = "$time\t ${thread:number} ${source:word}\t$message"
+line = "$time\t ${connection_id:number} ${source:word}\t$message"
+
+[[format]]
+program = ["php-fpm"]
+name = "php-fpm_slow"
+about = "php-fpm slow log: the function that was running"
+lines = ['[$time]  [pool $source] pid ${pid:number}', 'script_filename = $script', '[0x$_] $message']
 
 # Logs of applications. The rest of the message is read by its look: a module or a client named in it is found too.
 # A log that is not here is read by its look as a whole.
 
 [[format]]
-name = "nginx"
+program = ["nginx"]
+name = "nginx_error"
 about = "nginx error log"
 line = '$time [$level] ${pid:number}#${tid:number}: $message'
 
 [[format]]
-name = "apache"
+program = ["apache"]
+name = "apache_error"
 about = "Apache error log"
 line = '[$time] [$source:$level] [$process] $message'
 
 [[format]]
-name = "php-fpm"
+program = ["php-fpm"]
+name = "php-fpm_error"
 about = "php-fpm error log"
 line = '[$time] $level: $message'
 
 [[format]]
-name = "mysql"
+program = ["mysql"]
+name = "mysql_error"
 about = "MySQL error log"
 line = '$time ${thread:number} [$level] [$code] [$source] $message'
 
 [[format]]
-name = "mysql"
+program = ["mysql", "mariadb"]
+name = "mariadb_error"
 about = "MariaDB error log"
 line = '$time ${thread:number} [$level] $message'
 
@@ -371,6 +443,20 @@ line = '$time ${thread:number} [$level] $message'
 name = "postgres"
 about = "PostgreSQL"
 line = '$time [${pid:number}] $level: $message'
+
+[[format]]
+program = ["postgres"]
+name = "postgres_json"
+about = "PostgreSQL, log_destination = jsonlog"
+json = true
+fields = { time = "timestamp", level = "error_severity", source = "backend_type", message = "message", session_id = "session_id" }
+
+[[format]]
+program = ["mysql"]
+name = "mysql_json"
+about = "MySQL error log, log_sink_json"
+json = true
+fields = { time = "time", level = "label", source = "subsystem", message = "msg", err_code = "err_code" }
 
 [[format]]
 name = "redis"
@@ -383,11 +469,101 @@ about = "ClickHouse"
 line = '$time [ ${thread:number} ] {$query_id} <$level> $source: $message'
 
 [[format]]
+program = ["clickhouse"]
+name = "clickhouse_json"
+about = "ClickHouse, formatting: json"
+json = true
+fields = { time = "date_time", level = "level", source = "logger_name", message = "message", query_id = "query_id", thread_id = "thread_id" }
+
+[[format]]
 name = "rabbitmq"
 about = "RabbitMQ"
 line = '$time [$level] <$process> $message'
 
 [[format]]
+program = ["vault", "consul", "nomad", "terraform"]
+name = "hashicorp_json"
+about = "Vault, Consul, Nomad: log_format = json"
+json = true
+fields = { time = "@timestamp", level = "@level", message = "@message" }
+
+[[format]]
+name = "keycloak"
+about = "Keycloak and others on Quarkus"
+line = '$time $level [$source] ($thread) $message'
+
+[[format]]
+program = ["keycloak", "quarkus"]
+name = "keycloak_json"
+about = "Keycloak and others on Quarkus, JSON"
+json = true
+fields = { time = "timestamp", level = "level", source = "loggerName", threadName = "threadName", message = "message", sequence = "sequence" }
+
+[[format]]
 name = "kafka"
 about = "Kafka and other log4j"
 line = '[$time] $level $message'
+
+# Frameworks.
+
+[[format]]
+program = ["symfony", "monolog"]
+name = "laravel"
+about = "Laravel, Symfony and everything on Monolog"
+line = '[$time] $source.$level: $message'
+
+[[format]]
+program = ["laravel", "symfony", "monolog"]
+name = "laravel_json"
+about = "Laravel, Symfony: JsonFormatter of Monolog"
+json = true
+fields = { level = "level_name", source = "channel", time = "datetime", message = "message" }
+
+[[format]]
+name = "spring"
+about = "Spring Boot"
+line = '$time $level ${pid:number} --- [$thread] $source : $message'
+
+[[format]]
+program = ["spring"]
+name = "spring_app"
+about = "Spring Boot with the name of the application"
+line = '$time $level ${pid:number} --- [$app] [$thread] $source : $message'
+
+[[format]]
+program = ["spring", "logstash"]
+name = "spring_json"
+about = "Spring Boot, logstash; other programs with the Logstash encoder"
+json = true
+fields = { source = "logger_name", thread_name = "thread_name", level = "level", time = "@timestamp", message = "message" }
+
+[[format]]
+program = ["spring", "graylog"]
+name = "gelf"
+about = "GELF: Graylog, Spring Boot"
+json = true
+fields = { message = "short_message", time = "timestamp", level = "level", version = "version" }
+
+[[format]]
+name = "nest"
+about = "NestJS"
+line = '[Nest] ${pid:number} - $time $level [$source] $message'
+
+[[format]]
+program = ["nest"]
+name = "nest_json"
+about = "NestJS, ConsoleLogger with json: true"
+json = true
+fields = { level = "level", pid = "pid", time = "timestamp", message = "message", source = "context" }
+
+[[format]]
+program = ["nest"]
+name = "nest_plain"
+about = "NestJS, without a context"
+line = '[Nest] ${pid:number} - $time $level $message'
+
+[[format]]
+name = "tracing_json"
+about = "Rust tracing (axum and others), json()"
+json = true
+fields = { message = "fields.message", source = "target", level = "level", time = "timestamp" }

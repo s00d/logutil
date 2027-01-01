@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.22.0
+
+### Screen
+
+- Tabs are made of what the log has: a tab or a table without data is not shown. A database, a mail server and a web server get
+  different screens.
+- New tabs: Queries (MySQL, MariaDB, PostgreSQL, MongoDB: total, average and slowest time of equal queries), Logins (sshd, dovecot,
+  fail2ban, databases), DNS (bind, dnsmasq, CoreDNS), Mail (Postfix), Firewall (ufw, AWS VPC Flow Logs).
+- New tab Fields: every field of the log the other tabs do not show, its values and their records. The table by `apikey` or `user_id` on the
+  first tab takes any other field of your own too, and `b` changes it.
+- The total time of each URL or query, also as a sorting.
+- The file picker only picks a file. Its settings are removed: they are in `.logutil.toml` and in the options.
+- The preview of the picker shows a record of several lines, as in the slow log of MySQL, as one.
+
+### Formats
+
+- Every format has a name of its own: JSON of a program that writes text too ends with `_json`. `--preset traefik` tries both `traefik`
+  and `traefik_json`.
+- New: JSON of PostgreSQL, MySQL, ClickHouse, RabbitMQ, Vault, Consul, Nomad, Keycloak, Laravel, Symfony, Rails (lograge), Spring Boot,
+  .NET, NestJS, GELF, tracing; text of Laravel, Symfony, Spring Boot, NestJS, Keycloak, CoreDNS and the slow log of php-fpm.
+- Response time of PostgreSQL is read from `duration: 1.379 ms`, in JSON too.
+- `to=<a@shop.example>,` is read without the brackets and the comma.
+
+### Settings
+
+- `needs` of a tab, `own`, `fields` and `value` as tables, `total` as a column and a sorting.
+- `inside` gives names to values in the text of messages; they become fields.
+
 ## 0.21.0
 
 ### Formats

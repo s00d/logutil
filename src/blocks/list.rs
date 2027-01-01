@@ -22,6 +22,7 @@ pub enum Sort {
     Traffic,
     Average,
     Slowest,
+    Total,
     Last,
     Name,
     /// Records from the longest one.

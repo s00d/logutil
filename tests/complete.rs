@@ -462,6 +462,8 @@ fn every_field() {
                                 && !n.starts_with("arg.")
                                 && !n.starts_with("body.")
                                 && !outer(n)
+                                // taken from the words of the message, see `inside` in formats.toml
+                                && !reader.inside.iter().any(|known| known.has(n))
                         })
                         .collect();
                     done.check(extra.is_empty(), || format!("not in the line: {extra:?}"));
@@ -625,7 +627,7 @@ fn unrecognised_lines_are_never_silent() {
     });
     screen.has("2 unrecognised");
     assert_eq!(account("a.log", screen.store()).unrecognised, 2);
-    screen.keys("8");
+    screen.keys("6");
     let row = screen.find("unparsed");
     screen.click(row).keys("Enter");
     screen.has("torn line");

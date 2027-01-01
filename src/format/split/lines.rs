@@ -114,6 +114,14 @@ impl Lines {
         }
     }
 
+    pub fn has(&self, name: &str) -> bool {
+        self.before
+            .iter()
+            .chain([&self.first])
+            .chain(&self.more)
+            .any(|t| t.has(name))
+    }
+
     pub fn fields(&self, text: &[u8], need: &Need, clock: &mut Clock, each: &mut Each) {
         let mut lines = split(text);
         let mut show = |template: &Template, line: &[u8]| match template.fill(

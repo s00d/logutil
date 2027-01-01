@@ -21,7 +21,7 @@ function page(path, title, description, source, body) {
 }
 
 const cell = (text) => text.replace(/\|/g, '\\|').replace(/[<>]/g, (sign) => (sign === '<' ? '&lt;' : '&gt;'))
-const rows = parse(read('config/formats.toml')).format.map(({ name, about, program }) => `| ${(program ?? [name]).map((preset) => `\`${preset}\``).join(' ')} | ${cell(about)} |`)
+const rows = parse(read('config/formats.toml')).format.map(({ name, about, program }) => `| \`${name}\` | ${(program ?? []).map((preset) => `\`${preset}\``).join(' ')} | ${cell(about)} |`)
 page(
   '3.reference/2.formats.md',
   'Formats',
@@ -34,10 +34,12 @@ your own formats and those of the nginx and Apache on this machine.
 - One file may mix formats, and a stack trace stays with its message.
 - gzip is unpacked by the program itself; zstd, xz, bzip2 and lz4 by the tools of the same name.
 - CSV and TSV with a header and W3C files are read by their header.
-- Lines that are not recognised are counted and shown. What a log does not have is named as missing, not shown as zero.
+- Lines that are not recognised are counted and shown. What a log does not have is not on the screen.
 
-| Preset | What it reads |
-| --- | --- |
+\`--preset\` takes the name or the program; by the program all its formats are tried, for example \`traefik\` and \`traefik_json\`.
+
+| Name | Program | What it reads |
+| --- | --- | --- |
 ${rows.join('\n')}
 
 A log that is not here is one entry in [your own file](/guides/own-format).`,

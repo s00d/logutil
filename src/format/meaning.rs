@@ -533,7 +533,7 @@ pub fn client(value: Text<'_>) -> Text<'_> {
     }
 }
 
-fn client_range(v: &[u8]) -> (usize, usize) {
+pub fn client_range(v: &[u8]) -> (usize, usize) {
     let mut to = memchr::memchr2(b',', b' ', v).unwrap_or(v.len());
     let mut from = 0;
     if v.first() == Some(&b'[')

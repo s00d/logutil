@@ -1,0 +1,50 @@
+{"level":"log","pid":33,"timestamp":1798828583875,"message":"order 1 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583876,"message":"order 2 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583876,"message":"order 3 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583878,"message":"order 4 created","context":"OrdersService"}
+{"level":"warn","pid":33,"timestamp":1798828583879,"message":"stock is low: 5 left","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583881,"message":"order 6 created","context":"OrdersService"}
+{"level":"debug","pid":33,"timestamp":1798828583883,"message":"cache miss key=order:7","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583883,"message":"order 8 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583884,"message":"order 9 created","context":"OrdersService"}
+{"level":"error","pid":33,"timestamp":1798828583887,"message":"charge failed","context":"OrdersService","stack":"Error: payment 10 declined\n    at Object.<anonymous> (/app/nest-json.js:5:46)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)\n    at node:internal/main/run_main_module:33:47"}
+{"level":"log","pid":33,"timestamp":1798828583887,"message":"order 11 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583888,"message":"order 12 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583888,"message":"order 13 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583888,"message":"order 14 created","context":"OrdersService"}
+{"level":"warn","pid":33,"timestamp":1798828583888,"message":"stock is low: 15 left","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583889,"message":"order 16 created","context":"OrdersService"}
+{"level":"debug","pid":33,"timestamp":1798828583889,"message":"cache miss key=order:17","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583889,"message":"order 18 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583889,"message":"order 19 created","context":"OrdersService"}
+{"level":"error","pid":33,"timestamp":1798828583890,"message":"charge failed","context":"OrdersService","stack":"Error: payment 20 declined\n    at Object.<anonymous> (/app/nest-json.js:5:46)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)\n    at node:internal/main/run_main_module:33:47"}
+{"level":"log","pid":33,"timestamp":1798828583890,"message":"order 21 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583890,"message":"order 22 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583890,"message":"order 23 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583891,"message":"order 24 created","context":"OrdersService"}
+{"level":"warn","pid":33,"timestamp":1798828583891,"message":"stock is low: 25 left","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583891,"message":"order 26 created","context":"OrdersService"}
+{"level":"debug","pid":33,"timestamp":1798828583891,"message":"cache miss key=order:27","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583891,"message":"order 28 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583892,"message":"order 29 created","context":"OrdersService"}
+{"level":"error","pid":33,"timestamp":1798828583892,"message":"charge failed","context":"OrdersService","stack":"Error: payment 30 declined\n    at Object.<anonymous> (/app/nest-json.js:5:46)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)\n    at node:internal/main/run_main_module:33:47"}
+{"level":"log","pid":33,"timestamp":1798828583892,"message":"order 31 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583892,"message":"order 32 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583892,"message":"order 33 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583893,"message":"order 34 created","context":"OrdersService"}
+{"level":"warn","pid":33,"timestamp":1798828583893,"message":"stock is low: 35 left","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583893,"message":"order 36 created","context":"OrdersService"}
+{"level":"debug","pid":33,"timestamp":1798828583893,"message":"cache miss key=order:37","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583893,"message":"order 38 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583893,"message":"order 39 created","context":"OrdersService"}
+{"level":"error","pid":33,"timestamp":1798828583893,"message":"charge failed","context":"OrdersService","stack":"Error: payment 40 declined\n    at Object.<anonymous> (/app/nest-json.js:5:46)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)\n    at node:internal/main/run_main_module:33:47"}
+{"level":"log","pid":33,"timestamp":1798828583893,"message":"order 41 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583893,"message":"order 42 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583893,"message":"order 43 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583894,"message":"order 44 created","context":"OrdersService"}
+{"level":"warn","pid":33,"timestamp":1798828583894,"message":"stock is low: 45 left","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583894,"message":"order 46 created","context":"OrdersService"}
+{"level":"debug","pid":33,"timestamp":1798828583894,"message":"cache miss key=order:47","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583894,"message":"order 48 created","context":"OrdersService"}
+{"level":"log","pid":33,"timestamp":1798828583894,"message":"order 49 created","context":"OrdersService"}
+{"level":"error","pid":33,"timestamp":1798828583895,"message":"charge failed","context":"OrdersService","stack":"Error: payment 50 declined\n    at Object.<anonymous> (/app/nest-json.js:5:46)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)\n    at node:internal/main/run_main_module:33:47"}

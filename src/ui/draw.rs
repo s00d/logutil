@@ -459,18 +459,18 @@ fn tab_line(app: &mut App, buffer: &mut Buffer, area: Rect) {
     let theme = app.theme;
     let messages = app.is_messages();
     // the narrower the screen, the shorter the names; the open tab always has a label
+    let tabs = app.suiting();
     let titles = |level: usize| -> Vec<String> {
-        app.tabs
-            .iter()
+        tabs.iter()
             .enumerate()
-            .map(|(at, page)| {
-                if level == 4 && at != app.tab {
+            .map(|(place, at)| {
+                if level == 4 && *at != app.tab {
                     return String::new();
                 }
                 let (tab, digit) = (
-                    &page.tab,
-                    if at < 9 {
-                        (at + 1).to_string()
+                    &app.tabs[*at].tab,
+                    if place < 9 {
+                        (place + 1).to_string()
                     } else {
                         "·".into()
                     },
@@ -483,8 +483,8 @@ fn tab_line(app: &mut App, buffer: &mut Buffer, area: Rect) {
                 };
                 let name = match level {
                     0 => &full,
-                    1 if at == app.tab => &full,
-                    3 if at != app.tab => "",
+                    1 if *at == app.tab => &full,
+                    3 if *at != app.tab => "",
                     _ => short,
                 };
                 format!(" {} ", format!("{digit} {name}").trim_end())
@@ -496,13 +496,13 @@ fn tab_line(app: &mut App, buffer: &mut Buffer, area: Rect) {
         .find(|t| t.iter().map(|title| width(title)).sum::<usize>() <= area.width as usize)
         .unwrap_or_else(|| titles(4));
     let mut x = area.x;
-    for (at, title) in titles.iter().enumerate() {
+    for (at, title) in tabs.into_iter().zip(titles) {
         let style = if at == app.tab {
             theme.selected.add_modifier(BOLD)
         } else {
             theme.dim
         };
-        let end = put(buffer, x, area.y, area.right(), &[(title, style)]);
+        let end = put(buffer, x, area.y, area.right(), &[(&title, style)]);
         let place = Rect::new(x, area.y, end - x, 1);
         app.hits.push((Place::new(place, place), Hit::Tab(at)));
         x = end;

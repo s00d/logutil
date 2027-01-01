@@ -402,7 +402,7 @@ pub fn known(field: &str, store: &Store) -> Result<()> {
         .any(|prefix| field.starts_with(prefix));
     let own = ["who", "what", "bot", "attack", "time", "size", "duration"].contains(&field)
         || crate::format::COMMON.contains(&field);
-    let declared = own || store.reader().is_some_and(|reader| reader.has(field));
+    let declared = own || store.has(field);
     if store.data.is_empty() || inside || declared {
         return Ok(());
     }

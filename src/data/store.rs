@@ -7,8 +7,10 @@ use super::names::{Interner, Names, renumber};
 use super::row::{Column, Row};
 use super::stats::Stats;
 use super::{parallel, threads};
-use crate::format::Reader;
 use crate::format::time::{Clock, Zone};
+use crate::format::{COMMON, Reader};
+use indexmap::IndexMap;
+use std::collections::HashSet;
 use std::fs::File;
 use std::sync::Arc;
 
@@ -79,6 +81,28 @@ impl Snapshot {
 /// Short batches of following are collected into chunks of this size.
 const SEGMENT: usize = 1 << 16;
 
+/// The field is not one of those any log has.
+pub fn is_more(name: &str) -> bool {
+    !COMMON.contains(&name) && name != "size" && name != "duration"
+}
+
+/// Fields found in the records themselves. Some of the records are looked at, evenly over the whole log.
+#[derive(Default)]
+pub struct Known {
+    pub fields: IndexMap<String, Values>,
+    /// How many records the log had at the last look and how many of them were looked at in all.
+    pub seen: u32,
+    pub looked: u32,
+}
+
+/// In how many of the looked at records the field is and how many different values it has there.
+#[derive(Default)]
+pub struct Values {
+    pub count: u32,
+    pub numbers: u32,
+    pub different: HashSet<u64>,
+}
+
 #[derive(Default)]
 pub struct Store {
     pub names: Names,
@@ -86,6 +110,8 @@ pub struct Store {
     pub fields: Interner,
     pub stats: Stats,
     pub data: Snapshot,
+    /// Fields of this log: screens are built from them.
+    pub known: Known,
     /// Grows with every change: it tells the screen that the lists must be counted again.
     pub version: u64,
 }
@@ -127,6 +153,20 @@ impl Store {
     /// What reads the lines that come now.
     pub fn reader(&self) -> Option<&Arc<Reader>> {
         self.data.sources.last()?.reader.as_ref()
+    }
+
+    /// Whether the records have such a field.
+    pub fn has(&self, field: &str) -> bool {
+        self.reader().is_some_and(|reader| reader.has(field))
+            || self.known.fields.contains_key(&field.to_ascii_lowercase())
+    }
+
+    /// Whether the records have anything besides the fields common to all logs.
+    pub fn has_more(&self) -> bool {
+        self.known
+            .fields
+            .keys()
+            .any(|name| !["requests", "time"].contains(&name.as_str()) && is_more(name))
     }
 
     /// An application log, not a request log: then `who` is the source and `what` is the message.

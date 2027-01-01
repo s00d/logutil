@@ -71,6 +71,27 @@ of = "keys"
 """
 
 
+# the example of the tab «Queries»: text, weight, usual seconds, rows sent, rows examined
+QUERIES = [
+    ("SELECT * FROM products WHERE category_id = {n} ORDER BY price LIMIT 40", 30, 0.4, 40, 52000),
+    ("SELECT id, total FROM orders WHERE client_id = {n} AND status = 'paid'", 24, 0.25, 12, 31000),
+    ("SELECT count(*) FROM order_items WHERE product_id = {n}", 12, 1.1, 1, 840000),
+    ("UPDATE stock SET amount = amount - 1 WHERE product_id = {n}", 16, 0.2, 0, 1),
+    ("SELECT date(created_at), sum(total) FROM orders GROUP BY date(created_at)", 2, 9.5, 365, 2400000),
+    ("DELETE FROM carts WHERE updated_at < now() - interval {n} day", 1, 4.2, 0, 310000),
+]
+
+
+def query(at):
+    text, _, usual, sent, examined = pick(QUERIES)
+    user, host = RANDOM.choice([("shop", "192.0.2.11"), ("shop", "192.0.2.12"), ("reports", "192.0.2.20")])
+    return (
+        f"# Time: {at.strftime('%Y-%m-%dT%H:%M:%S.%fZ')}\n# User@Host: {user}[{user}] @  [{host}]  Id: {RANDOM.randint(100, 180):5}\n"
+        f"# Query_time: {usual * RANDOM.lognormvariate(0, 0.5):.6f}  Lock_time: {RANDOM.uniform(0, 0.0004):.6f} Rows_sent: {sent}  Rows_examined: {examined}\n"
+        f"SET timestamp={int(at.timestamp())};\n{text.replace('{n}', str(RANDOM.randint(1, 400)))};\n"
+    )
+
+
 def pick(rows):
     return RANDOM.choices(rows, [row[1] for row in rows])[0]
 
@@ -124,6 +145,9 @@ def main():
             broken = fault <= at < fault + timedelta(minutes=40)
             for second in sorted(RANDOM.uniform(0, 60) for _ in range(count)):
                 log.write(line(at + timedelta(seconds=second), broken))
+    if "--tab" in sys.argv:
+        with open(os.path.join(os.path.dirname(path), "queries.log"), "w") as log:
+            log.write("".join(query(start + timedelta(seconds=i * 230)) for i in range(1500)))
 
 
 main()

@@ -10,16 +10,36 @@ use logutil::format::time::Clock;
 use logutil::search::Finder;
 use logutil::ui::app::Window;
 use std::sync::Arc;
-use std::time::{Duration, Instant};
+use std::time::Duration;
+
+/// Time of the processor spent by this thread: other programs of a busy machine do not get into it.
+#[cfg(unix)]
+fn now() -> Duration {
+    let mut time = libc::timespec {
+        tv_sec: 0,
+        tv_nsec: 0,
+    };
+    // SAFETY: the pointer is to a local variable of the right type
+    let code = unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, &mut time) };
+    assert_eq!(code, 0);
+    Duration::new(time.tv_sec as u64, time.tv_nsec as u32)
+}
+
+#[cfg(not(unix))]
+fn now() -> Duration {
+    static START: std::sync::LazyLock<std::time::Instant> =
+        std::sync::LazyLock::new(std::time::Instant::now);
+    START.elapsed()
+}
 
 /// Whether the time grows faster than the length. Disturbances only make it longer, so the best time is taken, and at
 /// a suspicion the measurement is repeated: a real square stays in the best of many too. Returns both times if it
 /// grows.
 fn grows(mut short: impl FnMut(), mut long: impl FnMut()) -> Option<(Duration, Duration)> {
     let time = |work: &mut dyn FnMut()| {
-        let from = Instant::now();
+        let from = now();
         work();
-        from.elapsed()
+        now() - from
     };
     let (mut a, mut b) = (Duration::MAX, Duration::MAX);
     for _ in 0..15 {

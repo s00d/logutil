@@ -1,0 +1,106 @@
+{"@level":"info","@message":"proxy environment","@timestamp":"2027-01-01T18:31:49.742336Z","http_proxy":"","https_proxy":"","no_proxy":""}
+{"@level":"info","@message":"incrementing seal generation","@timestamp":"2027-01-01T18:31:49.744237Z","generation":1}
+{"@level":"warn","@message":"no `api_addr` value specified in config or in VAULT_API_ADDR; falling back to detection if possible, but this value should be manually set","@timestamp":"2027-01-01T18:31:49.744763Z"}
+{"@level":"debug","@message":"set config","@module":"core","@timestamp":"2027-01-01T18:31:49.747776Z","sanitized config":"{\"administrative_namespace_path\":\"\",\"allow_audit_log_prefixing\":false,\"api_addr\":\"\",\"cache_size\":0,\"cluster_addr\":\"\",\"cluster_cipher_suites\":\"\",\"cluster_name\":\"\",\"default_lease_ttl\":0,\"default_max_request_duration\":0,\"detect_deadlocks\":\"\",\"disable_cache\":false,\"disable_clustering\":false,\"disable_indexing\":false,\"disable_mlock\":true,\"disable_performance_standby\":false,\"disable_printable_check\":false,\"disable_sealwrap\":false,\"disable_sentinel_trace\":false,\"enable_post_unseal_trace\":false,\"enable_response_header_hostname\":false,\"enable_response_header_raft_node_id\":false,\"enable_ui\":true,\"experiments\":null,\"imprecise_lease_role_tracking\":false,\"introspection_endpoint\":false,\"listeners\":[{\"config\":{\"address\":\"127.0.0.1:8200\",\"proxy_protocol_authorized_addrs\":\"127.0.0.1:8200\",\"proxy_protocol_behavior\":\"allow_authorized\",\"tls_disable\":true},\"type\":\"tcp\"}],\"log_format\":\"json\",\"log_level\":\"debug\",\"log_requests_level\":\"\",\"max_lease_ttl\":0,\"pid_file\":\"\",\"plugin_directory\":\"\",\"plugin_file_permissions\":0,\"plugin_file_uid\":0,\"plugin_tmpdir\":\"\",\"post_unseal_trace_directory\":\"\",\"raw_storage_endpoint\":false,\"remove_irrevocable_lease_after\":0,\"seals\":[{\"disabled\":false,\"name\":\"shamir\",\"priority\":1,\"type\":\"shamir\"}],\"storage\":{\"cluster_addr\":\"\",\"disable_clustering\":false,\"redirect_addr\":\"\",\"type\":\"inmem\"},\"telemetry\":{\"add_lease_metrics_namespace_labels\":false,\"add_mount_point_rollback_metrics\":false,\"circonus_api_app\":\"\",\"circonus_api_token\":\"\",\"circonus_api_url\":\"\",\"circonus_broker_id\":\"\",\"circonus_broker_select_tag\":\"\",\"circonus_check_display_name\":\"\",\"circonus_check_force_metric_activation\":\"\",\"circonus_check_id\":\"\",\"circonus_check_instance_id\":\"\",\"circonus_check_search_tag\":\"\",\"circonus_check_tags\":\"\",\"circonus_submission_interval\":\"\",\"circonus_submission_url\":\"\",\"disable_hostname\":true,\"dogstatsd_addr\":\"\",\"dogstatsd_tags\":null,\"lease_metrics_epsilon\":3600000000000,\"maximum_gauge_cardinality\":500,\"metrics_prefix\":\"\",\"num_lease_metrics_buckets\":168,\"prometheus_retention_time\":86400000000000,\"stackdriver_debug_logs\":false,\"stackdriver_location\":\"\",\"stackdriver_namespace\":\"\",\"stackdriver_project_id\":\"\",\"statsd_address\":\"\",\"statsite_address\":\"\",\"usage_gauge_period\":600000000000}}"}
+{"@level":"debug","@message":"creating LRU cache","@module":"storage.cache","@timestamp":"2027-01-01T18:31:49.747828Z","size":0}
+{"@level":"info","@message":"Initializing version history cache for core","@module":"core","@timestamp":"2027-01-01T18:31:49.748035Z"}
+{"@level":"info","@message":"Starting event system","@module":"events","@timestamp":"2027-01-01T18:31:49.748083Z"}
+{"@level":"debug","@message":"cluster listener addresses synthesized","@timestamp":"2027-01-01T18:31:49.752803Z","cluster_addresses":[{"IP":"0.0.0.0","Port":8201,"Zone":""}]}
+{"@level":"info","@message":"security barrier not initialized","@module":"core","@timestamp":"2027-01-01T18:31:49.754030Z"}
+{"@level":"info","@message":"security barrier initialized","@module":"core","@timestamp":"2027-01-01T18:31:49.754182Z","shares":1,"stored":1,"threshold":1}
+{"@level":"debug","@message":"cluster name not found/set, generating new","@module":"core","@timestamp":"2027-01-01T18:31:49.754520Z"}
+{"@level":"debug","@message":"cluster name set","@module":"core","@timestamp":"2027-01-01T18:31:49.754532Z","name":"vault-cluster-948564cd"}
+{"@level":"debug","@message":"cluster ID not found, generating new","@module":"core","@timestamp":"2027-01-01T18:31:49.754535Z"}
+{"@level":"debug","@message":"cluster ID set","@module":"core","@timestamp":"2027-01-01T18:31:49.754538Z","id":"3aa69b08-6b00-18fc-5367-937cea5ff545"}
+{"@level":"info","@message":"post-unseal setup starting","@module":"core","@timestamp":"2027-01-01T18:31:49.754621Z"}
+{"@level":"debug","@message":"clearing forwarding clients","@module":"core","@timestamp":"2027-01-01T18:31:49.754687Z"}
+{"@level":"debug","@message":"done clearing forwarding clients","@module":"core","@timestamp":"2027-01-01T18:31:49.754690Z"}
+{"@level":"debug","@message":"persisting feature flags","@module":"core","@timestamp":"2027-01-01T18:31:49.754693Z"}
+{"@level":"info","@message":"loaded wrapping token key","@module":"core","@timestamp":"2027-01-01T18:31:49.759923Z"}
+{"@level":"info","@message":"successfully setup plugin runtime catalog","@module":"core","@timestamp":"2027-01-01T18:31:49.759942Z"}
+{"@level":"info","@message":"successfully setup plugin catalog","@module":"core","@timestamp":"2027-01-01T18:31:49.759953Z","plugin-directory":""}
+{"@level":"info","@message":"no mounts; adding default mount table","@module":"core","@timestamp":"2027-01-01T18:31:49.759983Z"}
+{"@level":"info","@message":"successfully mounted","@module":"core","@timestamp":"2027-01-01T18:31:49.760589Z","namespace":{"id":"root","path":"","custom_metadata":{}},"path":"cubbyhole/","type":"cubbyhole","version":"v1.20.4+builtin.vault"}
+{"@level":"info","@message":"successfully mounted","@module":"core","@timestamp":"2027-01-01T18:31:49.761093Z","namespace":{"id":"root","path":"","custom_metadata":{}},"path":"sys/","type":"system","version":"v1.20.4+builtin.vault"}
+{"@level":"info","@message":"successfully mounted","@module":"core","@timestamp":"2027-01-01T18:31:49.761419Z","namespace":{"id":"root","path":"","custom_metadata":{}},"path":"identity/","type":"identity","version":"v1.20.4+builtin.vault"}
+{"@level":"info","@message":"successfully mounted","@module":"core","@timestamp":"2027-01-01T18:31:49.762168Z","namespace":{"id":"root","path":"","custom_metadata":{}},"path":"token/","type":"token","version":"v1.20.4+builtin.vault"}
+{"@level":"info","@message":"Starting the rollback manager with 256 workers","@module":"rollback","@timestamp":"2027-01-01T18:31:49.762247Z"}
+{"@level":"info","@message":"starting rollback manager","@module":"rollback","@timestamp":"2027-01-01T18:31:49.762716Z"}
+{"@level":"info","@message":"restoring leases","@module":"core","@timestamp":"2027-01-01T18:31:49.762912Z"}
+{"@level":"debug","@message":"collecting leases","@module":"expiration","@timestamp":"2027-01-01T18:31:49.763036Z"}
+{"@level":"debug","@message":"leases collected","@module":"expiration","@timestamp":"2027-01-01T18:31:49.763065Z","num_existing":0}
+{"@level":"info","@message":"lease restore complete","@module":"expiration","@timestamp":"2027-01-01T18:31:49.763137Z"}
+{"@level":"debug","@message":"loading identity store artifacts with","@module":"identity","@timestamp":"2027-01-01T18:31:49.763306Z","case_sensitive":true,"conflict_resolver":{}}
+{"@level":"debug","@message":"loading entities","@module":"identity","@timestamp":"2027-01-01T18:31:49.763320Z"}
+{"@level":"debug","@message":"entities collected","@module":"identity","@timestamp":"2027-01-01T18:31:49.763324Z","num_existing":0}
+{"@level":"info","@message":"entities restored","@module":"identity","@timestamp":"2027-01-01T18:31:49.763372Z"}
+{"@level":"debug","@message":"identity loading groups","@module":"identity","@timestamp":"2027-01-01T18:31:49.763374Z"}
+{"@level":"debug","@message":"groups collected","@module":"identity","@timestamp":"2027-01-01T18:31:49.763378Z","num_existing":0}
+{"@level":"info","@message":"groups restored","@module":"identity","@timestamp":"2027-01-01T18:31:49.763381Z"}
+{"@level":"debug","@message":"identity loading OIDC clients","@module":"identity","@timestamp":"2027-01-01T18:31:49.763384Z"}
+{"@level":"info","@message":"Recorded vault version","@module":"core","@timestamp":"2027-01-01T18:31:49.763489Z","build date":"2025-09-23T13:22:38Z","upgrade time":"2027-01-01T18:31:49.763459093Z","vault version":"1.20.4"}
+{"@level":"debug","@message":"wrote OIDC default provider","@module":"secrets.identity.identity_2c39333e","@timestamp":"2027-01-01T18:31:49.763595Z"}
+{"@level":"debug","@message":"wrote OIDC default key","@module":"secrets.identity.identity_2c39333e","@timestamp":"2027-01-01T18:31:49.763658Z"}
+{"@level":"debug","@message":"wrote OIDC allow_all assignment","@module":"secrets.identity.identity_2c39333e","@timestamp":"2027-01-01T18:31:49.763676Z"}
+{"@level":"info","@message":"post-unseal setup complete","@module":"core","@timestamp":"2027-01-01T18:31:49.763765Z"}
+{"@level":"debug","@message":"no wal state found when generating token","@module":"token","@timestamp":"2027-01-01T18:31:49.763950Z"}
+{"@level":"info","@message":"root token generated","@module":"core","@timestamp":"2027-01-01T18:31:49.763964Z"}
+{"@level":"info","@message":"pre-seal teardown starting","@module":"core","@timestamp":"2027-01-01T18:31:49.763971Z"}
+{"@level":"debug","@message":"stop triggered","@module":"expiration","@timestamp":"2027-01-01T18:31:49.763978Z"}
+{"@level":"debug","@message":"finished stopping","@module":"expiration","@timestamp":"2027-01-01T18:31:49.763995Z"}
+{"@level":"info","@message":"stopping rollback manager","@module":"rollback","@timestamp":"2027-01-01T18:31:49.764004Z"}
+{"@level":"info","@message":"pre-seal teardown complete","@module":"core","@timestamp":"2027-01-01T18:31:49.764062Z"}
+{"@level":"debug","@message":"unseal key supplied","@module":"core","@timestamp":"2027-01-01T18:31:49.764196Z","migrate":false}
+{"@level":"debug","@message":"starting cluster listeners","@module":"core","@timestamp":"2027-01-01T18:31:49.764450Z"}
+{"@level":"info","@message":"starting listener","@module":"core.cluster-listener.tcp","@timestamp":"2027-01-01T18:31:49.764471Z","listener_address":{"IP":"0.0.0.0","Port":8201,"Zone":""}}
+{"@level":"info","@message":"serving cluster requests","@module":"core.cluster-listener","@timestamp":"2027-01-01T18:31:49.764545Z","cluster_listen_address":{"IP":"::","Port":8201,"Zone":""}}
+{"@level":"info","@message":"post-unseal setup starting","@module":"core","@timestamp":"2027-01-01T18:31:49.764577Z"}
+{"@level":"debug","@message":"clearing forwarding clients","@module":"core","@timestamp":"2027-01-01T18:31:49.764615Z"}
+{"@level":"debug","@message":"done clearing forwarding clients","@module":"core","@timestamp":"2027-01-01T18:31:49.764619Z"}
+{"@level":"debug","@message":"persisting feature flags","@module":"core","@timestamp":"2027-01-01T18:31:49.764620Z"}
+{"@level":"info","@message":"loaded wrapping token key","@module":"core","@timestamp":"2027-01-01T18:31:49.764662Z"}
+{"@level":"info","@message":"successfully setup plugin runtime catalog","@module":"core","@timestamp":"2027-01-01T18:31:49.764666Z"}
+{"@level":"info","@message":"successfully setup plugin catalog","@module":"core","@timestamp":"2027-01-01T18:31:49.764674Z","plugin-directory":""}
+{"@level":"info","@message":"successfully mounted","@module":"core","@timestamp":"2027-01-01T18:31:49.765256Z","namespace":{"id":"root","path":"","custom_metadata":{}},"path":"sys/","type":"system","version":"v1.20.4+builtin.vault"}
+{"@level":"info","@message":"successfully mounted","@module":"core","@timestamp":"2027-01-01T18:31:49.765421Z","namespace":{"id":"root","path":"","custom_metadata":{}},"path":"identity/","type":"identity","version":"v1.20.4+builtin.vault"}
+{"@level":"info","@message":"successfully mounted","@module":"core","@timestamp":"2027-01-01T18:31:49.772678Z","namespace":{"id":"root","path":"","custom_metadata":{}},"path":"cubbyhole/","type":"cubbyhole","version":"v1.20.4+builtin.vault"}
+{"@level":"info","@message":"successfully mounted","@module":"core","@timestamp":"2027-01-01T18:31:49.773476Z","namespace":{"id":"root","path":"","custom_metadata":{}},"path":"token/","type":"token","version":"v1.20.4+builtin.vault"}
+{"@level":"info","@message":"Starting the rollback manager with 256 workers","@module":"rollback","@timestamp":"2027-01-01T18:31:49.773582Z"}
+{"@level":"info","@message":"restoring leases","@module":"core","@timestamp":"2027-01-01T18:31:49.773790Z"}
+{"@level":"debug","@message":"loading identity store artifacts with","@module":"identity","@timestamp":"2027-01-01T18:31:49.773844Z","case_sensitive":true,"conflict_resolver":{}}
+{"@level":"debug","@message":"loading entities","@module":"identity","@timestamp":"2027-01-01T18:31:49.773850Z"}
+{"@level":"debug","@message":"entities collected","@module":"identity","@timestamp":"2027-01-01T18:31:49.773859Z","num_existing":0}
+{"@level":"info","@message":"starting rollback manager","@module":"rollback","@timestamp":"2027-01-01T18:31:49.774247Z"}
+{"@level":"debug","@message":"collecting leases","@module":"expiration","@timestamp":"2027-01-01T18:31:49.774462Z"}
+{"@level":"debug","@message":"leases collected","@module":"expiration","@timestamp":"2027-01-01T18:31:49.774500Z","num_existing":0}
+{"@level":"info","@message":"lease restore complete","@module":"expiration","@timestamp":"2027-01-01T18:31:49.774575Z"}
+{"@level":"info","@message":"entities restored","@module":"identity","@timestamp":"2027-01-01T18:31:49.774623Z"}
+{"@level":"debug","@message":"identity loading groups","@module":"identity","@timestamp":"2027-01-01T18:31:49.774626Z"}
+{"@level":"debug","@message":"groups collected","@module":"identity","@timestamp":"2027-01-01T18:31:49.774632Z","num_existing":0}
+{"@level":"info","@message":"groups restored","@module":"identity","@timestamp":"2027-01-01T18:31:49.774636Z"}
+{"@level":"debug","@message":"identity loading OIDC clients","@module":"identity","@timestamp":"2027-01-01T18:31:49.774640Z"}
+{"@level":"debug","@message":"request forwarding setup function","@module":"core","@timestamp":"2027-01-01T18:31:49.774703Z"}
+{"@level":"debug","@message":"clearing forwarding clients","@module":"core","@timestamp":"2027-01-01T18:31:49.774706Z"}
+{"@level":"debug","@message":"done clearing forwarding clients","@module":"core","@timestamp":"2027-01-01T18:31:49.774708Z"}
+{"@level":"debug","@message":"request forwarding not setup","@module":"core","@timestamp":"2027-01-01T18:31:49.774710Z"}
+{"@level":"debug","@message":"leaving request forwarding setup function","@module":"core","@timestamp":"2027-01-01T18:31:49.774714Z"}
+{"@level":"info","@message":"post-unseal setup complete","@module":"core","@timestamp":"2027-01-01T18:31:49.774898Z"}
+{"@level":"info","@message":"vault is unsealed","@module":"core","@timestamp":"2027-01-01T18:31:49.774922Z"}
+{"@level":"info","@message":"successful mount","@module":"core","@timestamp":"2027-01-01T18:31:49.778592Z","namespace":"","path":"secret/","type":"kv","version":"v0.24.0+builtin"}
+{"@level":"debug","@message":"would have sent systemd notification (systemd not present)","@timestamp":"2027-01-01T18:31:49.779367Z","notification":"READY=1"}
+{"@level":"debug","@message":"would have sent systemd notification (systemd not present)","@timestamp":"2027-01-01T18:31:50.505392Z","notification":"STOPPING=1"}
+{"@level":"debug","@message":"shutdown called","@module":"core","@timestamp":"2027-01-01T18:31:50.505485Z"}
+{"@level":"info","@message":"marked as sealed","@module":"core","@timestamp":"2027-01-01T18:31:50.505505Z"}
+{"@level":"debug","@message":"clearing forwarding clients","@module":"core","@timestamp":"2027-01-01T18:31:50.505511Z"}
+{"@level":"debug","@message":"done clearing forwarding clients","@module":"core","@timestamp":"2027-01-01T18:31:50.505515Z"}
+{"@level":"info","@message":"pre-seal teardown starting","@module":"core","@timestamp":"2027-01-01T18:31:50.505528Z"}
+{"@level":"debug","@message":"stop triggered","@module":"expiration","@timestamp":"2027-01-01T18:31:50.505538Z"}
+{"@level":"debug","@message":"finished stopping","@module":"expiration","@timestamp":"2027-01-01T18:31:50.505555Z"}
+{"@level":"info","@message":"stopping rollback manager","@module":"rollback","@timestamp":"2027-01-01T18:31:50.505566Z"}
+{"@level":"info","@message":"pre-seal teardown complete","@module":"core","@timestamp":"2027-01-01T18:31:50.505640Z"}
+{"@level":"info","@message":"stopping cluster listeners","@module":"core","@timestamp":"2027-01-01T18:31:50.505647Z"}
+{"@level":"info","@message":"forwarding rpc listeners stopped","@module":"core.cluster-listener","@timestamp":"2027-01-01T18:31:50.505649Z"}
+{"@level":"info","@message":"rpc listeners successfully shut down","@module":"core.cluster-listener","@timestamp":"2027-01-01T18:31:50.769763Z"}
+{"@level":"info","@message":"cluster listeners successfully shut down","@module":"core","@timestamp":"2027-01-01T18:31:50.769892Z"}
+{"@level":"debug","@message":"sealing barrier","@module":"core","@timestamp":"2027-01-01T18:31:50.769901Z"}
+{"@level":"info","@message":"vault is sealed","@module":"core","@timestamp":"2027-01-01T18:31:50.769975Z"}

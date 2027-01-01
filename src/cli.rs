@@ -76,8 +76,9 @@ pub struct Options {
 
     /// Print and exit: a tab (bots, errors), any field (ip, apikey), or all
     ///
-    /// Tabs: overview, requests, clients, timeline, heatmap, security, performance, errors, bots
-    /// and your own ones. A field may be a part of the address or the body: arg.page, body.id.
+    /// Tabs: overview, requests, clients, timeline, heatmap, security, performance, errors, bots,
+    /// queries, logins, dns, mail, firewall, fields and your own ones, if the log has data.
+    /// A field may be a part of the address or the body: arg.page, body.id.
     /// Several names are written with commas: --show ip,url,bots
     #[arg(
         verbatim_doc_comment,
@@ -163,7 +164,7 @@ const REMOVED: [(&str, &str); 9] = [
     ),
     (
         "--enable-",
-        "all tabs are always there, just leave the option out",
+        "every tab the log has data for is there, just leave the option out",
     ),
 ];
 

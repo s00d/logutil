@@ -29,13 +29,17 @@ fn every_file_on_every_tab() {
         };
         for (width, height) in [(200, 60), (120, 40), (80, 24), (60, 14)] {
             screen.size(width, height);
-            for tab in "123456789".chars() {
-                screen
-                    .write(&tab.to_string())
-                    .keys("Down Right Down Right Down");
+            for tab in 1..=screen.app.suiting().len() {
+                // the digits reach nine tabs, the Tab key all of them
+                if tab < 10 {
+                    screen.write(&tab.to_string());
+                } else {
+                    screen.keys("Tab");
+                }
+                screen.keys("Down Right Down Right Down");
                 let text = screen.text();
                 assert!(
-                    text.lines().nth(1).unwrap().contains(&format!(" {tab} ")),
+                    tab > 9 || text.lines().nth(1).unwrap().contains(&format!(" {tab} ")),
                     "{} {width}x{height}\n{text}",
                     entry.file
                 );
@@ -351,7 +355,7 @@ fn sorting_by_key_and_by_click() {
 #[test]
 fn mouse_works_everywhere() {
     let mut screen = Screen::whole(&log("nginx.combined.log"));
-    let at = screen.find("8 Errors");
+    let at = screen.find("7 Errors");
     screen.click(at);
     screen.has("Error codes");
     let at = screen.find("404 ");
@@ -519,16 +523,15 @@ fn any_size() {
     }
 }
 
-/// What the log does not have is named, not shown as zero.
+/// What the log does not have is not on the screen.
 #[test]
 fn missing_data_is_named() {
-    let mut screen = Screen::whole(&log("nginx.combined.log"));
-    screen.keys("7");
-    screen.has("this format has no response time");
-    screen.hasnt("0 ms");
-    let mut screen = Screen::whole(&log("apache.common.log"));
-    screen.keys("9");
-    screen.has("This format has no user agent");
+    let screen = Screen::whole(&log("nginx.combined.log"));
+    screen.has("Bots");
+    screen.hasnt("Performance");
+    let screen = Screen::whole(&log("apache.common.log"));
+    screen.has("Security");
+    screen.hasnt("Bots");
     let mut screen = Screen::whole(&log("hostile/empty.log"));
     screen.has("Waiting for new lines");
     screen.keys(
@@ -544,7 +547,8 @@ fn application_log_has_its_own_words() {
     for what in ["Records", "Sources", "Top messages", "Levels", "info"] {
         screen.has(what);
     }
-    screen.keys("8");
+    screen.keys("6");
+    screen.has("Error codes");
     screen.has("warn");
     screen.keys("2 Enter");
     for what in ["Source ", "Message ", "Level "] {
@@ -558,7 +562,7 @@ fn time_is_shown_truly() {
     let dir = temp();
     let path = dir.path().join("weeks.log");
     let line = |when: &str, status: u16| {
-        format!("192.0.2.7 - - [{when} +0000] \"GET / HTTP/1.1\" {status} 5 \"-\" \"x\"\n")
+        format!("192.0.2.7 - - [{when} +0000] \"GET / HTTP/1.1\" {status} 5 \"-\" \"x\" rt=0.010\n")
     };
     let mut text = String::new();
     for _ in 0..3000 {

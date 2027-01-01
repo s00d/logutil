@@ -3,7 +3,7 @@
 
 use super::columns::Layout;
 use super::guess::{self, Anchor};
-use super::meaning::{Record, authority};
+use super::meaning::{Record, Role, authority};
 use super::peel::{Wrap, strip_ansi};
 use super::split::{json::Keys, table::Table};
 use super::time::Clock;
@@ -134,7 +134,10 @@ pub fn detect(
         keys: Keys::default(),
         clock,
     };
-    let mut reader = Reader::default();
+    let mut reader = Reader {
+        inside: config.inside.clone(),
+        ..Reader::default()
+    };
     let mut formats: Vec<Arc<Format>> = config
         .formats
         .iter()
@@ -212,7 +215,14 @@ fn fallback(reader: &mut Reader, sample: &Sample, all: usize, config: &Config) {
     let anchor = if !reader.wraps.is_empty() {
         // a line in an envelope has a time and a source: it is always a record
         Anchor::Any
-    } else if !reader.formats.is_empty() && left.len() <= 20 || timed > 0 && timed * 2 >= leveled {
+    } else if !reader.formats.is_empty() && left.len() <= 20
+        || timed > 0 && timed * 2 >= leveled
+        // what an application log leaves is the continuation of its records: `Error: ...` above a stack trace
+        || reader
+            .formats
+            .iter()
+            .any(|f| matches!(&f.rule, Rule::Message(rule) if rule.0.has_role(Role::Time)))
+    {
         Anchor::Time
     } else if leveled > 0 && leveled * 20 >= left.len() {
         Anchor::Level
@@ -280,10 +290,22 @@ fn cover(
         for (index, format) in candidates.iter().enumerate() {
             let score = sample.score(format);
             // a program may have a second kind of lines, and it may be rare
-            let related = chosen.iter().any(|c| c.name == format.name);
+            let related = chosen
+                .iter()
+                .any(|c| !c.programs.is_empty() && c.programs == format.programs);
             if score.lines >= least || related && score.lines > 0 {
+                // JSON that has all the names of a longer list is of that program, whatever the others find in it
+                let named = match &format.rule {
+                    Rule::Json(json) => json.required(),
+                    _ => 0,
+                };
                 // of equal fields the one that leaves no tail is better
-                let order = ((score.lines * 20).div_ceil(all), score.fields, score.exact);
+                let order = (
+                    (score.lines * 20).div_ceil(all),
+                    named,
+                    score.fields,
+                    score.exact,
+                );
                 fit.push((order, index, score));
             }
         }
@@ -381,14 +403,28 @@ pub fn matches(head: &[u8], config: &Config, clock: &mut Clock) -> Vec<Match> {
         .collect()
 }
 
+/// The first `limit` lines of the sample; those of one record, as in the slow log of MySQL, are together.
+pub fn pieces(reader: &Reader, sample: &[u8], limit: usize, clock: &mut Clock) -> Vec<Vec<u8>> {
+    let mut all: Vec<Vec<u8>> = lines(sample).take(limit).map(<[u8]>::to_vec).collect();
+    for format in &reader.formats {
+        if let Rule::Lines(rule) = &format.rule {
+            let (records, taken) = rule.records(&all, clock);
+            all.truncate(all.len() - taken);
+            all.extend(records);
+        }
+    }
+    all
+}
+
 /// How many lines of the sample the chosen format understands and how many there are.
 pub fn coverage(reader: &Reader, sample: &[u8], clock: &mut Clock) -> (usize, usize) {
     let mut scratch = Scratch::default();
     let (mut good, mut all) = (0, 0);
-    for line in lines(sample).take(200) {
-        match reader.read(line, &mut scratch, clock) {
-            Parsed::Record(_) => (good, all) = (good + 1, all + 1),
-            Parsed::Unknown => all += 1,
+    for piece in pieces(reader, sample, 200, clock) {
+        let len = piece.split(|c| *c == b'\n').count();
+        match reader.read(&piece, &mut scratch, clock) {
+            Parsed::Record(_) => (good, all) = (good + len, all + len),
+            Parsed::Unknown => all += len,
             Parsed::Service => {}
         }
     }

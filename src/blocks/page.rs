@@ -173,17 +173,53 @@ impl Page {
             .collect()
     }
 
+    /// Whether this log has anything for the page.
+    pub fn suits(&self, answers: &Answers) -> bool {
+        let needs = &self.tab.needs;
+        (needs.is_empty() || needs.iter().any(|field| answers.store.has(field)))
+            && !self.blocks(answers).is_empty()
+    }
+
+    /// What the table is grouped by now: the first of its fields the log has.
+    fn field(&self, at: usize, answers: &Answers) -> Option<String> {
+        if let Some(chosen) = &self.states[at].regroup {
+            return Some(chosen.clone());
+        }
+        let has = |field: &String| match field.as_str() {
+            "fields" if !answers.store.has_more() => None,
+            "own" => answers.own().map(String::from),
+            // the field selected in the list of fields
+            "value" => match self.selected(self.parent(at)?, answers)? {
+                Item::Group(Condition::Field(name, ..)) => {
+                    Some(String::from_utf8_lossy(answers.store.fields.get(name)).into_owned())
+                }
+                _ => None,
+            },
+            _ => match By::new(field, answers) {
+                By::Field(name) if !answers.store.has(&name) => None,
+                By::Column(column) if !answers.has_column(column) => None,
+                _ => Some(field.clone()),
+            },
+        };
+        self.tab.blocks[at].fields().iter().find_map(has)
+    }
+
     fn exists(&self, at: usize, answers: &Answers) -> bool {
         let block = &self.tab.blocks[at];
         let fields = block.fields();
-        let has = || {
-            fields.iter().any(|field| {
-                answers
-                    .store
-                    .reader()
-                    .is_some_and(|reader| reader.has(field))
-            })
-        };
+        // a block that follows others is not needed without them
+        let mut of = block
+            .of()
+            .iter()
+            .filter_map(|name| self.tab.blocks.get_index_of(name))
+            .peekable();
+        if of.peek().is_some() && !of.any(|parent| self.has_field(parent, answers)) {
+            return false;
+        }
+        // until something is selected there is no field yet
+        if fields == ["value"] {
+            return true;
+        }
         // a table of one line says nothing, and unrecognised lines have neither an address nor a client
         let idle = |condition: &Condition| match (condition, fields.first()) {
             (_, None) => false,
@@ -193,7 +229,18 @@ impl Page {
             }
             _ => false,
         };
-        (fields.len() < 2 || has()) && !self.conditions.iter().any(idle)
+        self.has_field(at, answers) && !self.conditions.iter().any(idle)
+    }
+
+    /// The log has what the block groups by and what it filters by.
+    fn has_field(&self, at: usize, answers: &Answers) -> bool {
+        let block = &self.tab.blocks[at];
+        let filter = block.r#where.split_once(['=', '!', '<', '>', '~']);
+        let filter = filter.is_none_or(|(field, _)| match By::new(field.trim(), answers) {
+            By::Field(name) => answers.store.has(&name),
+            _ => true,
+        });
+        filter && (block.fields().is_empty() || self.field(at, answers).is_some())
     }
 
     pub fn keep(&self, answers: &mut Answers) {
@@ -304,23 +351,12 @@ impl Page {
         let block = &tab.blocks[at];
         let show = block.show();
         let slow = block.sort == Sort::Duration;
-        let field = self.states[at]
-            .regroup
-            .clone()
-            .or_else(|| match block.fields() {
-                [one] => Some(one.clone()),
-                many => many
-                    .iter()
-                    .find(|field| {
-                        answers
-                            .store
-                            .reader()
-                            .is_some_and(|reader| reader.has(field))
-                    })
-                    .cloned(),
-            });
-        let by = field.map(|field| By::new(&field, answers));
-        let conditions = self.narrow(at, base, answers);
+        let by = self
+            .field(at, answers)
+            .map(|field| By::new(&field, answers));
+        let conditions = self
+            .narrow(at, base, answers)
+            .filter(|_| by.is_some() || block.fields().is_empty());
         let state = &mut self.states[at];
         state.by = by;
         let Some(conditions) = conditions else {
@@ -330,6 +366,7 @@ impl Page {
         };
         let (text, want) = match (&state.by, show) {
             (Some(By::Field(name)), _) => (String::new(), Want::Groups(name.clone())),
+            (Some(By::Fields), _) => (String::new(), Want::Names),
             (None, Show::Records) if !slow => (
                 state.list.find.clone(),
                 if state.list.find.is_empty() && block.of().is_empty() {

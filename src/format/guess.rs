@@ -333,6 +333,11 @@ fn header<'a>(text: &'a [u8], mut named: bool, record: &mut Record<'a>) -> usize
                 || word.contains(&b'#')
                 || matches!(next.first(), Some(b'[' | b'-' | b'<')))
         {
+            // CoreDNS: `127.0.0.1:40812 - 64148 "A IN ...`
+            let (from, to) = meaning::client_range(bare);
+            if record.client.is_empty() && meaning::is_ip(bare) {
+                record.client = Cow::Borrowed(&bare[from..to]);
+            }
             at += len;
             continue;
         }
@@ -358,6 +363,10 @@ fn header<'a>(text: &'a [u8], mut named: bool, record: &mut Record<'a>) -> usize
             && (titled || separated || next_level)
             && !word.contains(&b'=')
         {
+            // `postgres@shop LOG:  duration: 1.379 ms`: the source is known, this is already the message
+            if titled && record.source.contains(&b'@') {
+                return at;
+            }
             // a word with a colon and no level beside it may be the beginning of the message: there it stays a clear
             // source too
             if record.source.is_empty() || !titled {
@@ -528,21 +537,15 @@ impl Guess {
             message
         });
         self.tail(message, record, keys, clock);
-        for known in self.inside.iter() {
-            let mut found = Record::default();
-            if let Some(at) = known.lead.find(message)
-                && known.fill(&message[at..], clock, &mut found).is_some()
-            {
-                if record.client.is_empty() && meaning::is_ip(&found.client) {
-                    record.client = found.client;
-                }
-                if found.status != 0 {
-                    record.status = found.status;
-                }
-                if found.duration != NO_DURATION {
-                    record.duration = found.duration;
-                }
-            }
+        let found = measures(&self.inside, message, clock);
+        if record.client.is_empty() {
+            record.client = found.client;
+        }
+        if found.status != 0 {
+            record.status = found.status;
+        }
+        if found.duration != NO_DURATION {
+            record.duration = found.duration;
         }
     }
 
@@ -601,6 +604,56 @@ impl Guess {
             return columns::fields(line, self.layout.as_ref(), &self.dictionary, time, each);
         }
         inner_fields(line, each);
+    }
+}
+
+/// The client, the status and the duration a message names in words.
+pub fn measures<'a>(inside: &[Template], message: &'a [u8], clock: &mut Clock) -> Record<'a> {
+    let mut all = Record::default();
+    for known in inside.iter().filter(|known| known.measures) {
+        let mut found = Record::default();
+        if let Some(at) = known.lead.find(message)
+            && known.fill(&message[at..], clock, &mut found).is_some()
+        {
+            if all.client.is_empty() && meaning::is_ip(&found.client) {
+                all.client = found.client;
+            }
+            if found.status != 0 {
+                all.status = found.status;
+            }
+            if found.duration != NO_DURATION {
+                all.duration = found.duration;
+            }
+        }
+    }
+    all
+}
+
+/// The other values in the words of a message, each under its own name. Of the texts that begin the same way the
+/// first fitting one is taken.
+pub fn named(
+    inside: &[Template],
+    message: &[u8],
+    wanted: &dyn Fn(&str) -> bool,
+    clock: &mut Clock,
+    each: &mut Each,
+) {
+    let mut taken: &[u8] = b"";
+    for known in inside {
+        let lead = known.lead.needle();
+        if lead == taken {
+            continue;
+        }
+        if let Some(at) = known.lead.find(message)
+            && let Some((_, wide)) = known.fill(&message[at..], clock, &mut Record::default())
+        {
+            taken = lead;
+            known.fields(&message[at..], wide, wanted, clock, &mut |name, value| {
+                if known.has(name) {
+                    each(name, value);
+                }
+            });
+        }
     }
 }
 

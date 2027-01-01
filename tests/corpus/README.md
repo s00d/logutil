@@ -117,6 +117,7 @@ were there before stay. Most programs are Alpine packages installed in a throw-a
 | `webrick.log` | ruby ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [aarch64-linux-musl] | captured | `ruby -run -e httpd` | common + a combined-like "referer -> path" line for every request  |
 | `rails.development.log` | rails Rails 8.1.4.1 | captured | `log/development.log` | several lines per request: Started, Processing, Completed; exceptions with traces **ms** |
 | `rails.production.log` | rails Rails 8.1.4.1 | captured | `STDOUT logger with request ids` | every line stands alone, "[id] " ties a request together; blank tagged lines around exceptions **ms** |
+| `rails.json.log` | lograge 0.16.0 | captured | `Lograge::Formatters::Json` | no client and no time, the query is not logged, static files are not logged either; duration in milliseconds **ms** |
 | `puma.log` | rails Rails 8.1.4.1 | captured | `rails server output` |  |
 | `pino.log` | pino 10.4.0 | captured | `defaults` | level 20/30/40/50, time epoch ms, err.stack with \n  |
 | `pino-pretty.log` | pino-pretty 13.2.0 | captured | `pino-pretty without colour` | fields on indented lines  |
@@ -168,16 +169,19 @@ were there before stay. Most programs are Alpine packages installed in a throw-a
 | `symfony.log` | monolog/monolog 3.14.0 | captured | `var/log/dev.log` | [ISO time] channel.LEVEL: message {context} {extra}  |
 | `php.error_log.log` | php-cli PHP 8.5.14 (cli) (built: Dec 17 2026 20:59:00) (NTS) | captured | `error_log ini, CLI` | uncaught exceptions span lines  |
 | `postgres.log` | postgres postgres (PostgreSQL) 18.7 | captured | `log_line_prefix = '%m [%p] %q%u@%d ', log_statement=all, log_duration` | multi-line statements continue with a TAB; initdb chatter first **ms** |
+| `postgres.json.log` | postgres postgres (PostgreSQL) 18.7 | captured | `log_destination = jsonlog, log_statement=all, log_duration` | durations are in the text of messages **ms** |
 | `mariadb.error.log` | mariadb mariadbd  Ver 10.6.28-MariaDB-ubu2204 for debian-linux-gnu on aarch64 (mariadb.org | captured | `log_error` |  |
 | `mariadb.slow.log` | mariadb mariadbd  Ver 10.6.28-MariaDB-ubu2204 for debian-linux-gnu on aarch64 (mariadb.org | captured | `slow query log` | # Time / # User@Host / # Query_time (s) blocks **s** |
 | `mariadb.general.log` | mariadb mariadbd  Ver 10.6.28-MariaDB-ubu2204 for debian-linux-gnu on aarch64 (mariadb.org | captured | `general log` | the time is printed only when the second changes  |
 | `mysql.error.log` | mysql /usr/sbin/mysqld  Ver 8.4.13 for Linux on aarch64 (MySQL Community Server - GPL) | captured | `log_error, verbosity 3` |  |
+| `mysql.json.log` | mysql /usr/sbin/mysqld  Ver 8.4.13 for Linux on aarch64 (MySQL Community Server - GPL) | captured | `error log, component log_sink_json` |  |
 | `mysql.slow.log` | mysql /usr/sbin/mysqld  Ver 8.4.13 for Linux on aarch64 (MySQL Community Server - GPL) | captured | `slow query log` | # Time is always present **s** |
 | `mysql.general.log` | mysql /usr/sbin/mysqld  Ver 8.4.13 for Linux on aarch64 (MySQL Community Server - GPL) | captured | `general log` |  |
 | `mongodb.log` | mongodb db version v8.3.18 | captured | `stdout, structured JSON` | t.$date, s severity letter, c component, attr.durationMillis on slow queries **ms** |
 | `elasticsearch.log` | elasticsearch 9.0.0 | captured | `Docker stdout, ECS JSON` | includes the search slow log and Java traces as strings  |
 | `opensearch.log` | opensearch Version: 3.10.1, Build: tar/8f41a7a09efd4fc25dfb52f8fa392a1bb930c260/2026-11-24 | captured | `Docker stdout, pattern layout` | [time][LEVEL][logger] [node] message, Java traces  |
 | `clickhouse.log` | clickhouse ClickHouse server version 25.8.33.6 (official build). | captured | `clickhouse-server.log` | yyyy.mm.dd date, [thread] {query id} <Level>  |
+| `clickhouse.json.log` | clickhouse ClickHouse server version 25.8.33.6 (official build). | captured | `logger.formatting.type = json` |  |
 | `clickhouse.export-csv.log` | clickhouse ClickHouse server version 25.8.33.6 (official build). | captured | `CSVWithNames export of nginx.json` | header, all strings quoted, "" escapes, newlines not present **s** |
 | `clickhouse.export-tsv.log` | clickhouse ClickHouse server version 25.8.33.6 (official build). | captured | `TSVWithNames export of nginx.json` | header, backslash escapes **s** |
 | `kafka.log` | kafka 4.4.0 | captured | `log4j pattern [%d] %p %m (%c)` | config dumps span hundreds of lines  |
@@ -188,6 +192,7 @@ were there before stay. Most programs are Alpine packages installed in a throw-a
 | `etcd.log` | etcd 3.7.4 | captured | `zap JSON` |  |
 | `minio.log` | minio 0.20251015.172955 | captured | `--json` |  |
 | `rabbitmq.log` | rabbitmq-server 4.4.1 | captured | `console` | ISO time, [level] <pid>, multi-line blocks  |
+| `rabbitmq.json.log` | rabbitmq-server 4.4.2 | captured | `log.console.formatter = json` |  |
 | `mosquitto.log` | mosquitto 2.1.4 | captured | `log_type all` | epoch seconds: message  |
 | `prometheus.log` | prometheus 3.13.5 | captured | `logfmt (log/slog)` |  |
 | `prometheus.json.log` | prometheus 3.13.5 | captured | `--log.format=json` |  |
@@ -195,6 +200,10 @@ were there before stay. Most programs are Alpine packages installed in a throw-a
 | `grafana.log` | grafana 12.4.14 | captured | `console` | logfmt; includes its request log  |
 | `coredns.log` | coredns 1.15.0 | captured | `log and errors plugins` | [INFO] client - id "query" rcode flags size duration **s** |
 | `vault.log` | vault Vault v1.20.4 (55bd8f18c6c84aa89fdede4850a622c57f03bd7e), built 2025-09-23T13:22:38Z | captured | `server -dev -log-level=debug` | hclog  |
+| `vault.json.log` | vault Vault v1.20.4 (55bd8f18c6c84aa89fdede4850a622c57f03bd7e), built 2025-09-23T13:22:38Z | captured | `server -dev, log_format = json` | hclog  |
+| `keycloak.log` | keycloak Keycloak 26.4.7 | captured | `start-dev` | Quarkus  |
+| `keycloak.json.log` | keycloak Keycloak 26.4.7 | captured | `start-dev --log-console-output=json` | Quarkus  |
+| `nest.json.log` | @nestjs/common  | captured | `ConsoleLogger, json: true` | 50 records  |
 | `vault.audit.log` | vault Vault v1.20.4 (55bd8f18c6c84aa89fdede4850a622c57f03bd7e), built 2025-09-23T13:22:38Z | captured | `audit device file` | request/response JSON, secrets are HMACs  |
 | `consul.log` | consul Consul v1.21.5 | captured | `agent -dev -log-level=debug` | hclog, indented block at start  |
 | `supervisord.log` | supervisor 4.3.0 | captured | `default` |  |

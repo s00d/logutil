@@ -192,7 +192,6 @@ fn pick(screen: &mut Screen, picker: &mut Picker, signal: &Signal) -> Result<Opt
             match event::read()? {
                 Event::Key(key) => picker.key(key),
                 Event::Mouse(mouse) => picker.mouse(mouse),
-                Event::Paste(text) => picker.paste(&text),
                 _ => {}
             }
             dirty = true;

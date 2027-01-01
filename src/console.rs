@@ -133,6 +133,7 @@ impl Console {
         if shown.is_some() {
             eprint!("\r\x1b[K");
         }
+        console.answers.learn(true);
         for text in &settings.filters {
             let condition = parse(text, &mut console.answers.store, &settings.config)?;
             console.filter.push(condition);
@@ -194,10 +195,19 @@ impl Console {
         let mut parts = Vec::new();
         for name in &settings.show {
             if name.eq_ignore_ascii_case("all") {
-                parts.extend(config.tabs.iter().cloned().map(page));
+                let pages = config
+                    .tabs
+                    .iter()
+                    .map(|tab| Page::new(tab.clone(), Vec::new(), STEPS));
+                let suits = pages.filter(|page| page.suits(&self.answers));
+                parts.extend(suits.map(|page| Part::Page(Box::new(page))));
                 continue;
             }
-            if let Some(tab) = config.tabs.iter().find(|tab| tab.is_named(name)) {
+            // `queries` is a tab for a database and the field `query` for a web server
+            if let Some(tab) = config.tabs.iter().find(|tab| {
+                tab.is_named(name)
+                    && Page::new((*tab).clone(), Vec::new(), STEPS).suits(&self.answers)
+            }) {
                 parts.push(page(tab.clone()));
                 continue;
             }
@@ -222,6 +232,10 @@ impl Console {
                             let tabs: Vec<String> = config
                                 .tabs
                                 .iter()
+                                .filter(|tab| {
+                                    Page::new((*tab).clone(), Vec::new(), STEPS)
+                                        .suits(&self.answers)
+                                })
                                 .map(|tab| {
                                     tab.title(self.answers.store.is_messages()).to_lowercase()
                                 })
@@ -641,12 +655,7 @@ impl Console {
             .config
             .stream
             .iter()
-            .filter(|field| {
-                self.answers
-                    .store
-                    .reader()
-                    .is_some_and(|reader| reader.has(field))
-            })
+            .filter(|field| self.answers.store.has(field))
             .cloned()
             .collect();
         let mut shown = 0;

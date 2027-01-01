@@ -863,20 +863,46 @@ fn mistakes_name_the_place() {
 }
 
 /// Logs of applications have formats of their own, and these formats do not take lines of other programs.
+/// Two formats under one name cannot be told apart on the screen, and an entry of the user would replace both.
+#[test]
+fn names_are_different() {
+    let mut names = std::collections::BTreeSet::new();
+    for format in &common::built_in().formats {
+        assert!(names.insert(&format.name), "{} is there twice", format.name);
+    }
+}
+
 #[test]
 fn application_logs_are_named() {
     for (name, format, field) in [
-        ("nginx.error", "nginx", "pid"),
-        ("apache.error", "apache", "process"),
-        ("mysql.error", "mysql", "code"),
-        ("mariadb.error", "mysql", "thread"),
+        ("nginx.error", "nginx_error", "pid"),
+        ("apache.error", "apache_error", "process"),
+        ("mysql.error", "mysql_error", "code"),
+        ("mariadb.error", "mariadb_error", "thread"),
         ("postgres", "postgres", "pid"),
         ("redis", "redis", "role"),
         ("clickhouse", "clickhouse", "query_id"),
         ("rabbitmq", "rabbitmq", "process"),
+        ("keycloak", "keycloak", "thread"),
+        ("php-fpm.slow", "php-fpm_slow", "script"),
+        ("laravel", "laravel", "level"),
+        ("traefik.json", "traefik_json", "RouterName"),
+        ("postgres.json", "postgres_json", "backend_type"),
+        ("mysql.json", "mysql_json", "err_code"),
+        ("clickhouse.json", "clickhouse_json", "query_id"),
+        ("rabbitmq.json", "rabbitmq_json", "pid"),
+        ("vault.json", "hashicorp_json", "level"),
+        ("keycloak.json", "keycloak_json", "threadName"),
+        ("nest.json", "nest_json", "pid"),
+        ("rails.json", "rails_json", "controller"),
+        ("dotnet.json", "dotnet_json", "EventId"),
     ] {
         let (store, reader) = common::read(&common::log(&format!("{name}.log")));
-        assert!(reader.name().contains(format), "{name}: {}", reader.name());
+        assert!(
+            reader.name().split([' ', '·']).any(|n| n == format),
+            "{name}: {}",
+            reader.name()
+        );
         let has = (0..store.data.len()).any(|i| {
             common::fields(&store, i)
                 .iter()

@@ -1,0 +1,14 @@
+Updating the configuration and installing your custom providers, if any. Please wait.
+2027-01-01 18:32:51,124 INFO  [io.quarkus.deployment.QuarkusAugmentor] (main) Quarkus augmentation completed in 21289ms
+Running the server in development mode. DO NOT use this configuration in production.
+2027-01-01 18:33:01,026 INFO  [org.hibernate.orm.jdbc.batch] (JPA Startup Thread) HHH100501: Automatic JDBC statement batching enabled (maximum batch size 32)
+2027-01-01 18:33:03,914 INFO  [org.keycloak.quarkus.runtime.storage.database.liquibase.QuarkusJpaUpdaterProvider] (main) Initializing database schema. Using changelog META-INF/jpa-changelog-master.xml
+2027-01-01 18:33:14,031 INFO  [org.infinispan.CONTAINER] (main) Virtual threads support enabled
+2027-01-01 18:33:14,278 INFO  [org.infinispan.CONTAINER] (main) ISPN000556: Starting user marshaller 'org.infinispan.commons.marshall.ImmutableProtoStreamMarshaller'
+2027-01-01 18:33:15,191 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (main) Node name: node_935717, Site name: null
+2027-01-01 18:33:15,628 INFO  [org.keycloak.services] (main) KC-SERVICES0050: Initializing master realm
+2027-01-01 18:33:19,105 INFO  [io.quarkus] (main) Keycloak 26.4.7 on JVM (powered by Quarkus 3.27.1) started in 27.656s. Listening on: http://0.0.0.0:8080
+2027-01-01 18:33:19,105 INFO  [io.quarkus] (main) Profile dev activated. 
+2027-01-01 18:33:19,105 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-h2, keycloak, narayana-jta, opentelemetry, reactive-routes, rest, rest-jackson, smallrye-context-propagation, vertx]
+2027-01-01 18:33:20,367 INFO  [com.arjuna.ats.jbossatx] (main) ARJUNA032014: Stopping transaction recovery manager
+2027-01-01 18:33:20,623 INFO  [io.quarkus] (main) Keycloak stopped in 0.284s

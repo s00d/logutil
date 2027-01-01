@@ -204,6 +204,8 @@ pub struct Reader {
     ansi: bool,
     /// The name of the server the addresses of almost all requests begin with: in a list it is only in the way.
     site: Option<Vec<u8>>,
+    /// Texts inside messages beside which a known value stands.
+    pub inside: Arc<Vec<Template>>,
     /// The number of the format for messages of a start script, `WARNING: ...`: they occur only before the first
     /// record with a time.
     pub starting: Option<u8>,
@@ -308,6 +310,7 @@ impl Reader {
                 });
             }
         });
+        guess::named(&self.inside, &record.message, &wanted, clock, each);
     }
 
     /// What is written on the envelopes.
@@ -365,6 +368,20 @@ impl Reader {
             Rule::Table(rule) => rule.has(name),
             _ => false,
         })
+    }
+
+    /// Whether the program itself has given the field its name.
+    pub fn describes(&self, name: &str) -> bool {
+        self.formats
+            .iter()
+            .filter(|f| f.origin == Origin::BuiltIn)
+            .any(|f| match &f.rule {
+                Rule::Line(rule) => rule.has(name),
+                Rule::Message(rule) => rule.0.has(name),
+                Rule::Lines(rule) => rule.has(name),
+                Rule::Json(rule) => rule.has(name),
+                _ => false,
+            })
     }
 
     pub fn read<'a>(
@@ -438,6 +455,9 @@ impl Reader {
         for (index, format) in self.formats.iter().enumerate() {
             if let Some(mut record) = format.parse(line, keys, clock) {
                 (record.inner, record.format) = (line, index as u8);
+                if matches!(format.rule, Rule::Json(_)) && !record.is_request() {
+                    self.measure(&mut record, clock);
+                }
                 if record.target.starts_with(b"http") {
                     record.split_site(self.site.as_deref());
                 }
@@ -445,6 +465,26 @@ impl Reader {
             }
         }
         Parsed::Unknown
+    }
+
+    /// What a message in JSON says in words; the fields of JSON itself matter more.
+    fn measure(&self, record: &mut Record, clock: &mut Clock) {
+        let found = guess::measures(&self.inside, &record.message, clock);
+        let (client, status, duration) = (
+            (record.client.is_empty() && !found.client.is_empty())
+                .then(|| found.client.into_owned()),
+            found.status,
+            found.duration,
+        );
+        if let Some(client) = client {
+            record.client = Cow::Owned(client);
+        }
+        if record.status == 0 {
+            record.status = status;
+        }
+        if record.duration == NO_DURATION {
+            record.duration = duration;
+        }
     }
 
     /// For the header: "nginx combined · docker".

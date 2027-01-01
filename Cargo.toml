@@ -1,6 +1,6 @@
 [package]
 name = "logutil"
-version = "0.21.0"
+version = "0.22.0"
 edition = "2024"
 authors = ["s00d <Virus191288@gmail.com>"]
 description = "Terminal analyser for huge logs: nginx, Apache, Traefik, Caddy, HAProxy, JSON, logfmt, application logs and anything else."
@@ -64,6 +64,7 @@ indexmap = { version = "2.15.0", default-features = false, features = ["serde", 
 signal-hook = "0.3"
 
 [dev-dependencies]
+libc = "0.2"
 portable-pty = "0.9"
 serde_json = "1.0"
 vt100 = "0.18"

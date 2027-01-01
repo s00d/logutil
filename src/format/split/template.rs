@@ -49,6 +49,8 @@ pub struct Template {
     /// A format from server settings or from a person: the meaning of each field is known. In a ready format it is
     /// only a guess.
     given: bool,
+    /// It has something all records are counted by, not only names of its own.
+    pub measures: bool,
 }
 
 /// A field in the text of a format.
@@ -204,6 +206,9 @@ impl Template {
             required,
             has_request,
             has_method: has(Role::Method),
+            measures: [Role::Client, Role::Status, Role::Duration]
+                .map(has)
+                .contains(&true),
             given,
         }
     }

@@ -75,6 +75,7 @@ php-cli-server.log	access	php-cli-server	none	99	99	100	-	utf8	0	-	0	1	captured
 webrick.log	access	webrick	none	100	100	100	-	-	0	-	0	1	captured
 rails.development.log	app	rails	none	198	35		-	-	1	ms	0	1	captured
 rails.production.log	app	rails	none	300	300		-	-	1	ms	0	1	captured
+rails.json.log	app	rails	none	150	150		-	-	1	ms	0	1	captured
 puma.log	app	puma	none	60	38		-	-	0	-	0	0	captured
 pino.log	app	pino	none	50	50		-	-	0	-	0	0	captured
 pino-pretty.log	app	pino-pretty	none	381	50		-	-	0	-	0	0	captured
@@ -126,16 +127,19 @@ monolog.json.log	app	monolog	none	50	50		-	-	0	-	0	0	captured
 symfony.log	app	symfony	none	41	41		-	-	0	-	0	0	captured
 php.error_log.log	app	php	none	50	30		-	-	0	-	0	0	captured
 postgres.log	app	postgres	none	99	56		-	-	1	ms	0	0	captured
+postgres.json.log	app	postgres	none	50	50		-	-	1	ms	0	0	captured
 mariadb.error.log	app	mariadb	none	66	64		-	-	0	-	0	0	captured
 mariadb.slow.log	app	mariadb	none	77	11		-	-	1	s	0	0	captured
 mariadb.general.log	app	mysql.general	none	25	18		-	-	0	-	0	0	captured
 mysql.error.log	app	mysql	none	150	146		-	-	0	-	0	0	captured
+mysql.json.log	app	mysql	none	150	150		-	-	0	-	0	0	captured
 mysql.slow.log	app	mysql	none	88	16		-	-	1	s	0	0	captured
 mysql.general.log	app	mysql	none	26	19		-	-	0	-	0	0	captured
 mongodb.log	app	mongodb	none	278	278		-	-	1	ms	0	0	captured
 elasticsearch.log	app	elasticsearch	none	150	150		-	-	0	-	0	0	captured
 opensearch.log	app	opensearch	none	200	160		-	-	0	-	0	0	captured
 clickhouse.log	app	clickhouse	none	228	228		-	-	0	-	0	0	captured
+clickhouse.json.log	app	clickhouse	none	150	150		-	-	0	-	0	0	captured
 clickhouse.export-csv.log	access	csv	none	151	150	150	dotdot	-	1	s	1	1	captured
 clickhouse.export-tsv.log	access	tsv	none	151	150	150	dotdot	-	1	s	1	1	captured
 kafka.log	app	kafka	none	135	58		-	-	0	-	0	0	captured
@@ -146,6 +150,7 @@ nats.log	app	nats	none	31	31		-	-	0	-	0	0	captured
 etcd.log	app	etcd	none	120	120		-	-	0	-	0	0	captured
 minio.log	app	minio	none	9	9		-	-	0	-	0	0	captured
 rabbitmq.log	app	rabbitmq	none	200	177		-	-	0	-	0	0	captured
+rabbitmq.json.log	app	rabbitmq	none	150	150		-	-	0	-	0	0	captured
 mosquitto.log	app	mosquitto	none	40	40		-	-	0	-	0	0	captured
 prometheus.log	app	prometheus	none	47	47		-	-	0	-	0	0	captured
 prometheus.json.log	app	prometheus	none	48	48		-	-	0	-	0	0	captured
@@ -153,6 +158,10 @@ loki.log	app	loki	none	150	150		-	-	0	-	0	0	captured
 grafana.log	app	grafana	none	200	199		-	-	0	-	0	1	captured
 coredns.log	app	coredns	none	14	14		-	-	1	s	0	0	captured
 vault.log	app	hclog	none	146	111		-	-	0	-	0	0	captured
+vault.json.log	app	vault	none	106	106		-	-	0	-	0	0	captured
+keycloak.log	app	keycloak	none	14	12		-	-	0	-	0	0	captured
+keycloak.json.log	app	keycloak	none	11	11		-	-	0	-	0	0	captured
+nest.json.log	app	nest	none	50	50		-	-	0	-	0	0	captured
 vault.audit.log	app	vault	none	14	14		-	-	0	-	0	0	captured
 consul.log	app	hclog	none	150	130		-	-	0	-	0	0	captured
 supervisord.log	app	supervisord	none	14	14		-	-	0	-	0	0	captured

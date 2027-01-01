@@ -92,11 +92,11 @@ fn everything_of_ones_own() {
     assert_eq!(value(&fields(screen.store(), 1), "store"), "shop-1");
     screen.keys("6");
     screen.has("Our secrets");
-    screen.keys("9");
+    screen.keys("8");
     screen.has("My own bots");
     screen.has("Shop watcher");
     // the tenth tab: the Tab key reaches it, and windows open from it as from the built-in ones
-    screen.keys("Tab");
+    screen.keys("Tab Tab");
     screen.has("Top keys");
     screen.has("Addresses of KEY");
     // a table by any field has the share and the traffic too
@@ -224,7 +224,7 @@ fn a_broken_file_is_named_and_the_rest_works() {
         });
         screen.has("499 requests");
         screen.has(FILE);
-        screen.keys("9");
+        screen.keys("8");
         screen.has("Googlebot");
     }
 }

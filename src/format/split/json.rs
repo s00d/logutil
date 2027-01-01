@@ -333,6 +333,18 @@ impl Json {
         }
     }
 
+    /// Whether the format itself names this field.
+    pub fn has(&self, name: &str) -> bool {
+        self.names
+            .iter()
+            .any(|(path, own)| path.eq_ignore_ascii_case(name) || own.eq_ignore_ascii_case(name))
+    }
+
+    /// How many fields a line must have.
+    pub fn required(&self) -> u32 {
+        self.all.count_ones()
+    }
+
     pub fn is_general(&self) -> bool {
         self.all == 0
     }
@@ -483,7 +495,7 @@ pub fn pretty(text: &[u8]) -> Option<String> {
 mod tests {
     use super::*;
     use crate::config::Config;
-    use crate::format::{Rule, time::Zone};
+    use crate::format::time::Zone;
 
     /// Our pass and serde_json see the same strings: keys, escaping, nesting.
     #[test]
@@ -587,7 +599,7 @@ mod tests {
         let format = config
             .formats
             .iter()
-            .find(|f| f.name == "traefik" && matches!(f.rule, Rule::Json(_)))
+            .find(|f| f.name == "traefik_json")
             .unwrap();
         let record = format
             .parse(line, &mut Keys::default(), &mut clock)

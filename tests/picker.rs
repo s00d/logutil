@@ -1,10 +1,10 @@
-//! The window for choosing a file: folders, settings, preview, warnings.
+//! The window for choosing a file: folders, preview, warnings.
 
 mod common;
 
 use common::screen::{find, key, mouse, text};
 use common::{built_in, log, temp, utc};
-use crossterm::event::{KeyCode, KeyEvent, KeyModifiers, MouseButton, MouseEventKind};
+use crossterm::event::{MouseButton, MouseEventKind};
 use logutil::data::load::Count;
 use logutil::data::open::Input;
 use logutil::mode::Settings;
@@ -55,15 +55,6 @@ impl Window {
         for name in names.split(' ') {
             self.picker.key(key(name));
         }
-        self.draw();
-        self
-    }
-
-    fn write(&mut self, letters: &str) -> &mut Self {
-        letters.chars().for_each(|c| {
-            self.picker
-                .key(KeyEvent::new(KeyCode::Char(c), KeyModifiers::NONE))
-        });
         self.draw();
         self
     }
@@ -124,7 +115,6 @@ fn files_are_listed_and_previewed() {
         "10.77.1.1",
         "GET /",
         "2026-",
-        "0, only new lines",
     ] {
         window.has(what);
     }
@@ -137,93 +127,53 @@ fn files_are_listed_and_previewed() {
     assert!(opened(window.started(), "web.log"));
 }
 
+/// Settings come from the command line and .logutil.toml and are not changed here.
 #[test]
-fn settings_are_edited_and_passed() {
+fn settings_are_passed() {
     let dir = folder();
-    let mut window = Window::new(dir.path());
-    // Count: a wrong number stays in the field with an explanation
-    window.keys("Tab j Enter").write("x");
-    window.keys("Enter");
-    window.has("Count must be a number");
-    window.has("0x█");
-    window
-        .keys("Enter Backspace Backspace")
-        .write("-1")
-        .keys("Enter");
-    window.has("-1, the whole file");
-    window
-        .keys("j Enter")
-        .write("25")
-        .keys("Enter j Enter")
-        .write("ip, bots")
-        .keys("Enter");
-    for what in ["25", "ip,bots"] {
-        window.has(what);
-    }
-    window.keys("j Space F10");
+    let given = Settings {
+        count: Some(Count::All),
+        top: Some(25),
+        ..common::settings(Path::new(""))
+    };
+    let mut window = Window::with(dir.path(), given);
+    window.click("file web.log").keys("Enter");
     let settings = window.started().unwrap();
-    assert_eq!(
-        (settings.count, settings.top, settings.show, settings.log),
-        (
-            Some(Count::All),
-            Some(25),
-            vec!["ip".to_string(), "bots".into()],
-            true
-        )
-    );
-    // Esc cancels the editing, the second Esc leaves
-    window.keys("k k Enter").write("9").keys("Esc");
-    window.has("25");
+    assert_eq!((settings.count, settings.top), (Some(Count::All), Some(25)));
     window.keys("Esc");
     assert!(matches!(window.picker.outcome, Some(Outcome::Quit)));
 }
 
-/// A format is chosen from a list, there is no need to type it. An own one stands together with the built-in ones.
+/// A format given by name is told where it did not fit.
 #[test]
-fn a_format_is_chosen() {
+fn a_format_is_given() {
     let dir = folder();
     let own = common::own(
         &temp(),
         "[[format]]\nname = \"mine\"\nline = '$remote_addr - $remote_user [$time_local] \"$request\" $status nonsense'\n",
     );
-    let mut window = Window::with(
+    let window = Window::with(
         dir.path(),
         Settings {
             config: own,
+            preset: Some("mine".into()),
             ..common::settings(Path::new(""))
         },
     );
-    window.keys("Tab Enter");
-    window.has("combined");
-    window.has("100%");
-    window.write("mine").keys("Enter");
-    // the chosen format is told where it did not fit
     window.has("mine: 0 of 200 lines match; line 1, column ");
-    window.keys("Enter Home Enter");
-    window.has("of 200 lines match");
-    window.has("combined: ");
-    window.keys("Enter").write("common").keys("Enter F10");
-    assert!(window.started().unwrap().preset.is_some());
 }
 
 #[test]
 fn clicks_and_warnings() {
     let dir = folder();
     let mut window = Window::new(dir.path());
-    window.keys("Home F10");
-    window.has("No file selected");
-    assert!(window.started().is_none());
     window.click("file zero.log");
     assert!(window.started().is_none());
     window.click("file zero.log");
     assert!(opened(window.started(), "zero.log"));
-    window
-        .click("file web.log")
-        .click("Log to file")
-        .click("▶ Start");
-    assert!(window.started().unwrap().log);
+    window.click("file web.log");
     std::fs::remove_file(dir.path().join("web.log")).unwrap();
-    window.keys("F10");
+    window.keys("Enter");
     window.has("no longer exists");
     for width in 24..60 {
         window.buffer = Buffer::empty(Rect::new(0, 0, width, 24));
@@ -235,23 +185,31 @@ fn clicks_and_warnings() {
             "{width}\n{text}"
         );
     }
-    for state in ["Tab", "Tab", "p"] {
-        window.keys(state);
-        for (width, height) in
-            (1..=90).flat_map(|width| (1..=34).map(move |height| (width, height)))
-        {
-            window.buffer = Buffer::empty(Rect::new(0, 0, width, height));
-            window.draw();
-            let selected = window
-                .buffer
-                .content
-                .iter()
-                .any(|cell| cell.bg == Theme::rich().selected.bg.unwrap());
-            assert!(
-                selected || width < 20 || height < 5,
-                "{state} {width}x{height}\n{}",
-                text(&window.buffer)
-            );
-        }
+    for (width, height) in (1..=90).flat_map(|width| (1..=34).map(move |height| (width, height))) {
+        window.buffer = Buffer::empty(Rect::new(0, 0, width, height));
+        window.draw();
+        let selected = window
+            .buffer
+            .content
+            .iter()
+            .any(|cell| cell.bg == Theme::rich().selected.bg.unwrap());
+        assert!(
+            selected || width < 20 || height < 5,
+            "{width}x{height}\n{}",
+            text(&window.buffer)
+        );
     }
+}
+
+/// A record of several lines is one line of the preview.
+#[test]
+fn long_records_are_previewed_whole() {
+    let dir = temp();
+    std::fs::copy(log("mysql.slow.log"), dir.path().join("slow.log")).unwrap();
+    let mut window = Window::new(dir.path());
+    window.click("file slow.log");
+    window.has("mysql_slow");
+    window.has("select @@version_comment limit 1");
+    let text = text(&window.buffer);
+    assert!(!text.contains("# Query_time"), "{text}");
 }

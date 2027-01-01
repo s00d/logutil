@@ -84,6 +84,10 @@ More in [Speed](https://s00d.github.io/logutil/reference/speed).
 | `7` Performance | percentiles, slowest requests and URLs |
 | `8` Errors | codes, URLs and clients with errors |
 | `9` Bots | search engines, AI crawlers, scanners, monitors, tools |
+| Fields | every other field of the log and its values |
+
+A tab without data is not shown, and other logs get their own: Queries for databases, Logins for sshd and dovecot, DNS, Mail,
+Firewall.
 
 In application logs clients become sources and URLs become messages; equal messages with different numbers are counted together.
 Panels rearrange to fit a window of any size.
@@ -146,14 +150,16 @@ Any of them can be written down once in [`.logutil.toml`](https://s00d.github.io
 |---|---|
 | Web servers and proxies | nginx, ingress-nginx, Apache, Traefik, Caddy, HAProxy, lighttpd, Tomcat, IIS, Squid, Envoy, Istio |
 | Clouds | AWS ALB, ELB, S3, CloudFront, VPC Flow Logs, Google Cloud load balancer, Cloudflare |
-| Applications | php-fpm, Django, aiohttp, morgan, pino, bunyan, zap, slog, Spring Boot, logback, log4j, Laravel, Symfony, Rails, .NET, Python logging |
+| Applications | php-fpm, Django, aiohttp, morgan, pino, bunyan, zap, slog, Spring Boot, logback, log4j, Laravel, Symfony, Rails, .NET, NestJS, Keycloak, Python logging |
+| DNS, mail, security | bind, dnsmasq, CoreDNS, Postfix, dovecot, sshd, fail2ban, ufw, Vault, Consul |
 | Databases and queues | PostgreSQL, MySQL, MariaDB, MongoDB, Redis, ClickHouse, Kafka, RabbitMQ |
 | By structure | JSON lines, logfmt, CSV and TSV with a header, W3C, any text with a time |
 
+- A program that writes both text and JSON has two formats: `traefik` and `traefik_json`, `postgres` and `postgres_json`.
 - Docker, compose, Kubernetes, syslog and journald wrappers are taken off first.
 - One file may mix formats, and a stack trace stays with its message.
 - gzip is unpacked by the program itself; zstd, xz, bzip2 and lz4 by the tools of the same name.
-- What is not recognised is counted and shown, and what a log does not have is named as missing, not shown as zero.
+- What is not recognised is counted and shown, and what a log does not have is not on the screen.
 - On a server your own `log_format` is read from the nginx and Apache configs.
 
 Everything else is one entry in `.logutil.toml`, for example a format copied from `nginx.conf` as it is:
